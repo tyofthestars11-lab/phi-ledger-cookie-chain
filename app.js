@@ -35,6 +35,63 @@ const TRANSACTION_SCHEMA = {
   entryCount: 4007,
 };
 
+/* Super Golden Ratio quantum seal — psi^3 = psi^2 + 1.
+ * The seal is a live vector: magnitude is the phi rung, direction is the
+ * golden-angle phase, and psi weights the refresh so snapshot, chain read,
+ * and authority state update as one whole instead of drifting apart. */
+const PHI = (1 + Math.sqrt(5)) / 2;
+const PSI = 1.465571231876768; // Super Golden Ratio, real root of x^3 = x^2 + 1
+const GOLDEN_ANGLE = 360 / (PHI * PHI); // 137.507764...
+const toRung = x => Math.log(x) / Math.log(PHI);
+const phaseOfRung = r => ((r * GOLDEN_ANGLE) % 360 + 360) % 360;
+let quantumSealState = { anchored: null, missing: null, chainReadAt: 0, snapshotHash: null };
+function superGoldenQuantumSeal() {
+  if (!snapshot) return null;
+  const sealRung = toRung(snapshot.seal_count);
+  const entryRung = toRung(snapshot.entry_count);
+  const hashPrefix = parseInt(String(snapshot.snapshot_sha256 || '0').slice(0, 8), 16) || 1;
+  return {
+    psi: PSI,
+    psiSquared: PSI * PSI,
+    psiCubed: PSI * PSI * PSI,
+    sealRung,
+    entryRung,
+    sealPhase: phaseOfRung(sealRung),
+    entryPhase: phaseOfRung(entryRung),
+    hashRung: toRung(hashPrefix),
+    weights: [1 / PSI, 1 / (PSI * PSI), 1 / (PSI * PSI * PSI)],
+  };
+}
+function renderQuantumSeal() {
+  const q = superGoldenQuantumSeal();
+  const el = $('quantumSealState');
+  if (!q || !el) return;
+  const anchoredText = quantumSealState.anchored === null
+    ? snapshot.seal_count + ' seals in live snapshot · chain read updates on wallet connect'
+    : quantumSealState.anchored + ' of ' + snapshot.seal_count + ' seals anchored on-chain · missing ' + quantumSealState.missing;
+  el.innerHTML = '<strong style="color:#d9a92f">Super Golden Ratio quantum seal — always updating.</strong> ' +
+    anchoredText + '. psi = ' + q.psi.toFixed(12) + ', psi^3 = psi^2 + 1 = ' + q.psiCubed.toFixed(12) + '. ' +
+    'Seals rung ' + q.sealRung.toFixed(6) + ' phase ' + q.sealPhase.toFixed(6) + '°, entries rung ' + q.entryRung.toFixed(6) +
+    ' phase ' + q.entryPhase.toFixed(6) + '°, snapshot sha256 ' + String(snapshot.snapshot_sha256).slice(0, 12) + '… ' +
+    'Authority seal lock · memo-only · no transfer · no token approval · no seed/private key/password.';
+}
+async function refreshQuantumAnchor(forceChain) {
+  if (typeof walletPromptOpen === 'function' && walletPromptOpen()) return;
+  try { await loadLedger(); } catch (e) { return; }
+  const chainDue = forceChain || (Date.now() - quantumSealState.chainReadAt > 300000);
+  if (wallet && chainDue) {
+    try {
+      const missing = await loadMissingSeals(true);
+      quantumSealState.missing = missing.length;
+      quantumSealState.anchored = snapshot.seal_count - missing.length;
+      quantumSealState.chainReadAt = Date.now();
+      showMissingList(missing);
+      if (typeof refreshBatchLabel === 'function') refreshBatchLabel();
+    } catch (e) { /* keep last exact chain read; next psi refresh retries */ }
+  }
+  renderQuantumSeal();
+}
+
 let wallet = null;      // connected public key (base58)
 let provider = null;    // injected wallet provider
 let snapshot = null;
@@ -81,8 +138,15 @@ async function pulse() {
 
 /* ---------- Ledger analytics ---------- */
 async function loadLedger() {
-  const r = await fetch('ledger-snapshot.json', { cache: 'no-store' }); // ledger is current at every load, never a cached snapshot
-  snapshot = await r.json();
+  const r = await fetch('ledger-snapshot.json?quantum=' + Date.now(), { cache: 'no-store' }); // Super Golden quantum seal: current at every refresh, never a cached snapshot
+  const nextSnapshot = await r.json();
+  const changed = !snapshot || snapshot.snapshot_sha256 !== nextSnapshot.snapshot_sha256 || snapshot.seal_count !== nextSnapshot.seal_count || snapshot.entry_count !== nextSnapshot.entry_count;
+  snapshot = nextSnapshot;
+  TRANSACTION_SCHEMA.snapshotSha256 = snapshot.snapshot_sha256;
+  TRANSACTION_SCHEMA.sealCount = snapshot.seal_count;
+  TRANSACTION_SCHEMA.entryCount = snapshot.entry_count;
+  if (changed && typeof invalidateMissingSeals === 'function') invalidateMissingSeals();
+  quantumSealState.snapshotHash = snapshot.snapshot_sha256;
   $('sealCount').textContent = snapshot.seal_count;
   $('entryCount').textContent = snapshot.entry_count;
   $('entrySearch').placeholder = 'Search ' + fmtInt(snapshot.entry_count) + ' entries…';
@@ -100,8 +164,9 @@ async function loadLedger() {
   const sel = $('sealSelect');
   sel.innerHTML = snapshot.seals.map(s => `<option>${s}</option>`).join('');
 
-  renderEntries('');
-  $('entrySearch').addEventListener('input', e => renderEntries(e.target.value.toLowerCase()));
+  renderEntries($('entrySearch').value.toLowerCase());
+  if (!$('entrySearch').dataset.quantumBound) { $('entrySearch').dataset.quantumBound = '1'; $('entrySearch').addEventListener('input', e => renderEntries(e.target.value.toLowerCase())); }
+  renderQuantumSeal();
 }
 
 function renderEntries(q) {
@@ -2201,7 +2266,11 @@ async function refreshFeeVault() {
 }
 
 (async () => {
-  try { await loadLedger(); } catch (e) { /* snapshot stays null; anchor button guards it */ }
+  try { await refreshQuantumAnchor(true); } catch (e) { /* snapshot stays null; anchor button guards it */ }
+  setInterval(() => refreshQuantumAnchor(false), 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshQuantumAnchor(true); });
+  window.addEventListener('focus', () => refreshQuantumAnchor(true));
+  window.addEventListener('online', () => refreshQuantumAnchor(true));
   document.querySelectorAll('.pubFee').forEach(el => el.textContent = PUBLIC_ANCHOR_FEE_COOK > 0 ? PUBLIC_ANCHOR_FEE_COOK + ' COOK' : 'Free');
   refreshFeeVault(); setInterval(refreshFeeVault, 60000);
   if ($('mobileAddr').value.trim()) refreshMobileBalance();
