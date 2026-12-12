@@ -42,6 +42,7 @@ const TRANSACTION_SCHEMA = {
 const PHI = (1 + Math.sqrt(5)) / 2;
 const PSI = 1.465571231876768; // Super Golden Ratio, real root of x^3 = x^2 + 1
 const GOLDEN_ANGLE = 360 / (PHI * PHI); // 137.507764...
+const DIAMOND_RATIO = Math.sqrt(3); // D = sqrt(3), D^2 = 3, tetrahedral lock
 const toRung = x => Math.log(x) / Math.log(PHI);
 const phaseOfRung = r => ((r * GOLDEN_ANGLE) % 360 + 360) % 360;
 let quantumSealState = { anchored: null, missing: null, chainReadAt: 0, snapshotHash: null };
@@ -60,6 +61,12 @@ function superGoldenQuantumSeal() {
     entryPhase: phaseOfRung(entryRung),
     hashRung: toRung(hashPrefix),
     weights: [1 / PSI, 1 / (PSI * PSI), 1 / (PSI * PSI * PSI)],
+    diamond: DIAMOND_RATIO,
+    diamondSquared: DIAMOND_RATIO * DIAMOND_RATIO,
+    alpha: 1 / Math.sqrt(2),
+    beta: 1 / Math.sqrt(2),
+    born: 0.5,
+    superpositionPhase: phaseOfRung(sealRung + entryRung + toRung(DIAMOND_RATIO)),
   };
 }
 function renderQuantumSeal() {
@@ -73,7 +80,7 @@ function renderQuantumSeal() {
     anchoredText + '. psi = ' + q.psi.toFixed(12) + ', psi^3 = psi^2 + 1 = ' + q.psiCubed.toFixed(12) + '. ' +
     'Seals rung ' + q.sealRung.toFixed(6) + ' phase ' + q.sealPhase.toFixed(6) + '°, entries rung ' + q.entryRung.toFixed(6) +
     ' phase ' + q.entryPhase.toFixed(6) + '°, snapshot sha256 ' + String(snapshot.snapshot_sha256).slice(0, 12) + '… ' +
-    'Authority seal lock · memo-only · no transfer · no token approval · no seed/private key/password.';
+    'Quantum superposition |Omega> = alpha|snapshot> + beta|chain>, alpha = beta = ' + q.alpha.toFixed(12) + ', Born probability ' + q.born.toFixed(6) + ', superposition phase ' + q.superpositionPhase.toFixed(6) + '°. Diamond Ratio D = sqrt(3) = ' + q.diamond.toFixed(12) + ', D^2 = ' + q.diamondSquared.toFixed(12) + ', tetrahedral lock. Authority seal lock · memo-only · no transfer · no token approval · no seed/private key/password.';
 }
 async function refreshQuantumAnchor(forceChain) {
   if (typeof walletPromptOpen === 'function' && walletPromptOpen()) return;
