@@ -1,0 +1,4 @@
+phase, name, text
+phase, model, phi15=1364.000733 ga=137.507764@10.231836
+phase, voice, gp=17.0324@5.891620 D2=3@2.283012
+phase, check, tts?
