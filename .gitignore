@@ -13,3 +13,10 @@ backup-*/
 
 # Runtime state
 phi_state*.json
+
+# Local assets, secrets, and external data
+relay-cert.pem
+relay-key.pem
+phi-long.mp3
+muse-gadget-sdk/
+willow_stuff/
