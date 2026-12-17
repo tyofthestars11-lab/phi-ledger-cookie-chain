@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+*.out
+*.err
+
+# Backups and firmware images
+*.bin
+backup-*/
+
+# Runtime state
+phi_state*.json
