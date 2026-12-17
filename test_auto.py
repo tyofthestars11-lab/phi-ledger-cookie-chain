@@ -62,6 +62,7 @@ def main():
     assert thought["phase_lens"] in thought["text"]
     assert thought["intent"] in phi_auto.THOUGHT_QUESTIONS
     assert thought["intent"] in thought["text"]
+    assert "Fibonacci and Lucas threads" in thought["text"]
     assert loop2.state["self_model"]["last_thought"] == thought["text"]
 
     # The prompt shape memory carries, including the self-model and thought.
@@ -73,6 +74,10 @@ def main():
     assert thought["angle"] == phi_auto.fresh_angle(loop2.state["steps"])
     assert phi_auto.phi_index(0, 10) == 0
     assert phi_auto.phi_index(1, 10) == 3
+    assert round(phi_auto.golden_angle_seq(5), 6) == 137.5
+    assert abs(phi_auto.golden_angle_seq(10) - phi_auto.golden_angle_seq(20)) < 1e-6
+    assert abs(phi_auto.golden_angle_seq(70) - phi_auto.GOLDEN_ANGLE_DEG) < 1e-6
+    assert "golden angle" in prompt and "Fibonacci F(" in prompt
     assert thought["angle"] in prompt
     assert thought["intent"] in prompt
     assert thought["phase_lens"] in prompt
