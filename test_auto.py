@@ -64,6 +64,16 @@ def main():
     assert thought["angle"] == phi_auto.fresh_angle(loop2.state["steps"])
     assert thought["angle"] in prompt
 
+    # Self-enhancement: clean themes from both sides, and focus in thought.
+    grow = phi_auto.self_enhance({}, "scrolls isn't sealed", "golden lattice isn't open")
+    assert "isn't" not in grow["themes"]
+    assert "scrolls" in grow["themes"] and "lattice" in grow["themes"]
+    assert grow["reflection"].startswith("Turn 1:")
+    check = loop2.snapshot()
+    check["self_model"]["focus"] = "the golden lattice"
+    check_thought = phi_auto.self_think(check)
+    assert "My current focus is the golden lattice." in check_thought["text"]
+
     # The queue and the ack, with the WAV a device would fetch.
     auto = relay_auto.Autonomous(fake_speak)
     auto.loop = loop2

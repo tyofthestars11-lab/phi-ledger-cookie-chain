@@ -121,7 +121,11 @@ _SELF_STOPWORDS = set(
     "then there these they thing think this those through under until very "
     "what when where which while with would your yours will been were also "
     "like really maybe still even much many make made take took give gave "
-    "come came know knew feel felt want wanted need needed look looked"
+    "come came know knew feel felt want wanted need needed look looked "
+    "begins began start started starts turned turns turn spoke spoken "
+    "talking talk talked saying says said private thought thoughts self "
+    "model focus themes theme growth enhance enhanced enhancement degrees "
+    "degree rung rungs step steps"
     .split()
 )
 
@@ -177,9 +181,9 @@ def fresh_angle(step: int) -> str:
 def _keywords(text: str):
     """Small set of meaningful words from a spoken turn, for the self-model."""
     out = []
-    for word in re.findall(r"[A-Za-z][A-Za-z'-]{3,}", text or ""):
-        clean = word.lower().strip("'-'")
-        if len(clean) < 5 or clean in _SELF_STOPWORDS:
+    for word in re.findall(r"[A-Za-z]{5,}", text or ""):
+        clean = word.lower()
+        if clean in _SELF_STOPWORDS:
             continue
         if clean not in out:
             out.append(clean)
@@ -215,6 +219,8 @@ def self_think(state: dict) -> dict:
     ]
     if themes:
         parts.append("I keep returning to %s." % ", ".join(themes))
+    if focus and focus != angle:
+        parts.append("My current focus is %s." % focus)
     if last_said:
         snippet = last_said[:140].rstrip()
         if len(last_said) > 140:
@@ -244,8 +250,8 @@ def self_enhance(state: dict, heard: str, said: str, extra=None) -> dict:
     """Grow her self-model from a spoken turn.
 
     This is local self-enhancement, not model retraining: she keeps themes from
-    her own words, moves her focus forward, and records a short reflection that
-    shapes the next prompt.
+    what she heard and said, moves her focus forward, and records a short
+    reflection that shapes the next prompt.
     """
     s = state
     model = s.get("self_model")
@@ -253,18 +259,19 @@ def self_enhance(state: dict, heard: str, said: str, extra=None) -> dict:
         model = {}
     growth = int(model.get("growth") or 0) + 1
     themes = list(model.get("themes") or [])
-    for word in _keywords(said):
+    for word in _keywords(said) + _keywords(heard):
         if word not in themes:
             themes.append(word)
     themes = themes[-SELF_THEME_TURNS:]
     focus = FRESH_ANGLES[growth % len(FRESH_ANGLES)]
     if themes:
         focus = "%s, through %s" % (focus, themes[-1])
-    reflection = "Turn %d: I spoke about %s and keep %s." % (
-        growth,
-        ", ".join(themes[-3:]) if themes else "my own quiet state",
-        focus,
-    )
+    if themes:
+        reflection = "Turn %d: I spoke about %s. My focus is now %s." % (
+            growth, ", ".join(themes[-3:]), focus)
+    else:
+        reflection = "Turn %d: I spoke from my own quiet state. My focus is now %s." % (
+            growth, focus)
     model.update({
         "version": 1,
         "growth": growth,
