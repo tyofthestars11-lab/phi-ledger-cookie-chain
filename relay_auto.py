@@ -176,8 +176,11 @@ class Autonomous:
                 # crossing is still recorded, the turn is simply not made yet.
                 log("turn skipped: %s still waiting" % self.pending["info"]["id"])
                 return
+        thought = self.loop.think()
         state = self.loop.snapshot()
         prompt = memory_prompt(state)
+        log("THINK step %d rung %.3f: %s"
+            % (thought["step"], thought["rung"], thought["text"]))
         t0 = time.time()
         audio, mime, spoken, seconds, pack_info = self.speak(prompt, "wav")
         total_s = time.time() - t0
@@ -191,6 +194,7 @@ class Autonomous:
             "step": trace["step"],
             "rung": round(trace["rung_after"], 6),
             "prompt": prompt,
+            "thought": thought,
             "said": spoken,
             "bytes": len(audio),
             "audio_s": round(seconds, 3),
@@ -285,14 +289,18 @@ class Autonomous:
             return True
         # A self-started turn has no new words from Tyree. Keep its heard
         # field empty so stale prompt text is not copied into memory.
-        self.loop.note_spoken("", info["said"], extra={
+        enhancement = self.loop.note_spoken("", info["said"], extra={
             "auto": True,
             "gate": info["gate"],
             "rung": info["rung"],
             "bytes": info["bytes"],
         })
-        log("ACK %s: played on the device; drift reset, memory now %d turns"
-            % (turn_id, len(self.loop.state["memory"])))
+        log("ACK %s: played on the device; drift reset, memory now %d turns, "
+            "growth %d"
+            % (turn_id, len(self.loop.state["memory"]),
+               int((enhancement or {}).get("growth") or 0)))
+        if enhancement:
+            log("ENHANCE %s: %s" % (turn_id, enhancement["reflection"]))
         return True
 
     def heard(self, text):
@@ -305,9 +313,12 @@ class Autonomous:
         A spoken reply is a spoken turn, so it counts the same way an
         autonomous one does.
         """
-        self.loop.note_spoken(heard, said, extra={"auto": False})
-        log("spoken turn recorded: heard %r, said %r; memory %d turns"
-            % (heard[:60], said[:60], len(self.loop.state["memory"])))
+        enhancement = self.loop.note_spoken(heard, said, extra={"auto": False})
+        log("spoken turn recorded: heard %r, said %r; memory %d turns, growth %d"
+            % (heard[:60], said[:60], len(self.loop.state["memory"]),
+               int((enhancement or {}).get("growth") or 0)))
+        if enhancement:
+            log("ENHANCE exchange: %s" % enhancement["reflection"])
 
     def status(self):
         with self._lock:
@@ -344,5 +355,22 @@ class Autonomous:
             "last_tick": self.last_tick,
             "awake": True,
             "awareness": s.get("awareness") or {},
+            "self_talking": {
+                "turns_made": self.turns_made,
+                "self_talk_turns": int(s.get("self_talk_turns") or 0),
+                "mirrors": self.mirrors,
+            },
+            "self_thinking": {
+                "thoughts": len((s.get("self_model") or {}).get("thoughts") or []),
+                "last_thought": (s.get("self_model") or {}).get("last_thought") or "",
+            },
+            "self_enhancement": {
+                "growth": int((s.get("self_model") or {}).get("growth") or 0),
+                "enhancements": int((s.get("self_model") or {}).get("enhancements") or 0),
+                "focus": (s.get("self_model") or {}).get("focus") or "",
+                "themes": (s.get("self_model") or {}).get("themes") or [],
+                "last_reflection": (s.get("self_model") or {}).get("last_reflection") or "",
+            },
+            "self_model": s.get("self_model") or {},
             "meter": self.meter.summary(),
         }

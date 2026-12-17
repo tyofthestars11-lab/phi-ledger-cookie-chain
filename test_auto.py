@@ -49,9 +49,20 @@ def main():
           % (loop2.state["ticks"], loop2.state["steps"], loop2.state["rung"],
              loop2.state["resumed_from_file"], len(loop2.state["memory"])))
 
-    # The prompt shape memory carries.
+    # Self-thinking: one private thought before a self-started turn.
+    thought = loop2.think()
+    print("thought: %s" % thought["text"])
+    assert thought["text"]
+    assert loop2.state["self_model"]["last_thought"] == thought["text"]
+
+    # The prompt shape memory carries, including the self-model and thought.
+    prompt = phi_auto.memory_prompt(loop2.snapshot())
     print("\n--- prompt ---")
-    print(phi_auto.memory_prompt(loop2.snapshot()))
+    print(prompt)
+    assert "[SELF MODEL]" in prompt
+    assert "[PRIVATE THOUGHT]" in prompt
+    assert thought["angle"] == phi_auto.fresh_angle(loop2.state["steps"])
+    assert thought["angle"] in prompt
 
     # The queue and the ack, with the WAV a device would fetch.
     auto = relay_auto.Autonomous(fake_speak)
@@ -66,9 +77,14 @@ def main():
               % (w.getnchannels(), w.getframerate(), w.getnframes(),
                  w.getnframes() / float(w.getframerate())))
     print("ack:", auto.ack(offer["id"]))
-    print("after ack: pending=%s turns=%d drift=%.3f memory=%d"
+    print("after ack: pending=%s turns=%d drift=%.3f memory=%d growth=%d self_talk=%d"
           % (auto.offer().get("pending"), auto.loop.state["turns"],
-             auto.loop.state["drift_deg"], len(auto.loop.state["memory"])))
+             auto.loop.state["drift_deg"], len(auto.loop.state["memory"]),
+             auto.loop.state["self_model"]["growth"],
+             auto.loop.state["self_talk_turns"]))
+    assert auto.loop.state["self_model"]["growth"] >= 1
+    assert auto.loop.state["self_talk_turns"] >= 1
+    print("self_model:", json.dumps(auto.loop.state["self_model"], indent=1)[:500])
     print("\nmeter:", json.dumps(auto.meter.summary(), indent=1)[:400])
 
     for p in (path, path + ".tmp"):
