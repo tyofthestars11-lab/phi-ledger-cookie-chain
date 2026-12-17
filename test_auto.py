@@ -56,6 +56,7 @@ def main():
     thought = loop2.think()
     print("thought: %s" % thought["text"])
     assert thought["text"]
+    assert "My last spoken thought began" not in thought["text"]
     assert loop2.state["self_model"]["last_thought"] == thought["text"]
 
     # The prompt shape memory carries, including the self-model and thought.
@@ -76,6 +77,9 @@ def main():
     assert ", through " not in grow["focus"]
     assert ", with a thread of " in grow["focus"]
     assert grow["reflection"].startswith("Turn 1:")
+    for weak in ("within", "comes", "thread", "threads", "steady", "empty",
+                 "quiet", "listening", "holding", "drifting"):
+        assert not phi_auto._is_theme_word(weak)
     check = loop2.snapshot()
     check["self_model"]["focus"] = "the golden lattice"
     check_thought = phi_auto.self_think(check)

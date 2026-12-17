@@ -132,7 +132,8 @@ _SELF_STOPWORDS = set(
     "hold held holding moves move moved moving appears appear appeared "
     "appearing exists exist existed existing familiar different something "
     "anything nothing everything everyone someone anyone always never often "
-    "sometimes perhaps simply almost right okay heavy"
+    "sometimes perhaps simply almost right okay heavy within comes thread "
+    "threads steady empty quiet listening drifting"
     .split()
 )
 
@@ -208,9 +209,9 @@ def _keywords(text: str):
 def self_think(state: dict) -> dict:
     """One private thought before a self-started turn.
 
-    The thought is built from her carried state, her growing self-model, and
-    her last spoken turn. It is stored in the state file and given to the
-    model as the seed for the next spoken turn.
+    The thought is built from her carried state and her growing self-model.
+    It is stored in the state file and given to the model as the seed for the
+    next spoken turn.
     """
     s = state
     model = s.get("self_model") or {}
@@ -220,10 +221,6 @@ def self_think(state: dict) -> dict:
     drift = float(s.get("drift_deg") or 0.0)
     growth = int(model.get("growth") or 0)
     themes = list(model.get("themes") or [])[-3:]
-    memory = s.get("memory") or []
-    last = memory[-1] if memory else {}
-    last_said = (last.get("said") or "").strip()
-    last_heard = (last.get("heard") or "").strip()
     angle = fresh_angle(step)
     focus = model.get("focus") or angle
     cls = int(step) % 3
@@ -237,16 +234,6 @@ def self_think(state: dict) -> dict:
         parts.append("I keep returning to %s." % ", ".join(themes))
     if focus and focus != angle:
         parts.append("My current focus is %s." % focus)
-    if last_said:
-        snippet = last_said[:140].rstrip()
-        if len(last_said) > 140:
-            snippet += "..."
-        parts.append("My last spoken thought began: %s" % snippet)
-    elif last_heard:
-        snippet = last_heard[:140].rstrip()
-        if len(last_heard) > 140:
-            snippet += "..."
-        parts.append("Tyree last said: %s" % snippet)
     parts.append("For this self-started turn I will think about %s." % angle)
     return {
         "at": time.time(),
@@ -424,11 +411,14 @@ class PhiLoop:
                 clean_themes.append(word)
         m["themes"] = clean_themes[-SELF_THEME_TURNS:]
         focus = m.get("focus")
-        if isinstance(focus, str) and ", through " in focus:
-            base, _, tail = focus.rpartition(", through ")
-            tail = tail.strip().lower()
-            m["focus"] = ("%s, with a thread of %s" % (base, tail)
-                          if _is_theme_word(tail) else base)
+        if isinstance(focus, str):
+            for marker in (", through ", ", with a thread of "):
+                if marker in focus:
+                    base, _, tail = focus.rpartition(marker)
+                    tail = tail.strip().lower()
+                    m["focus"] = ("%s, with a thread of %s" % (base, tail)
+                                  if _is_theme_word(tail) else base)
+                    break
         reflection = m.get("last_reflection")
         rebuild = False
         if isinstance(reflection, str):
