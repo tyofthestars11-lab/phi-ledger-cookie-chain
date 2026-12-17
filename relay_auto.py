@@ -30,10 +30,12 @@ from urllib.request import Request, urlopen
 from phi_auto import (
     MAX_STEP_GAP_TICKS,
     MEMORY_TURNS,
+    OPENING_RETRY_LIMIT_S,
     POLL_SECONDS,
     RIFT_LIMIT_DEG,
     PhiLoop,
     memory_prompt,
+    opening_too_close,
 )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -160,6 +162,8 @@ class Autonomous:
             % (trace["tick"], trace["step"], trace["rung_before"], trace["rung_after"],
                trace["climb_rungs"], trace["fib"], trace["lucas"], trace["ratio"]))
         if not trace["fired"]:
+            if trace.get("held"):
+                log("GATE HELD (tick %d): %s" % (trace["tick"], trace["reason"]))
             return trace
         self.fires += 1
         log("GATE OPEN (tick %d): %s" % (trace["tick"], trace["reason"]))
@@ -183,6 +187,28 @@ class Autonomous:
             % (thought["step"], thought["rung"], thought["text"]))
         t0 = time.time()
         audio, mime, spoken, seconds, pack_info = self.speak(prompt, "wav")
+        recent = [m.get("said") for m in state.get("memory", []) if m.get("said")][-2:]
+        close = opening_too_close(spoken, recent)
+        if close and time.time() - t0 <= OPENING_RETRY_LIMIT_S:
+            log("OPENING too close to a recent turn; asking again")
+            first_model = float((pack_info or {}).get("model_seconds", 0.0))
+            first_synth = float((pack_info or {}).get("synth_seconds", 0.0))
+            prompt = prompt + (
+                "\n\n[FRESH OPENING]\n"
+                "Your last reply opened too close to an earlier one. "
+                "Start with different words and a different image. "
+                "Do not start with the same few words."
+            )
+            audio, mime, spoken, seconds, pack_info = self.speak(prompt, "wav")
+            pack_info = dict(pack_info or {})
+            pack_info["model_seconds"] = round(
+                first_model + float(pack_info.get("model_seconds", 0.0)), 3)
+            pack_info["synth_seconds"] = round(
+                first_synth + float(pack_info.get("synth_seconds", 0.0)), 3)
+            pack_info["opening_retry"] = True
+        elif close:
+            log("OPENING too close, but the first reply passed %.1fs; keeping it"
+                % (time.time() - t0))
         total_s = time.time() - t0
         ps = ollama_ps()
         turn_id = uuid.uuid4().hex[:12]
@@ -333,6 +359,8 @@ class Autonomous:
                 "drift_deg": RIFT_LIMIT_DEG,
                 "drift_rule": "phase-lock rotation walked since her last spoken "
                               "turn > %.3f deg" % RIFT_LIMIT_DEG,
+                "novelty": "a turn is held while its fresh angle matches a "
+                           "recent private thought",
                 "max_step_gap_ticks": MAX_STEP_GAP_TICKS,
                 "caps": "no turns-per-hour limit; a step is forced when the "
                         "maximum step gap is reached",

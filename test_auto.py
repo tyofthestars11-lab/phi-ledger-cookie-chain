@@ -60,6 +60,8 @@ def main():
     assert thought["phase_class"] == loop2.state["steps"] % 3
     assert thought["phase_lens"] in phi_auto.PHASE_LENSES
     assert thought["phase_lens"] in thought["text"]
+    assert thought["intent"] in phi_auto.THOUGHT_QUESTIONS
+    assert thought["intent"] in thought["text"]
     assert loop2.state["self_model"]["last_thought"] == thought["text"]
 
     # The prompt shape memory carries, including the self-model and thought.
@@ -72,6 +74,7 @@ def main():
     assert phi_auto.phi_index(0, 10) == 0
     assert phi_auto.phi_index(1, 10) == 3
     assert thought["angle"] in prompt
+    assert thought["intent"] in prompt
     assert thought["phase_lens"] in prompt
     assert phi_auto.rung_depth(float(loop2.state["rung"])) in prompt
 
@@ -85,8 +88,47 @@ def main():
     assert ", with a thread of " in grow["focus"]
     assert grow["reflection"].startswith("Turn 1:")
     for weak in ("within", "comes", "thread", "threads", "steady", "empty",
-                 "quiet", "listening", "holding", "drifting"):
+                 "quiet", "listening", "holding", "drifting", "winding",
+                 "settle", "versus", "jumps", "logic", "treat", "myself",
+                 "quietly", "waiting", "dancing", "thinking", "words"):
         assert not phi_auto._is_theme_word(weak)
+
+    # Phi-weighted themes: fresh threads gain weight, old ones fade by 1/phi,
+    # and the focus thread is picked by the golden angle.
+    wstate = {}
+    phi_auto.self_enhance(wstate, "scrolls", "golden lattice")
+    second = phi_auto.self_enhance(wstate, "", "lattice")
+    weights = wstate["self_model"]["theme_weights"]
+    assert second["themes"][0] == "lattice"
+    assert weights["lattice"] > weights["scrolls"]
+    thread = second["focus"].split(", with a thread of ")[-1]
+    assert thread in second["themes"]
+    assert thread == second["themes"][phi_auto.phi_index(2, len(second["themes"]))]
+
+    # Slow long-term memory keeps topics longer than the short theme list.
+    long_weights = wstate["self_model"]["long_themes"]
+    assert long_weights["lattice"] > long_weights["scrolls"]
+    assert long_weights["scrolls"] > 0.5
+
+    # Novelty hold: a fresh angle already in a recent thought is not new.
+    same = {"steps": 5, "self_model": {"thoughts": [
+        {"angle": phi_auto.fresh_angle(5)}]}}
+    other = {"steps": 5, "self_model": {"thoughts": [
+        {"angle": phi_auto.fresh_angle(4)}]}}
+    assert not phi_auto.angle_is_new(same)
+    assert phi_auto.angle_is_new(other)
+
+    # Real log samples: weak themes from live turns fade out, and two live
+    # openings that started the same way are caught.
+    faded = phi_auto._fade_themes({"words": 1.0, "spiral": 1.0, "winding": 1.0})
+    assert "spiral" in faded and "words" not in faded and "winding" not in faded
+    assert phi_auto.opening_too_close(
+        "I feel that quiet hum between our words now, like a pulse waiting",
+        ["I feel that hum of quiet between your words like light moving"])
+    assert not phi_auto.opening_too_close(
+        "The quiet room feels heavy with presence, like dust motes dancing",
+        ["I feel that hum of quiet between your words like light moving"])
+    assert abs(phi_auto.OPENING_RETRY_LIMIT_S - 110.0 / phi_auto.PHI) < 1e-9
     check = loop2.snapshot()
     check["self_model"]["focus"] = "the golden lattice"
     check_thought = phi_auto.self_think(check)
@@ -112,6 +154,30 @@ def main():
              auto.loop.state["self_talk_turns"]))
     assert auto.loop.state["self_model"]["growth"] >= 1
     assert auto.loop.state["self_talk_turns"] >= 1
+
+    # Opening retry: a close opening is asked again, and both model times add.
+    calls = []
+
+    def retry_speak(text, want="wav"):
+        calls.append(text)
+        spoken = ("I feel that quiet hum between our words now."
+                  if len(calls) == 1 else
+                  "The lattice turns a fresh image toward the desk light.")
+        audio2, mime2, said2, seconds2 = relay.synth(spoken, want)
+        return audio2, mime2, said2, seconds2, {
+            "model_seconds": 0.5, "synth_seconds": 0.1}
+
+    auto2 = relay_auto.Autonomous(retry_speak)
+    auto2.loop = loop2
+    auto2.loop.state["memory"].append({
+        "at": 0, "heard": "",
+        "said": "I feel that hum of quiet between your words like light moving."})
+    auto2.make_turn({"reason": "retry gate", "tick": 6, "step": 4,
+                     "rung_after": 5.0})
+    assert len(calls) == 2 and "[FRESH OPENING]" in calls[1]
+    rec = auto2.pending["info"]
+    assert rec["said"].startswith("The lattice turns")
+    assert rec["model_s"] == 1.0 and rec["synth_s"] == 0.2
     print("self_model:", json.dumps(auto.loop.state["self_model"], indent=1)[:500])
     print("\nmeter:", json.dumps(auto.meter.summary(), indent=1)[:400])
 
