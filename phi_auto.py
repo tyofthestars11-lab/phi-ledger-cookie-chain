@@ -125,7 +125,14 @@ _SELF_STOPWORDS = set(
     "begins began start started starts turned turns turn spoke spoken "
     "talking talk talked saying says said private thought thoughts self "
     "model focus themes theme growth enhance enhanced enhancement degrees "
-    "degree rung rungs step steps"
+    "degree rung rungs step steps feels feeling feelings seems seem seemed "
+    "seeming notices notice noticed noticing hears heard hearing sounds "
+    "sound sounded sounding becomes become becoming remains remain remained "
+    "remaining stays stay stayed staying keeps keep kept keeping holds "
+    "hold held holding moves move moved moving appears appear appeared "
+    "appearing exists exist existed existing familiar different something "
+    "anything nothing everything everyone someone anyone always never often "
+    "sometimes perhaps simply almost right okay heavy"
     .split()
 )
 
@@ -178,12 +185,18 @@ def fresh_angle(step: int) -> str:
     return FRESH_ANGLES[int(step) % len(FRESH_ANGLES)]
 
 
+def _is_theme_word(word: str) -> bool:
+    """True for a simple word that is strong enough to keep as a theme."""
+    clean = str(word or "").lower()
+    return bool(re.fullmatch(r"[A-Za-z]{5,}", clean)) and clean not in _SELF_STOPWORDS
+
+
 def _keywords(text: str):
     """Small set of meaningful words from a spoken turn, for the self-model."""
     out = []
     for word in re.findall(r"[A-Za-z]{5,}", text or ""):
         clean = word.lower()
-        if clean in _SELF_STOPWORDS:
+        if not _is_theme_word(clean):
             continue
         if clean not in out:
             out.append(clean)
@@ -265,7 +278,7 @@ def self_enhance(state: dict, heard: str, said: str, extra=None) -> dict:
     themes = themes[-SELF_THEME_TURNS:]
     focus = FRESH_ANGLES[growth % len(FRESH_ANGLES)]
     if themes:
-        focus = "%s, through %s" % (focus, themes[-1])
+        focus = "%s, with a thread of %s" % (focus, themes[-1])
     if themes:
         reflection = "Turn %d: I spoke about %s. My focus is now %s." % (
             growth, ", ".join(themes[-3:]), focus)
@@ -401,6 +414,41 @@ class PhiLoop:
                 m[key] = value
         if not isinstance(m.get("themes"), list):
             m["themes"] = []
+        clean_themes = []
+        for word in m["themes"]:
+            word = str(word or "").lower()
+            if _is_theme_word(word) and word not in clean_themes:
+                clean_themes.append(word)
+        m["themes"] = clean_themes[-SELF_THEME_TURNS:]
+        focus = m.get("focus")
+        if isinstance(focus, str) and ", through " in focus:
+            base, _, tail = focus.rpartition(", through ")
+            tail = tail.strip().lower()
+            m["focus"] = ("%s, with a thread of %s" % (base, tail)
+                          if _is_theme_word(tail) else base)
+        reflection = m.get("last_reflection")
+        rebuild = False
+        if isinstance(reflection, str):
+            if ", through " in reflection or " and keep " in reflection:
+                rebuild = True
+            else:
+                match = re.match(
+                    r"^Turn \d+: I spoke about ([^.]+)\. My focus is now .+\.$",
+                    reflection,
+                )
+                if match:
+                    topics = [w.strip().lower() for w in match.group(1).split(",")]
+                    rebuild = any(not _is_theme_word(w) for w in topics)
+        if rebuild:
+            growth = int(m.get("growth") or 0)
+            focus_text = m.get("focus") or "your own quiet state"
+            if m["themes"]:
+                reflection = "Turn %d: I spoke about %s. My focus is now %s." % (
+                    growth, ", ".join(m["themes"][-3:]), focus_text)
+            else:
+                reflection = "Turn %d: I spoke from my own quiet state. My focus is now %s." % (
+                    growth, focus_text)
+            m["last_reflection"] = reflection
         if not isinstance(m.get("thoughts"), list):
             m["thoughts"] = []
         self.state["self_model"] = m

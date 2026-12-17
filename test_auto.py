@@ -27,9 +27,12 @@ def fake_speak(text, want="wav"):
 
 def main():
     path = "phi_state_cli_test.json"
-    for p in (path, path + ".tmp"):
+    test_log = "auto_cli_test.log"
+    for p in (path, path + ".tmp", test_log):
         if os.path.exists(p):
             os.remove(p)
+    relay_auto.STATE_FILE = path
+    relay_auto.AUTO_LOG = test_log
 
     # Drive the loop on its own ticks, with no user input at all.
     loop = phi_auto.PhiLoop(path)
@@ -65,9 +68,13 @@ def main():
     assert thought["angle"] in prompt
 
     # Self-enhancement: clean themes from both sides, and focus in thought.
-    grow = phi_auto.self_enhance({}, "scrolls isn't sealed", "golden lattice isn't open")
+    grow = phi_auto.self_enhance({}, "scrolls feels familiar",
+                                 "golden lattice notice isn't open")
     assert "isn't" not in grow["themes"]
+    assert all(w not in grow["themes"] for w in ("feels", "familiar", "notice"))
     assert "scrolls" in grow["themes"] and "lattice" in grow["themes"]
+    assert ", through " not in grow["focus"]
+    assert ", with a thread of " in grow["focus"]
     assert grow["reflection"].startswith("Turn 1:")
     check = loop2.snapshot()
     check["self_model"]["focus"] = "the golden lattice"
@@ -97,7 +104,7 @@ def main():
     print("self_model:", json.dumps(auto.loop.state["self_model"], indent=1)[:500])
     print("\nmeter:", json.dumps(auto.meter.summary(), indent=1)[:400])
 
-    for p in (path, path + ".tmp"):
+    for p in (path, path + ".tmp", test_log):
         if os.path.exists(p):
             os.remove(p)
 
