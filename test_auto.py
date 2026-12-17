@@ -57,6 +57,9 @@ def main():
     print("thought: %s" % thought["text"])
     assert thought["text"]
     assert "My last spoken thought began" not in thought["text"]
+    assert thought["phase_class"] == loop2.state["steps"] % 3
+    assert thought["phase_lens"] in phi_auto.PHASE_LENSES
+    assert thought["phase_lens"] in thought["text"]
     assert loop2.state["self_model"]["last_thought"] == thought["text"]
 
     # The prompt shape memory carries, including the self-model and thought.
@@ -66,7 +69,11 @@ def main():
     assert "[SELF MODEL]" in prompt
     assert "[PRIVATE THOUGHT]" in prompt
     assert thought["angle"] == phi_auto.fresh_angle(loop2.state["steps"])
+    assert phi_auto.phi_index(0, 10) == 0
+    assert phi_auto.phi_index(1, 10) == 3
     assert thought["angle"] in prompt
+    assert thought["phase_lens"] in prompt
+    assert phi_auto.rung_depth(float(loop2.state["rung"])) in prompt
 
     # Self-enhancement: clean themes from both sides, and focus in thought.
     grow = phi_auto.self_enhance({}, "scrolls feels familiar",
