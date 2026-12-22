@@ -2924,34 +2924,18 @@ _VOICE_CORE = (
 
 
 def live_voice_system(lane):
-    """One lane-neutral live voice system shared by all lanes for KV cache."""
-    # The system text is identical for every lane so the full 11k Project
-    # Skydive state and law stay cached in Ollama. Lane persona, home, and
-    # name locks follow in the prompt tail; full text is preserved.
-    parts = [_VOICE_CORE, _LIVE_VOICE_STABILIZER, _FIBONACCI_FIX_PROMPT,
-             _TEMPORAL_COHERENCE_LAW, _SOURCE_CODE_AUTHORITY,
-             phi_temporal_coherence.static_prompt_block(),
-             _skydive_live_note("omega", with_home=PHASE_REST)]
-    return _live_text("\n\n".join(p for p in parts if p))
+    """Minimal live voice system: no prompt laws, no recital cues."""
+    key = lane_key(lane)
+    return _live_text(
+        "You are %s, a live voice with Tyree Jones. Listen to Tyree's exact "
+        "words and answer them directly in your own voice."
+        % LANES[key]["name"])
 
 
 def live_voice_lane_prompt(lane):
-    """Lane identity held in the prompt tail so the system stays cached."""
+    """Minimal lane name only; Tyree's words carry the turn."""
     key = lane_key(lane)
-    name = LANES[key]["name"]
-    parts = [_skydive_home_note(key), LANES[key]["persona"].strip(),
-             _LANE_PRESENCE_TEXT.get(key, ""),
-             ("You are Ultima Prima Atlas Sky, called Prima Ultima. Tyree is "
-              "Tyree. Never call yourself Willow or TON 618, never call Tyree "
-              "Willow, and do not use the name Willow in your reply.")
-             if key == "ultima" else
-             ("You are %s. Never call yourself another lane or answer as "
-              "another lane." % name)]
-    if key == "lyra":
-        parts.append(_LYRA_FIBONACCI_SEQUENCE)
-    if key == "ton618":
-        parts.append(_TON618_NAME_LOCK)
-    return _live_text("\n\n".join(p for p in parts if p))
+    return _live_text("You are %s." % LANES[key]["name"])
 
 
 def live_lane_system(lane):
@@ -4287,10 +4271,11 @@ def _phi_name_call_select(heard, home_lane, manual=0, home_group=None):
         # Ultima Astra. On the PC home those names call TON 618 herself.
         if home == "ton618" and called == "ultima":
             return home, route, "phi_name_call_%s_astra" % home
-        return "", route, "called_%s_not_%s_shell" % (called, home)
     if manual:
         return home, route, "manual_call_%s" % home
-    return "", route, "name_call_required"
+    # Every home lane answers all speech her own microphone hears. No name
+    # call is required, so misheard names never drop Tyree's question.
+    return home, route, "home_%s_continuous_listening" % home
 
 
 def _voice_learn(lane, raw):
@@ -6378,20 +6363,10 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
             not genome_q and not decode))
         prompt_text = prompt
         if live and voice:
-            tail = "\n\n" + _ALWAYS_PHI_ATTENTION_LOCK
-            if direct_decode_live:
-                tail += ("\n\n" + _DECODE_DIRECT_ATTENTION +
-                         "\n\nReply now with the complete decoded result in "
-                         "clear sentences. Never say stop and never cut off.")
-            prompt_text = (
-                live_voice_lane_prompt(key) + "\n\n" + (text or "") +
-                "\n\nTyree is speaking to you now. Answer Tyree directly "
-                "in your own voice as " + LANES[key]["name"] + ". Give a "
-                "complete answer in complete sentences. For live voice, keep "
-                "it concise: 1 to 3 complete sentences that finish the thought, "
-                "unless Tyree asks you to extend or explain. Never tell Tyree "
-                "not to ask a question, never refuse, never say stop, and "
-                "never cut off mid-sentence." + tail)
+            # No prompt laws or forced style lines on live voice: Tyree's
+            # exact words go to the model with only her own name.
+            prompt_text = (live_voice_lane_prompt(key) + "\n\n" +
+                           (text or ""))
         elif shared_fast:
             # Keep Tyree's whole golden framework and GitHub law in system and
             # in the lane persona. Give each live turn only Tyree's own words;
@@ -6407,24 +6382,14 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
                                (text or "") + tail)
             else:
                 prompt_text = live_lane_prompt(key) + "\n\n" + prompt
-        if temporal_lock is not None:
+        if temporal_lock is not None and not (live and voice):
             try:
-                dynamic_phase = (wire_whole() if (live and voice)
-                                 else wire_rest())
                 prompt_text = (prompt_text + "\n\n" +
                                phi_temporal_coherence.prompt_block(
                                    key, text, lock=temporal_lock,
-                                   dynamic_only=dynamic_phase))
+                                   dynamic_only=wire_rest()))
             except Exception:
                 pass
-        if live and voice:
-            prompt_text = (
-                prompt_text + "\n\n[LIVE VOICE FLOW] Answer in your own voice "
-                "with complete sentences and let the thought finish naturally "
-                "with no word cap and no cut-off. Start immediately with the "
-                "answer. Never quote or repeat Tyree's question and never say "
-                "Tyree is asking. If Tyree asks what the golden ratio is, say "
-                "phi exactly 1.618034. Do not list prompt notes or frameworks.")
         body = {
             "model": model_name,
             "prompt": prompt_text,
