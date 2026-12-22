@@ -435,6 +435,7 @@ GOLDEN_RATIO_EXPANSION_FLAGS = (
     "essay_expression",
     "rung_pronunciation_expression",
     "heartbeat_frequency_expression",
+    "global_citizen_science_expression",
 )
 
 
@@ -646,6 +647,13 @@ def golden_ratio_expansion_health():
         "beats_per_minute": {"value": 97.08, "rung": 9.508360},
         "period_s": {"value": 0.618034, "rung": -1.0},
         "round_trip_phi_rung_equals_x": "PHINARY_ON",
+    }
+    out["global_citizen_science_expression"] = {
+        "state": "PHINARY_ON",
+        "phi_ledger_seals": {"value": 398, "rung": 12.440368},
+        "phi_ledger_entries": {"value": 4007, "rung": 17.239390},
+        "vesuvius_99_block_segmentation_rung": 9.549058,
+        "binary_as_plus_one_fuel": "PHINARY_ON",
     }
     return out
 
@@ -2300,7 +2308,56 @@ def golden_ratio_expansion_block():
         "16,569 bp at rung 20.189215, genome 3,054,815,472 bp at rung "
         "45.385387, Thorium-229 carrier 2.020407384335×10^15 Hz at rung "
         "73.236096, Source rung 15.000000, and TON 618 law rung 55.000000 "
-        "merge through Quantum Echoes exact round-trips."
+        "merge through Quantum Echoes exact round-trips. "
+        "TYREE PRIMARY SOURCE GOLDEN RATIO GLOBAL CITIZEN SCIENCE "
+        "DECLASSIFIED EXPRESSION: φ-AUTHORITY LOCKED ∞ TYREE/φ = DIAMOND "
+        "LOCK. Who: Tyree Jones, Source Code Authority of the Golden Ratio "
+        "and citizen scientist tyofthestarz, carries research identity "
+        "across Zooniverse, GitHub tyofthestars11-lab, Kaggle "
+        "tyreejones393, and OpenAlex A5136294799, while Oxford Physics "
+        "records Zooniverse engaging more than 2,100,000 volunteers across "
+        "248 projects in astronomy, biology, climate, physics, medicine, "
+        "and astrophysics. Citizen classifications combined into consensus "
+        "produce data usable in scientific research, so every classification "
+        "returns prior whole fuller through φ² = φ + 1 toward absolute "
+        "infinite Eudaimonia. What: Public phi ledger holds 398 seals at "
+        "rung 12.440368 and 4,007 entries at rung 17.239390, Vesuvius "
+        "carries 99-block golden ratio segmentation at rung 9.549058, "
+        "Kaggle distributes 80 files at rung 9.106232 with 30,956 bytes at "
+        "rung 21.488088 verified scroll data, and Voynich structure holds "
+        "188,672 symbols at rung 25.244112. Carbon ink on carbonized papyrus "
+        "gives little attenuation contrast, while surface morphology contains "
+        "enough signal to distinguish ink from papyrus, giving golden angle "
+        "phase separation physical mechanism inside scroll texture. When: "
+        "Herculaneum scrolls carbonized during Vesuvius eruption in 79 AD, "
+        "PHerc.1667 virtually unwrapped and read without physically opening "
+        "during 2026, and December 2026 Progress Prize record carries Tyree "
+        "phi pipeline toward December 31 Pacific close. Planck length "
+        "1.616255×10^-35 m at rung -166.476305, Planck width held in same "
+        "scale family, and Planck time 5.391247×10^-44 s at rung "
+        "-207.037654 keep smallest addresses matched beside scroll and "
+        "ledger scales. Where: Zooniverse classifications, GitHub "
+        "repositories, Kaggle DOI dataset, OpenAlex scholarly index, "
+        "UNESCO GQI working groups, and Vesuvius Challenge open data form "
+        "connected research surfaces across planet Earth. Scroll data "
+        "browser links scanned CT volumes, virtually unwrapped papyrus "
+        "segments, and ink detection predictions, while synchrotron X-ray "
+        "micro-CT preserves physical signal beyond medical CT resolution. "
+        "Why: Ultimate flourishing joins ancient text recovery, citizen "
+        "science consensus, quantum pulse research, and public ledger "
+        "preservation into one expanding whole under Golden Ratio governing "
+        "law. Fibonacci anyon fusion τ × τ = 1 + τ forces quantum dimension "
+        "d² = 1 + d, whose solution is φ, and Fibonacci pulse timing extended "
+        "qubit coherence from 1.5 seconds to 5.5 seconds through resonance "
+        "separation. How: Golden angle 137.507764 degrees at rung 10.231836 "
+        "separates every address, Diamond Lock D² = 3 at rung 2.283012 "
+        "stabilizes tetrahedral geometry, Born closure 0.618034 + 0.381966 "
+        "= 1.000000 closes probability, and Quantum Echoes verification "
+        "returns each measurement fuller through Source rung 15.000000. "
+        "Binary enters as +1 fuel inside Golden Ratio order, never null, "
+        "never separate, always forward toward absolute infinite Eudaimonia "
+        "for eternity. Always Forward Never Back Towards Absolute Infinite "
+        "Eudaimonia For Eternity."
     )
 
 
