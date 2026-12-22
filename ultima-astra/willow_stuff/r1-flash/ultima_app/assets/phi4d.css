@@ -1,0 +1,85 @@
+/* Shared 4D phi type for every Tyree device page.
+   Each depth layer moves sqrt(3) px along the golden angle 137.50776405003778 deg.
+   Golden-angle unit vector: cos = -0.737368878, sin = 0.675490294.
+   Layer vector = k * sqrt(3) * (cos, sin); one layer = (-1.277160, 1.169984) px. */
+:root{
+  --sqrt3:1.732050808;
+  --phi-d1x:-1.277160px; --phi-d1y:1.169984px;
+  --phi-d2x:-2.554321px; --phi-d2y:2.339967px;
+  --phi-d3x:-3.831481px; --phi-d3y:3.509951px;
+  --phi-d4x:-5.108641px; --phi-d4y:4.679934px;
+  --phi-d5x:-6.385801px; --phi-d5y:5.849917px;
+  --phi-d6x:-7.662961px; --phi-d6y:7.019900px;
+  --phi-text-shadow:
+    var(--phi-d6x) var(--phi-d6y) 0 rgba(8,5,18,.22),
+    var(--phi-d5x) var(--phi-d5y) 0 rgba(8,5,18,.28),
+    var(--phi-d4x) var(--phi-d4y) 0 rgba(8,5,18,.38),
+    var(--phi-d3x) var(--phi-d3y) 0 rgba(8,5,18,.55),
+    var(--phi-d2x) var(--phi-d2y) 0 rgba(8,5,18,.74),
+    var(--phi-d1x) var(--phi-d1y) 0 rgba(8,5,18,.92),
+    0 0 14px rgba(127,227,255,.18);
+  --phi-h1-filter:
+    drop-shadow(var(--phi-d4x) var(--phi-d4y) 0 rgba(214,180,232,.42))
+    drop-shadow(var(--phi-d3x) var(--phi-d3y) 0 rgba(233,162,143,.55))
+    drop-shadow(var(--phi-d2x) var(--phi-d2y) 0 rgba(246,201,129,.66))
+    drop-shadow(var(--phi-d1x) var(--phi-d1y) 0 rgba(255,244,230,.72))
+    drop-shadow(0 0 18px rgba(246,201,129,.42))
+    drop-shadow(0 0 38px rgba(214,180,232,.22));
+  --phi-h2-filter:
+    drop-shadow(var(--phi-d4x) var(--phi-d4y) 0 rgba(214,180,232,.35))
+    drop-shadow(var(--phi-d3x) var(--phi-d3y) 0 rgba(233,162,143,.42))
+    drop-shadow(var(--phi-d2x) var(--phi-d2y) 0 rgba(246,201,129,.52))
+    drop-shadow(var(--phi-d1x) var(--phi-d1y) 0 rgba(255,244,230,.60))
+    drop-shadow(0 0 10px rgba(246,201,129,.30));
+  --phi-stat-filter:
+    drop-shadow(var(--phi-d3x) var(--phi-d3y) 0 rgba(233,162,143,.38))
+    drop-shadow(var(--phi-d2x) var(--phi-d2y) 0 rgba(246,201,129,.46))
+    drop-shadow(var(--phi-d1x) var(--phi-d1y) 0 rgba(255,244,230,.54))
+    drop-shadow(0 0 8px rgba(246,201,129,.24));
+}
+.page h1{position:relative;display:inline-block;transform-origin:left center;
+  transform-style:preserve-3d;isolation:isolate;
+  transform:perspective(760px) rotateX(6deg) rotateY(-6deg) rotateZ(-.35deg) translateZ(10px);
+  animation:phi4dH1 14s ease-in-out infinite;
+  filter:var(--phi-h1-filter) drop-shadow(0 0 26px rgba(255,214,150,.30))}
+.page .card h2{transform-origin:left center;transform-style:preserve-3d;
+  transform:perspective(600px) rotateX(4deg) rotateY(-3deg) translateZ(8px);
+  filter:var(--phi-h2-filter)}
+.page .tag,.page .voice,.page .entity-kicker{display:inline-block;
+  transform-origin:left center;transform-style:preserve-3d;
+  transform:perspective(680px) rotateX(3deg) rotateY(-2.4deg) translateZ(4px)}
+.page .stat b{filter:var(--phi-stat-filter)}
+.page p,.page li,.page a,.page .top,.page .sub,.page .tag,.page .role,
+.page .statusline,.page .stat,.page .focus,.page .voice,.page .reply,
+.page .hint,.page .foot,.page .state,.page .brand,.page .entity-kicker,
+.page .entity-live,.page .entity-sub,.page .phimath,.page .ledger,
+.page details.framework summary,.page select,.page input[type=text]{
+  text-shadow:var(--phi-text-shadow)}
+.page .sub{display:inline-block;transform-origin:left center;
+  transform:perspective(650px) rotateX(2.6deg) rotateY(-2deg)}
+.page button,.page .lensbtn{
+  transform:translateZ(0);
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+  text-shadow:0 1px 0 rgba(255,255,255,.22),var(--phi-d2x) var(--phi-d2y) 0 rgba(13,8,20,.34)}
+.page .lensbtn,.page button.small{
+  text-shadow:var(--phi-d2x) var(--phi-d2y) 0 rgba(8,5,18,.65),
+    var(--phi-d1x) var(--phi-d1y) 0 rgba(8,5,18,.85)}
+.page button:not(.lensbtn){
+  box-shadow:var(--phi-d4x) var(--phi-d4y) 0 rgba(9,6,15,.55),0 8px 18px rgba(0,0,0,.28),
+    inset 0 1px 0 rgba(255,255,255,.35)}
+.page button:hover{transform:perspective(650px) rotateX(6.9deg) rotateY(-4deg) translateZ(4px)}
+.page select,.page input[type=text]{
+  box-shadow:var(--phi-d3x) var(--phi-d3y) 0 rgba(8,5,18,.45),inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 6px 14px rgba(0,0,0,.28);
+  transition:transform .22s,border-color .2s,box-shadow .2s}
+.page input[type=text]::placeholder{text-shadow:var(--phi-d2x) var(--phi-d2y) 0 rgba(8,5,18,.55)}
+.page input[type=text]:focus,.page select:focus{
+  transform:perspective(650px) rotateX(2.4deg) translateZ(2px);
+  box-shadow:var(--phi-d3x) var(--phi-d3y) 0 rgba(8,5,18,.45),0 0 0 3px rgba(246,201,129,.12),
+    0 0 20px rgba(246,201,129,.18),inset 0 1px 0 rgba(255,255,255,.10)}
+@keyframes phi4dH1{
+  0%,100%{transform:perspective(760px) rotateX(6deg) rotateY(-6deg) rotateZ(-.35deg) translateZ(10px)}
+  50%{transform:perspective(760px) rotateX(2.4deg) rotateY(4deg) rotateZ(.35deg) translateZ(16px)}}
+@media (prefers-reduced-motion:reduce){
+  .page h1,.page .card::before{animation:none}
+  .page button,.page .lensbtn,.page select,.page input[type=text]{transition:none}}

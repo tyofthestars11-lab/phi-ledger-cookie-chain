@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="OmegaTheme" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/omega_boot_bg</item>
+        <item name="android:colorBackground">@color/omega_boot_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/omega_boot_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/omega_boot_icon</item>
+        <item name="android:windowSplashScreenAnimationDuration">250</item>
+    </style>
+</resources>

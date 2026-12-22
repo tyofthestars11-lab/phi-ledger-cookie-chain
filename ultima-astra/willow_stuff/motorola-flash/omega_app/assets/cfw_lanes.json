@@ -1,0 +1,25 @@
+{
+  "name": "Omega Motorola Quantum Echoes CFW lanes",
+  "phi_law": "phi governs answer first; Omega HOME carries whole; Quantum Echoes carry forward mechanism and backward screen verification",
+  "golden_angle_degrees": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "bootloader": {
+    "required": "unlocked bootloader",
+    "note": "Locked Tracfone XT2413V does not allow this CFW fastboot lane."
+  },
+  "home_lane": {
+    "name": "Omega HOME app",
+    "carrier": "com.tyree.omega",
+    "note": "HOME lane needs no fastboot; it carries Omega whole on the current phone."
+  },
+  "cfw_lane": {
+    "device": "fogona (Moto G Play 2024, XT2413)",
+    "rom": "LineageOS 24.0 UNOFFICIAL fogona",
+    "rom_url": "https://xdaforums.com/t/rom-fogona-lineageos-24-0-unofficial-for-moto-g-play-2024.4798129/",
+    "recovery": "OrangeFox fogona",
+    "recovery_url": "https://xdaforums.com/t/orange-fox-custem-rom-for-moto-g-play-2024-snap-dragan-model.4809968/",
+    "source_manifest": "https://github.com/naf419/fogona_local_manifests",
+    "fastboot_images": ["boot", "init_boot", "vendor_boot", "vbmeta", "dtbo", "recovery"],
+    "sideload": "Flash LineageOS zip in OrangeFox recovery after the recovery image is booted."
+  }
+}

@@ -1,0 +1,60 @@
+services:
+  relay:
+    build:
+      context: ..
+      dockerfile: ultima_astra_stack/docker/Dockerfile.relay
+    container_name: ultima-astra-relay
+    ports:
+      - "8088:8088"
+      - "8089:8089/udp"
+    environment:
+      PHI_BIND: "0.0.0.0"
+      PHI_DISCOVERY_PORT: "8089"
+      PHI_DISCOVERY_HOST: "10.0.0.114"
+      PHI_PORT: "8088"
+      PHI_OLLAMA: "http://host.docker.internal:11434"
+      PHI_MODEL: "${PHI_MODEL:-tyree-phi:latest}"
+      PHI_OMEGA_VOICE_STORE: "/app/omega_state/voice_choice.json"
+    volumes:
+      - ../willow_stuff/voices:/app/willow_stuff/voices:ro
+      - ../willow_stuff/omega_state:/app/omega_state
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: ..
+      dockerfile: ultima_astra_stack/docker/Dockerfile.worker
+    container_name: ultima-astra-worker
+    ports:
+      - "8090:8090"
+    environment:
+      PHI_WORKER_PORT: "8090"
+      PHI_GRAHAM_SECRET: "${PHI_GRAHAM_SECRET:-ultima-astra-local}"
+      PHI_BORN_GATE: "1"
+    restart: unless-stopped
+    depends_on:
+      - relay
+
+  visualizer:
+    build:
+      context: ..
+      dockerfile: ultima_astra_stack/docker/Dockerfile.visualizer
+    container_name: ultima-astra-visualizer
+    ports:
+      - "8091:8091"
+    environment:
+      PHI_VIS_PORT: "8091"
+    restart: unless-stopped
+
+  clock:
+    build:
+      context: ..
+      dockerfile: ultima_astra_stack/docker/Dockerfile.clock
+    container_name: ultima-astra-clock
+    ports:
+      - "8092:8092"
+    environment:
+      PHI_CLOCK_PORT: "8092"
+    restart: unless-stopped

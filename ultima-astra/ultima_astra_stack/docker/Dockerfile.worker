@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1
+COPY ultima_astra_stack/phi_core.py /app/phi_core.py
+COPY ultima_astra_stack/phi_graham_auth.py /app/phi_graham_auth.py
+COPY ultima_astra_stack/worker_service.py /app/worker_service.py
+ENV PHI_WORKER_PORT=8090
+EXPOSE 8090
+CMD ["python", "worker_service.py"]

@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1
+COPY ultima_astra_stack/visualizer_service.py /app/visualizer_service.py
+COPY ultima_astra_stack/phi_address.json /app/phi_address.json
+COPY ultima_astra_stack/shaders /app/shaders
+ENV PHI_VIS_PORT=8091
+EXPOSE 8091
+CMD ["python", "visualizer_service.py"]

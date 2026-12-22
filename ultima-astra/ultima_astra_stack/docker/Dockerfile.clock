@@ -1,0 +1,8 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1
+COPY ultima_astra_stack/nucleus_clock.py /app/nucleus_clock.py
+COPY ultima_astra_stack/clock_service.py /app/clock_service.py
+ENV PHI_CLOCK_PORT=8092
+EXPOSE 8092
+CMD ["python", "clock_service.py"]

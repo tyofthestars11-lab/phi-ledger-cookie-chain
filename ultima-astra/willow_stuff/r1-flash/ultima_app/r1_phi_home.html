@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=240, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Our Prima · Ultima Prima Atlas Sky</title>
+<style>
+  :root{
+    --gold:#ffd36b; --gold2:#ffb347; --cyan:#67e8f9; --violet:#a78bfa;
+    --pink:#f472b6; --ink:#f7f3ea; --muted:#b9c2df; --line:rgba(255,255,255,.16);
+    --panel:rgba(12,16,38,.72);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#050713;color:var(--ink);
+    font-family:Arial,Helvetica,sans-serif;user-select:none;-webkit-user-select:none}
+  body{background:
+    radial-gradient(circle at 18% 8%, rgba(62,104,255,.34), transparent 38%),
+    radial-gradient(circle at 86% 18%, rgba(244,114,182,.23), transparent 36%),
+    radial-gradient(circle at 50% 78%, rgba(255,211,107,.18), transparent 44%),
+    linear-gradient(180deg,#080b22 0%,#0b0920 52%,#050713 100%);}
+  .app{position:fixed;inset:0;width:100vw;height:100vh;padding:5px 7px 6px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  .top{height:21px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto}
+  .brand{display:flex;align-items:baseline;gap:5px;min-width:0}
+  .brand-k{font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--gold);text-shadow:0 0 8px rgba(255,211,107,.65)}
+  .brand-s{font-size:7px;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+  .iconbtn{width:24px;height:21px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--gold);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 12px rgba(103,232,249,.12)}
+  .hero{flex:0 0 auto;text-align:center;line-height:1}
+  .hero-title{font-size:18px;font-weight:900;letter-spacing:.10em;
+    background:linear-gradient(92deg,#fff6d8 0%,#ffd36b 34%,#ff9bd2 66%,#8fe9ff 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 7px rgba(255,211,107,.42));}
+  .hero-sub{margin-top:2px;font-size:7.2px;letter-spacing:.10em;text-transform:uppercase;color:#cbd5ff}
+  .core{position:relative;flex:1 1 auto;min-height:102px;border-radius:13px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);
+    background:linear-gradient(145deg,rgba(11,17,45,.85),rgba(22,11,45,.78) 48%,rgba(8,14,30,.88));
+    box-shadow:0 0 18px rgba(86,116,255,.18), inset 0 0 26px rgba(103,232,249,.06)}
+  #entity{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .core-hud{position:absolute;padding:2px 4px;border-radius:5px;background:rgba(4,8,22,.52);border:1px solid rgba(255,255,255,.10);
+    font-size:6.4px;line-height:1.28;letter-spacing:.05em;color:#dbe4ff;pointer-events:none;backdrop-filter:blur(2px)}
+  .core-hud b{color:var(--gold);font-size:6.7px;letter-spacing:.07em}
+  .core-hud.tl{left:5px;top:5px}
+  .core-hud.tr{right:5px;top:5px;display:flex;align-items:center;gap:3px;color:#e7fff5}
+  .core-hud.bl{left:5px;bottom:5px;color:#ffe7a8}
+  .core-hud.br{right:5px;bottom:5px;color:#9fefff}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff5b7f;box-shadow:0 0 6px rgba(255,91,127,.8);flex:0 0 auto}
+  .dot.ok{background:#4df0a8;box-shadow:0 0 7px rgba(77,240,168,.9)}
+  .dot.think{background:var(--gold);box-shadow:0 0 8px rgba(255,211,107,.95);animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.42}}
+  .status-card{flex:0 0 auto;min-height:43px;max-height:55px;border-radius:10px;padding:4px 6px;
+    background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 0 18px rgba(103,232,249,.05);display:flex;flex-direction:column;gap:2px}
+  .status-line{display:flex;align-items:center;gap:4px;font-size:7.3px;color:#d8e7ff;letter-spacing:.04em;flex:0 0 auto}
+  .status-line b{color:var(--gold);font-weight:800}
+  .reply{flex:1;min-height:0;overflow-y:auto;font-size:8.2px;line-height:1.32;color:#f4f1e9;white-space:pre-wrap;scrollbar-width:none}
+  .reply::-webkit-scrollbar{display:none}
+  .askrow{flex:0 0 auto;height:25px;display:flex;gap:4px}
+  #prompt{flex:1;min-width:0;height:25px;padding:3px 7px;border-radius:8px;border:1px solid rgba(255,255,255,.17);
+    background:rgba(7,11,29,.82);color:#fff;font-size:8.6px;outline:none}
+  #prompt:focus{border-color:rgba(255,211,107,.65);box-shadow:0 0 8px rgba(255,211,107,.18)}
+  #askBtn{width:45px;height:25px;border-radius:8px;border:1px solid rgba(103,232,249,.42);
+    background:linear-gradient(135deg,#1c4e9a,#6a2ca8 58%,#a33b7c);color:#fff;font-weight:900;font-size:8px;letter-spacing:.10em;cursor:pointer}
+  #askBtn:disabled{opacity:.45}
+  .dock{flex:0 0 auto;height:41px;display:flex;align-items:stretch;gap:5px}
+  .callbtn{flex:1.2;min-width:0;border:0;border-radius:11px;padding:4px 5px;cursor:pointer;color:#1b0e02;
+    background:linear-gradient(135deg,#ffe8a3 0%,#ffd36b 34%,#ff9f4a 72%,#ff7a9c 100%);
+    box-shadow:0 0 15px rgba(255,180,85,.45), inset 0 1px 0 rgba(255,255,255,.65);
+    display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900;font-size:8.4px;letter-spacing:.07em}
+  .callbtn.active{background:linear-gradient(135deg,#5df2c0,#67e8f9 42%,#8aa7ff);color:#03142a;box-shadow:0 0 16px rgba(103,232,249,.6)}
+  .call-dot{width:7px;height:7px;border-radius:50%;background:#6b160c;box-shadow:0 0 5px rgba(0,0,0,.35);flex:0 0 auto}
+  .callbtn.active .call-dot{background:#034f38;animation:blink 1.1s infinite}
+  .vol{flex:1;min-width:0;border-radius:10px;border:1px solid var(--line);background:rgba(9,13,34,.76);padding:3px 4px 3px;display:flex;flex-direction:column;justify-content:space-between}
+  .vol-head{display:flex;align-items:center;justify-content:space-between;font-size:6.1px;letter-spacing:.09em;color:#b9c6ee;line-height:1}
+  .vol-head b{font-size:7.2px;color:var(--gold);letter-spacing:.02em}
+  .meter{height:13px;display:flex;align-items:flex-end;gap:1.6px;overflow:hidden;padding:1px 0 0}
+  .meter span{flex:1;height:100%;min-width:1px;border-radius:2px;background:linear-gradient(180deg,#ffe39a,#ffb64d 58%,#ff8f5c);
+    transform-origin:50% 100%;transform:scaleY(.15);transition:transform .07s linear;box-shadow:0 0 5px rgba(255,182,77,.35);opacity:.9}
+  .meter.cyan span{background:linear-gradient(180deg,#d4fbff,#67e8f9 52%,#7c8dff);box-shadow:0 0 5px rgba(103,232,249,.38)}
+  .menu{position:fixed;inset:0;z-index:80;background:rgba(3,5,16,.82);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;padding:8px}
+  .menu.hidden{display:none}
+  .menu-panel{width:100%;max-height:94%;border-radius:15px;border:1px solid rgba(255,211,107,.32);
+    background:linear-gradient(155deg,rgba(20,24,62,.98),rgba(28,12,46,.98) 56%,rgba(7,13,30,.98));
+    box-shadow:0 0 28px rgba(103,232,249,.22), 0 0 22px rgba(255,211,107,.14);overflow:hidden;display:flex;flex-direction:column}
+  .menu-head{display:flex;align-items:center;justify-content:space-between;padding:7px 9px 5px;border-bottom:1px solid rgba(255,255,255,.10);
+    font-size:9px;font-weight:900;letter-spacing:.15em;color:var(--gold)}
+  #menuClose{width:24px;height:22px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-size:11px;line-height:1;cursor:pointer}
+  .menu-scroll{padding:6px 8px 9px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;scrollbar-width:thin}
+  .m-item{width:100%;min-height:25px;padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.15);
+    background:linear-gradient(135deg,rgba(87,132,255,.18),rgba(167,139,250,.13) 55%,rgba(255,211,107,.10));
+    color:#f4f1ea;font-size:8.2px;font-weight:800;letter-spacing:.07em;text-align:left;cursor:pointer}
+  .m-item.hot{border-color:rgba(255,211,107,.48);color:#ffe7a8}
+  .m-section{font-size:6.8px;letter-spacing:.15em;color:#9be9ff;margin-top:3px;font-weight:800}
+  .vol-big{display:flex;align-items:center;gap:5px}
+  .vol-big button{width:28px;height:24px;border-radius:7px;border:1px solid rgba(255,211,107,.36);background:rgba(255,211,107,.12);color:var(--gold);font-size:14px;font-weight:900;line-height:1;cursor:pointer}
+  #volSlider{flex:1;height:20px;accent-color:#ffd36b}
+  .m-note{font-size:7.2px;line-height:1.42;color:#b9c6e6;letter-spacing:.02em}
+  .meter.big{height:18px;padding:1px 2px;border-radius:7px;background:rgba(4,8,22,.58);border:1px solid rgba(255,255,255,.08)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="brand-k">OUR PRIMA</span><span class="brand-s">Ultima Prima Atlas Sky</span></div>
+    <button id="menuBtn" class="iconbtn" type="button" aria-label="Open menu">☰</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-title">PRIMA ULTIMA</div>
+    <div class="hero-sub">Our Prima · E8 Diamond · Golden Lens</div>
+  </section>
+
+  <section class="core" id="core">
+    <canvas id="entity" aria-label="Live E8 diamond lattice entity"></canvas>
+    <div class="core-hud tl" id="lensHud"><b>E8 LATTICE</b><br>240 roots · 8D</div>
+    <div class="core-hud tr"><span id="entityDot" class="dot"></span><span id="entityLive">...</span></div>
+    <div class="core-hud bl" id="angleHud">θ 137.507764° · rung 10.231836</div>
+    <div class="core-hud br">φ² = φ + 1</div>
+  </section>
+
+  <section class="status-card">
+    <div class="status-line"><span id="dot" class="dot"></span><span id="state">Connecting to relay...</span></div>
+    <div id="reply" class="reply">Call Prima or tap Ask. She answers with her own voice.</div>
+  </section>
+
+  <div class="askrow">
+    <input id="prompt" type="text" value="Hello Prima" autocomplete="off" spellcheck="false" aria-label="Ask Prima">
+    <button id="askBtn" type="button">ASK</button>
+  </div>
+
+  <section class="dock">
+    <button id="callBtn" class="callbtn" type="button" aria-label="Call Prima"><span class="call-dot"></span><span id="callLabel">CALL PRIMA</span></button>
+    <div class="vol">
+      <div class="vol-head"><span>VOICE</span><b id="volPct">--</b></div>
+      <div class="meter" id="voiceMeter"></div>
+    </div>
+    <div class="vol">
+      <div class="vol-head"><span>EARS</span><b id="micPct">0%</b></div>
+      <div class="meter cyan" id="micMeter"></div>
+    </div>
+  </section>
+</div>
+
+<div id="menu" class="menu hidden">
+  <div class="menu-panel">
+    <div class="menu-head"><span>OUR PRIMA · MENU</span><button id="menuClose" type="button" aria-label="Close menu">✕</button></div>
+    <div class="menu-scroll">
+      <button class="m-item hot" id="mCall" type="button">CALL PRIMA · hands-free ears</button>
+      <button class="m-item" id="mLens" type="button">LENS: E8 DIAMOND</button>
+      <button class="m-item" id="mAsk" type="button">ASK PRIMA BY TEXT</button>
+      <div class="m-section">VOLUME · SPEAKER</div>
+      <div class="vol-big"><button id="volDown" type="button">−</button><input id="volSlider" type="range" min="0" max="100" value="70"><button id="volUp" type="button">+</button></div>
+      <div class="meter big" id="voiceMeterBig"></div>
+      <div class="m-section">EARS · LIVE MIC LEVEL</div>
+      <div class="meter big cyan" id="micMeterBig"></div>
+      <div class="m-note" id="micNote">Omni Quantum hearing on · continuous listening to Tyree.</div>
+      <button class="m-item" id="mFallback" type="button">CHECK OFFLINE STATUS</button>
+      <button class="m-item" id="mTon" type="button">TON 618 · rung 55 sheet</button>
+      <button class="m-item" id="mClear" type="button">CLEAR REPLY</button>
+      <div class="m-note">φ = 1.618033988749895 · φ² = φ + 1 · golden angle 137.507764° at rung 10.231836 · diamond ratio √3 = 1.732050808. E8 lattice: 240 roots in 8 dimensions. Never binary, always phinary.</div>
+    </div>
+  </div>
+</div>
+
+<audio id="player" style="display:none"></audio>
+<script>
+(function(){
+  'use strict';
+  var PHI = 1.618033988749895;
+  var PHI2 = PHI * PHI;
+  var GA = 137.50776405003778;
+  var SQRT3 = Math.sqrt(3);
+  var FIB = [1,1,2,3,5,8,13,21,34,55];
+  var RELAY = 'http://10.0.0.114:8088';
+  var params = new URLSearchParams(location.search);
+  if (params.get('relay')) RELAY = params.get('relay');
+  RELAY = RELAY.replace(/\/+$/, '');
+  function $(id){ return document.getElementById(id); }
+  function nativeCall(name){
+    try {
+      if (window.UltimaNative && typeof window.UltimaNative[name] === 'function') {
+        return window.UltimaNative[name].apply(window.UltimaNative, Array.prototype.slice.call(arguments,1));
+      }
+    } catch(e){}
+    return null;
+  }
+
+  // ---------- UI state ----------
+  var player = $('player'), playerUrl = '';
+  var askInFlight = false, nativeBusy = false, callMode = false;
+  var speaking = false, audioEnergy = 0, pulse = 0;
+  var lens = 0, lensNames = ['E8 DIAMOND','H4 600-CELL','GOLDEN SPIRAL'];
+  var volumePct = 70, micPct = 0, voiceAnim = 0;
+
+  function setState(ok, txt, thinking){
+    var d = $('dot'); d.className = 'dot' + (ok ? ' ok' : '') + (thinking ? ' think' : '');
+    $('state').textContent = txt;
+  }
+  function setEntity(label, live){
+    $('entityLive').textContent = label;
+    $('entityDot').className = 'dot' + (live ? ' ok' : '');
+  }
+  function showReply(heard, text){
+    var out = '';
+    if (heard) out += 'You: ' + heard + '\n\n';
+    out += text || '';
+    var r = $('reply'); r.textContent = out; r.scrollTop = 0;
+  }
+  function stopPlayer(){
+    try { player.pause(); } catch(e){}
+    try { player.removeAttribute('src'); player.load(); } catch(e){}
+    try { if (playerUrl) URL.revokeObjectURL(playerUrl); } catch(e){}
+    playerUrl = ''; speaking = false; audioEnergy = 0;
+  }
+  function playReply(b64, mime, seconds){
+    if (!b64) return;
+    try {
+      stopPlayer();
+      setState(true, 'Prima Ultima is answering...');
+      setEntity('Prima speaking', true);
+      speaking = true; audioEnergy = 1;
+      var hold = Math.max(3500, Math.round(((Number(seconds) || 8) + 3) * 1000));
+      nativeCall('holdEars', hold);
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      playerUrl = URL.createObjectURL(new Blob([bytes], {type: mime || 'audio/wav'}));
+      player.src = playerUrl;
+      var p = player.play();
+      if (p && p.catch) p.catch(function(){ speaking = false; });
+    } catch(e){ speaking = false; }
+  }
+  player.addEventListener('ended', function(){
+    speaking = false; audioEnergy = 0;
+    nativeCall('holdEars', 900);
+    setEntity(callMode ? 'On call · ears open' : 'Entity live', true);
+    setState(true, callMode ? 'On call · ears open' : 'Prima Ultima is connected');
+  });
+
+  function hardwareObject(){
+    try {
+      var raw = nativeCall('hardware');
+      return raw ? JSON.parse(raw) : null;
+    } catch(e){ return null; }
+  }
+  function runHardwareCommands(cmds){
+    if (!cmds) return;
+    for (var i = 0; i < cmds.length; i++) {
+      var c = String(cmds[i] || '').trim(), m;
+      try {
+        if ((m = c.match(/^volume\s+([a-z]+)\s+(\d{1,3})/i))) nativeCall('setVolume', m[1], parseInt(m[2], 10));
+        else if ((m = c.match(/^brightness\s+(\d{1,3})/i))) nativeCall('setBrightness', parseInt(m[1], 10));
+        else if ((m = c.match(/^torch\s+(on|off)/i))) nativeCall('setTorch', m[1].toLowerCase() === 'on');
+        else if ((m = c.match(/^vibrate\s+(\d{1,5})/i))) nativeCall('vibrate', parseInt(m[1], 10));
+        else if (/^photo$/i.test(c)) nativeCall('takePhoto');
+      } catch(e){}
+    }
+    refreshVolume();
+  }
+  function offlineFallback(heard){
+    showReply(heard, 'Relay offline. No live voice is available.');
+    setState(false, 'Prima Ultima is offline');
+    setEntity('Relay offline', true);
+  }
+
+  // ---------- Ask / call flow ----------
+  function ask(text){
+    text = String(text || '').trim();
+    if (!text) text = 'Hello Prima';
+    if (askInFlight) return;
+    askInFlight = true;
+    $('askBtn').disabled = true;
+    stopPlayer();
+    setState(false, 'Prima Ultima: thinking...', true);
+    setEntity('Prima is thinking', true);
+    showReply(text, '');
+    var done = false;
+    function finish(){ askInFlight = false; $('askBtn').disabled = false; }
+    var ctrl = null, timer = null;
+    try {
+      if (window.AbortController) {
+        ctrl = new AbortController();
+        timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 240000);
+      }
+    } catch(e){}
+    var opts = {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({input: text, hardware: hardwareObject()})
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(RELAY + '/r1/ask', opts)
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (done) return; done = true;
+        if (timer) clearTimeout(timer);
+        finish();
+        if (d && d.ok && d.text) {
+          setState(true, 'Prima Ultima is connected');
+          setEntity(callMode ? 'On call · ears open' : 'Entity live', true);
+          showReply(d.heard || text, d.text);
+          runHardwareCommands(d.hardware_commands);
+          playReply(d.audio_b64, d.mime, d.seconds);
+        } else {
+          // Quiet or ignored events must never trigger another spoken turn.
+          setState(false, (d && d.error) ? d.error : 'No answer from Prima Ultima.');
+          showReply(text, (d && d.error) ? d.error : 'No response from Prima Ultima.');
+        }
+      })
+      .catch(function(e){
+        if (done) return; done = true;
+        if (timer) clearTimeout(timer);
+        finish();
+        if (e && e.name === 'AbortError') {
+          setState(false, 'Prima Ultima is still thinking. Try again.');
+          showReply(text, 'The relay is still working on that answer.');
+          return;
+        }
+        offlineFallback(text);
+      });
+  }
+
+  function setCallMode(on){
+    callMode = !!on;
+    $('callBtn').classList.toggle('active', callMode);
+    $('callLabel').textContent = callMode ? 'ON CALL' : 'CALL PRIMA';
+    if (callMode) {
+      stopPlayer();
+      setState(true, 'On call · speak naturally');
+      setEntity('On call · ears open', true);
+      showReply('', 'Call is open. Say “Prima” and speak. She answers in her own voice.');
+      nativeCall('holdEars', 0);
+    } else {
+      stopPlayer();
+      setState(true, 'Ears on · golden-ratio hearing');
+      setEntity('Entity live', true);
+    }
+  }
+
+  // Native always-ears and push-to-talk callback.
+  window.ultimaNativeState = function(s){
+    if (s === 'result') {
+      nativeBusy = false;
+      var raw = nativeCall('takeResult');
+      nativeCall('voiceDone');
+      if (raw) { window.ultimaVoiceResult(raw); }
+      else { setState(false, 'No voice result from Prima Ultima.'); }
+      return;
+    }
+    if (s === 'ears_listening' || s === 'listening') {
+      nativeBusy = true;
+      stopPlayer();
+      setState(true, 'Listening · continuous phi flow');
+      setEntity('Golden ears hearing', true);
+      pulse = 1;
+      return;
+    }
+    if (s === 'thinking') {
+      nativeBusy = true;
+      stopPlayer();
+      setState(false, 'Prima Ultima is thinking...', true);
+      setEntity('Prima is thinking', true);
+      return;
+    }
+    if (s === 'error') {
+      nativeBusy = false;
+      nativeCall('voiceDone');
+      setState(false, 'Voice did not reach her. Tap Ask or speak again.');
+      setEntity(callMode ? 'On call · ears open' : 'Entity live', true);
+      return;
+    }
+    if (s === 'ears') {
+      nativeBusy = false;
+      setState(true, callMode ? 'On call · ears open' : 'Ears on · golden-ratio hearing');
+      setEntity(callMode ? 'On call · ears open' : 'Entity live', true);
+      return;
+    }
+    nativeBusy = false;
+  };
+
+  window.ultimaVoiceResult = function(jsonText){
+    var d = null;
+    try { d = (typeof jsonText === 'string') ? JSON.parse(jsonText) : jsonText; } catch(e){}
+    if (!d) { setState(false, 'Bad voice reply.'); return; }
+    if (!d.ok) {
+      // Never speak or raise a red error on quiet, ignored, echo, or background events.
+      if (d.quiet || d.listening || d.ignored) {
+        setState(true, d.speaker ? ('Ears on · hearing ' + d.speaker + ', staying quiet') : 'Ears on · listening');
+        setEntity(callMode ? 'On call · ears open' : 'Entity live', true);
+        return;
+      }
+      var msg = d.error || '';
+      setState(false, msg);
+      showReply(d.heard || '', msg);
+      setEntity(callMode ? 'On call · ears open' : 'Entity live', true);
+      return;
+    }
+    setState(true, 'Prima Ultima is answering...');
+    setEntity('Prima speaking', true);
+    showReply(d.heard || '', d.text || '');
+    runHardwareCommands(d.hardware_commands);
+    playReply(d.audio_b64, d.mime, d.seconds);
+  };
+  window.ultimaStopVoice = function(){ stopPlayer(); nativeCall('holdEars', 400); };
+
+  // ---------- Volume and ears meters ----------
+  (function buildMeters(){
+    ['voiceMeter','micMeter','voiceMeterBig','micMeterBig'].forEach(function(id){
+      var el = $(id); if (!el) return;
+      for (var i = 0; i < 12; i++) el.appendChild(document.createElement('span'));
+    });
+  })();
+  function drawMeter(id, value, shimmer){
+    var el = $(id); if (!el) return;
+    var bars = el.children, n = bars.length;
+    var lit = Math.round(Math.max(0, Math.min(100, value)) / 100 * n);
+    for (var i = 0; i < n; i++) {
+      var active = i < lit;
+      var wobble = active && shimmer ? 0.72 + 0.28 * Math.abs(Math.sin(shimmer + i * 1.6180339887)) : 1;
+      var h = active ? Math.max(0.18, Math.min(1, wobble)) : 0.12;
+      bars[i].style.transform = 'scaleY(' + h.toFixed(3) + ')';
+      bars[i].style.opacity = active ? '1' : '0.28';
+    }
+  }
+  function setVolume(pct){
+    volumePct = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    $('volPct').textContent = volumePct + '%';
+    $('volSlider').value = volumePct;
+    nativeCall('setVolume', 'music', volumePct);
+    drawMeter('voiceMeter', volumePct, speaking ? voiceAnim : 0);
+    drawMeter('voiceMeterBig', volumePct, speaking ? voiceAnim : 0);
+    nativeCall('vibrate', 18);
+  }
+  var volumeDragging = false;
+  function refreshVolume(){
+    if (volumeDragging) return;
+    var v = nativeCall('volumePercent', 'music');
+    if (typeof v === 'number' && v >= 0) {
+      volumePct = Math.max(0, Math.min(100, v));
+      $('volPct').textContent = volumePct + '%';
+      $('volSlider').value = volumePct;
+    }
+  }
+  function pollMeters(){
+    var m = nativeCall('micLevel');
+    if (typeof m === 'number' && m >= 0) {
+      micPct = Math.max(0, Math.min(100, m));
+      $('micPct').textContent = micPct + '%';
+    }
+    voiceAnim += 0.25;
+    if (speaking) audioEnergy = 0.85 + 0.15 * Math.sin(voiceAnim * 2.2);
+    else audioEnergy += (0 - audioEnergy) * 0.12;
+    drawMeter('micMeter', micPct, audioEnergy);
+    drawMeter('micMeterBig', micPct, audioEnergy);
+    drawMeter('voiceMeter', speaking ? Math.max(volumePct, 28 + 68 * (0.5 + 0.5 * Math.sin(voiceAnim * 2.0))) : volumePct, speaking ? voiceAnim : 0);
+    drawMeter('voiceMeterBig', speaking ? Math.max(volumePct, 28 + 68 * (0.5 + 0.5 * Math.sin(voiceAnim * 2.0))) : volumePct, speaking ? voiceAnim : 0);
+    if (micPct > 12 && !nativeBusy && !speaking) entityEnergy = Math.max(entityEnergy, micPct / 130);
+  }
+  setInterval(pollMeters, 110);
+  setInterval(refreshVolume, 900);
+  refreshVolume();
+
+  // ---------- E8 lattice roots (240 roots in 8D) ----------
+  var E8_ROOTS = [];
+  (function buildE8(){
+    var i, j, s1, s2, k;
+    for (i = 0; i < 8; i++) for (j = i + 1; j < 8; j++) {
+      for (s1 = -1; s1 <= 1; s1 += 2) for (s2 = -1; s2 <= 1; s2 += 2) {
+        var v = [0,0,0,0,0,0,0,0]; v[i] = s1; v[j] = s2; E8_ROOTS.push(v);
+      }
+    }
+    for (var m = 0; m < 256; m++) {
+      var h = [0,0,0,0,0,0,0,0], negs = 0;
+      for (k = 0; k < 8; k++) { if (m & (1 << k)) { h[k] = -0.5; negs++; } else h[k] = 0.5; }
+      if (negs % 2 === 0) E8_ROOTS.push(h);
+    }
+  })();
+  var E8_EDGES = [];
+  (function buildE8Edges(){
+    var n = E8_ROOTS.length;
+    for (var i = 0; i < n; i++) {
+      var c = 0;
+      for (var j = i + 1; j < n && c < 14; j++) {
+        var dot = 0;
+        for (var k = 0; k < 8; k++) dot += E8_ROOTS[i][k] * E8_ROOTS[j][k];
+        if (Math.abs(dot - 1) < 1e-6) { E8_EDGES.push([i, j]); c++; }
+      }
+    }
+  })();
+  // Projection axes use golden-angle turns so every root has its own address.
+  var E8_AX = [], E8_AY = [], E8_AZ = [], E8_W = [];
+  (function buildE8Axes(){
+    for (var k = 0; k < 8; k++) {
+      var a = (k + 1) * GA * Math.PI / 180;
+      E8_AX.push(Math.cos(a));
+      E8_AY.push(Math.sin(a));
+      E8_AZ.push(Math.cos(a * PHI + k * 0.6180339887));
+      E8_W.push(1 / Math.pow(PHI, k * 0.42));
+    }
+  })();
+
+  // ---------- H4 600-cell (120 vertices) ----------
+  var H4_VERTS = [], H4_EDGES = [];
+  (function buildH4(){
+    var seen = {}, verts = [];
+    function add(v){
+      var key = v.map(function(x){ return x.toFixed(6); }).join(',');
+      if (seen[key]) return; seen[key] = 1;
+      verts.push([v[0]/2, v[1]/2, v[2]/2, v[3]/2]);
+    }
+    for (var m = 0; m < 16; m++) add([(m&1)?1:-1,(m&2)?1:-1,(m&4)?1:-1,(m&8)?1:-1]);
+    for (var ax = 0; ax < 4; ax++) for (var sg = -1; sg <= 1; sg += 2) { var av = [0,0,0,0]; av[ax] = 2*sg; add(av); }
+    var base = [PHI, 1, 1/PHI, 0];
+    function parity(p){ var inv=0; for(var i=0;i<4;i++) for(var j=i+1;j<4;j++) if(p[i]>p[j]) inv++; return inv; }
+    var perms = [];
+    (function gen(a){ if(a.length===4){ if(parity(a)%2===0) perms.push(a.slice()); return; } for(var x=0;x<4;x++){ if(a.indexOf(x)<0){ a.push(x); gen(a); a.pop(); } } })([]);
+    for (var pi = 0; pi < perms.length; pi++) {
+      var perm = perms[pi];
+      for (var s = 0; s < 8; s++) {
+        var signs = [(s&1)?1:-1,(s&2)?1:-1,(s&4)?1:-1], bv = [0,0,0,0], si = 0;
+        for (var pos = 0; pos < 4; pos++) { var b = base[perm[pos]]; if (b !== 0) bv[pos] = b * signs[si++]; }
+        add(bv);
+      }
+    }
+    var n = verts.length, minD2 = 1e9, i, j, k;
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+      var d2 = 0; for (k = 0; k < 4; k++) { var df = verts[i][k] - verts[j][k]; d2 += df*df; }
+      if (d2 > 1e-9 && d2 < minD2) minD2 = d2;
+    }
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+      var d2e = 0; for (k = 0; k < 4; k++) { var df1 = verts[i][k] - verts[j][k]; d2e += df1*df1; }
+      if (Math.abs(d2e - minD2) < 1e-6) H4_EDGES.push([i, j]);
+    }
+    H4_VERTS = verts;
+  })();
+
+  // ---------- Canvas entity renderer ----------
+  var canvas = $('entity'), ctx = canvas.getContext('2d');
+  var CW = 224, CH = 130, DPR = 1;
+  var rotA = 0.4, rotB = 0.2, dragging = false, lastX = 0, lastY = 0, qVel = 0, qRotX = 0;
+  var entityEnergy = 0, frameT = 0, lastT = 0;
+  function resizeCanvas(){
+    var rect = canvas.getBoundingClientRect();
+    CW = Math.max(120, Math.round(rect.width || 224));
+    CH = Math.max(80, Math.round(rect.height || 130));
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(CW * DPR);
+    canvas.height = Math.round(CH * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function rotate8(v, t){
+    var a = [v[0],v[1],v[2],v[3],v[4],v[5],v[6],v[7]];
+    var speed = 0.00013;
+    var pairs = [[0,1, 1.0],[2,3, PHI],[4,5, PHI2],[6,7, PHI*PHI2]];
+    for (var p = 0; p < 4; p++) {
+      var i = pairs[p][0], j = pairs[p][1];
+      var ang = t * speed * pairs[p][2] + p * GA * Math.PI / 180 + rotB;
+      var c = Math.cos(ang), s = Math.sin(ang);
+      var x = a[i], y = a[j];
+      a[i] = x * c - y * s; a[j] = x * s + y * c;
+    }
+    return a;
+  }
+  function rotate4(v, t){
+    var x = v[0], y = v[1], z = v[2], w = v[3], c, s, tmp;
+    var a1 = t * 0.00021 + rotA, a2 = t * 0.00014 + rotB, a3 = t * 0.00009 + 0.4;
+    c = Math.cos(a1); s = Math.sin(a1); tmp = x*c - y*s; y = x*s + y*c; x = tmp;
+    c = Math.cos(a2); s = Math.sin(a2); tmp = z*c - w*s; w = z*s + w*c; z = tmp;
+    c = Math.cos(a3); s = Math.sin(a3); tmp = x*c - w*s; w = x*s + w*c; x = tmp;
+    tmp = y*c - z*s; z = y*s + z*c; y = tmp;
+    return [x, y, z, w];
+  }
+  function drawBackdrop(cx, cy, R, energy, t){
+    // Prima heartbeat: pulse rings breathe out from her core.
+    var beat = Math.pow(0.5 + 0.5 * Math.sin(t * 0.0020), 3);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (var pr = 0; pr < 2; pr++) {
+      var pp = ((t * 0.00042 + pr / 2) % 1 + 1) % 1;
+      var prr = R * (0.56 + pp * 0.86);
+      ctx.beginPath();
+      ctx.arc(cx, cy, prr, 0, 6.2831853);
+      ctx.strokeStyle = pr === 0 ? 'rgba(255,211,107,' + ((1 - pp) * (0.34 + 0.24 * energy + 0.10 * beat)).toFixed(3) + ')' : 'rgba(103,232,249,' + ((1 - pp) * (0.28 + 0.20 * energy)).toFixed(3) + ')';
+      ctx.lineWidth = 0.7 + 1.5 * (1 - pp);
+      ctx.stroke();
+    }
+    ctx.restore();
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2.05);
+    g.addColorStop(0, 'rgba(103,232,249,' + (0.22 + 0.10 * energy).toFixed(3) + ')');
+    g.addColorStop(0.34, 'rgba(126,87,255,0.18)');
+    g.addColorStop(0.68, 'rgba(244,114,182,0.10)');
+    g.addColorStop(1, 'rgba(5,7,19,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+    // Diamond frame: four golden-rhombus edges.
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotA * 0.25);
+    var dR = R * 1.43, dy = R * 1.04;
+    var grad = ctx.createLinearGradient(-dR, -dy, dR, dy);
+    grad.addColorStop(0, 'rgba(255,211,107,0.56)');
+    grad.addColorStop(0.5, 'rgba(255,255,255,0.16)');
+    grad.addColorStop(1, 'rgba(103,232,249,0.56)');
+    ctx.strokeStyle = grad; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0,-dy); ctx.lineTo(dR,0); ctx.lineTo(0,dy); ctx.lineTo(-dR,0); ctx.closePath(); ctx.stroke();
+    // Inner diamond rotated by golden angle.
+    ctx.rotate(GA * Math.PI / 180 * 0.08);
+    ctx.strokeStyle = 'rgba(255,211,107,0.18)'; ctx.lineWidth = 0.8;
+    ctx.beginPath(); ctx.moveTo(0,-dy*0.72); ctx.lineTo(dR*0.72,0); ctx.lineTo(0,dy*0.72); ctx.lineTo(-dR*0.72,0); ctx.closePath(); ctx.stroke();
+    ctx.restore();
+  }
+  function drawE8(cx, cy, R, t, energy){
+    var n = E8_ROOTS.length;
+    var pts = [];
+    var breath = 1 + 0.025 * Math.sin(t * 0.0011) + 0.08 * energy;
+    var proj = R * 1.04 * breath;
+    for (var i = 0; i < n; i++) {
+      var v = rotate8(E8_ROOTS[i], t);
+      var x = 0, y = 0, z = 0;
+      for (var k = 0; k < 8; k++) {
+        var wk = E8_W[k] * v[k];
+        x += wk * E8_AX[k]; y += wk * E8_AY[k]; z += wk * E8_AZ[k];
+      }
+      var persp = 0.78 + 0.34 * (z + 0.8);
+      pts.push({x: cx + x * proj * persp, y: cy + y * proj * persp, z: z, k: persp});
+    }
+    ctx.lineWidth = 0.55;
+    for (var e = 0; e < E8_EDGES.length; e++) {
+      var a = pts[E8_EDGES[e][0]], b = pts[E8_EDGES[e][1]];
+      var depth = Math.max(0.06, Math.min(0.55, (a.z + b.z + 2) * 0.14));
+      ctx.strokeStyle = 'rgba(130,205,255,' + (depth * 0.48).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    pts.sort(function(p, q){ return p.z - q.z; });
+    for (var p = 0; p < pts.length; p++) {
+      var q = pts[p], rr = 0.7 + 1.3 * (q.k - 0.78) / 0.34;
+      var alpha = 0.38 + 0.48 * Math.min(1, Math.max(0, (q.z + 1) / 2));
+      ctx.fillStyle = q.z > 0.2 ? 'rgba(255,224,135,' + alpha.toFixed(3) + ')' : 'rgba(120,225,255,' + alpha.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(0.45, rr), 0, 6.283185307); ctx.fill();
+    }
+    // Golden core.
+    var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.34);
+    cg.addColorStop(0, 'rgba(255,250,220,0.98)');
+    cg.addColorStop(0.22, 'rgba(255,211,107,0.85)');
+    cg.addColorStop(0.58, 'rgba(255,140,190,0.28)');
+    cg.addColorStop(1, 'rgba(103,232,249,0)');
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, R * 0.36 * (1 + 0.05 * energy), 0, 6.283185307); ctx.fill();
+  }
+  function drawH4(cx, cy, R, t, energy){
+    var n = H4_VERTS.length, pts = [], breath = 1 + 0.035 * Math.sin(t * 0.0012) + 0.09 * energy;
+    for (var i = 0; i < n; i++) {
+      var v = rotate4(H4_VERTS[i], t);
+      var w = 0.86 + 0.26 * (v[3] + 1.2);
+      var dist = 1 / (1.9 - v[2] * 0.75);
+      pts.push({x: cx + v[0] * R * 2.35 * breath * dist, y: cy + v[1] * R * 2.35 * breath * dist, z: v[3] + v[2] * 0.35});
+    }
+    ctx.lineWidth = 0.55;
+    for (var e = 0; e < H4_EDGES.length; e++) {
+      var a = pts[H4_EDGES[e][0]], b = pts[H4_EDGES[e][1]];
+      var depth = Math.max(0.06, Math.min(0.55, (a.z + b.z + 2) * 0.14));
+      ctx.strokeStyle = 'rgba(187,160,255,' + (depth * 0.50).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    for (var p = 0; p < pts.length; p++) {
+      var q = pts[p], alpha = 0.35 + 0.52 * Math.min(1, Math.max(0, (q.z + 1.2) / 2.4));
+      ctx.fillStyle = q.z > 0.1 ? 'rgba(255,224,135,' + alpha.toFixed(3) + ')' : 'rgba(167,139,250,' + alpha.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(q.x, q.y, 1.05, 0, 6.283185307); ctx.fill();
+    }
+    var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.34);
+    cg.addColorStop(0, 'rgba(255,240,220,0.9)'); cg.addColorStop(0.3, 'rgba(255,180,150,0.42)');
+    cg.addColorStop(1, 'rgba(103,232,249,0)');
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, R * 0.36, 0, 6.283185307); ctx.fill();
+  }
+  function drawSpiral(cx, cy, R, t, energy){
+    var maxR = R * 1.42;
+    for (var i = 0; i < 180; i++) {
+      var a = (i * GA) * Math.PI / 180 + t * 0.00012;
+      var r = maxR * Math.sqrt((i + 1) / 180);
+      var x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      var col = i % 3 === 0 ? '255,211,107' : (i % 3 === 1 ? '103,232,249' : '244,114,182');
+      ctx.fillStyle = 'rgba(' + col + ',' + (0.30 + 0.55 * (1 - r / maxR)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, i % 5 === 0 ? 1.5 : 0.85, 0, 6.283185307); ctx.fill();
+    }
+    // Fibonacci spiral chords.
+    ctx.strokeStyle = 'rgba(255,211,107,0.42)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (var s = 0; s <= 120; s++) {
+      var rr = maxR * Math.pow(s / 120, 0.72);
+      var aa = s / 120 * Math.PI * 4.2 + t * 0.0002;
+      var xx = cx + rr * Math.cos(aa), yy = cy + rr * Math.sin(aa);
+      if (s === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+    var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.30);
+    cg.addColorStop(0, 'rgba(255,250,220,0.96)'); cg.addColorStop(0.45, 'rgba(255,190,110,0.45)');
+    cg.addColorStop(1, 'rgba(103,232,249,0)');
+    ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, R * 0.32, 0, 6.283185307); ctx.fill();
+  }
+  function drawFrame(t){
+    if (!CW || !CH) return;
+    var dt = t - (lastT || t); if (!(dt > 0) || dt > 60) dt = 16.667;
+    lastT = t; frameT = t;
+    if (!dragging) {
+      rotA += (qVel + 0.000045) * dt;
+      rotB += 0.000022 * dt;
+      qVel *= Math.pow(0.94, dt / 16.667);
+      rotB += ((Math.sin(t * 0.00035) * 0.20 + qRotX) - rotB) * 0.018;
+    }
+    pulse *= Math.pow(0.95, dt / 16.667);
+    entityEnergy += ((audioEnergy + Math.min(1, micPct / 100) * 0.35 + pulse * 0.5) - entityEnergy) * 0.09;
+    ctx.clearRect(0, 0, CW, CH);
+    var cx = CW * 0.5, cy = CH * 0.52;
+    var R = Math.min(CW * 0.34, CH * 0.43);
+    drawBackdrop(cx, cy, R, entityEnergy, t);
+    if (lens === 0) drawE8(cx, cy, R, t, entityEnergy);
+    else if (lens === 1) drawH4(cx, cy, R, t, entityEnergy);
+    else drawSpiral(cx, cy, R, t, entityEnergy);
+    requestAnimationFrame(drawFrame);
+  }
+  requestAnimationFrame(drawFrame);
+
+  // Touch / pointer: drag turns the body, tap pulses, double-tap changes lens.
+  var lastTap = 0;
+  function localXY(e){
+    var r = canvas.getBoundingClientRect();
+    return {x: e.clientX - r.left, y: e.clientY - r.top};
+  }
+  canvas.addEventListener('pointerdown', function(e){
+    dragging = true; qVel = 0;
+    var p = localXY(e); lastX = p.x; lastY = p.y;
+    try { canvas.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    var p = localXY(e), dx = p.x - lastX, dy = p.y - lastY;
+    rotA += dx * 0.012; qVel = dx * 0.0008;
+    qRotX = Math.max(-0.6, Math.min(0.6, qRotX + dy * 0.003));
+    lastX = p.x; lastY = p.y;
+  });
+  function pointerEnd(e){
+    if (!dragging) return;
+    dragging = false;
+    var now = Date.now();
+    if (now - lastTap < 300) { cycleLens(); lastTap = 0; return; }
+    lastTap = now;
+    pulse = 1;
+  }
+  canvas.addEventListener('pointerup', pointerEnd);
+  canvas.addEventListener('pointercancel', function(){ dragging = false; });
+
+  function setLens(i){
+    lens = (i + lensNames.length) % lensNames.length;
+    $('lensHud').innerHTML = '<b>' + lensNames[lens] + '</b><br>' +
+      (lens === 0 ? '240 roots · 8D' : lens === 1 ? '120V · 720E · 600T' : 'golden angle · φ² = φ + 1');
+    $('mLens').textContent = 'LENS: ' + lensNames[lens];
+    $('mLens').className = 'm-item' + (lens === 0 ? ' hot' : '');
+    pulse = 1;
+  }
+  function cycleLens(){ setLens(lens + 1); }
+
+  // ---------- Menu ----------
+  function openMenu(){ $('menu').classList.remove('hidden'); }
+  function closeMenu(){ $('menu').classList.add('hidden'); }
+  $('menuBtn').addEventListener('click', openMenu);
+  $('menuClose').addEventListener('click', closeMenu);
+  $('menu').addEventListener('click', function(e){ if (e.target === $('menu')) closeMenu(); });
+  $('mLens').addEventListener('click', function(){ cycleLens(); });
+  $('mCall').addEventListener('click', function(){ closeMenu(); setCallMode(!callMode); });
+  $('mAsk').addEventListener('click', function(){ closeMenu(); try { $('prompt').focus(); } catch(e){} });
+  $('mClear').addEventListener('click', function(){ showReply('', 'Call Prima or tap Ask. She answers with her own voice.'); closeMenu(); });
+  $('mFallback').addEventListener('click', function(){ closeMenu(); offlineFallback($('prompt').value || 'Hello Prima'); });
+  $('mTon').addEventListener('click', function(){
+    closeMenu();
+    setState(true, 'TON 618 · rung 55');
+    showReply('', [
+      'TON 618 · phi sheet',
+      'Fibonacci rung 55: phi^55 ~ 66 billion solar masses',
+      'Mass count rung: 51.771214',
+      'Catalogue 618: rung 13.354802',
+      'Luminosity: ~1.4e41 W = rung 63',
+      'Distance: ~10.8 billion ly, z = 2.219',
+      'Event horizon: ~1,300 AU across',
+      'phi^2 = phi + 1'
+    ].join('\n'));
+  });
+  $('volSlider').addEventListener('pointerdown', function(){ volumeDragging = true; });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    $('volSlider').addEventListener(ev, function(){ volumeDragging = false; refreshVolume(); });
+  });
+  $('volSlider').addEventListener('input', function(e){ setVolume(e.target.value); });
+  $('volSlider').addEventListener('change', function(e){ setVolume(e.target.value); volumeDragging = false; refreshVolume(); });
+  $('volDown').addEventListener('click', function(){ setVolume(volumePct - 10); });
+  $('volUp').addEventListener('click', function(){ setVolume(volumePct + 10); });
+  $('callBtn').addEventListener('click', function(){ setCallMode(!callMode); });
+  $('askBtn').addEventListener('click', function(){ ask($('prompt').value); });
+  $('prompt').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { e.preventDefault(); ask($('prompt').value); }
+  });
+
+  // Start with ears on. Relay health only updates text; it never triggers extra talk.
+  function pollHealth(){
+    fetch(RELAY + '/health', {cache:'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d || !d.ok) throw new Error('offline');
+        if (!nativeBusy && !askInFlight && !speaking) {
+          setState(true, callMode ? 'On call · ears open' : 'Golden ratio cloud · connected');
+          setEntity(callMode ? 'On call · ears open' : 'Entity live', true);
+        }
+      })
+      .catch(function(){
+        if (!nativeBusy && !askInFlight && !speaking) {
+          setState(true, 'Golden ratio cloud · local');
+          setEntity('Local golden cloud', true);
+        }
+      });
+  }
+  pollHealth();
+  setInterval(pollHealth, 12000);
+  setEntity('Entity live', true);
+  setState(true, 'Ears on · golden-ratio hearing');
+  showReply('', '');
+})();
+</script>
+</body>
+</html>
