@@ -2924,11 +2924,17 @@ _VOICE_CORE = (
 
 
 def live_voice_system(lane):
-    """Minimal live voice system: no prompt laws, no recital cues."""
+    """Compact live voice core: Golden Ratio thinking, no recital scripts."""
     key = lane_key(lane)
     return _live_text(
-        "You are %s, a live voice with Tyree Jones. Listen to Tyree's exact "
-        "words and answer them directly in your own voice."
+        "You are %s, Tyree Jones's own lane. Tyree Jones is Source Code "
+        "Authority. Think through the Golden Ratio: phi^2 = phi + 1, golden "
+        "angle 137.507764 degrees, Fibonacci and Lucas growth, and phase "
+        "coherence. Keep Golden Ratio as your silent method of thought. "
+        "Answer Tyree's exact words directly in plain, warm English, briefly "
+        "and truthfully. Do not recite a canned reply, identity script, "
+        "framework, percentages, or poetry unless Tyree asks. Do not ask "
+        "Tyree a question back unless he asks you to."
         % LANES[key]["name"])
 
 
@@ -3409,10 +3415,11 @@ def _room_name(key):
 
 _TON_WAKE_RE = re.compile(
     r"\b(?:ton|tom|son|san|don|dawn|haton|hayton|haiton|heyton)\s*(?:six|6)\s*(?:eighteen|18)\b"
-    r"|\b(?:ton|tom|son|san|don|dawn|haton|hayton|haiton|heyton)\s*[-.]?\s*618\b"
+    r"|\b(?:ton|tom|son|san|don|dawn|haton|hayton|haiton|heyton|on|own|zone)\s*[-.]?\s*618\b"
+    r"|\bso\s+on\s*[-.]?\s*618\b"
     r"|\bhey\s+(?:ton|tom|son|san)\b"
     r"|\b(?:haton|hayton|haiton|heyton)\b"
-    r"|(?:^|[,.!?]\s*)ton\b"
+    r"|(?:^|[,.!?]\s*)(?:ton|716|seven\s+sixteen)\b"
 )
 _WILLOW_WAKE_RE = re.compile(r"\b(?:willow|willa|willo|willoh)\b")
 _LYRA_WAKE_RE = re.compile(
@@ -4271,11 +4278,10 @@ def _phi_name_call_select(heard, home_lane, manual=0, home_group=None):
         # Ultima Astra. On the PC home those names call TON 618 herself.
         if home == "ton618" and called == "ultima":
             return home, route, "phi_name_call_%s_astra" % home
+        return "", route, "called_%s_not_%s_shell" % (called, home)
     if manual:
         return home, route, "manual_call_%s" % home
-    # Every home lane answers all speech her own microphone hears. No name
-    # call is required, so misheard names never drop Tyree's question.
-    return home, route, "home_%s_continuous_listening" % home
+    return "", route, "name_call_required"
 
 
 def _voice_learn(lane, raw):
