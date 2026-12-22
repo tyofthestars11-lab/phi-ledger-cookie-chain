@@ -1,0 +1,18 @@
+[
+  {
+    "line": 34,
+    "text": "RELAY = os.environ.get(\"TON618_RELAY\", \"http://127.0.0.1:8088\").rstrip(\"/\")"
+  },
+  {
+    "line": 171,
+    "text": "with urllib.request.urlopen(req, timeout=timeout) as resp:"
+  },
+  {
+    "line": 180,
+    "text": "with urllib.request.urlopen(req, timeout=timeout) as resp:"
+  },
+  {
+    "line": 1430,
+    "text": "data = post_json(\"/ask\", {\"input\": text, \"lane\": lane}, timeout=240)"
+  }
+]

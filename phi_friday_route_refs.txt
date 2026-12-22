@@ -1,0 +1,42 @@
+2 """Ultima Astra PC command center for Tyree Jones.
+8 mode. It opens Ultima Astra pages, the framework, GitHub, and the TON 618 PC
+9 app, checks the relay, and sends a typed message to any lane. TON 618 keeps its
+31 import phi_ultima_materia
+34 RELAY = os.environ.get("TON618_RELAY", "http://127.0.0.1:8088").rstrip("/")
+44 # Ultima Materia Stone Age palette: carved stone, warm ochre, charcoal,
+71 WAVEFORM_34 = list(phi_ultima_materia.WAVEFORM_34)
+77     ("ultima", "Prima Ultima", "star stone · R1 E8 · bone", "bright dawn"),
+83              "ultima": "Prima Ultima", "omega": "Omega", "lyra": "Lyra"}
+171     with urllib.request.urlopen(req, timeout=timeout) as resp:
+180     with urllib.request.urlopen(req, timeout=timeout) as resp:
+231         "style": "Ultima Materia Stone Age HUD · carved stone · warm ochre · firelight gold · H4 600-cell · five lane stones around center flame",
+248         um = health.get("ultima_materia") or {}
+249         result["ultima_materia"] = um.get("name")
+250         result["ultima_materia_center"] = um.get("center")
+251         result["ultima_materia_lanes"] = list((um.get("lanes") or {}).keys())
+252         result["ultima_materia_law_residual"] = um.get("law_residual")
+281         self.root.title("ULTIMA ASTRA · Command Center")
+308             value="Ultima Materia Stone Age whole · live 4D H4 motion · manual refresh and send only · TON 618 (Astra) · F.R.I.D.A.Y. inside TON 618")
+363             "btn:send": self.ask,
+715         """Ultima Astra center flame, animated by firelight breathing."""
+932         # Five lane stones around the Ultima Astra center flame.
+933         lane_icons = {"willow": "leaf", "ultima": "star", "lyra": "lyre",
+949         canvas.create_text(tx + 2, ty + 3, text="ULTIMA ASTRA", anchor="nw",
+951         canvas.create_text(tx, ty, text="ULTIMA ASTRA", anchor="nw",
+954                            text="ULTIMA MATERIA  ·  STONE AGE WHOLE  ·  F.R.I.D.A.Y. LIVES IN TON 618 (ASTRA)",
+1002                                          {"willow": "leaf", "ultima": "star", "lyra": "lyre",
+1037         canvas.create_text(54, 373, text="SPEAK WITH A LANE  ·  ULTIMA MATERIA", anchor="w", fill=FIRELIGHT_GOLD,
+1050         self._make_pill(804, 390, 1032, 430, "Send", "btn:send", accent=True, font_size=15)
+1059         self._set_reply("Ready. Ultima Materia Stone Age whole. Click a river stone lane card or LANE to pick a lane. Type a message and press Send.\n"
+1061                         "Five lane stones circle the Ultima Astra center flame. Drag to move. Right-drag moves from anywhere.")
+1095         canvas.create_text(cx, 166, text="ULTIMA ASTRA", fill=FIRELIGHT_GOLD,
+1097         canvas.create_text(cx, 179, text="ULTIMA MATERIA · STONE AGE", fill="#e0a458",
+1344         astra = health.get("ultima_astra_lanes") or {}
+1367                 "Ultima Materia Stone Age whole · TON 618%s name lock active · D² = %.1f · law rung %.6f · firelight breathing · manual refresh and send"
+1371             self.talk_status.set("Relay online · Ultima Materia Stone Age whole · firelight breathing · manual refresh and send")
+1385     def _set_send_enabled(self, enabled):
+1386         spec = self.buttons.get("btn:send")
+1423         self._set_send_enabled(False)
+1424         self.talk_status.set("Sending to %s... local model and voice may take time." % display)
+1430             data = post_json("/ask", {"input": text, "lane": lane}, timeout=240)
+1437         self._set_send_enabled(True)

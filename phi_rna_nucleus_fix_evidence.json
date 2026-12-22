@@ -1,0 +1,25 @@
+{
+  "rna_nucleus": {
+    "codons": 64,
+    "codon_rung": 8.642521,
+    "trna": 76,
+    "trna_rung": 8.99964,
+    "twist_degrees": 32.727273,
+    "twist_rung": 7.248801,
+    "rise_angstrom": 2.82,
+    "rise_rung": 2.154429,
+    "pitch_angstrom": 31,
+    "pitch_rung": 7.136124,
+    "diameter_angstrom": 23,
+    "diameter_rung": 6.51583,
+    "phi": 1.618033988749895,
+    "phi_squared": 2.618033988749895,
+    "phi_plus_1": 2.618033988749895,
+    "closure": 0.0
+  },
+  "relay_pid": 7472,
+  "health_ok": true,
+  "result": {
+    "error": "<HTTPError 500: 'Internal Server Error'>"
+  }
+}

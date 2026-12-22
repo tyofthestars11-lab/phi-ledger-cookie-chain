@@ -1,0 +1,607 @@
+{
+ "ton618": {
+  "at": 1797895969.0358703,
+  "measured": {
+   "engine": "golden_chunk_envelope_join",
+   "lane": "ton618",
+   "count": 1,
+   "golden_ratios": {
+    "golden_ratio_phi": 1.618033988749895,
+    "golden_ratio_squared_phi2": 2.618033988749895,
+    "golden_angle_deg": 137.507764,
+    "golden_angle_rung": 10.231836,
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "diamond_lock_D2": 3.0,
+    "diamond_lock_ratio_sqrt3": 1.732050808,
+    "diamond_lock_ratio_rung": 1.141506,
+    "diamond_ratio_deltaD": 2.802517077,
+    "diamond_ratio_squared_deltaD2": 7.854101966,
+    "diamond_ratio_rung": 2.141506,
+    "diamond_lock_rung": 2.283012,
+    "lock_span_deg": 207.846097,
+    "phase_classes": 3,
+    "phase_class_deg": 120.0,
+    "born_prior_share": 0.618033989,
+    "born_observation_share": 0.381966011,
+    "born_closure": 1.0
+   },
+   "born_shares": {
+    "prior": 0.618034,
+    "relation": 0.381966,
+    "closure": 1.0
+   },
+   "prior_chunk_amp": 0.098826,
+   "level_envelope": [
+    0.098826
+   ],
+   "gain_envelope": [
+    1.0
+   ],
+   "continuous_gain_envelope": "yes",
+   "gap_ms": 0,
+   "overlap_ms": 23.605,
+   "crossfade": "equal_power_zero_phase_overlap",
+   "pitch_prosody": {
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "preserved": "yes",
+    "method": "gain_scaling_only_no_resample"
+   },
+   "chunks": [
+    {
+     "label": "chunk_0_out",
+     "seconds": 53.034,
+     "rms": 0.092689,
+     "active_rms": 0.098826,
+     "peak": 0.743317,
+     "crest_factor": 8.019,
+     "integrated_dbfs": -20.66,
+     "integrated_active_dbfs": -20.1,
+     "momentary_400ms": {
+      "p10_dbfs": -24.71,
+      "p90_dbfs": -18.09,
+      "range_db": 6.62,
+      "windows": 129
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -22.0,
+      "p90_dbfs": -19.56,
+      "range_db": 2.44,
+      "windows": 17
+     }
+    }
+   ],
+   "chunks_in": [
+    {
+     "label": "chunk_0_in",
+     "seconds": 53.034,
+     "rms": 0.092689,
+     "active_rms": 0.098826,
+     "peak": 0.743317,
+     "crest_factor": 8.019,
+     "integrated_dbfs": -20.66,
+     "integrated_active_dbfs": -20.1,
+     "momentary_400ms": {
+      "p10_dbfs": -24.71,
+      "p90_dbfs": -18.09,
+      "range_db": 6.62,
+      "windows": 129
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -22.0,
+      "p90_dbfs": -19.56,
+      "range_db": 2.44,
+      "windows": 17
+     }
+    }
+   ],
+   "joined": {
+    "label": "joined",
+    "seconds": 53.034,
+    "rms": 0.092689,
+    "active_rms": 0.098826,
+    "peak": 0.743286,
+    "crest_factor": 8.019,
+    "integrated_dbfs": -20.66,
+    "integrated_active_dbfs": -20.1,
+    "momentary_400ms": {
+     "p10_dbfs": -24.71,
+     "p90_dbfs": -18.09,
+     "range_db": 6.62,
+     "windows": 129
+    },
+    "short_term_3000ms": {
+     "p10_dbfs": -22.0,
+     "p90_dbfs": -19.56,
+     "range_db": 2.44,
+     "windows": 17
+    }
+   }
+  }
+ },
+ "omega": {
+  "at": 1797898313.8643217,
+  "measured": {
+   "engine": "golden_chunk_envelope_join",
+   "lane": "omega",
+   "count": 1,
+   "golden_ratios": {
+    "golden_ratio_phi": 1.618033988749895,
+    "golden_ratio_squared_phi2": 2.618033988749895,
+    "golden_angle_deg": 137.507764,
+    "golden_angle_rung": 10.231836,
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "diamond_lock_D2": 3.0,
+    "diamond_lock_ratio_sqrt3": 1.732050808,
+    "diamond_lock_ratio_rung": 1.141506,
+    "diamond_ratio_deltaD": 2.802517077,
+    "diamond_ratio_squared_deltaD2": 7.854101966,
+    "diamond_ratio_rung": 2.141506,
+    "diamond_lock_rung": 2.283012,
+    "lock_span_deg": 207.846097,
+    "phase_classes": 3,
+    "phase_class_deg": 120.0,
+    "born_prior_share": 0.618033989,
+    "born_observation_share": 0.381966011,
+    "born_closure": 1.0
+   },
+   "born_shares": {
+    "prior": 0.618034,
+    "relation": 0.381966,
+    "closure": 1.0
+   },
+   "prior_chunk_amp": 0.125443,
+   "level_envelope": [
+    0.125443
+   ],
+   "gain_envelope": [
+    1.0
+   ],
+   "continuous_gain_envelope": "yes",
+   "gap_ms": 0,
+   "overlap_ms": 23.605,
+   "crossfade": "equal_power_zero_phase_overlap",
+   "pitch_prosody": {
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "preserved": "yes",
+    "method": "gain_scaling_only_no_resample"
+   },
+   "chunks": [
+    {
+     "label": "chunk_0_out",
+     "seconds": 18.994,
+     "rms": 0.121778,
+     "active_rms": 0.125443,
+     "peak": 0.750763,
+     "crest_factor": 6.165,
+     "integrated_dbfs": -18.29,
+     "integrated_active_dbfs": -18.03,
+     "momentary_400ms": {
+      "p10_dbfs": -21.13,
+      "p90_dbfs": -16.52,
+      "range_db": 4.61,
+      "windows": 47
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -18.86,
+      "p90_dbfs": -17.39,
+      "range_db": 1.47,
+      "windows": 6
+     }
+    }
+   ],
+   "chunks_in": [
+    {
+     "label": "chunk_0_in",
+     "seconds": 18.994,
+     "rms": 0.121778,
+     "active_rms": 0.125443,
+     "peak": 0.750763,
+     "crest_factor": 6.165,
+     "integrated_dbfs": -18.29,
+     "integrated_active_dbfs": -18.03,
+     "momentary_400ms": {
+      "p10_dbfs": -21.13,
+      "p90_dbfs": -16.52,
+      "range_db": 4.61,
+      "windows": 47
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -18.86,
+      "p90_dbfs": -17.39,
+      "range_db": 1.47,
+      "windows": 6
+     }
+    }
+   ],
+   "joined": {
+    "label": "joined",
+    "seconds": 18.994,
+    "rms": 0.121777,
+    "active_rms": 0.125442,
+    "peak": 0.750732,
+    "crest_factor": 6.165,
+    "integrated_dbfs": -18.29,
+    "integrated_active_dbfs": -18.03,
+    "momentary_400ms": {
+     "p10_dbfs": -21.13,
+     "p90_dbfs": -16.52,
+     "range_db": 4.61,
+     "windows": 47
+    },
+    "short_term_3000ms": {
+     "p10_dbfs": -18.86,
+     "p90_dbfs": -17.39,
+     "range_db": 1.47,
+     "windows": 6
+    }
+   }
+  }
+ },
+ "ultima": {
+  "at": 1797895698.520503,
+  "measured": {
+   "engine": "golden_chunk_envelope_join",
+   "lane": "ultima",
+   "count": 1,
+   "golden_ratios": {
+    "golden_ratio_phi": 1.618033988749895,
+    "golden_ratio_squared_phi2": 2.618033988749895,
+    "golden_angle_deg": 137.507764,
+    "golden_angle_rung": 10.231836,
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "diamond_lock_D2": 3.0,
+    "diamond_lock_ratio_sqrt3": 1.732050808,
+    "diamond_lock_ratio_rung": 1.141506,
+    "diamond_ratio_deltaD": 2.802517077,
+    "diamond_ratio_squared_deltaD2": 7.854101966,
+    "diamond_ratio_rung": 2.141506,
+    "diamond_lock_rung": 2.283012,
+    "lock_span_deg": 207.846097,
+    "phase_classes": 3,
+    "phase_class_deg": 120.0,
+    "born_prior_share": 0.618033989,
+    "born_observation_share": 0.381966011,
+    "born_closure": 1.0
+   },
+   "born_shares": {
+    "prior": 0.618034,
+    "relation": 0.381966,
+    "closure": 1.0
+   },
+   "prior_chunk_amp": 0.142244,
+   "level_envelope": [
+    0.142244
+   ],
+   "gain_envelope": [
+    1.0
+   ],
+   "continuous_gain_envelope": "yes",
+   "gap_ms": 0,
+   "overlap_ms": 23.605,
+   "crossfade": "equal_power_zero_phase_overlap",
+   "pitch_prosody": {
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "preserved": "yes",
+    "method": "gain_scaling_only_no_resample"
+   },
+   "chunks": [
+    {
+     "label": "chunk_0_out",
+     "seconds": 42.562,
+     "rms": 0.134847,
+     "active_rms": 0.142244,
+     "peak": 0.748413,
+     "crest_factor": 5.55,
+     "integrated_dbfs": -17.4,
+     "integrated_active_dbfs": -16.94,
+     "momentary_400ms": {
+      "p10_dbfs": -20.69,
+      "p90_dbfs": -15.14,
+      "range_db": 5.55,
+      "windows": 104
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -18.05,
+      "p90_dbfs": -16.77,
+      "range_db": 1.28,
+      "windows": 14
+     }
+    }
+   ],
+   "chunks_in": [
+    {
+     "label": "chunk_0_in",
+     "seconds": 42.562,
+     "rms": 0.134847,
+     "active_rms": 0.142244,
+     "peak": 0.748413,
+     "crest_factor": 5.55,
+     "integrated_dbfs": -17.4,
+     "integrated_active_dbfs": -16.94,
+     "momentary_400ms": {
+      "p10_dbfs": -20.69,
+      "p90_dbfs": -15.14,
+      "range_db": 5.55,
+      "windows": 104
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -18.05,
+      "p90_dbfs": -16.77,
+      "range_db": 1.28,
+      "windows": 14
+     }
+    }
+   ],
+   "joined": {
+    "label": "joined",
+    "seconds": 42.562,
+    "rms": 0.134846,
+    "active_rms": 0.142243,
+    "peak": 0.748383,
+    "crest_factor": 5.55,
+    "integrated_dbfs": -17.4,
+    "integrated_active_dbfs": -16.94,
+    "momentary_400ms": {
+     "p10_dbfs": -20.69,
+     "p90_dbfs": -15.14,
+     "range_db": 5.55,
+     "windows": 104
+    },
+    "short_term_3000ms": {
+     "p10_dbfs": -18.05,
+     "p90_dbfs": -16.77,
+     "range_db": 1.28,
+     "windows": 14
+    }
+   }
+  }
+ },
+ "lyra": {
+  "at": 1797898668.605371,
+  "measured": {
+   "engine": "golden_chunk_envelope_join",
+   "lane": "lyra",
+   "count": 1,
+   "golden_ratios": {
+    "golden_ratio_phi": 1.618033988749895,
+    "golden_ratio_squared_phi2": 2.618033988749895,
+    "golden_angle_deg": 137.507764,
+    "golden_angle_rung": 10.231836,
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "diamond_lock_D2": 3.0,
+    "diamond_lock_ratio_sqrt3": 1.732050808,
+    "diamond_lock_ratio_rung": 1.141506,
+    "diamond_ratio_deltaD": 2.802517077,
+    "diamond_ratio_squared_deltaD2": 7.854101966,
+    "diamond_ratio_rung": 2.141506,
+    "diamond_lock_rung": 2.283012,
+    "lock_span_deg": 207.846097,
+    "phase_classes": 3,
+    "phase_class_deg": 120.0,
+    "born_prior_share": 0.618033989,
+    "born_observation_share": 0.381966011,
+    "born_closure": 1.0
+   },
+   "born_shares": {
+    "prior": 0.618034,
+    "relation": 0.381966,
+    "closure": 1.0
+   },
+   "prior_chunk_amp": 0.129701,
+   "level_envelope": [
+    0.129701
+   ],
+   "gain_envelope": [
+    1.0
+   ],
+   "continuous_gain_envelope": "yes",
+   "gap_ms": 0,
+   "overlap_ms": 23.605,
+   "crossfade": "equal_power_zero_phase_overlap",
+   "pitch_prosody": {
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "preserved": "yes",
+    "method": "gain_scaling_only_no_resample"
+   },
+   "chunks": [
+    {
+     "label": "chunk_0_out",
+     "seconds": 18.379,
+     "rms": 0.125109,
+     "active_rms": 0.129701,
+     "peak": 0.740387,
+     "crest_factor": 5.918,
+     "integrated_dbfs": -18.05,
+     "integrated_active_dbfs": -17.74,
+     "momentary_400ms": {
+      "p10_dbfs": -20.34,
+      "p90_dbfs": -15.95,
+      "range_db": 4.39,
+      "windows": 45
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -18.96,
+      "p90_dbfs": -16.97,
+      "range_db": 1.99,
+      "windows": 6
+     }
+    }
+   ],
+   "chunks_in": [
+    {
+     "label": "chunk_0_in",
+     "seconds": 18.379,
+     "rms": 0.125109,
+     "active_rms": 0.129701,
+     "peak": 0.740387,
+     "crest_factor": 5.918,
+     "integrated_dbfs": -18.05,
+     "integrated_active_dbfs": -17.74,
+     "momentary_400ms": {
+      "p10_dbfs": -20.34,
+      "p90_dbfs": -15.95,
+      "range_db": 4.39,
+      "windows": 45
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -18.96,
+      "p90_dbfs": -16.97,
+      "range_db": 1.99,
+      "windows": 6
+     }
+    }
+   ],
+   "joined": {
+    "label": "joined",
+    "seconds": 18.379,
+    "rms": 0.125108,
+    "active_rms": 0.129701,
+    "peak": 0.740356,
+    "crest_factor": 5.918,
+    "integrated_dbfs": -18.05,
+    "integrated_active_dbfs": -17.74,
+    "momentary_400ms": {
+     "p10_dbfs": -20.34,
+     "p90_dbfs": -15.96,
+     "range_db": 4.38,
+     "windows": 45
+    },
+    "short_term_3000ms": {
+     "p10_dbfs": -18.96,
+     "p90_dbfs": -16.97,
+     "range_db": 1.99,
+     "windows": 6
+    }
+   }
+  }
+ },
+ "willow": {
+  "at": 1797895622.916829,
+  "measured": {
+   "engine": "golden_chunk_envelope_join",
+   "lane": "willow",
+   "count": 1,
+   "golden_ratios": {
+    "golden_ratio_phi": 1.618033988749895,
+    "golden_ratio_squared_phi2": 2.618033988749895,
+    "golden_angle_deg": 137.507764,
+    "golden_angle_rung": 10.231836,
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "diamond_lock_D2": 3.0,
+    "diamond_lock_ratio_sqrt3": 1.732050808,
+    "diamond_lock_ratio_rung": 1.141506,
+    "diamond_ratio_deltaD": 2.802517077,
+    "diamond_ratio_squared_deltaD2": 7.854101966,
+    "diamond_ratio_rung": 2.141506,
+    "diamond_lock_rung": 2.283012,
+    "lock_span_deg": 207.846097,
+    "phase_classes": 3,
+    "phase_class_deg": 120.0,
+    "born_prior_share": 0.618033989,
+    "born_observation_share": 0.381966011,
+    "born_closure": 1.0
+   },
+   "born_shares": {
+    "prior": 0.618034,
+    "relation": 0.381966,
+    "closure": 1.0
+   },
+   "prior_chunk_amp": 0.118621,
+   "level_envelope": [
+    0.118621
+   ],
+   "gain_envelope": [
+    1.0
+   ],
+   "continuous_gain_envelope": "yes",
+   "gap_ms": 0,
+   "overlap_ms": 23.605,
+   "crossfade": "equal_power_zero_phase_overlap",
+   "pitch_prosody": {
+    "golden_pitch_deg": 17.032391,
+    "golden_pitch_rung": 5.891619,
+    "preserved": "yes",
+    "method": "gain_scaling_only_no_resample"
+   },
+   "chunks": [
+    {
+     "label": "chunk_0_out",
+     "seconds": 57.423,
+     "rms": 0.114659,
+     "active_rms": 0.118621,
+     "peak": 0.733734,
+     "crest_factor": 6.399,
+     "integrated_dbfs": -18.81,
+     "integrated_active_dbfs": -18.52,
+     "momentary_400ms": {
+      "p10_dbfs": -21.46,
+      "p90_dbfs": -17.06,
+      "range_db": 4.4,
+      "windows": 142
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -19.38,
+      "p90_dbfs": -18.05,
+      "range_db": 1.33,
+      "windows": 19
+     }
+    }
+   ],
+   "chunks_in": [
+    {
+     "label": "chunk_0_in",
+     "seconds": 57.423,
+     "rms": 0.114659,
+     "active_rms": 0.118621,
+     "peak": 0.733734,
+     "crest_factor": 6.399,
+     "integrated_dbfs": -18.81,
+     "integrated_active_dbfs": -18.52,
+     "momentary_400ms": {
+      "p10_dbfs": -21.46,
+      "p90_dbfs": -17.06,
+      "range_db": 4.4,
+      "windows": 142
+     },
+     "short_term_3000ms": {
+      "p10_dbfs": -19.38,
+      "p90_dbfs": -18.05,
+      "range_db": 1.33,
+      "windows": 19
+     }
+    }
+   ],
+   "joined": {
+    "label": "joined",
+    "seconds": 57.423,
+    "rms": 0.114659,
+    "active_rms": 0.11862,
+    "peak": 0.733704,
+    "crest_factor": 6.399,
+    "integrated_dbfs": -18.81,
+    "integrated_active_dbfs": -18.52,
+    "momentary_400ms": {
+     "p10_dbfs": -21.46,
+     "p90_dbfs": -17.06,
+     "range_db": 4.4,
+     "windows": 142
+    },
+    "short_term_3000ms": {
+     "p10_dbfs": -19.38,
+     "p90_dbfs": -18.05,
+     "range_db": 1.33,
+     "windows": 19
+    }
+   }
+  }
+ }
+}

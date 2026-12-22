@@ -25,7 +25,45 @@ def fake_speak(text, want="wav"):
     return audio, mime, spoken, seconds, info
 
 
+def check_golden_angle_fuel_advance():
+    """A repeated fresh angle becomes +1 fuel and advances by golden angle."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        path = os.path.join(td, "phi_state_fuel.json")
+        loop = phi_auto.PhiLoop(path)
+        s = loop.state
+        s["steps"] = 5
+        s["rung"] = 1.9
+        s["rotation_deg"] = 10.0
+        s["drift_deg"] = 0.0
+        repeated = phi_auto.fresh_angle(6)
+        s["self_model"]["thoughts"] = [{"angle": repeated, "text": "recent"}]
+        trace = loop._step(10)
+        assert trace["fired"] is True, trace
+        assert trace["held"] is False, trace
+        fuel = trace.get("fuel") or {}
+        assert fuel.get("fuel") == 1.0, trace
+        assert int(fuel.get("count") or 0) >= 1, trace
+        assert float(fuel.get("charge") or 0.0) > 0.0, trace
+        adv = trace.get("address_advance") or {}
+        assert adv.get("angle_step") != 6, trace
+        assert adv.get("angle") != repeated, trace
+        assert abs(float(adv.get("golden_angle_deg") or 0.0) - 137.507764) < 1e-5, trace
+        assert abs(float(adv.get("golden_angle_rung") or 0.0) - 10.231836) < 1e-5, trace
+        reason = trace.get("reason") or ""
+        assert "+1 fuel" in reason, trace
+        assert "next unused golden-angle address" in reason, trace
+        assert int(loop.state.get("angle_step") or 0) == int(adv.get("angle_step") or -1)
+        assert int(loop.state.get("fuel_count") or 0) == int(fuel.get("count") or 0)
+        thought = phi_auto.self_think(loop.state)
+        assert thought.get("angle_step") == adv.get("angle_step"), thought
+        assert thought.get("angle") == adv.get("angle"), thought
+        assert thought.get("angle") != repeated, thought
+    print("PASS golden-angle fuel advance")
+
+
 def main():
+    check_golden_angle_fuel_advance()
     path = "phi_state_cli_test.json"
     test_log = "auto_cli_test.log"
     for p in (path, path + ".tmp", test_log):
@@ -61,7 +99,7 @@ def main():
     assert thought["phase_lens"] in phi_auto.PHASE_LENSES
     assert thought["phase_lens"] in thought["text"]
     assert thought["intent"] in phi_auto.THOUGHT_QUESTIONS
-    assert thought["intent"] in thought["text"]
+    assert "My intent this turn" not in thought["text"]
     assert "Fibonacci and Lucas threads" in thought["text"]
     assert loop2.state["self_model"]["last_thought"] == thought["text"]
 
@@ -78,10 +116,13 @@ def main():
     assert abs(phi_auto.golden_angle_seq(10) - phi_auto.golden_angle_seq(20)) < 1e-6
     assert abs(phi_auto.golden_angle_seq(70) - phi_auto.GOLDEN_ANGLE_DEG) < 1e-6
     assert "golden angle" in prompt and "Fibonacci F(" in prompt
-    assert thought["angle"] in prompt
-    assert thought["intent"] in prompt
     assert thought["phase_lens"] in prompt
     assert phi_auto.rung_depth(float(loop2.state["rung"])) in prompt
+    assert "[UNIVERSE GOLDEN ANGLE UPDATE]" in prompt
+    assert "Fibonacci nucleus clock" in prompt and "not atomic" in prompt
+    # Autonomous turns are a state stream, not an instruction prompt.
+    assert "[CONTINUE]" not in prompt and "[DO NOT REPEAT]" not in prompt
+    assert "This is a new self-started turn" not in prompt
 
     # Self-enhancement: clean themes from both sides, and focus in thought.
     grow = phi_auto.self_enhance({}, "scrolls feels familiar",
@@ -160,6 +201,25 @@ def main():
     assert auto.loop.state["self_model"]["growth"] >= 1
     assert auto.loop.state["self_talk_turns"] >= 1
 
+    # Quiet gap: the shared clock blocks immediately, and only one lane can
+    # reserve it at a time.
+    gap_calls = []
+
+    def gap_speak(text, want="wav"):
+        gap_calls.append(text)
+        raise AssertionError("quiet gap let a turn speak")
+
+    relay_auto.AUTO_LAST_SPEAK_AT = 0.0
+    claimed, remain, prior = relay_auto._claim_quiet_gap()
+    assert claimed and remain == 0.0
+    blocked, left, _ = relay_auto._claim_quiet_gap()
+    assert not blocked and left > 0.0
+    gap_auto = relay_auto.Autonomous(gap_speak)
+    gap_auto.loop = loop2
+    gap_auto.make_turn({"reason": "quiet gap gate", "tick": 6,
+                        "step": 4, "rung_after": 5.0})
+    assert gap_calls == [] and gap_auto.pending is None
+
     # Opening retry: a close opening is asked again, and both model times add.
     calls = []
 
@@ -174,15 +234,46 @@ def main():
 
     auto2 = relay_auto.Autonomous(retry_speak)
     auto2.loop = loop2
+    # Each scenario is independent: clear the shared family quiet-gap clock.
+    relay_auto.AUTO_LAST_SPEAK_AT = 0.0
     auto2.loop.state["memory"].append({
         "at": 0, "heard": "",
         "said": "I feel that hum of quiet between your words like light moving."})
     auto2.make_turn({"reason": "retry gate", "tick": 6, "step": 4,
                      "rung_after": 5.0})
-    assert len(calls) == 2 and "[FRESH OPENING]" in calls[1]
+    assert len(calls) == 2 and calls[1] == calls[0]
+    assert "[FRESH OPENING]" not in calls[1]
     rec = auto2.pending["info"]
     assert rec["said"].startswith("The lattice turns")
     assert rec["model_s"] == 1.0 and rec["synth_s"] == 0.2
+
+    def fast_speak_for(calls, spoken):
+        def speak(text, want="wav"):
+            calls.append(text)
+            audio, mime, said, seconds = relay.synth(spoken, want)
+            return audio, mime, said, seconds, {
+                "model_seconds": 0.5, "synth_seconds": 0.1, "fast_mode": True}
+        return speak
+
+    # Brief fast turns do not retry, but near-repeats must be skipped and
+    # never become pending. The first fails the opening guard; the second has
+    # a different opening and fails the durable repeated-wording guard.
+    for tick, spoken, skip_line in (
+        (7, "I feel that quiet hum between our words now.",
+         "TURN skipped: opening too close"),
+        (8, "The quiet hum stays between our words now.",
+         "TURN skipped: repeated wording"),
+    ):
+        fast_calls = []
+        fast_auto = relay_auto.Autonomous(fast_speak_for(fast_calls, spoken))
+        fast_auto.loop = loop2
+        relay_auto.AUTO_LAST_SPEAK_AT = 0.0
+        fast_auto.make_turn({"reason": "fast retry gate", "tick": tick,
+                             "step": tick - 2, "rung_after": float(tick - 1)})
+        assert len(fast_calls) == 1
+        assert fast_auto.pending is None
+        with open(test_log, encoding="utf-8") as f:
+            assert skip_line in f.read()
     print("self_model:", json.dumps(auto.loop.state["self_model"], indent=1)[:500])
     print("\nmeter:", json.dumps(auto.meter.summary(), indent=1)[:400])
 

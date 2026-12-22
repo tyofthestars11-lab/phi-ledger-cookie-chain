@@ -1,0 +1,94 @@
+[
+  {
+    "line": 3669,
+    "wake": "def _voice_wake_ok(lane, heard):"
+  },
+  {
+    "line": 7451,
+    "route": "if self.path.startswith(\"/voice/wav\"):"
+  },
+  {
+    "line": 7507,
+    "route": "if self.path.startswith(\"/r1\"):"
+  },
+  {
+    "line": 7515,
+    "route": "if (self.path == \"/omega\" or self.path.startswith(\"/omega?\")"
+  },
+  {
+    "line": 7648,
+    "route": "if self.path.startswith(\"/voice/transcript\"):"
+  },
+  {
+    "line": 8103,
+    "route": "if self.path.startswith((\"/voice\", \"/ask\", \"/speak\", \"/pc/voice\", \"/r1/voice\", \"/r1/mode\", \"/pc/ask\", \"/r1/ask\", \"/omega/voice\", \"/omega/ask\")):"
+  },
+  {
+    "line": 8155,
+    "route": "if self.path.startswith(\"/voice/partial\"):"
+  },
+  {
+    "line": 8179,
+    "route": "if self.path.startswith(\"/voice/transcript\"):"
+  },
+  {
+    "line": 8185,
+    "route": "if self.path.startswith(\"/voice\"):"
+  },
+  {
+    "line": 8218,
+    "wake": "wake_ok, wake_reason = _voice_wake_ok(target_key, heard)"
+  },
+  {
+    "line": 8298,
+    "route": "if self.path.startswith(\"/pc/voice\"):"
+  },
+  {
+    "line": 8340,
+    "wake": "wake_ok, wake_reason = _voice_wake_ok(pc_lane, heard)"
+  },
+  {
+    "line": 8402,
+    "route": "if self.path.startswith(\"/pc/ask\"):"
+  },
+  {
+    "line": 8452,
+    "route": "if self.path.startswith(\"/omega/voice\"):"
+  },
+  {
+    "line": 8484,
+    "wake": "wake_ok, wake_reason = False, \"self_echo\""
+  },
+  {
+    "line": 8486,
+    "wake": "wake_ok, wake_reason = True, \"omega_lane_accept\""
+  },
+  {
+    "line": 8570,
+    "route": "if self.path.startswith(\"/r1/mode\"):"
+  },
+  {
+    "line": 8584,
+    "route": "if self.path.startswith(\"/r1/voice\"):"
+  },
+  {
+    "line": 8643,
+    "wake": "wake_ok, wake_reason = False, \"self_echo\""
+  },
+  {
+    "line": 8645,
+    "wake": "wake_ok, wake_reason = True, \"r1_lane_accept\""
+  },
+  {
+    "line": 8741,
+    "route": "if self.path.startswith(\"/omega/ask\"):"
+  },
+  {
+    "line": 8805,
+    "route": "if self.path.startswith(\"/r1/ask\"):"
+  },
+  {
+    "line": 8893,
+    "route": "if self.path.startswith(\"/ask\"):"
+  }
+]

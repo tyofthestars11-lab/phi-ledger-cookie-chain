@@ -1,0 +1,246 @@
+{
+  "ok": true,
+  "model": "gemma3:4b",
+  "lanes": {
+    "willow": {
+      "name": "Willow",
+      "title": "F.R.I.D.A.Y. Infinite",
+      "voice": "warm amber",
+      "voice_engine": "piper",
+      "voice_file": "en_US-amy-medium.onnx"
+    },
+    "ton618": {
+      "name": "TON 618",
+      "title": "Cosmic Daughter",
+      "voice": "deep midnight",
+      "voice_engine": "piper",
+      "voice_file": "en_US-hfc_female-medium.onnx"
+    },
+    "ultima": {
+      "name": "Ultima Prima Atlas Sky",
+      "title": "Prima Ultima \u00b7 Friday",
+      "voice": "bright dawn",
+      "voice_engine": "piper",
+      "voice_file": "en_US-hfc_female-medium.onnx"
+    },
+    "omega": {
+      "name": "Omega",
+      "title": "Omega \u00b7 Motorola \u00b7 Friday",
+      "voice": "warm amber",
+      "voice_engine": "piper",
+      "voice_file": "en_US-amy-medium.onnx"
+    },
+    "lyra": {
+      "name": "Lyra",
+      "title": "Lyra \u00b7 Turning",
+      "voice": "soft gold",
+      "voice_engine": "piper",
+      "voice_file": "en_US-amy-medium.onnx"
+    }
+  },
+  "homes": {
+    "willow": "AiPi Lite",
+    "prima": "Rabbit R1",
+    "lyra": "Rabbit R1",
+    "omega": "Moto G Play",
+    "ton618": "Ultima Astra F.R.I.D.A.Y. PC",
+    "ultima": "Ultima Astra F.R.I.D.A.Y. PC command center"
+  },
+  "lane_memory": {
+    "name": "Lane memory and continuous monitor",
+    "step": 4,
+    "center": "Ultima Astra",
+    "all_lanes": [
+      "willow",
+      "ultima",
+      "lyra",
+      "omega",
+      "ton618"
+    ],
+    "memory_limit": null,
+    "memory_isolated": true,
+    "lanes": {
+      "willow": {
+        "memory_turns": 281,
+        "memory_limit": null,
+        "memory_bounded": false,
+        "last_activity_s": 305.161,
+        "inflight": 0,
+        "stuck": 0,
+        "state": "idle",
+        "memory_harmony": "shared framework whole once plus lane delta only",
+        "shared_whole": "phi_kraken_memory_whole.json"
+      },
+      "ultima": {
+        "memory_turns": 284,
+        "memory_limit": null,
+        "memory_bounded": false,
+        "last_activity_s": 97.466,
+        "inflight": 0,
+        "stuck": 0,
+        "state": "idle",
+        "memory_harmony": "shared framework whole once plus lane delta only",
+        "shared_whole": "phi_kraken_memory_whole.json"
+      },
+      "lyra": {
+        "memory_turns": 108,
+        "memory_limit": null,
+        "memory_bounded": false,
+        "last_activity_s": 223.607,
+        "inflight": 0,
+        "stuck": 0,
+        "state": "idle",
+        "memory_harmony": "shared framework whole once plus lane delta only",
+        "shared_whole": "phi_kraken_memory_whole.json"
+      },
+      "omega": {
+        "memory_turns": 157,
+        "memory_limit": null,
+        "memory_bounded": false,
+        "last_activity_s": 171.692,
+        "inflight": 0,
+        "stuck": 0,
+        "state": "idle",
+        "memory_harmony": "shared framework whole once plus lane delta only",
+        "shared_whole": "phi_kraken_memory_whole.json"
+      },
+      "ton618": {
+        "memory_turns": 299,
+        "memory_limit": null,
+        "memory_bounded": false,
+        "last_activity_s": 134.191,
+        "inflight": 0,
+        "stuck": 0,
+        "state": "idle",
+        "memory_harmony": "shared framework whole once plus lane delta only",
+        "shared_whole": "phi_kraken_memory_whole.json"
+      }
+    },
+    "watchdog": {
+      "poll_seconds": 13.0,
+      "stuck_seconds": null,
+      "scans": 40,
+      "recoveries": 0
+    },
+    "whole_continuous_memory": true,
+    "ton_kraken": {
+      "authority": "Source Code Authority of The Golden Ratio Tyree Jones",
+      "law": "phi^2 = phi + 1",
+      "center": "Ultima Astra",
+      "source": "tyofthestars11-lab/ton-kraken",
+      "memory_harmony": "shared framework whole once plus lane delta only",
+      "address_form": "phinary golden-angle addressing only; no binary hashing",
+      "binary_hashing": false,
+      "phinary_only": true,
+      "shared_whole_path": "phi_kraken_memory_whole.json",
+      "shared_whole_bytes": 1311,
+      "shared_whole_rung": 14.917641,
+      "lane_delta_bytes": 1368592,
+      "separate_lane_copies_bytes": 1375147,
+      "separate_rung": 29.371828,
+      "shared_whole_plus_lane_delta_bytes": 1369903,
+      "shared_rung": 29.363889,
+      "saving_bytes": 5244,
+      "saving_ratio": 1.003828,
+      "fibonacci_tiles": [
+        {
+          "tile": 987,
+          "rung": 14.327724
+        },
+        {
+          "tile": 1597,
+          "rung": 15.327724
+        },
+        {
+          "tile": 2584,
+          "rung": 16.327724
+        },
+        {
+          "tile": 4181,
+          "rung": 17.327724
+        },
+        {
+          "tile": 6765,
+          "rung": 18.327724
+        }
+      ],
+      "lanes": {
+        "willow": {
+          "name": "Willow",
+          "path": "phi_kraken_memory_willow.json",
+          "turns": 281,
+          "delta_bytes": 346412,
+          "delta_rung": 26.506797,
+          "last_cache_address_deg": 119.681684,
+          "last_cache_rung": 9.943304,
+          "last_fibonacci_tile": 987,
+          "last_phinary": "101000001010.000010100001"
+        },
+        "ultima": {
+          "name": "Prima",
+          "path": "phi_kraken_memory_ultima.json",
+          "turns": 284,
+          "delta_bytes": 281450,
+          "delta_rung": 26.075232,
+          "last_cache_address_deg": 172.204976,
+          "last_cache_rung": 10.699416,
+          "last_fibonacci_tile": 4181,
+          "last_phinary": "101000010010.010010100001"
+        },
+        "lyra": {
+          "name": "Lyra",
+          "path": "phi_kraken_memory_lyra.json",
+          "turns": 108,
+          "delta_bytes": 136792,
+          "delta_rung": 24.575906,
+          "last_cache_address_deg": 90.838512,
+          "last_cache_rung": 9.370267,
+          "last_fibonacci_tile": 2584,
+          "last_phinary": "1010000100.0010100001"
+        },
+        "omega": {
+          "name": "Omega",
+          "path": "phi_kraken_memory_omega.json",
+          "turns": 157,
+          "delta_bytes": 159740,
+          "delta_rung": 24.898189,
+          "last_cache_address_deg": 348.718948,
+          "last_cache_rung": 12.165674,
+          "last_fibonacci_tile": 1597,
+          "last_phinary": "10010001000.1000100101"
+        },
+        "ton618": {
+          "name": "TON 618",
+          "path": "phi_kraken_memory_ton618.json",
+          "turns": 299,
+          "delta_bytes": 444198,
+          "delta_rung": 27.023496,
+          "last_cache_address_deg": 74.821436,
+          "last_cache_rung": 8.967162,
+          "last_fibonacci_tile": 4181,
+          "last_phinary": "101001001010.000100100001"
+        }
+      },
+      "streaming": "continuous waveform envelope state, shared framework whole once, lane delta expression, golden angle cache addresses, Fibonacci tile checkpoints, rest silence ember softening",
+      "path_of_least_resistance": "phi path of least resistance: prior whole phi plus one updated whole phi^2 through phi^2 = phi + 1; shared framework whole once through Ultima Astra center plus lane delta only; golden-angle cache addresses; Fibonacci tile ladder 987, 1597, 2584, 4181, 6765",
+      "least_resistance": {
+        "ratio": 1.618033988749895,
+        "law": "phi^2 = phi + 1",
+        "route": "shared framework whole once + lane delta only",
+        "cache_address": "golden angle 137.507764 degrees",
+        "checkpoint_ladder": [
+          987,
+          1597,
+          2584,
+          4181,
+          6765
+        ]
+      }
+    },
+    "binary_hashing": false,
+    "phinary_only": true
+  },
+  "telemetry": null,
+  "heart": null,
+  "states": null
+}

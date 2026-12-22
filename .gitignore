@@ -13,6 +13,7 @@ backup-*/
 
 # Runtime state
 phi_state*.json
+phi_voice_profile*.json
 
 # Local assets, secrets, and external data
 relay-cert.pem
@@ -20,3 +21,33 @@ relay-key.pem
 phi-long.mp3
 muse-gadget-sdk/
 willow_stuff/
+.env
+
+# Local tools, installers and large build artifacts
+tools/
+workspace/
+*.exe
+*.dll
+*.lib
+*.zip
+*.msi
+*.png
+*.ico
+*.spv
+*.diff
+*.pid
+
+# Runtime state and test captures
+r1_*.json
+*_test.json
+health*.json
+ask_ton_test.json
+omega_ask_test.json
+phi_true_self*.json
+phi_true_self*.jsonl
+phi_kraken_memory*.json
+phi_coherence_state.json
+phi_pc_diamond_nv_center_state.json
+phi_brain_*.json
+phi_anyons_state*.json
+willow_hello_live.json

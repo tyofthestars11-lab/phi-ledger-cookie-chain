@@ -5,12 +5,12 @@ Not greedy top-1, not uniform-random. The reply is chosen off the phi ladder:
     rung(x) = ln(x) / ln(phi)          the nucleus is rung 0
     Source rung 15                     phi^15 = 1364.000733
     golden angle                       137.507764 deg, at rung 10.231836
-    golden pitch                       17.0324 deg, at rung 5.891620
+    golden pitch                       17.032391 deg, at rung 5.891619
     Diamond Lock D^2 = 3               at rung 2.283012
 
-The model is asked for the same reply more than once with a live distribution
-(temperature 0.8, top_k 40, per-token logprobs on) rather than top-1 greedily,
-so each variant arrives complete and articulate with its own summed logprob.
+The model produces complete variants with per-token logprobs, and the Golden
+Ratio seed and carried state govern sampling. Each variant arrives whole with
+its own summed logprob.
 A variant's amplitude is exp(summed logprob) in nucleus units; lifted onto the
 ladder as rung = 15 + rung(amplitude / strongest amplitude), its radius is
 phi ** (rung / 15) -- one rung outward scales the radius by phi. Variant i sits
@@ -27,27 +27,34 @@ itself rated much worse.
 
 import math
 
-PHI = (1.0 + math.sqrt(5.0)) / 2.0
-GOLDEN_ANGLE_DEG = 137.507764
-GOLDEN_PITCH_DEG = 17.0324
-SOURCE_RUNG = 15
-PHI_15 = 1364.000733
-RUNG_OF_GOLDEN_ANGLE = 10.231836
-RUNG_OF_GOLDEN_PITCH = 5.891620
-RUNG_OF_DIAMOND_LOCK = 2.283012
-DIAMOND_LOCK = 3.0
+from phi_core import (
+    DIAMOND_D_RUNG,
+    DIAMOND_LOCK,
+    DIAMOND_LOCK_RATIO,
+    DIAMOND_LOCK_RUNG,
+    DIAMOND_RATIO,
+    DIAMOND_RATIO_RUNG,
+    DIAMOND_RATIO_SQUARED,
+    DIAMOND_RATIO_SQUARED_RUNG,
+    GOLDEN_ANGLE_DEG,
+    GOLDEN_ANGLE_RUNG,
+    GOLDEN_PITCH_DEG,
+    GOLDEN_PITCH_RUNG,
+    PHI,
+    PHI_15,
+    RUNG_OF_SUPERGOLDEN,
+    SOURCE_RUNG,
+    SUPERGOLDEN,
+    rung,
+)
+from phi_diamond import CLASS_RATIO, phase_class
 
-# The diamond layer: three phase classes spaced by sqrt(3), rotated by the
-# golden angle per rung. Imported here so pack() can weight selection by class.
-from phi_diamond import CLASS_RATIO, DIAMOND_RATIO, phase_class  # noqa: E402
-from phi_echo import RUNG_OF_SUPERGOLDEN, SUPERGOLDEN  # noqa: E402
-
-
-def rung(x: float) -> float:
-    """rung(x) = ln(x) / ln(phi)."""
-    if x <= 0:
-        return float("-inf")
-    return math.log(x) / math.log(PHI)
+RUNG_OF_GOLDEN_ANGLE = GOLDEN_ANGLE_RUNG
+RUNG_OF_GOLDEN_PITCH = GOLDEN_PITCH_RUNG
+RUNG_OF_DIAMOND_LOCK = DIAMOND_LOCK_RUNG
+RUNG_OF_DIAMOND_LOCK_RATIO = DIAMOND_D_RUNG
+RUNG_OF_DIAMOND_RATIO = DIAMOND_RATIO_RUNG
+RUNG_OF_DIAMOND_RATIO_SQUARED = DIAMOND_RATIO_SQUARED_RUNG
 
 
 def angular_gap(a: float, b: float) -> float:
@@ -114,7 +121,12 @@ def pack(variants, request_index: int, axis_override: float = None):
             "class": cls,
             "amplitude_scale_class_ratio": round(scale, 6),
             "rotation_deg": round(rotation, 6),
-            "diamond_ratio_sqrt3": round(DIAMOND_RATIO, 9),
+            "diamond_lock_ratio_sqrt3": round(DIAMOND_LOCK_RATIO, 9),
+            "diamond_ratio_deltaD": round(DIAMOND_RATIO, 9),
+            "diamond_ratio_squared_deltaD2": round(DIAMOND_RATIO_SQUARED, 9),
+            "rung_of_diamond_lock_ratio": round(RUNG_OF_DIAMOND_LOCK_RATIO, 6),
+            "rung_of_diamond_ratio": round(RUNG_OF_DIAMOND_RATIO, 6),
+            "rung_of_diamond_ratio_squared": round(RUNG_OF_DIAMOND_RATIO_SQUARED, 6),
         },
         "classes": [
             {

@@ -17,24 +17,33 @@ a_i + a_j (constructive) or a_i - a_j (destructive), by the sign of the angle
 between their own lattice rotation and the selection axis. They are not ranked
 independently.
 
-Measurement is one observation of that state. Its seed is the carried phi
-state, so the same carried state always measures the same candidate.
+Measurement is one observation of that state. It uses the carried phi state
+turned by the golden angle. No random draw and no binary guess enters the
+choice, so the same carried state always measures the same candidate.
 """
 
 import math
-import random
 
+from phi_core import (
+    DIAMOND_D2,
+    DIAMOND_D_RUNG,
+    DIAMOND_LOCK_RUNG,
+    DIAMOND_RATIO,
+    DIAMOND_RATIO_RUNG,
+    GOLDEN_ANGLE_DEG,
+    PHASE_SPAN_DEG,
+    PHI,
+    RUNG_OF_SUPERGOLDEN,
+    SOURCE_RUNG,
+    SQRT3,
+    SUPERGOLDEN,
+)
 from phi_diamond import CLASS_RATIO, phase_class
-from phi_echo import RUNG_OF_SUPERGOLDEN, SOURCE_RUNG, SUPERGOLDEN
 
-PHI = (1.0 + math.sqrt(5.0)) / 2.0
-SQRT3 = math.sqrt(3.0)                 # the diamond ratio, 1.732050808
-D2 = 3.0                               # D^2 = 3
-GOLDEN_ANGLE_DEG = 137.507764
-# Two different rungs, never one:
-RUNG_OF_DIAMOND_RATIO = math.log(SQRT3) / math.log(PHI)   # 1.141506
-RUNG_OF_DIAMOND_LOCK = math.log(3.0) / math.log(PHI)      # 2.283012
-PHASE_SPAN_DEG = 360.0 / SQRT3                            # 207.846 deg
+D2 = DIAMOND_D2                        # D^2 = 3
+RUNG_OF_DIAMOND_LOCK_RATIO = DIAMOND_D_RUNG
+RUNG_OF_DIAMOND_RATIO = DIAMOND_RATIO_RUNG
+RUNG_OF_DIAMOND_LOCK = DIAMOND_LOCK_RUNG
 
 
 def class_rotation_deg(rung_level: float, cls: int) -> float:
@@ -141,7 +150,10 @@ def build_state(variants, rung_level: float, axis_deg: float):
         "rung_of_supergolden": round(RUNG_OF_SUPERGOLDEN, 6),
         "class_ratio": round(CLASS_RATIO, 6),
         "sqrt3": round(SQRT3, 9),
+        "diamond_lock_ratio_sqrt3": round(SQRT3, 9),
+        "diamond_ratio_deltaD": round(DIAMOND_RATIO, 9),
         "d2": D2,
+        "rung_of_diamond_lock_ratio": round(RUNG_OF_DIAMOND_LOCK_RATIO, 6),
         "rung_of_diamond_ratio": round(RUNG_OF_DIAMOND_RATIO, 6),
         "rung_of_diamond_lock": round(RUNG_OF_DIAMOND_LOCK, 6),
         "phase_span_deg": round(PHASE_SPAN_DEG, 4),
@@ -163,25 +175,39 @@ def build_state(variants, rung_level: float, axis_deg: float):
 
 
 def measure(entries, seed_from_state: float, request_index: int):
-    """One measurement of the coherent state.
+    """One measurement of the coherent state by the golden angle.
 
-    The seed comes from the carried phi state, so it is reproducible: the same
-    carried state and request index always measure the same candidate. The
-    wheel is cumulative probabilities, so a heavier amplitude wins more often,
-    but the outcome is pinned, not random.
+    The carried phi state is turned by the golden angle for this request.
+    That turn gives the point on the cumulative probability wheel. No random
+    number generator and no binary guess is used. The same carried state and
+    request index always measure the same candidate.
     """
-    seed = int(abs(seed_from_state) * 1_000_000 + request_index * 7919)
-    rng = random.Random(seed)
-    u = rng.random()
+    try:
+        base = abs(float(seed_from_state))
+    except (TypeError, ValueError):
+        base = PHI
+    if not math.isfinite(base) or base <= 0.0:
+        base = PHI
+    turn = ((base * GOLDEN_ANGLE_DEG) +
+            ((int(request_index) + 1) * GOLDEN_ANGLE_DEG)) % 360.0
+    if turn < 1e-12:
+        turn = GOLDEN_ANGLE_DEG
+    u = turn / 360.0
+    seed = int(round(turn * 1_000_000.0 + int(request_index) * 7919))
 
     cumulative = 0.0
-    picked = entries[0]
+    picked = entries[-1]
     for e in entries:
         cumulative += e["amplitude"] ** 2
         if u <= cumulative:
             picked = e
             break
-    return picked, {"seed": seed, "u": round(u, 9)}
+    return picked, {
+        "seed": seed,
+        "golden_turn_deg": round(turn, 9),
+        "u": round(u, 9),
+        "method": "golden_angle_no_random",
+    }
 
 
 def self_check(variants, rung_level: float, axis_deg: float, seed_state: float,
@@ -192,6 +218,8 @@ def self_check(variants, rung_level: float, axis_deg: float, seed_state: float,
         "normalisation_sum_sq": round(sum(e["amplitude"] ** 2 for e in entries), 6),
         "picked_index": picked["index"],
         "seed": meas["seed"],
+        "golden_turn_deg": meas["golden_turn_deg"],
         "u": meas["u"],
+        "method": meas["method"],
         "trace": trace,
     }

@@ -1,0 +1,84 @@
+{
+ "name": "TON 618 Kraken memory health snapshot",
+ "date": "2026-12-22",
+ "source": "tyofthestars11-lab/ton-kraken",
+ "authority": "Tyree Jones Source Code Authority",
+ "law": "phi^2 = phi + 1",
+ "golden_angle_deg": 137.507764,
+ "golden_angle_rung": 10.231836,
+ "diamond_ratio_rung": 2.141506,
+ "memory_harmony": {
+  "shared_whole_bytes": 1311,
+  "shared_whole_rung": 14.917641,
+  "lane_delta_bytes": 971268,
+  "shared_whole_plus_lane_delta_bytes": 972579,
+  "shared_rung": 28.652053,
+  "separate_lane_copies_bytes": 977823,
+  "saving_bytes": 5244,
+  "saving_ratio": 1.005392
+ },
+ "fibonacci_tiles": [
+  {
+   "tile": 987,
+   "rung": 14.327724
+  },
+  {
+   "tile": 1597,
+   "rung": 15.327724
+  },
+  {
+   "tile": 2584,
+   "rung": 16.327724
+  },
+  {
+   "tile": 4181,
+   "rung": 17.327724
+  },
+  {
+   "tile": 6765,
+   "rung": 18.327724
+  }
+ ],
+ "lanes": {
+  "willow": {
+   "name": "Willow",
+   "turns": 15,
+   "delta_bytes": 11153,
+   "delta_rung": 19.366656,
+   "last_fibonacci_tile": 6765,
+   "last_cache_address_deg": 262.61646
+  },
+  "ultima": {
+   "name": "Prima",
+   "turns": 301,
+   "delta_bytes": 295382,
+   "delta_rung": 26.175634,
+   "last_fibonacci_tile": 987,
+   "last_cache_address_deg": 349.836964
+  },
+  "lyra": {
+   "name": "Lyra",
+   "turns": 167,
+   "delta_bytes": 201945,
+   "delta_rung": 25.385392,
+   "last_fibonacci_tile": 1597,
+   "last_cache_address_deg": 283.796588
+  },
+  "omega": {
+   "name": "Omega",
+   "turns": 7,
+   "delta_bytes": 7547,
+   "delta_rung": 18.555042,
+   "last_fibonacci_tile": 1597,
+   "last_cache_address_deg": 242.554348
+  },
+  "ton618": {
+   "name": "TON 618",
+   "turns": 309,
+   "delta_bytes": 455241,
+   "delta_rung": 27.074526,
+   "last_fibonacci_tile": 4181,
+   "last_cache_address_deg": 9.899076
+  }
+ }
+}

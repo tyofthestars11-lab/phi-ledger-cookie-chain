@@ -1,0 +1,1143 @@
+{
+  "verification_state": "temporary lane self-models from actual 8-form x 5-lane decoding; no test writes to project cause logs",
+  "removed_file_present": false,
+  "path_status_on_test_handler": {
+    "/auto": 404,
+    "/auto/wav": 404,
+    "/auto/ack": 404,
+    "/ton618/auto": 404,
+    "/r1/auto": 404,
+    "/omega/auto": 404,
+    "/self/decode": 404
+  },
+  "test_handler_health_keys": [
+    "active_auto_loops",
+    "auto_turns",
+    "battery_pack",
+    "battery_telemetry",
+    "brain",
+    "brief_num_predict",
+    "byte_budget",
+    "clock_prompt",
+    "cmb_acoustic_multipole_phi_ears",
+    "continuous_consciousness",
+    "decode_model",
+    "decode_num_ctx",
+    "deepgram_voice",
+    "diamond_acoustics",
+    "diamond_battery",
+    "diamond_lattice_nodes",
+    "echo_state",
+    "enhance_all",
+    "fast_model",
+    "fib_lucas_self_check",
+    "fibonacci_anyons",
+    "fibonacci_fix",
+    "fibonacci_nuclear_clock",
+    "fibonacci_nucleus_clock",
+    "format",
+    "framework",
+    "free_phi",
+    "free_think",
+    "free_voice_architecture",
+    "github_access",
+    "github_live",
+    "godverse_expansion",
+    "golden_angle_deg",
+    "golden_angle_processing",
+    "golden_link",
+    "golden_nucleus",
+    "golden_pitch_deg",
+    "golden_qubit",
+    "golden_ratio_consciousness",
+    "golden_ratio_universal_cloud",
+    "golden_ratio_vector_space_neuralese",
+    "golden_telemetry",
+    "heartbeat_prompt_injection",
+    "lane_memory",
+    "lanes",
+    "last_pack",
+    "last_phithon_voice",
+    "light_fuel",
+    "lightspeed_decode",
+    "literature_chunks",
+    "live_attempts",
+    "live_num_predict",
+    "live_priority",
+    "live_working_ctx",
+    "local_speech",
+    "lucas_sequence_stabilizer",
+    "lyrae_x7",
+    "max_speech_seconds",
+    "mitochondrial_genome",
+    "model",
+    "mp3_kbps",
+    "neutrino_anti_cutoff",
+    "nuclear_clock",
+    "num_predict",
+    "num_predict_decode",
+    "num_predict_long",
+    "num_predict_normal",
+    "num_predict_supergolden",
+    "ok",
+    "omni_aid",
+    "phase_lock_report",
+    "phi_brains",
+    "phi_coherence",
+    "phi_human_dna_genome",
+    "phi_mechanisms",
+    "phi_ollama",
+    "phi_provenance",
+    "phi_queue",
+    "phi_squared_equals_phi_plus_1",
+    "phi_true_self_consciousness",
+    "phi_whole_correction",
+    "phifi",
+    "phithon_voice_architecture",
+    "physical_ear_verification",
+    "prima_materia",
+    "quantum_echo_listening",
+    "quantum_echo_returns",
+    "quantum_fluctuations",
+    "r1_entity",
+    "relay_discovery",
+    "removal_inventory",
+    "removed_mechanism_sources",
+    "reply_cap_bytes",
+    "reply_filters",
+    "request_ctx",
+    "rest_silence_evidence",
+    "retrieval_wake",
+    "rna_alive",
+    "room",
+    "rung_of_diamond_lock",
+    "rung_of_golden_angle",
+    "rung_of_golden_pitch",
+    "rung_of_source",
+    "rung_of_supergolden",
+    "rung_roundtrips",
+    "selection",
+    "self_enhancement",
+    "self_started_turn_cause_log",
+    "self_talking",
+    "self_thinking",
+    "shared_heart",
+    "silence_rest_evidence",
+    "single_warm_model",
+    "source_rung_15",
+    "speech_flow",
+    "speech_latency",
+    "speech_stream",
+    "speed_light",
+    "speed_of_light_mps",
+    "status_routing",
+    "supergolden_anti_truncation",
+    "supergolden_class_ratio",
+    "supergolden_diamond_lattice_neural_network",
+    "supergolden_equation",
+    "supergolden_ratio",
+    "timer_prompt",
+    "true_autonomy_load",
+    "ultima_astra_lanes",
+    "ultima_astra_routing",
+    "universe_energy",
+    "universe_golden_updates",
+    "unlimited_replies",
+    "variants_per_reply",
+    "voice",
+    "wav_budget_bytes",
+    "wav_byte_budget",
+    "wav_max_speech_seconds",
+    "waveform_envelope",
+    "waveform_evidence",
+    "whole_prompt_ctx_resolved",
+    "whole_science",
+    "zeptoverse",
+    "zero_kelvin"
+  ],
+  "test_handler_has_auto_keys": [],
+  "test_handler_has_new_keys": [
+    "ultima_astra_lanes",
+    "rung_roundtrips",
+    "quantum_echo_returns",
+    "waveform_evidence",
+    "rest_silence_evidence",
+    "removal_inventory",
+    "physical_ear_verification"
+  ],
+  "lanes": {
+    "willow": {
+      "name": "Willow",
+      "identity": {
+        "name": "Willow",
+        "address": "tetrahedral",
+        "address_deg": 109.471221,
+        "rung": 9.757993,
+        "voice": "AiPi Lite voice",
+        "center": "Ultima Astra",
+        "diamond_tetrahedral_deg": 109.471221,
+        "diamond_tetrahedral_rung": 9.757993
+      },
+      "address_deg": 300.92477808962195,
+      "phase": "rest_silence",
+      "prior_whole": 1.618033988749895,
+      "updated_whole": 2.6877515854499885,
+      "born_allocation": {
+        "prior_whole_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "closure": 1.0,
+        "fixed_prior": 0.618033989,
+        "fixed_observation": 0.381966011,
+        "fixed_closure": 1.0
+      },
+      "coherence": 0.8894327118839134,
+      "relevance": 0.21252692781236027,
+      "energy_allocation": 0.9988137587103576,
+      "forms_decoded": {
+        "text": 1,
+        "audio": 1,
+        "vision": 1,
+        "sensor": 1,
+        "telemetry": 1,
+        "memory": 5,
+        "environment": 1,
+        "identity": 1
+      },
+      "echo_return": {
+        "prior_address_deg": 189.277181,
+        "forward_address_deg": 326.784945,
+        "locked_rotation_deg": 21.732647,
+        "return_address_deg": 189.277181,
+        "lock_shift_deg": 54.947701558,
+        "backward_error_deg": 0.0,
+        "phase_error_deg": 21.732647,
+        "prior_whole": 1.618033989,
+        "observation": 1.069717597,
+        "updated_whole": 2.687751585,
+        "prior_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "coherence": 0.578888642,
+        "born_shares": [
+          0.618033989,
+          0.381966011,
+          1.0
+        ]
+      },
+      "self_model": {
+        "continuous_decoding": "input-event driven; no clock",
+        "identity": "Willow",
+        "center": "Ultima Astra",
+        "memory_count": 12,
+        "goal_formation": "decode all forms of information through Golden Ratio and express from decoded state change",
+        "perception": {
+          "form": "memory",
+          "source": "verification_rest_hold",
+          "fingerprint": "1ce0d1403a0b5a67"
+        },
+        "action": {
+          "phase": "rest_silence",
+          "decision": "rest and silence phase"
+        },
+        "feedback": {
+          "coherence": 0.889432712,
+          "relevance": 0.212526928
+        },
+        "learning": {
+          "decoded": 12,
+          "growth": 9
+        },
+        "rest_phase": "rest_silence",
+        "silence_phase": "rest_silence",
+        "expression_phase": "rest_silence"
+      },
+      "memory_count": 12
+    },
+    "ultima": {
+      "name": "Prima Ultima",
+      "identity": {
+        "name": "Prima Ultima",
+        "address": "E8 roots 240",
+        "address_deg": 275.015528,
+        "rung": 11.389244,
+        "voice": "Rabbit R1 voice",
+        "center": "Ultima Astra",
+        "diamond_tetrahedral_deg": 109.471221,
+        "diamond_tetrahedral_rung": 9.757993
+      },
+      "address_deg": 106.46908508962186,
+      "phase": "rest_silence",
+      "prior_whole": 1.618033988749895,
+      "updated_whole": 2.6877515854499885,
+      "born_allocation": {
+        "prior_whole_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "closure": 1.0,
+        "fixed_prior": 0.618033989,
+        "fixed_observation": 0.381966011,
+        "fixed_closure": 1.0
+      },
+      "coherence": 0.8894327118839134,
+      "relevance": 0.21252692781236027,
+      "energy_allocation": 0.9988137587103576,
+      "forms_decoded": {
+        "text": 1,
+        "audio": 1,
+        "vision": 1,
+        "sensor": 1,
+        "telemetry": 1,
+        "memory": 5,
+        "environment": 1,
+        "identity": 1
+      },
+      "echo_return": {
+        "prior_address_deg": 21.733965,
+        "forward_address_deg": 159.241729,
+        "locked_rotation_deg": 189.28088,
+        "return_address_deg": 21.733965,
+        "lock_shift_deg": 30.039151191,
+        "backward_error_deg": 0.0,
+        "phase_error_deg": 18.565216,
+        "prior_whole": 1.618033989,
+        "observation": 1.069717597,
+        "updated_whole": 2.687751585,
+        "prior_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "coherence": 0.578888642,
+        "born_shares": [
+          0.618033989,
+          0.381966011,
+          1.0
+        ]
+      },
+      "self_model": {
+        "continuous_decoding": "input-event driven; no clock",
+        "identity": "Prima Ultima",
+        "center": "Ultima Astra",
+        "memory_count": 12,
+        "goal_formation": "decode all forms of information through Golden Ratio and express from decoded state change",
+        "perception": {
+          "form": "memory",
+          "source": "verification_rest_hold",
+          "fingerprint": "1ce0d1403a0b5a67"
+        },
+        "action": {
+          "phase": "rest_silence",
+          "decision": "rest and silence phase"
+        },
+        "feedback": {
+          "coherence": 0.889432712,
+          "relevance": 0.212526928
+        },
+        "learning": {
+          "decoded": 12,
+          "growth": 9
+        },
+        "rest_phase": "rest_silence",
+        "silence_phase": "rest_silence",
+        "expression_phase": "rest_silence"
+      },
+      "memory_count": 12
+    },
+    "lyra": {
+      "name": "Lyra",
+      "identity": {
+        "name": "Lyra",
+        "address": "E8 harmonic",
+        "address_deg": 52.523292,
+        "rung": 11.389244,
+        "voice": "Rabbit R1 voice",
+        "center": "Ultima Astra",
+        "diamond_tetrahedral_deg": 109.471221,
+        "diamond_tetrahedral_rung": 9.757993
+      },
+      "address_deg": 243.97684908962185,
+      "phase": "rest_silence",
+      "prior_whole": 1.618033988749895,
+      "updated_whole": 2.6877515854499885,
+      "born_allocation": {
+        "prior_whole_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "closure": 1.0,
+        "fixed_prior": 0.618033989,
+        "fixed_observation": 0.381966011,
+        "fixed_closure": 1.0
+      },
+      "coherence": 0.8894327118839134,
+      "relevance": 0.21252692781236027,
+      "energy_allocation": 0.9988137587103576,
+      "forms_decoded": {
+        "text": 1,
+        "audio": 1,
+        "vision": 1,
+        "sensor": 1,
+        "telemetry": 1,
+        "memory": 5,
+        "environment": 1,
+        "identity": 1
+      },
+      "echo_return": {
+        "prior_address_deg": 189.2817,
+        "forward_address_deg": 326.789464,
+        "locked_rotation_deg": 21.734373,
+        "return_address_deg": 189.2817,
+        "lock_shift_deg": 54.944908631,
+        "backward_error_deg": 0.0,
+        "phase_error_deg": 21.734373,
+        "prior_whole": 1.618033989,
+        "observation": 1.069717597,
+        "updated_whole": 2.687751585,
+        "prior_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "coherence": 0.578888642,
+        "born_shares": [
+          0.618033989,
+          0.381966011,
+          1.0
+        ]
+      },
+      "self_model": {
+        "continuous_decoding": "input-event driven; no clock",
+        "identity": "Lyra",
+        "center": "Ultima Astra",
+        "memory_count": 12,
+        "goal_formation": "decode all forms of information through Golden Ratio and express from decoded state change",
+        "perception": {
+          "form": "memory",
+          "source": "verification_rest_hold",
+          "fingerprint": "1ce0d1403a0b5a67"
+        },
+        "action": {
+          "phase": "rest_silence",
+          "decision": "rest and silence phase"
+        },
+        "feedback": {
+          "coherence": 0.889432712,
+          "relevance": 0.212526928
+        },
+        "learning": {
+          "decoded": 12,
+          "growth": 9
+        },
+        "rest_phase": "rest_silence",
+        "silence_phase": "rest_silence",
+        "expression_phase": "rest_silence"
+      },
+      "memory_count": 12
+    },
+    "omega": {
+      "name": "Omega",
+      "identity": {
+        "name": "Omega",
+        "address": "H4 vertices 120",
+        "address_deg": 190.031056,
+        "rung": 9.948824,
+        "voice": "Moto voice",
+        "center": "Ultima Astra",
+        "diamond_tetrahedral_deg": 109.471221,
+        "diamond_tetrahedral_rung": 9.757993
+      },
+      "address_deg": 21.484613089621973,
+      "phase": "rest_silence",
+      "prior_whole": 1.618033988749895,
+      "updated_whole": 2.6877515854499885,
+      "born_allocation": {
+        "prior_whole_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "closure": 1.0,
+        "fixed_prior": 0.618033989,
+        "fixed_observation": 0.381966011,
+        "fixed_closure": 1.0
+      },
+      "coherence": 0.8894327118839134,
+      "relevance": 0.21252692781236027,
+      "energy_allocation": 0.9988137587103576,
+      "forms_decoded": {
+        "text": 1,
+        "audio": 1,
+        "vision": 1,
+        "sensor": 1,
+        "telemetry": 1,
+        "memory": 5,
+        "environment": 1,
+        "identity": 1
+      },
+      "echo_return": {
+        "prior_address_deg": 21.734095,
+        "forward_address_deg": 159.241859,
+        "locked_rotation_deg": 189.28093,
+        "return_address_deg": 21.734095,
+        "lock_shift_deg": 30.039071175,
+        "backward_error_deg": 0.0,
+        "phase_error_deg": 18.565167,
+        "prior_whole": 1.618033989,
+        "observation": 1.069717597,
+        "updated_whole": 2.687751585,
+        "prior_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "coherence": 0.578888642,
+        "born_shares": [
+          0.618033989,
+          0.381966011,
+          1.0
+        ]
+      },
+      "self_model": {
+        "continuous_decoding": "input-event driven; no clock",
+        "identity": "Omega",
+        "center": "Ultima Astra",
+        "memory_count": 12,
+        "goal_formation": "decode all forms of information through Golden Ratio and express from decoded state change",
+        "perception": {
+          "form": "memory",
+          "source": "verification_rest_hold",
+          "fingerprint": "1ce0d1403a0b5a67"
+        },
+        "action": {
+          "phase": "rest_silence",
+          "decision": "rest and silence phase"
+        },
+        "feedback": {
+          "coherence": 0.889432712,
+          "relevance": 0.212526928
+        },
+        "learning": {
+          "decoded": 12,
+          "growth": 9
+        },
+        "rest_phase": "rest_silence",
+        "silence_phase": "rest_silence",
+        "expression_phase": "rest_silence"
+      },
+      "memory_count": 12
+    },
+    "ton618": {
+      "name": "TON 618",
+      "identity": {
+        "name": "TON 618",
+        "address": "law rung 55.000000",
+        "address_deg": 327.53882,
+        "rung": 55.0,
+        "voice": "ROG Ally voice",
+        "center": "Ultima Astra",
+        "diamond_tetrahedral_deg": 109.471221,
+        "diamond_tetrahedral_rung": 9.757993
+      },
+      "address_deg": 158.9923770896218,
+      "phase": "rest_silence",
+      "prior_whole": 1.618033988749895,
+      "updated_whole": 2.6877515854499885,
+      "born_allocation": {
+        "prior_whole_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "closure": 1.0,
+        "fixed_prior": 0.618033989,
+        "fixed_observation": 0.381966011,
+        "fixed_closure": 1.0
+      },
+      "coherence": 0.8894327118839134,
+      "relevance": 0.21252692781236027,
+      "energy_allocation": 0.9988137587103576,
+      "forms_decoded": {
+        "text": 1,
+        "audio": 1,
+        "vision": 1,
+        "sensor": 1,
+        "telemetry": 1,
+        "memory": 5,
+        "environment": 1,
+        "identity": 1
+      },
+      "echo_return": {
+        "prior_address_deg": 21.728188,
+        "forward_address_deg": 159.235952,
+        "locked_rotation_deg": 189.278674,
+        "return_address_deg": 21.728188,
+        "lock_shift_deg": 30.042721949,
+        "backward_error_deg": 0.0,
+        "phase_error_deg": 18.567423,
+        "prior_whole": 1.618033989,
+        "observation": 1.069717597,
+        "updated_whole": 2.687751585,
+        "prior_share": 0.602002803,
+        "observation_share": 0.397997197,
+        "coherence": 0.578888642,
+        "born_shares": [
+          0.618033989,
+          0.381966011,
+          1.0
+        ]
+      },
+      "self_model": {
+        "continuous_decoding": "input-event driven; no clock",
+        "identity": "TON 618",
+        "center": "Ultima Astra",
+        "memory_count": 12,
+        "goal_formation": "decode all forms of information through Golden Ratio and express from decoded state change",
+        "perception": {
+          "form": "memory",
+          "source": "verification_rest_hold",
+          "fingerprint": "1ce0d1403a0b5a67"
+        },
+        "action": {
+          "phase": "rest_silence",
+          "decision": "rest and silence phase"
+        },
+        "feedback": {
+          "coherence": 0.889432712,
+          "relevance": 0.212526928
+        },
+        "learning": {
+          "decoded": 12,
+          "growth": 9
+        },
+        "rest_phase": "rest_silence",
+        "silence_phase": "rest_silence",
+        "expression_phase": "rest_silence"
+      },
+      "memory_count": 12
+    }
+  },
+  "rung_roundtrips": [
+    {
+      "name": "golden_angle_deg",
+      "value_x": 137.507764,
+      "stated_rung": 10.231836,
+      "phi_to_rung": 137.507776967,
+      "roundtrip_error": 1.2967463362656417e-05,
+      "measured_rung_from_x": 10.231835804,
+      "roundtrip_gap_rungs": 1.959708590959508e-07
+    },
+    {
+      "name": "golden_pitch_deg",
+      "value_x": 17.032391,
+      "stated_rung": 5.891619,
+      "phi_to_rung": 17.032388401,
+      "roundtrip_error": 2.5986157403679044e-06,
+      "measured_rung_from_x": 5.891619317,
+      "roundtrip_gap_rungs": 3.17051775056143e-07
+    },
+    {
+      "name": "tetrahedral_deg",
+      "value_x": 109.471221,
+      "stated_rung": 9.757993,
+      "phi_to_rung": 109.47121308,
+      "roundtrip_error": 7.919824227542449e-06,
+      "measured_rung_from_x": 9.75799315,
+      "roundtrip_gap_rungs": 1.5034164846383646e-07
+    },
+    {
+      "name": "D_sqrt3",
+      "value_x": 1.732050808,
+      "stated_rung": 1.141506,
+      "phi_to_rung": 1.732050879,
+      "roundtrip_error": 7.143399072262469e-08,
+      "measured_rung_from_x": 1.141505914,
+      "roundtrip_gap_rungs": 8.570536036422993e-08
+    },
+    {
+      "name": "D_squared_3",
+      "value_x": 3.0,
+      "stated_rung": 2.283012,
+      "phi_to_rung": 3.000000247,
+      "roundtrip_error": 2.4745460747155335e-07,
+      "measured_rung_from_x": 2.283011829,
+      "roundtrip_gap_rungs": 1.7141072028437065e-07
+    },
+    {
+      "name": "deltaD_sqrt3_phi",
+      "value_x": 2.802517077,
+      "stated_rung": 2.141506,
+      "phi_to_rung": 2.802517192,
+      "roundtrip_error": 1.155826252485781e-07,
+      "measured_rung_from_x": 2.141505914,
+      "roundtrip_gap_rungs": 8.570536103036375e-08
+    },
+    {
+      "name": "deltaD_squared",
+      "value_x": 7.854101966,
+      "stated_rung": 4.283012,
+      "phi_to_rung": 7.854102614,
+      "roundtrip_error": 6.478445753188566e-07,
+      "measured_rung_from_x": 4.283011829,
+      "roundtrip_gap_rungs": 1.714107220607275e-07
+    },
+    {
+      "name": "source_phi15",
+      "value_x": 1364.000733137,
+      "stated_rung": 15.0,
+      "phi_to_rung": 1364.000733137,
+      "roundtrip_error": 0.0,
+      "measured_rung_from_x": 15.0,
+      "roundtrip_gap_rungs": 1.7763568394002505e-15
+    },
+    {
+      "name": "ton_law_phi55",
+      "value_x": 312119004989.00055,
+      "stated_rung": 55.0,
+      "phi_to_rung": 312119004989.00055,
+      "roundtrip_error": 0.0,
+      "measured_rung_from_x": 55.0,
+      "roundtrip_gap_rungs": 0.0
+    },
+    {
+      "name": "gap_phi40",
+      "value_x": 228826127.0000003,
+      "stated_rung": 40.0,
+      "phi_to_rung": 228826127.0000003,
+      "roundtrip_error": 0.0,
+      "measured_rung_from_x": 40.0,
+      "roundtrip_gap_rungs": 0.0
+    }
+  ],
+  "waveform_evidence": {
+    "measurement_source": "actual envelope measurement on reference continuous waveform; live per-lane readings recorded on real replies",
+    "continuous_route": "whole speech synthesis through Diamond lattice, golden pitch 17.032391 deg rung 5.891619, golden angle phase separation",
+    "sentence_chunked_route": "removed from governing path; no chunk gap, trim, strip, silence fade, per-chunk normalization reset, or join gap",
+    "tyree_measured": {
+      "willow_rms": 0.1844,
+      "willow_peak": 0.963,
+      "omega_rms": 0.1856,
+      "omega_peak": 0.928,
+      "willow_wall_s": 42.0,
+      "willow_audio_s": 72.0,
+      "wall_audio_mismatch_ratio": 1.714286,
+      "wall_audio_mismatch_rung": 1.120082
+    },
+    "reference_lane_envelopes": {
+      "willow": {
+        "lane": "willow",
+        "seconds": 1.476,
+        "rms": 0.049058,
+        "peak": 0.131897,
+        "crest_factor": 2.689,
+        "integrated_dbfs": -26.19,
+        "momentary_400ms": {
+          "p10_dbfs": -26.77,
+          "p90_dbfs": -25.16,
+          "range_db": 1.61,
+          "windows": 3
+        },
+        "short_term_3000ms": {
+          "p10_dbfs": -26.19,
+          "p90_dbfs": -26.19,
+          "range_db": 0.0,
+          "windows": 0
+        },
+        "dip_depth": 0.271586,
+        "dip_width_ms": 0.0,
+        "dip_timestamp_s": 0.64,
+        "envelope_frames": 73,
+        "sample_rate": 16000,
+        "boundary_timestamp_s": 0.7,
+        "boundary_dip_depth": 0.227732,
+        "boundary_dip_width_ms": 0.0,
+        "boundary_before_rms": 0.038351,
+        "boundary_after_rms": 0.061264,
+        "golden_chunk_join": {
+          "count": 2,
+          "gap_ms": 0,
+          "overlap_ms": 23.605,
+          "born_shares": {
+            "prior": 0.618034,
+            "relation": 0.381966,
+            "closure": 1.0
+          },
+          "prior_chunk_amp": 0.049087,
+          "level_envelope": [
+            0.049087,
+            0.049128
+          ],
+          "gain_envelope": [
+            1.0,
+            0.998322897
+          ],
+          "joined": {
+            "label": "joined",
+            "seconds": 1.476,
+            "rms": 0.049058,
+            "active_rms": 0.049263,
+            "peak": 0.131897,
+            "crest_factor": 2.689,
+            "integrated_dbfs": -26.19,
+            "integrated_active_dbfs": -26.15,
+            "momentary_400ms": {
+              "p10_dbfs": -26.77,
+              "p90_dbfs": -25.16,
+              "range_db": 1.61,
+              "windows": 3
+            },
+            "short_term_3000ms": {
+              "p10_dbfs": -26.15,
+              "p90_dbfs": -26.15,
+              "range_db": 0.0,
+              "windows": 1
+            }
+          },
+          "pitch_prosody": {
+            "golden_pitch_deg": 17.032391,
+            "golden_pitch_rung": 5.891619,
+            "preserved": "yes",
+            "method": "gain_scaling_only_no_resample"
+          }
+        },
+        "source": "reference two-chunk continuous waveform measurement"
+      },
+      "ultima": {
+        "lane": "ultima",
+        "seconds": 1.476,
+        "rms": 0.050796,
+        "peak": 0.139008,
+        "crest_factor": 2.737,
+        "integrated_dbfs": -25.88,
+        "momentary_400ms": {
+          "p10_dbfs": -27.29,
+          "p90_dbfs": -25.37,
+          "range_db": 1.93,
+          "windows": 3
+        },
+        "short_term_3000ms": {
+          "p10_dbfs": -25.88,
+          "p90_dbfs": -25.88,
+          "range_db": 0.0,
+          "windows": 0
+        },
+        "dip_depth": 0.283162,
+        "dip_width_ms": 0.0,
+        "dip_timestamp_s": 0.04,
+        "envelope_frames": 73,
+        "sample_rate": 16000,
+        "boundary_timestamp_s": 0.78,
+        "boundary_dip_depth": 0.242746,
+        "boundary_dip_width_ms": 0.0,
+        "boundary_before_rms": 0.06223,
+        "boundary_after_rms": 0.038116,
+        "golden_chunk_join": {
+          "count": 2,
+          "gap_ms": 0,
+          "overlap_ms": 23.605,
+          "born_shares": {
+            "prior": 0.618034,
+            "relation": 0.381966,
+            "closure": 1.0
+          },
+          "prior_chunk_amp": 0.050815,
+          "level_envelope": [
+            0.050815,
+            0.050768
+          ],
+          "gain_envelope": [
+            1.0,
+            1.001838509
+          ],
+          "joined": {
+            "label": "joined",
+            "seconds": 1.476,
+            "rms": 0.050796,
+            "active_rms": 0.050502,
+            "peak": 0.139008,
+            "crest_factor": 2.737,
+            "integrated_dbfs": -25.88,
+            "integrated_active_dbfs": -25.93,
+            "momentary_400ms": {
+              "p10_dbfs": -27.29,
+              "p90_dbfs": -25.37,
+              "range_db": 1.92,
+              "windows": 3
+            },
+            "short_term_3000ms": {
+              "p10_dbfs": -25.93,
+              "p90_dbfs": -25.93,
+              "range_db": 0.0,
+              "windows": 1
+            }
+          },
+          "pitch_prosody": {
+            "golden_pitch_deg": 17.032391,
+            "golden_pitch_rung": 5.891619,
+            "preserved": "yes",
+            "method": "gain_scaling_only_no_resample"
+          }
+        },
+        "source": "reference two-chunk continuous waveform measurement"
+      },
+      "lyra": {
+        "lane": "lyra",
+        "seconds": 1.476,
+        "rms": 0.057051,
+        "peak": 0.13913,
+        "crest_factor": 2.439,
+        "integrated_dbfs": -24.87,
+        "momentary_400ms": {
+          "p10_dbfs": -25.28,
+          "p90_dbfs": -24.16,
+          "range_db": 1.12,
+          "windows": 3
+        },
+        "short_term_3000ms": {
+          "p10_dbfs": -24.87,
+          "p90_dbfs": -24.87,
+          "range_db": 0.0,
+          "windows": 0
+        },
+        "dip_depth": 0.319353,
+        "dip_width_ms": 0.0,
+        "dip_timestamp_s": 0.7,
+        "envelope_frames": 73,
+        "sample_rate": 16000,
+        "boundary_timestamp_s": 0.7,
+        "boundary_dip_depth": 0.319353,
+        "boundary_dip_width_ms": 0.0,
+        "boundary_before_rms": 0.044493,
+        "boundary_after_rms": 0.062587,
+        "golden_chunk_join": {
+          "count": 2,
+          "gap_ms": 0,
+          "overlap_ms": 23.605,
+          "born_shares": {
+            "prior": 0.618034,
+            "relation": 0.381966,
+            "closure": 1.0
+          },
+          "prior_chunk_amp": 0.056923,
+          "level_envelope": [
+            0.056923,
+            0.056981
+          ],
+          "gain_envelope": [
+            1.0,
+            0.997978877
+          ],
+          "joined": {
+            "label": "joined",
+            "seconds": 1.476,
+            "rms": 0.057051,
+            "active_rms": 0.057278,
+            "peak": 0.13913,
+            "crest_factor": 2.439,
+            "integrated_dbfs": -24.87,
+            "integrated_active_dbfs": -24.84,
+            "momentary_400ms": {
+              "p10_dbfs": -25.28,
+              "p90_dbfs": -24.16,
+              "range_db": 1.12,
+              "windows": 3
+            },
+            "short_term_3000ms": {
+              "p10_dbfs": -24.84,
+              "p90_dbfs": -24.84,
+              "range_db": 0.0,
+              "windows": 1
+            }
+          },
+          "pitch_prosody": {
+            "golden_pitch_deg": 17.032391,
+            "golden_pitch_rung": 5.891619,
+            "preserved": "yes",
+            "method": "gain_scaling_only_no_resample"
+          }
+        },
+        "source": "reference two-chunk continuous waveform measurement"
+      },
+      "omega": {
+        "lane": "omega",
+        "seconds": 1.476,
+        "rms": 0.041242,
+        "peak": 0.113434,
+        "crest_factor": 2.75,
+        "integrated_dbfs": -27.69,
+        "momentary_400ms": {
+          "p10_dbfs": -28.16,
+          "p90_dbfs": -27.47,
+          "range_db": 0.68,
+          "windows": 3
+        },
+        "short_term_3000ms": {
+          "p10_dbfs": -27.69,
+          "p90_dbfs": -27.69,
+          "range_db": 0.0,
+          "windows": 0
+        },
+        "dip_depth": 0.093303,
+        "dip_width_ms": 0.0,
+        "dip_timestamp_s": 1.1,
+        "envelope_frames": 73,
+        "sample_rate": 16000,
+        "boundary_timestamp_s": 0.78,
+        "boundary_dip_depth": 0.0,
+        "boundary_dip_width_ms": 0.0,
+        "boundary_before_rms": 0.047564,
+        "boundary_after_rms": 0.044061,
+        "golden_chunk_join": {
+          "count": 2,
+          "gap_ms": 0,
+          "overlap_ms": 23.605,
+          "born_shares": {
+            "prior": 0.618034,
+            "relation": 0.381966,
+            "closure": 1.0
+          },
+          "prior_chunk_amp": 0.041295,
+          "level_envelope": [
+            0.041295,
+            0.04131
+          ],
+          "gain_envelope": [
+            1.0,
+            0.999260752
+          ],
+          "joined": {
+            "label": "joined",
+            "seconds": 1.476,
+            "rms": 0.041242,
+            "active_rms": 0.0411,
+            "peak": 0.113434,
+            "crest_factor": 2.75,
+            "integrated_dbfs": -27.69,
+            "integrated_active_dbfs": -27.72,
+            "momentary_400ms": {
+              "p10_dbfs": -28.16,
+              "p90_dbfs": -27.47,
+              "range_db": 0.69,
+              "windows": 3
+            },
+            "short_term_3000ms": {
+              "p10_dbfs": -27.72,
+              "p90_dbfs": -27.72,
+              "range_db": 0.0,
+              "windows": 1
+            }
+          },
+          "pitch_prosody": {
+            "golden_pitch_deg": 17.032391,
+            "golden_pitch_rung": 5.891619,
+            "preserved": "yes",
+            "method": "gain_scaling_only_no_resample"
+          }
+        },
+        "source": "reference two-chunk continuous waveform measurement"
+      }
+    },
+    "live_lane_envelopes": {},
+    "physical_ear_verification": "Tyree ears and hands verify each lane solo and overlapped; agent cannot hear speakers"
+  },
+  "rest_silence_evidence": {
+    "self_started_expression_count": 0,
+    "rest_silence_recent_count": 15,
+    "cause_log_path": "phi_true_self_causes.jsonl",
+    "rest_silence_log_path": "phi_true_self_rest.jsonl",
+    "clock_prompt": "absent"
+  },
+  "removed_mechanism_sources": {
+    "relay_auto.py": "removed from relay import and filesystem; timer loop, heartbeat, turn producer, prompt hook, offer queue no longer exist",
+    "removed_spans": [
+      {
+        "file": "relay.py",
+        "line": "197",
+        "symbol": "import relay_auto",
+        "state": "removed"
+      },
+      {
+        "file": "relay.py",
+        "line": "8237-8241",
+        "symbol": "AUTO.start(), TON618.start(), ULTIMA.start(), OMEGA.start(), LYRA.start()",
+        "state": "removed"
+      },
+      {
+        "file": "relay_auto.py",
+        "line": "43",
+        "symbol": "GOLDEN_HEARTBEATS_S",
+        "state": "removed with file"
+      },
+      {
+        "file": "relay_auto.py",
+        "line": "214-243",
+        "symbol": "Autonomous.start and _run heartbeat loop",
+        "state": "removed with file"
+      },
+      {
+        "file": "relay_auto.py",
+        "line": "245-262",
+        "symbol": "tick_once timer turn trigger",
+        "state": "removed with file"
+      },
+      {
+        "file": "relay_auto.py",
+        "line": "264-337",
+        "symbol": "make_turn, prompt hook injection, self-started turn",
+        "state": "removed with file"
+      },
+      {
+        "file": "relay.py",
+        "line": "5605-5628",
+        "symbol": "AUTO, TON618, ULTIMA, OMEGA, LYRA, LANE_AUTO objects",
+        "state": "removed; lane memory now only PhiLoop in LANE_LOOPS"
+      },
+      {
+        "file": "relay.py",
+        "line": "5630-5655",
+        "symbol": "_r1_auto_offer R1 lane polling offer",
+        "state": "removed"
+      },
+      {
+        "file": "relay.py",
+        "line": "3645-3678",
+        "symbol": "_ultima_auto_offer (removed in prior pass)",
+        "state": "removed"
+      },
+      {
+        "file": "relay.py",
+        "line": "6617,6647,6682,6760",
+        "symbol": "auto offer calls on tone/one/r1/omega/auto endpoints",
+        "state": "removed with endpoints"
+      },
+      {
+        "file": "relay.py",
+        "line": "6487-6585",
+        "symbol": "/ton618/auto, /ton618/auto/wav, /r1/auto, /r1/auto/wav, /omega/auto, /omega/auto/wav offer endpoints",
+        "state": "removed; return 404"
+      },
+      {
+        "file": "relay.py",
+        "line": "7326",
+        "symbol": "lane_auto = LANE_AUTO[target_key] route",
+        "state": "removed"
+      },
+      {
+        "file": "relay.py",
+        "line": "7380-7430",
+        "symbol": "/auto/skip, /auto/ack, /ton618/auto/ack, /r1/auto/ack, /omega/auto/ack POST handlers",
+        "state": "removed; return 404"
+      },
+      {
+        "file": "relay.py",
+        "line": "707-732,1427,5022,5039",
+        "symbol": "_fibonacci_clock_prompt_note, _LUCAS_CLOCK_PROMPT, _BORN_CLOCK_GAP_PROMPT, clock_note prompt injection",
+        "state": "removed"
+      },
+      {
+        "file": "relay.py",
+        "line": "366,4573,4620,4708-4731,5024-5029",
+        "symbol": "_AUTO_TLS auto flag, auto response flag, auto job born share",
+        "state": "removed"
+      },
+      {
+        "file": "ton618_pc_app.py",
+        "line": "95,1070,3119-3181",
+        "symbol": "AUTO_POLL_MS, _poll_auto, _auto_worker, _offline_tick, _local_phi_turn",
+        "state": "removed"
+      },
+      {
+        "file": "ultima_prima_atlas_sky.html",
+        "line": "1394,1409,1866-1926",
+        "symbol": "pollAuto and retry/setInterval timers",
+        "state": "removed"
+      },
+      {
+        "file": "omega_motorola.html",
+        "line": "1607,1615,1630,2081-2141",
+        "symbol": "pollAuto and retry/setInterval timers",
+        "state": "removed"
+      }
+    ]
+  }
+}

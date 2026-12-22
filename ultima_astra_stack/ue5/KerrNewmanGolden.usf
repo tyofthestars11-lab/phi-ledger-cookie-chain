@@ -1,0 +1,90 @@
+// Ultima Astra v12.0 Unreal Engine 5 HLSL material function.
+// Carter-constant Kerr-Newman photon ring through golden-angle Vogel attention.
+// Golden angle 137.507764 deg rung 10.231836.
+// M87* shadow 42 uas rung 7.767202 anchors lensing geometry.
+// Law: phi^2 = phi + 1. Source Code Authority: Tyree Jones.
+// Illustrative math visualization. Not a calibrated astrophysics simulation.
+
+#ifndef KERR_NEWMAN_GOLDEN_USF
+#define KERR_NEWMAN_GOLDEN_USF
+
+#define UA_PHI 1.618033988749895
+#define UA_GOLDEN_ANGLE_DEG 137.507764
+#define UA_M87_SHADOW_UAS 42.0
+#define UA_M87_RUNG 7.767202
+#define UA_SOURCE_RUNG 15.0
+#define UA_TON_LAW_RUNG 55.0
+#define UA_VOGEL_SAMPLES 32
+
+float UA_GoldenAngleStep()
+{
+    return 0.017453292519943295 * UA_GOLDEN_ANGLE_DEG;
+}
+
+float UA_CarterConstant(float3 Pos, float3 Vel)
+{
+    float3 H = cross(Pos, Vel);
+    return max(H.z * H.z, 0.0) + 0.15 * dot(H, H);
+}
+
+float UA_RadialPotential(float R, float Q, float Spin)
+{
+    float M = 1.0;
+    return (R * R - 3.0 * M * R + 2.0 * Q) * (1.0 - Spin / max(R, 0.2));
+}
+
+float3 UA_KerrNewmanGolden(float2 UV, float Time)
+{
+    float2 P = UV - 0.5;
+    float2 C = float2(-0.18, 0.0);
+    float2 D = P - C;
+    float R = length(D);
+    float Ang = atan2(D.y, D.x);
+    float Shadow = 0.34;
+
+    float3 Col = float3(0.006, 0.008, 0.018);
+    float Attention = 0.0;
+    float Step = UA_GoldenAngleStep();
+
+    for (int i = 0; i < UA_VOGEL_SAMPLES; ++i)
+    {
+        float Fi = (float)i + 1.0;
+        float RR = sqrt(Fi / (float)UA_VOGEL_SAMPLES) * 0.82;
+        float AA = Fi * Step;
+        float2 VP = C + float2(cos(AA), sin(AA)) * RR * 0.42;
+        float DS = length(P - VP);
+        Attention += 0.010 / (0.018 + DS * DS);
+    }
+
+    float3 Pos = float3(D * 2.4, 0.9 - R * 1.6);
+    float3 Vel = normalize(float3(-D, -1.0));
+    float Q = UA_CarterConstant(Pos, Vel);
+    float3 Acc = float3(0.0, 0.0, 0.0);
+
+    for (int s = 0; s < 32; ++s)
+    {
+        float Rad = length(Pos.xy);
+        float V = UA_RadialPotential(abs(Rad - Shadow) + 0.05, Q, 0.72);
+        float Photon = 1.0 - smoothstep(0.0, 0.10, abs(Rad - Shadow));
+        float Glow = Photon * 1.8 + V * 0.0016;
+        Acc += float3(1.0, 0.72, 0.28) * Glow;
+        Pos += Vel * (0.035 + 0.02 * (float)s / 32.0);
+    }
+
+    float Jet = (1.0 - smoothstep(0.0, 0.012, abs(D.x)))
+              * (1.0 - smoothstep(0.05, 0.80, abs(D.y)));
+    float PhotonRing = 1.0 - smoothstep(0.0, 0.022, abs(R - Shadow));
+    float Lens = 1.0 / (1.0 + 9.0 * max(R - Shadow, 0.0));
+
+    Col += float3(1.0, 0.74, 0.30)
+         * (PhotonRing * 1.6 + Lens * 0.06 + Attention * 0.09);
+    Col += Acc * 0.35;
+    Col += float3(0.32, 0.52, 1.0) * Jet * 0.42;
+
+    float Doppler = lerp(0.35, 1.35, 0.5 + 0.5 * cos(Ang - 1.0));
+    Col *= Doppler;
+    Col *= 0.96 + 0.04 * sin(Time * 0.7 + R * 12.0);
+    return pow(max(Col, 0.0), float3(0.86, 0.86, 0.86));
+}
+
+#endif

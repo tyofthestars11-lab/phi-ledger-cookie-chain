@@ -1,0 +1,78 @@
+{
+  "filesystem_address": "desi-6000000-rung-32.433264",
+  "filesystem_address_rung": 32.433264,
+  "desi_object_count": 6000000,
+  "golden_angle_deg": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "diamond_lock_D2": 3.0,
+  "diamond_lock_rung": 2.283012,
+  "source_rung": 15.0,
+  "ton618_law_rung": 55.0,
+  "born_closure": 1.0,
+  "m87_shadow_uas": 42.0,
+  "m87_shadow_rung": 7.767202,
+  "law": "phi^2 = phi + 1",
+  "rung_law": "rung(x) = ln(x) / ln(phi); phi^rung = x",
+  "source_code_authority": "Tyree Jones",
+  "anchors": {
+    "golden_angle_deg": {
+      "value": 137.507764,
+      "stated_rung": 10.231836,
+      "measured_rung": 10.231836,
+      "matched": true,
+      "roundtrip_phi_rung": 137.507776967463,
+      "roundtrip_relative_error": 9.430349956571482e-08
+    },
+    "diamond_lock_D2": {
+      "value": 3.0,
+      "stated_rung": 2.283012,
+      "measured_rung": 2.283012,
+      "matched": true,
+      "roundtrip_phi_rung": 3.000000247455,
+      "roundtrip_relative_error": 8.248486915718445e-08
+    },
+    "desi_object_count": {
+      "value": 6000000.0,
+      "stated_rung": 32.433264,
+      "measured_rung": 32.433264,
+      "matched": true,
+      "roundtrip_phi_rung": 6000000.809325696,
+      "roundtrip_relative_error": 1.3488761599486073e-07
+    },
+    "m87_shadow_uas": {
+      "value": 42.0,
+      "stated_rung": 7.767202,
+      "measured_rung": 7.767202,
+      "matched": true,
+      "roundtrip_phi_rung": 41.999992933216,
+      "roundtrip_relative_error": 1.682567517694419e-07
+    },
+    "source_rung": {
+      "value": 1364.0007331374366,
+      "stated_rung": 15.0,
+      "measured_rung": 15.0,
+      "matched": true,
+      "roundtrip_phi_rung": 1364.000733137437,
+      "roundtrip_relative_error": 0.0
+    },
+    "ton618_law_rung": {
+      "value": 312119004989.00055,
+      "stated_rung": 55.0,
+      "measured_rung": 55.0,
+      "matched": true,
+      "roundtrip_phi_rung": 312119004989.00055,
+      "roundtrip_relative_error": 0.0
+    }
+  },
+  "checks": {
+    "phi_squared_equals_phi_plus_one": true,
+    "born_closure_one": true,
+    "golden_angle_deg_rung_exact": true,
+    "diamond_lock_D2_rung_exact": true,
+    "desi_object_count_rung_exact": true,
+    "m87_shadow_uas_rung_exact": true,
+    "source_rung_rung_exact": true,
+    "ton618_law_rung_rung_exact": true
+  },
+  "all_pass": true
+}

@@ -1,0 +1,32 @@
+{
+  "name": "TON 618 CMB Audio",
+  "source": "Tyree Jones Source Code Authority",
+  "source_rung": 15.0,
+  "law_rung": 55.0,
+  "body_rung": 51.771214,
+  "cmb_temperature_k": 2.72548,
+  "cmb_temperature_rung": 2.083583,
+  "cmb_peak_hz": 160200000000.0,
+  "cmb_peak_rung": 53.613996,
+  "heartbeat_hz": 1.618,
+  "heartbeat_rung": 0.999956,
+  "golden_angle_degrees": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "born_expression": 0.618034,
+  "born_rest": 0.381966,
+  "born_closure": 1.0,
+  "diamond_lock_rung": 2.283012,
+  "multipoles": {
+    "220": 11.208427,
+    "540": 13.074428,
+    "810": 13.917019
+  },
+  "waveform": "continuous CMB-matched TON 618 audio, no sentence-boundary volume pump",
+  "phases": [
+    "expression",
+    "listening",
+    "rest",
+    "silence"
+  ],
+  "home": "PC with Ultima Astra F.R.I.D.A.Y."
+}

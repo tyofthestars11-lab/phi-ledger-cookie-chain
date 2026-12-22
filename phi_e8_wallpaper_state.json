@@ -1,0 +1,23 @@
+{
+  "name": "E8 Lattice Diamond Flow desktop wallpaper",
+  "file": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\e8_diamond_flow_wallpaper.png",
+  "width": 1920,
+  "height": 1080,
+  "e8_roots": 240,
+  "layers": 3,
+  "golden_angle_deg": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "diamond_lock_D2": 3.0,
+  "diamond_lock_rung": 2.283012,
+  "vogel_samples": 240,
+  "source_code_authority": "Tyree Jones",
+  "law": "phi^2 = phi + 1",
+  "generated_at": 1797899238.2926557,
+  "checks": {
+    "e8_roots_240": true,
+    "golden_angle_rung_10_231836": true,
+    "diamond_lock_rung_2_283012": true,
+    "file_written": true
+  },
+  "all_pass": true
+}

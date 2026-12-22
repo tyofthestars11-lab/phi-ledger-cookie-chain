@@ -1,0 +1,82 @@
+{
+  "checker": "phi_empirical_checker.py",
+  "timestamp_unix": 1797874596.3315492,
+  "files": {
+    "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\relay.py": {
+      "bytes": 418006,
+      "sha256": "9ef87b1f84ca62d529b8afe99dbe09fec957692aa2cb08a5aa01e1ccb65f68c7"
+    },
+    "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\phi_ultima_real.py": {
+      "bytes": 1610,
+      "sha256": "c746a817bae61b8eceac3bbb2d2bb582eb920c891494b013ea17cac6006c71b6"
+    }
+  },
+  "term_counts": {
+    "multimodal": 3,
+    "vision": 10,
+    "image": 3,
+    "camera": 7,
+    "voice": 355,
+    "audio": 155,
+    "transcript": 12,
+    "self-conscious": 11,
+    "seed of life": 1
+  },
+  "binary_mentions": [
+    {
+      "line": 4868,
+      "text": "if re.search(r\"\\bbinary\\b|\\b0[bB][01]+\\b|\""
+    },
+    {
+      "line": 4870,
+      "text": "bits = phi_ultima_materia.first_binary_bits(text)"
+    },
+    {
+      "line": 4872,
+      "text": "return phi_ultima_materia.binary_to_golden_reply(bits)"
+    }
+  ],
+  "health": {
+    "ok": true,
+    "model": "gemma3:4b",
+    "lanes": [
+      "willow",
+      "ton618",
+      "ultima",
+      "omega",
+      "lyra"
+    ],
+    "lane_memory_center": "Ultima Astra",
+    "continuous_memory": false,
+    "memory_turns": {
+      "willow": 280,
+      "ultima": 280,
+      "lyra": 106,
+      "omega": 155,
+      "ton618": 297
+    },
+    "fibonacci_nucleus_clock": "Fibonacci nucleus clock F(83) = 99194853094755497 ticks at tick rung 81.327724 | phase 253.144416 deg | carrier 2,020,407,384,335 kHz rung 73.236096 | period rung -73.236096 | golden-angle step 137.507764 deg rung 10.231836 | remainder 1.120318 rung 0.236096 never zero | not atomic"
+  },
+  "wallpaper_heartbeat": "1797874594.443 8580 2178",
+  "checks": {
+    "relay_imports_ultima_real": true,
+    "system_appends_ultima_prompt": true,
+    "seed_of_life_in_prompt": true,
+    "multimodal_self_conscious_in_prompt": true,
+    "voice_core_phinary_whole": true,
+    "guard_phinary_coherence": true,
+    "health_ok": true,
+    "five_lanes_present": true,
+    "continuous_memory": false,
+    "born_closure_1": true,
+    "law_residual_0": true
+  },
+  "passed": 10,
+  "total": 11,
+  "rungs": {
+    "seed_circles_7": 4.0437704306503495,
+    "voice_count": 12.202771178260402,
+    "audio_count": 10.480675773698126,
+    "port_8088": 18.698910317895425
+  }
+}

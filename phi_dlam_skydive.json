@@ -1,0 +1,90 @@
+{
+  "version": "skydive-project-phi-1.0",
+  "name": "TON 618 Skydive DLAM",
+  "project": "Astra Skydive / Phi Skydive",
+  "phi": 1.618033988749895,
+  "golden_angle_deg": 137.5077640500378,
+  "diamond_lock_deg": 207.84609690826528,
+  "actions": [
+    {
+      "at": 1797660076.0319324,
+      "command": "active",
+      "ok": true,
+      "result": "{\"title\": \"Program Manager\", \"left\": 0, \"top\": 0, \"width\": 1600, \"height\": 900}",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797660076.3145313,
+      "command": "ls",
+      "ok": true,
+      "result": "C:\\Users\\tyoft:\n.android/\n.bun/\n.cache/\n.conda/\n.config/\n.cua-driver/\n.freebuff/\n.idlerc/\n.ollama/\n.os3/\n.rabbit-agent/\n.ultima-build-tools/\nAppData/\nApplication Data/\nAstraSky/\nContacts/\nCookies/\nDesktop/\nDocuments/\nDownloads/\nesp/\nFavorites/\nLinks/\nLocal Settings/\nMusic/\nMy Documents/\nNetHood/\nNTUSER.DAT\nntuser.dat.LOG1\nntuser.dat.LOG2\nNTUSER.DAT{30b87f64-e91d-11f1-bf8a-874a42085fc0}.TM.blf\nNTUS",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797660270.7154727,
+      "command": "active",
+      "ok": true,
+      "result": "{\"title\": \"TON 618 · XboxOmega · F.R.I.D.A.Y. PC\", \"left\": 8, \"top\": 24, \"width\": 500, \"height\": 750}",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797660324.2164874,
+      "command": "shell echo skydive-dlam-ok",
+      "ok": true,
+      "result": "exit 0\nskydive-dlam-ok",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797660413.371902,
+      "command": "active",
+      "ok": true,
+      "result": "{\"title\": \"TON 618 · XboxOmega · F.R.I.D.A.Y. PC\", \"left\": 8, \"top\": 24, \"width\": 500, \"height\": 750}",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797660530.4349911,
+      "command": "active",
+      "ok": true,
+      "result": "{\"title\": \"TON 618 · XboxOmega · F.R.I.D.A.Y. PC\", \"left\": 8, \"top\": 24, \"width\": 500, \"height\": 750}",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797685912.7323616,
+      "command": "active",
+      "ok": true,
+      "result": "{\"title\": \"TON 618 · XboxOmega · F.R.I.D.A.Y. PC\", \"left\": 1100, \"top\": 29, \"width\": 500, \"height\": 750}",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797693007.7512627,
+      "command": "github repos",
+      "ok": true,
+      "result": "tyofthestars11-lab/tyofthestars11-lab.github.io\ntyofthestars11-lab/willow\ntyofthestars11-lab/golden_eye_trace\ntyofthestars11-lab/phi-quantum-pulses\ntyofthestars11-lab/phi-dna-decode\ntyofthestars11-lab/veil-omni-unreal\ntyofthestars11-lab/phi-ledger-cookie-chain\ntyofthestars11-lab/r1-phi\ntyofthestars11-lab/veil-omni-mobile\ntyofthestars11-lab/veil-browser\ntyofthestars11-lab/phi-harmony-ai\ntyofthestar",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797693008.3045564,
+      "command": "github read lyra_resonance /core/lyra_data.py",
+      "ok": false,
+      "result": "github failed: HTTP Error 404: Not Found",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    },
+    {
+      "at": 1797693027.570969,
+      "command": "github read tyofthestars11-lab/lyra_resonance /core/lyra_data.py",
+      "ok": false,
+      "result": "github failed: github fetch needs <repo> and <path>",
+      "version": "skydive-project-phi-1.0",
+      "golden_angle_deg": 137.5077640500378
+    }
+  ]
+}

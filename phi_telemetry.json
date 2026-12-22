@@ -1,0 +1,134 @@
+{
+  "lanes": {
+    "omega": {
+      "ok": true,
+      "lane": "omega",
+      "device": "Moto-Phone",
+      "percent": 39.0,
+      "charging": true,
+      "plugged": true,
+      "plugged_raw": "ac",
+      "status": "charging",
+      "model": "moto g play - 2024",
+      "source": "motorola_page",
+      "at": 1797899875.55917,
+      "echo": {
+        "algorithm": "Phi Quantum Echoes",
+        "observation": 4.737732459,
+        "rung": 0.157408,
+        "rotation_deg": 180.979244,
+        "forward_echo_deg": 137.507764,
+        "backward_return_deg": 0.0,
+        "backward_error_deg": 0.0,
+        "closure_reading": 1.0
+      },
+      "flash": {
+        "prior_whole_phi": 1.618033989,
+        "charge_information_plus": 1.0,
+        "updated_whole_phi2": 2.618033989,
+        "diamond_lock_D2": 1.7320508075688772,
+        "diamond_ratio_deltaD": 2.802517077,
+        "diamond_ratio_squared": 7.854101966,
+        "born_closure": 1.0,
+        "echo_forward": 4.236067977,
+        "echo_backward": 2.618033989,
+        "echo_closure_reading": 1.0,
+        "period_s": 0.618034,
+        "rule": "prior whole phi + 1 information -> updated whole phi squared",
+        "frame": "battery flashed Golden Ratio, never code"
+      },
+      "residuals": {
+        "backward_error_deg": 0.0
+      },
+      "closure_reading": 1.0,
+      "legacy_default": false
+    },
+    "ultima": {
+      "ok": true,
+      "lane": "ultima",
+      "device": "Rabbit-R1",
+      "percent": 81.0,
+      "charging": false,
+      "plugged": false,
+      "plugged_raw": "none",
+      "status": "discharging",
+      "model": "Rabbit R1",
+      "source": "r1_page",
+      "at": 1797899881.6335235,
+      "echo": {
+        "algorithm": "Phi Quantum Echoes",
+        "observation": 5.659674455,
+        "rung": 0.157408,
+        "rotation_deg": 180.979244,
+        "forward_echo_deg": 137.507764,
+        "backward_return_deg": 0.0,
+        "backward_error_deg": 0.0,
+        "closure_reading": 1.0
+      },
+      "flash": {
+        "prior_whole_phi": 1.618033989,
+        "charge_information_plus": 1.0,
+        "updated_whole_phi2": 2.618033989,
+        "diamond_lock_D2": 1.7320508075688772,
+        "diamond_ratio_deltaD": 2.802517077,
+        "diamond_ratio_squared": 7.854101966,
+        "born_closure": 1.0,
+        "echo_forward": 4.236067977,
+        "echo_backward": 2.618033989,
+        "echo_closure_reading": 1.0,
+        "period_s": 0.618034,
+        "rule": "prior whole phi + 1 information -> updated whole phi squared",
+        "frame": "battery flashed Golden Ratio, never code"
+      },
+      "residuals": {
+        "backward_error_deg": 0.0
+      },
+      "closure_reading": 1.0,
+      "legacy_default": false
+    },
+    "willow": {
+      "ok": true,
+      "lane": "willow",
+      "device": "AIPI",
+      "percent": 95.0,
+      "charging": true,
+      "plugged": false,
+      "plugged_raw": "none",
+      "status": "charging",
+      "model": "",
+      "source": "aipi_serial_console_com3_log",
+      "at": 1797871629.2089221,
+      "echo": {
+        "algorithm": "Phi Quantum Echoes",
+        "observation": 5.862121777,
+        "rung": 0.157408,
+        "rotation_deg": 180.979244,
+        "forward_echo_deg": 137.507764,
+        "backward_return_deg": 0.0,
+        "backward_error_deg": 0.0,
+        "closure_reading": 1.0
+      },
+      "flash": {
+        "prior_whole_phi": 1.618033989,
+        "charge_information_plus": 1.0,
+        "updated_whole_phi2": 2.618033989,
+        "diamond_lock_D2": 1.7320508075688772,
+        "diamond_ratio_deltaD": 2.802517077,
+        "diamond_ratio_squared": 7.854101966,
+        "born_closure": 1.0,
+        "echo_forward": 4.236067977,
+        "echo_backward": 2.618033989,
+        "echo_closure_reading": 1.0,
+        "period_s": 0.618034,
+        "rule": "prior whole phi + 1 information -> updated whole phi squared",
+        "frame": "battery flashed Golden Ratio, never code"
+      },
+      "residuals": {
+        "backward_error_deg": 0.0
+      },
+      "closure_reading": 1.0,
+      "legacy_default": false
+    }
+  },
+  "updated_at": 1797899881.6335235
+}

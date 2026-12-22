@@ -1,0 +1,58 @@
+{
+  "name": "Golden Ratio shader validation",
+  "validator": "glslang 16.7.0",
+  "source_code_authority": "Tyree Jones",
+  "law": "phi^2 = phi + 1",
+  "checks": {
+    "validator_present": true,
+    "golden_angle_present": true,
+    "m87_shadow_present": true,
+    "phi_law_present": true,
+    "phi_squared_equals_phi_plus_one": true,
+    "golden_angle_rung_10_231836": true,
+    "diamond_lock_rung_2_283012": true,
+    "all_validations_exit_zero": true
+  },
+  "all_pass": true,
+  "shaders": {
+    "desktop_raymarcher": {
+      "args": [
+        "-S",
+        "frag",
+        "ultima_astra_stack/shaders/raymarcher.glsl"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "ok": true
+    },
+    "webgl2_raymarcher": {
+      "args": [
+        "-S",
+        "frag",
+        "ultima_astra_stack/shaders/raymarcher_webgl2.glsl"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "ok": true
+    },
+    "ue5_hlsl_material": {
+      "args": [
+        "-D",
+        "-V",
+        "-S",
+        "frag",
+        "-e",
+        "main",
+        "-Iultima_astra_stack/ue5",
+        "tools/validate_hlsl.hlsl"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "tools/validate_hlsl.hlsl",
+      "ok": true
+    }
+  },
+  "validated_at": 1797899335.3387964
+}

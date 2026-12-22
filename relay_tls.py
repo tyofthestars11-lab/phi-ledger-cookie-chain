@@ -14,7 +14,7 @@ CERT = os.path.join(HERE, "relay-cert.pem")
 KEY = os.path.join(HERE, "relay-key.pem")
 
 
-def ensure_cert(ip="10.0.0.114"):
+def ensure_cert(ip="127.0.0.1"):
     if os.path.exists(CERT) and os.path.exists(KEY):
         return
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -25,6 +25,7 @@ def ensure_cert(ip="10.0.0.114"):
     san = x509.SubjectAlternativeName([
         x509.IPAddress(ipaddress.ip_address(ip)),
         x509.DNSName("localhost"),
+        x509.DNSName("ultima-relay.local"),
     ])
     now = datetime.datetime.now(datetime.timezone.utc)
     cert = (

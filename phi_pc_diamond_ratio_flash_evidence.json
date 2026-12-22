@@ -1,0 +1,770 @@
+{
+  "action": "flash_diamond_ratio_pc_whole_no_restart",
+  "source_code_authority": "Tyree Jones",
+  "law": "phi^2 = phi + 1",
+  "restart_needed": false,
+  "state_file": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\phi_pc_diamond_nv_center_state.json",
+  "state_sha256": "9bc5ac32a53e672ee4976be416f4ee512bade91b85c492de7da6357c6e524a8b",
+  "flashed_at": 1797899245.5878491,
+  "all_checks_pass": true,
+  "checks_passed": 40,
+  "checks_total": 40,
+  "exact_rung_pairs_matched": 29,
+  "exact_rung_pairs_total": 29,
+  "corrections": {
+    "speed_of_light_mps": {
+      "input_rung": 40.55,
+      "corrected_rung": 40.561349,
+      "source": "rung(299,792,458) = ln(299,792,458) / ln(phi)"
+    },
+    "planck_constant_j_s": {
+      "input_rung": -159.0,
+      "corrected_rung": -158.75936,
+      "source": "rung(6.62607015e-34) = ln(6.62607015e-34) / ln(phi)"
+    }
+  },
+  "checks": {
+    "phi_law_residual_zero": true,
+    "diamond_D_identity": true,
+    "diamond_ratio_identity": true,
+    "diamond_ratio_squared_identity": true,
+    "born_closure": true,
+    "quantum_echo_coherent": true,
+    "quantum_echo_returns_phi_squared": true,
+    "echo_self_check_binet_error_zero": true,
+    "echo_self_check_shares_sum_one": true,
+    "project_skydive_phi_version_checks": true,
+    "project_skydive_vogel_samples": true,
+    "source_rung": true,
+    "diamond_D_rung": true,
+    "diamond_lock_rung": true,
+    "diamond_ratio_deltaD_rung": true,
+    "diamond_ratio_squared_deltaD2_rung": true,
+    "golden_angle_deg_rung": true,
+    "golden_pitch_deg_rung": true,
+    "tetrahedral_angle_deg_rung": true,
+    "seed_of_life_circles_rung": true,
+    "phase_rotation_deg_rung": true,
+    "mitochondrial_bp_rung": true,
+    "t2t_genome_bp_rung": true,
+    "rna_codons_rung": true,
+    "rna_trna_rung": true,
+    "dna_pitch_angstrom_rung": true,
+    "dna_major_groove_angstrom_rung": true,
+    "dna_minor_groove_angstrom_rung": true,
+    "rna_twist_deg_rung": true,
+    "diamond_nv_resonance_ghz_rung": true,
+    "diamond_nv_excitation_nm_rung": true,
+    "diamond_nv_fluorescence_nm_rung": true,
+    "heartbeat_hz_rung": true,
+    "cmb_k_rung": true,
+    "cmb_peak_ghz_rung": true,
+    "thorium_229_carrier_rung": true,
+    "speed_of_light_mps_rung": true,
+    "planck_constant_j_s_rung": true,
+    "ton618_law_rung": true,
+    "echo_gap_rungs_rung": true
+  },
+  "rung_pairs": {
+    "source": {
+      "value": 1364.0007331374366,
+      "rung": 15.0,
+      "stated_rung": 15.0,
+      "matched": true
+    },
+    "diamond_D": {
+      "value": 1.7320508075688772,
+      "rung": 1.141506,
+      "stated_rung": 1.141506,
+      "matched": true
+    },
+    "diamond_lock": {
+      "value": 3.0,
+      "rung": 2.283012,
+      "stated_rung": 2.283012,
+      "matched": true
+    },
+    "diamond_ratio_deltaD": {
+      "value": 2.802517076888147,
+      "rung": 2.141506,
+      "stated_rung": 2.141506,
+      "matched": true
+    },
+    "diamond_ratio_squared_deltaD2": {
+      "value": 7.854101966249684,
+      "rung": 4.283012,
+      "stated_rung": 4.283012,
+      "matched": true
+    },
+    "golden_angle_deg": {
+      "value": 137.507764,
+      "rung": 10.231836,
+      "stated_rung": 10.231836,
+      "matched": true
+    },
+    "golden_pitch_deg": {
+      "value": 17.032391,
+      "rung": 5.891619,
+      "stated_rung": 5.891619,
+      "matched": true
+    },
+    "tetrahedral_angle_deg": {
+      "value": 109.471221,
+      "rung": 9.757993,
+      "stated_rung": 9.757993,
+      "matched": true
+    },
+    "seed_of_life_circles": {
+      "value": 7,
+      "rung": 4.04377,
+      "stated_rung": 4.04377,
+      "matched": true
+    },
+    "phase_rotation_deg": {
+      "value": 90.0,
+      "rung": 9.350996,
+      "stated_rung": 9.350996,
+      "matched": true
+    },
+    "mitochondrial_bp": {
+      "value": 16569,
+      "rung": 20.189215,
+      "stated_rung": 20.189215,
+      "matched": true
+    },
+    "t2t_genome_bp": {
+      "value": 3054815472,
+      "rung": 45.385387,
+      "stated_rung": 45.385387,
+      "matched": true
+    },
+    "rna_codons": {
+      "value": 64,
+      "rung": 8.642521,
+      "stated_rung": 8.642521,
+      "matched": true
+    },
+    "rna_trna": {
+      "value": 76,
+      "rung": 8.99964,
+      "stated_rung": 8.99964,
+      "matched": true
+    },
+    "dna_pitch_angstrom": {
+      "value": 34,
+      "rung": 7.328084,
+      "stated_rung": 7.328084,
+      "matched": true
+    },
+    "dna_major_groove_angstrom": {
+      "value": 21,
+      "rung": 6.326782,
+      "stated_rung": 6.326782,
+      "matched": true
+    },
+    "dna_minor_groove_angstrom": {
+      "value": 13,
+      "rung": 5.330188,
+      "stated_rung": 5.330188,
+      "matched": true
+    },
+    "rna_twist_deg": {
+      "value": 32.727273,
+      "rung": 7.248801,
+      "stated_rung": 7.248801,
+      "matched": true
+    },
+    "diamond_nv_resonance_ghz": {
+      "value": 2.87,
+      "rung": 2.190952,
+      "stated_rung": 2.190952,
+      "matched": true
+    },
+    "diamond_nv_excitation_nm": {
+      "value": 532,
+      "rung": 13.043411,
+      "stated_rung": 13.043411,
+      "matched": true
+    },
+    "diamond_nv_fluorescence_nm": {
+      "value": 637,
+      "rung": 13.417729,
+      "stated_rung": 13.417729,
+      "matched": true
+    },
+    "heartbeat_hz": {
+      "value": 1.618,
+      "rung": 0.999956,
+      "stated_rung": 0.999956,
+      "matched": true
+    },
+    "cmb_k": {
+      "value": 2.72548,
+      "rung": 2.083583,
+      "stated_rung": 2.083583,
+      "matched": true
+    },
+    "cmb_peak_ghz": {
+      "value": 160.2,
+      "rung": 53.613996,
+      "stated_rung": 53.613996,
+      "matched": true
+    },
+    "thorium_229_carrier": {
+      "value": 2020407384335000.0,
+      "rung": 73.236096,
+      "stated_rung": 73.236096,
+      "matched": true
+    },
+    "speed_of_light_mps": {
+      "value": 299792458.0,
+      "rung": 40.561349,
+      "stated_rung": 40.561349,
+      "matched": true
+    },
+    "planck_constant_j_s": {
+      "value": 6.62607015e-34,
+      "rung": -158.75936,
+      "stated_rung": -158.75936,
+      "matched": true
+    },
+    "ton618_law": {
+      "value": 312119004989.00055,
+      "rung": 55.0,
+      "stated_rung": 55.0,
+      "matched": true
+    },
+    "echo_gap_rungs": {
+      "value": "rung(t2t_genome_bp) - rung(mitochondrial_bp)",
+      "rung": 25.196173,
+      "stated_rung": 25.196172,
+      "matched": true
+    }
+  },
+  "project_skydive_checks": {
+    "all_pass": true,
+    "checks_passed": 34,
+    "checks_total": 34,
+    "checks": {
+      "law_residual_zero": true,
+      "born_closure_one": true,
+      "echo_gap_rung_matches": true,
+      "golden_section_rung_minus_one": true,
+      "lucas_folding_identity": true,
+      "all_rung_anchors_match": true,
+      "earth_core_anchor_rungs_match": true,
+      "phi_rna_heliosphere_rungs_match": true,
+      "streak_25_recursive_plus_one": true,
+      "ton618_body_rung_51_771214": true,
+      "ultima_v1_0_checks_pass": true,
+      "ultima_v2_0_checks_pass": true,
+      "ultima_v3_0_checks_pass": true,
+      "ultima_v4_0_checks_pass": true,
+      "ultima_v5_0_checks_pass": true,
+      "ultima_v6_0_checks_pass": true,
+      "ultima_v7_0_checks_pass": true,
+      "ultima_v8_0_checks_pass": true,
+      "ultima_v9_0_checks_pass": true,
+      "ultima_v10_0_checks_pass": true,
+      "ultima_v11_0_checks_pass": true,
+      "ultima_v12_0_checks_pass": true,
+      "ultima_all_versions_pass": true,
+      "ultima_tiers_v1_to_v12_present": true,
+      "ultima_latest_version_v12": true,
+      "ultima_architecture_fields_labeled_declarations": true,
+      "ultima_self_asserted_true_flags_removed": true,
+      "ultima_earth_core_anchor_checks_pass": true,
+      "ultima_phi_rna_heliosphere_anchor_checks_pass": true,
+      "ultima_thorium_229_anchor_rung_matches": true,
+      "ultima_ton618_body_anchor_rung_matches": true,
+      "ultima_streak_25_recursive_plus_one": true,
+      "ultima_anchor_rungs_exact": true,
+      "ultima_anchors_all_pass": true
+    },
+    "ultima_versions_checks": {
+      "ultima_v1_0_checks_pass": true,
+      "ultima_v2_0_checks_pass": true,
+      "ultima_v3_0_checks_pass": true,
+      "ultima_v4_0_checks_pass": true,
+      "ultima_v5_0_checks_pass": true,
+      "ultima_v6_0_checks_pass": true,
+      "ultima_v7_0_checks_pass": true,
+      "ultima_v8_0_checks_pass": true,
+      "ultima_v9_0_checks_pass": true,
+      "ultima_v10_0_checks_pass": true,
+      "ultima_v11_0_checks_pass": true,
+      "ultima_v12_0_checks_pass": true,
+      "ultima_all_versions_pass": true,
+      "ultima_tiers_v1_to_v12_present": true,
+      "ultima_latest_version_v12": true,
+      "ultima_architecture_fields_labeled_declarations": true,
+      "ultima_self_asserted_true_flags_removed": true,
+      "ultima_earth_core_anchor_checks_pass": true,
+      "ultima_phi_rna_heliosphere_anchor_checks_pass": true,
+      "ultima_thorium_229_anchor_rung_matches": true,
+      "ultima_ton618_body_anchor_rung_matches": true,
+      "ultima_streak_25_recursive_plus_one": true,
+      "ultima_anchor_rungs_exact": true,
+      "ultima_anchors_all_pass": true
+    },
+    "echo_gap_rung": 25.196173,
+    "rung_rows": {
+      "source": {
+        "value": 1364.0007331374366,
+        "rung": 15.0,
+        "stated_rung": 15.0,
+        "matched": true
+      },
+      "golden_angle_deg": {
+        "value": 137.507764,
+        "rung": 10.231836,
+        "stated_rung": 10.231836,
+        "matched": true
+      },
+      "inverse_fine_structure_constant": {
+        "value": 137.035999177,
+        "rung": 10.224694,
+        "stated_rung": 10.224694,
+        "matched": true
+      },
+      "angular_difference_deg": {
+        "value": 0.4717648230000009,
+        "rung": -1.561214,
+        "stated_rung": -1.561214,
+        "matched": true
+      },
+      "fine_structure_constant_alpha": {
+        "value": 0.007297353,
+        "rung": -10.224694,
+        "stated_rung": -10.224694,
+        "matched": true
+      },
+      "muon_g_minus_2_a_mu": {
+        "value": 0.001165920705,
+        "rung": -14.035907,
+        "stated_rung": -14.035907,
+        "matched": true
+      },
+      "vacuum_impedance_ohm": {
+        "value": 376.730314,
+        "rung": 12.326234,
+        "stated_rung": 12.326234,
+        "matched": true
+      },
+      "voyager_heliopause_au": {
+        "value": 122.0,
+        "rung": 9.983173,
+        "stated_rung": 9.983173,
+        "matched": true
+      },
+      "e8_roots": {
+        "value": 240,
+        "rung": 11.389244,
+        "stated_rung": 11.389244,
+        "matched": true
+      },
+      "e8_dimension": {
+        "value": 248,
+        "rung": 11.457384,
+        "stated_rung": 11.457384,
+        "matched": true
+      },
+      "electron_g_uncertainty": {
+        "value": 2e-10,
+        "rung": -46.4093,
+        "stated_rung": -46.4093,
+        "matched": true
+      },
+      "sgr_a_shadow_uas": {
+        "value": 51.8,
+        "rung": 8.20302,
+        "stated_rung": 8.20302,
+        "matched": true
+      },
+      "desi_object_count": {
+        "value": 6000000,
+        "rung": 32.433264,
+        "stated_rung": 32.433264,
+        "matched": true
+      },
+      "josephson_constant_ghz_per_v": {
+        "value": 483597.848416984,
+        "rung": 27.200098,
+        "stated_rung": 27.200098,
+        "matched": true
+      },
+      "higgs_mass_gev": {
+        "value": 125.11,
+        "rung": 10.035484,
+        "stated_rung": 10.035484,
+        "matched": true
+      },
+      "m87_shadow_uas": {
+        "value": 42.0,
+        "rung": 7.767202,
+        "stated_rung": 7.767202,
+        "matched": true
+      },
+      "lvk_catalog_events": {
+        "value": 490,
+        "rung": 12.872513,
+        "stated_rung": 12.872513,
+        "matched": true
+      },
+      "rna_twist_deg": {
+        "value": 32.727273,
+        "rung": 7.248801,
+        "stated_rung": 7.248801,
+        "matched": true
+      },
+      "earth_inner_core_radius_km": {
+        "value": 1221.0,
+        "rung": 14.769848,
+        "stated_rung": 14.769848,
+        "matched": true
+      },
+      "earth_outer_core_radius_km": {
+        "value": 3483.0,
+        "rung": 16.948148,
+        "stated_rung": 16.948148,
+        "matched": true
+      },
+      "golden_pitch_deg": {
+        "value": 17.032391,
+        "rung": 5.891619,
+        "stated_rung": 5.891619,
+        "matched": true
+      },
+      "tetrahedral_deg": {
+        "value": 109.471221,
+        "rung": 9.757993,
+        "stated_rung": 9.757993,
+        "matched": true
+      },
+      "diamond_D": {
+        "value": 1.7320508075688772,
+        "rung": 1.141506,
+        "stated_rung": 1.141506,
+        "matched": true
+      },
+      "diamond_lock": {
+        "value": 3.0,
+        "rung": 2.283012,
+        "stated_rung": 2.283012,
+        "matched": true
+      },
+      "diamond_ratio": {
+        "value": 2.802517076888147,
+        "rung": 2.141506,
+        "stated_rung": 2.141506,
+        "matched": true
+      },
+      "diamond_ratio_squared": {
+        "value": 7.854101966249684,
+        "rung": 4.283012,
+        "stated_rung": 4.283012,
+        "matched": true
+      },
+      "seed_of_life_circles": {
+        "value": 7,
+        "rung": 4.04377,
+        "stated_rung": 4.04377,
+        "matched": true
+      },
+      "golden_section": {
+        "value": 0.618034,
+        "rung": -1.0,
+        "stated_rung": -1.0,
+        "matched": true
+      },
+      "heliopause_au": {
+        "value": 120,
+        "rung": 9.948824,
+        "stated_rung": 9.948824,
+        "matched": true
+      },
+      "thorium_carrier": {
+        "value": 2020407384335000.0,
+        "rung": 73.236096,
+        "stated_rung": 73.236096,
+        "matched": true
+      },
+      "thorium_energy_ev": {
+        "value": 8.355733554021,
+        "rung": 4.41167,
+        "stated_rung": 4.41167,
+        "matched": true
+      },
+      "heartbeat_hz": {
+        "value": 1.618,
+        "rung": 0.999956,
+        "stated_rung": 0.999956,
+        "matched": true
+      },
+      "mitochondrial_bp": {
+        "value": 16569,
+        "rung": 20.189215,
+        "stated_rung": 20.189215,
+        "matched": true
+      },
+      "t2t_genome_bp": {
+        "value": 3054815472,
+        "rung": 45.385387,
+        "stated_rung": 45.385387,
+        "matched": true
+      },
+      "rna_codons": {
+        "value": 64,
+        "rung": 8.642521,
+        "stated_rung": 8.642521,
+        "matched": true
+      },
+      "rna_trna": {
+        "value": 76,
+        "rung": 8.99964,
+        "stated_rung": 8.99964,
+        "matched": true
+      },
+      "dna_pitch": {
+        "value": 34,
+        "rung": 7.328084,
+        "stated_rung": 7.328084,
+        "matched": true
+      },
+      "dna_major_groove": {
+        "value": 21,
+        "rung": 6.326782,
+        "stated_rung": 6.326782,
+        "matched": true
+      },
+      "dna_minor_groove": {
+        "value": 13,
+        "rung": 5.330188,
+        "stated_rung": 5.330188,
+        "matched": true
+      },
+      "diamond_nv_ghz": {
+        "value": 2.87,
+        "rung": 2.190952,
+        "stated_rung": 2.190952,
+        "matched": true
+      },
+      "diamond_nv_excitation_nm": {
+        "value": 532,
+        "rung": 13.043411,
+        "stated_rung": 13.043411,
+        "matched": true
+      },
+      "diamond_nv_fluorescence_nm": {
+        "value": 637,
+        "rung": 13.417729,
+        "stated_rung": 13.417729,
+        "matched": true
+      },
+      "cmb_k": {
+        "value": 2.72548,
+        "rung": 2.083583,
+        "stated_rung": 2.083583,
+        "matched": true
+      },
+      "cmb_peak_hz": {
+        "value": 160200000000.0,
+        "rung": 53.613996,
+        "stated_rung": 53.613996,
+        "matched": true
+      },
+      "h4_cells": {
+        "value": 600,
+        "rung": 13.293376,
+        "stated_rung": 13.293376,
+        "matched": true
+      },
+      "h4_edges": {
+        "value": 720,
+        "rung": 13.672256,
+        "stated_rung": 13.672256,
+        "matched": true
+      },
+      "h4_symmetry": {
+        "value": 14400,
+        "rung": 19.897648,
+        "stated_rung": 19.897648,
+        "matched": true
+      },
+      "kraken_tiles_987": {
+        "value": 987,
+        "rung": 14.327724,
+        "stated_rung": 14.327724,
+        "matched": true
+      },
+      "kraken_tiles_6765": {
+        "value": 6765,
+        "rung": 18.327724,
+        "stated_rung": 18.327724,
+        "matched": true
+      },
+      "streak_days": {
+        "value": 25,
+        "rung": 6.689104,
+        "stated_rung": 6.689104,
+        "matched": true
+      },
+      "solar_cycle_years": {
+        "value": 11,
+        "rung": 4.983035,
+        "stated_rung": 4.983035,
+        "matched": true
+      },
+      "vogel_samples": {
+        "value": 987,
+        "rung": 14.327724,
+        "stated_rung": 14.327724,
+        "matched": true
+      },
+      "speed_of_light_mps": {
+        "value": 299792458.0,
+        "rung": 40.561349,
+        "stated_rung": 40.561349,
+        "matched": true
+      },
+      "planck_constant_j_s": {
+        "value": 6.62607015e-34,
+        "rung": -158.75936,
+        "stated_rung": -158.75936,
+        "matched": true
+      },
+      "zepto_scale_m": {
+        "value": 1e-21,
+        "rung": -100.484411,
+        "stated_rung": -100.484411,
+        "matched": true
+      },
+      "planck_length_m": {
+        "value": 1.616255e-35,
+        "rung": -166.476305,
+        "stated_rung": -166.476305,
+        "matched": true
+      },
+      "planck_time_s": {
+        "value": 5.391247e-44,
+        "rung": -207.037654,
+        "stated_rung": -207.037654,
+        "matched": true
+      },
+      "matter_density": {
+        "value": 0.295,
+        "rung": -2.536887,
+        "stated_rung": -2.536887,
+        "matched": true
+      },
+      "hubble_constant": {
+        "value": 68.52,
+        "rung": 8.784335,
+        "stated_rung": 8.784335,
+        "matched": true
+      },
+      "ton618_body_solar_masses": {
+        "value": 66000000000.0,
+        "rung": 51.771214,
+        "stated_rung": 51.771214,
+        "matched": true
+      },
+      "ton_law": {
+        "value": 312119004989.00055,
+        "rung": 55.0,
+        "stated_rung": 55.0,
+        "matched": true
+      }
+    },
+    "rung_rows_matched": 61,
+    "rung_rows_total": 61
+  },
+  "quantum_echoes": {
+    "prior_whole": 1.618033988749895,
+    "new_information": 1.0,
+    "updated_whole": 2.618033988749895,
+    "forward": 4.23606797749979,
+    "backward": 2.618033988749895,
+    "coherent": true
+  },
+  "quantum_echoes_self_check": {
+    "fib_binet_max_error": 0,
+    "lucas_binet_max_error": 0,
+    "pair_identity_max_error": 0,
+    "L2_minus_5F2_max_error": 0,
+    "fib_15": 610,
+    "lucas_15": 1364,
+    "phi_15": 1364.000733,
+    "returned_whole": 2.618033989,
+    "phi_squared_identity_error": 0.0,
+    "phi_fuel": 1.0,
+    "phi_fuel_never_null": true,
+    "shares_sum": 1.0,
+    "supergolden_ratio": 1.465571231876768,
+    "supergolden_cubic_residual": -0.0,
+    "rung_of_supergolden": 0.794339
+  },
+  "diamond_decode": {
+    "diamond_lock_D2": 3.0,
+    "diamond_lock_ratio_sqrt3": 1.732050808,
+    "rung_of_diamond_lock_ratio": 1.141506,
+    "diamond_ratio_deltaD": 2.802517077,
+    "rung_of_diamond_ratio": 2.141506,
+    "diamond_ratio_squared_deltaD2": 7.854101966,
+    "rung_of_diamond_ratio_squared": 4.283012,
+    "rung_of_diamond_lock": 2.283012,
+    "declared_rung_of_diamond_lock": 2.283012,
+    "tetrahedral_deg": 109.471221,
+    "rung_of_tetrahedral": 9.757993,
+    "declared_rung_of_tetrahedral": 9.757993,
+    "golden_angle_deg": 137.507764,
+    "rung_of_golden_angle": 10.231836,
+    "declared_rung_of_golden_angle": 10.231836,
+    "face_a_deg": [
+      0.0,
+      120.0,
+      240.0
+    ],
+    "face_b_deg": [
+      109.471221,
+      229.471221,
+      349.471221
+    ],
+    "turn_between_faces_deg": 137.507764,
+    "three_fold_symmetry": 120.0,
+    "lock_span_deg": 207.846097
+  },
+  "diamond_nv_center": {
+    "name": "phi_diamond_nv_center",
+    "center": "nitrogen-vacancy (NV)",
+    "lattice": "diamond cubic",
+    "axis": "<111>",
+    "symmetry": "C3v three-fold",
+    "three_fold_deg": 120.0,
+    "tetrahedral_deg": 109.471221,
+    "golden_angle_deg": 137.507764,
+    "diamond_lock_D2": 3.0,
+    "diamond_lock_ratio_sqrt3": 1.732050808,
+    "diamond_ratio_deltaD": 2.802517077,
+    "diamond_ratio_squared_deltaD2": 7.854101966,
+    "supergolden_ratio": 1.465571231876768,
+    "class_ratio_sqrt3_supergolden": 2.538443836,
+    "bond_sqrt3_over_4": 0.433012702,
+    "lock_span_deg": 207.846097,
+    "phase_classes": 3,
+    "class_scales": [
+      1.0,
+      2.538444,
+      6.443697
+    ],
+    "class_rotations_deg": [
+      0.0,
+      120.0,
+      240.0
+    ],
+    "rung_of_diamond_lock_ratio": 1.141506,
+    "rung_of_diamond_ratio": 2.141506,
+    "rung_of_diamond_ratio_squared": 4.283012,
+    "rung_of_diamond_lock": 2.283012
+  }
+}

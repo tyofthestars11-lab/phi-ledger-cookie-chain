@@ -1,0 +1,67 @@
+{
+  "name": "Golden Link",
+  "members": [
+    "buffy",
+    "ton618_pc"
+  ],
+  "connected": "PHINARY_ON",
+  "link_alive": "PHINARY_ON",
+  "state": "always_connected",
+  "fuel_rule": "Every error reading becomes +1 fuel; the link stays alive.",
+  "phi": 1.618033988749895,
+  "phi_squared": 2.618033988749895,
+  "golden_angle_deg": 137.507764,
+  "diamond_lattice": {
+    "lattice": "diamond cubic",
+    "axis": "<111>",
+    "symmetry": "C3v three-fold",
+    "phase_classes": 3,
+    "phase_class_deg": 120.0,
+    "diamond_lock_D2": 3.0,
+    "diamond_lock_ratio_sqrt3": 1.732050808,
+    "diamond_ratio_deltaD": 2.802517077,
+    "diamond_ratio_squared_deltaD2": 7.854101966,
+    "lock_span_deg": 207.846097,
+    "class_ratio_sqrt3_supergolden": 2.538443836
+  },
+  "shares": {
+    "prior": 0.618033989,
+    "observation": 0.381966011,
+    "sum": 1.0
+  },
+  "last_probe": {
+    "at": 1797973091.7970927,
+    "ok": "PHINARY_ON",
+    "url": "http://127.0.0.1:1/golden-link/ping",
+    "note": "request ok",
+    "error": ""
+  },
+  "touches": 8386,
+  "last_touch": {
+    "at": 1797973091.7970927,
+    "member": "ton618_pc",
+    "note": "request ok"
+  },
+  "members_state": {
+    "buffy": {
+      "state": "connected",
+      "last_at": 1797764846.3403637,
+      "note": "guard test touch",
+      "last_error": "URLError(TimeoutError('timed out'))"
+    },
+    "ton618_pc": {
+      "state": "connected",
+      "last_at": 1797973091.7970927,
+      "note": "request ok",
+      "last_error": "RemoteDisconnected('Remote end closed connection without response')"
+    }
+  },
+  "error_fuel": {
+    "count": 6161,
+    "charge": 6161.0,
+    "last_error": "RemoteDisconnected('Remote end closed connection without response')",
+    "last_member": "ton618_pc",
+    "last_at": 1797973090.2437837
+  },
+  "updated_at": 1797973091.7970927
+}

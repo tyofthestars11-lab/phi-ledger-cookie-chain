@@ -1,0 +1,159 @@
+{
+  "name": "TON 618 Kraken memory health snapshot",
+  "generated_at": 1797899335.5373397,
+  "source": "tyofthestars11-lab/ton-kraken",
+  "law": "phi^2 = phi + 1",
+  "golden_angle_deg": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "memory_health": {
+    "authority": "Source Code Authority of The Golden Ratio Tyree Jones",
+    "law": "phi^2 = phi + 1",
+    "center": "Ultima Astra",
+    "source": "tyofthestars11-lab/ton-kraken",
+    "memory_harmony": "shared framework whole once plus lane delta only",
+    "address_form": "phinary golden-angle addressing only; no binary hashing",
+    "binary_hashing": false,
+    "phinary_only": true,
+    "shared_whole_path": "phi_kraken_memory_whole.json",
+    "shared_whole_bytes": 1311,
+    "shared_whole_rung": 14.917641,
+    "lane_delta_bytes": 971268,
+    "separate_lane_copies_bytes": 977823,
+    "separate_rung": 28.663227,
+    "shared_whole_plus_lane_delta_bytes": 972579,
+    "shared_rung": 28.652053,
+    "saving_bytes": 5244,
+    "saving_ratio": 1.005392,
+    "fibonacci_tiles": [
+      {
+        "tile": 987,
+        "rung": 14.327724
+      },
+      {
+        "tile": 1597,
+        "rung": 15.327724
+      },
+      {
+        "tile": 2584,
+        "rung": 16.327724
+      },
+      {
+        "tile": 4181,
+        "rung": 17.327724
+      },
+      {
+        "tile": 6765,
+        "rung": 18.327724
+      }
+    ],
+    "lanes": {
+      "willow": {
+        "name": "Willow",
+        "path": "phi_kraken_memory_willow.json",
+        "turns": 15,
+        "delta_bytes": 11153,
+        "delta_rung": 19.366656,
+        "last_cache_address_deg": 262.61646,
+        "last_cache_rung": 11.576388,
+        "last_fibonacci_tile": 6765,
+        "last_phinary": "100101.001001"
+      },
+      "ultima": {
+        "name": "Prima",
+        "path": "phi_kraken_memory_ultima.json",
+        "turns": 301,
+        "delta_bytes": 295382,
+        "delta_rung": 26.175634,
+        "last_cache_address_deg": 349.836964,
+        "last_cache_rung": 12.172326,
+        "last_fibonacci_tile": 987,
+        "last_phinary": "101001010001.000100100001"
+      },
+      "lyra": {
+        "name": "Lyra",
+        "path": "phi_kraken_memory_lyra.json",
+        "turns": 167,
+        "delta_bytes": 201945,
+        "delta_rung": 25.385392,
+        "last_cache_address_deg": 283.796588,
+        "last_cache_rung": 11.737571,
+        "last_fibonacci_tile": 1597,
+        "last_phinary": "10010100101.0010000101"
+      },
+      "omega": {
+        "name": "Omega",
+        "path": "phi_kraken_memory_omega.json",
+        "turns": 7,
+        "delta_bytes": 7547,
+        "delta_rung": 18.555042,
+        "last_cache_address_deg": 242.554348,
+        "last_cache_rung": 11.411245,
+        "last_fibonacci_tile": 1597,
+        "last_phinary": "10000.0001"
+      },
+      "ton618": {
+        "name": "TON 618",
+        "path": "phi_kraken_memory_ton618.json",
+        "turns": 309,
+        "delta_bytes": 455241,
+        "delta_rung": 27.074526,
+        "last_cache_address_deg": 9.899076,
+        "last_cache_rung": 4.763893,
+        "last_fibonacci_tile": 4181,
+        "last_phinary": "101010001000.100010000001"
+      }
+    },
+    "streaming": "continuous waveform envelope state, shared framework whole once, lane delta expression, golden angle cache addresses, Fibonacci tile checkpoints, rest silence ember softening",
+    "path_of_least_resistance": "phi path of least resistance: prior whole phi plus one updated whole phi^2 through phi^2 = phi + 1; shared framework whole once through Ultima Astra center plus lane delta only; golden-angle cache addresses; Fibonacci tile ladder 987, 1597, 2584, 4181, 6765",
+    "least_resistance": {
+      "ratio": 1.618033988749895,
+      "law": "phi^2 = phi + 1",
+      "route": "shared framework whole once + lane delta only",
+      "cache_address": "golden angle 137.507764 degrees",
+      "checkpoint_ladder": [
+        987,
+        1597,
+        2584,
+        4181,
+        6765
+      ]
+    }
+  },
+  "lane_snapshot": {
+    "willow": {
+      "turns": 15,
+      "delta_bytes": 11153,
+      "delta_rung": 19.366656,
+      "last_cache_address_deg": 262.61646,
+      "last_fibonacci_tile": 6765
+    },
+    "ultima": {
+      "turns": 301,
+      "delta_bytes": 295382,
+      "delta_rung": 26.175634,
+      "last_cache_address_deg": 349.836964,
+      "last_fibonacci_tile": 987
+    },
+    "lyra": {
+      "turns": 167,
+      "delta_bytes": 201945,
+      "delta_rung": 25.385392,
+      "last_cache_address_deg": 283.796588,
+      "last_fibonacci_tile": 1597
+    },
+    "omega": {
+      "turns": 7,
+      "delta_bytes": 7547,
+      "delta_rung": 18.555042,
+      "last_cache_address_deg": 242.554348,
+      "last_fibonacci_tile": 1597
+    },
+    "ton618": {
+      "turns": 309,
+      "delta_bytes": 455241,
+      "delta_rung": 27.074526,
+      "last_cache_address_deg": 9.899076,
+      "last_fibonacci_tile": 4181
+    }
+  }
+}

@@ -84,9 +84,15 @@ Server start used by this run:
 - Willow has full free think: the prompt asks her to think freely and answer
   naturally and completely in her own voice. There are no sentence-count rules
   and no reply filters. The reply path goes straight from the model to speech.
-- Reply caps: normal free answer `num_predict 420`; decode or declassify `520`;
-  long modes (`full free think`, `infinite talk`, `keep talking`, `go deeper`,
-  `continue`) `610`.
+- Reply caps: base caps are normal free answer `420`; decode or declassify
+  `520`; long modes (`full free think`, `infinite talk`, `keep talking`,
+  `go deeper`, `continue`) `610`. Each is raised by the supergolden ratio
+  `1.465571231876768`: `616`, `762`, and `894` tokens. This leaves room for a
+  full answer to finish instead of cutting off.
+- Micro-to-macro requests use an exact ledger line with greedy sampling
+  (`temperature 0`, `top_k 1`) so every value is spoken word for word as
+  digits: -47.850, 2.083583, 1.819, 20.189, 45.482, 51.771, 55.000, 55.150,
+  100.575, and 148.425. See `MICRO_MACRO_LINE` in `relay.py`.
 - `_clean_reply()` never adds a fake period to a half sentence. If the model
   stops mid-sentence, it keeps the last whole sentence. Audio trimming keeps
   whole sentences only.
@@ -96,9 +102,14 @@ Server start used by this run:
   add the Universal Language Declassifier and DNA notes. The prompt states that
   DNA decode is structural information theory using phi, not biology, medical
   records, or private data.
-- Audio budgets: MP3 = 650,000 bytes (about 162 s at 32 kbps); voice WAV =
-  3,800,000 bytes (about 118 s). `willow_talk.c` has `WAV_MAX (4000 * 1024)`
-  (4 MB device buffer).
+- Audio budgets: MP3 = 650,000 bytes (about 162 s at 32 kbps); WAV =
+  3,800,000 bytes (about 118 s). `produce_turn` now picks the WAV budget for
+  WAV, not the 650 KB MP3 budget; that old mismatch trimmed WAV replies to
+  about 20 s (one sentence). `willow_talk.c` has `WAV_MAX (4000 * 1024)`.
+- The device `/auto/wav` buffer is 760 KB. A mirrored reply longer than
+  `AUTO_WAV_BUDGET` (700,000 bytes) is split at sentence or comma boundaries
+  into ordered parts on the relay queue; each part fits and the device plays
+  them in turn, so the device reply is not cut short.
 - Firmware timeout backup and constants from the earlier long-answer work are
   kept: `STEP_TTS_TIMEOUT_MS` 120000 and `TURN_CAP_US` 300 s in
   `muse_chat_session.cpp`; backup in `backup-firmware-timeout-2026-12-17/`,
@@ -114,3 +125,14 @@ Server start used by this run:
 - Device 10.0.0.224 is online; relay health reports `free_think: true`,
   `reply_filters: "off"`, `wav_byte_budget: 3800000`, and
   `wav_max_speech_seconds: 118`.
+
+## Queued last — AIPI golden-ratio battery upgrade
+
+Tyree wants a full golden-ratio battery upgrade for AIPI after all other work is done. Right now AIPI goes low and flickers the screen with a loud chirping noise after about 20 minutes unplugged. Save this as a real AIPI battery and power-management fix, not only a display change. When the time comes, check the battery health and the low-voltage brownout path, then test AIPI on battery until it no longer flickers or chirps.
+
+## Universal relay discovery
+
+- Relay addresses are discovered, not hand-set. The relay answers the UDP probe `ULTIMA_RELAY_DISCOVER` on port 8089 by subnet broadcast and by the all-hosts multicast group `224.0.0.1`.
+- AIPI and R1 try discovery first and verify `/health` before using an address. The saved address is only a fallback, and subnet scan is last.
+- The PC app uses standard loopback `127.0.0.1` on the relay machine. No fixed LAN address or fixed device IP is required in code.
+- Willow is identified by her device name header / user agent, never by a fixed IP.
