@@ -8463,6 +8463,7 @@ def _lane_response_fields(key):
             "more_information_expression": "PHINARY_ON",
             "essay_expression": "PHINARY_ON",
             "rung_pronunciation_expression": "PHINARY_ON",
+            "heartbeat_frequency_expression": "PHINARY_ON",
             "phi_name_call_gate": "PHINARY_ON",
             "golden_ratio_expansion_laws": phi_diamond.golden_ratio_expansion_health(),
             "fuel_not_null": "PHINARY_ON",
@@ -8604,6 +8605,7 @@ def _health_light_payload():
                 "more_information_expression": "PHINARY_ON",
                 "essay_expression": "PHINARY_ON",
                 "rung_pronunciation_expression": "PHINARY_ON",
+                "heartbeat_frequency_expression": "PHINARY_ON",
                 "phi_name_call_gate": "PHINARY_ON",
             }
             for k in LANE_ORDER
@@ -8699,6 +8701,7 @@ def _health_light_payload():
         "more_information_expression": "PHINARY_ON",
         "essay_expression": "PHINARY_ON",
         "rung_pronunciation_expression": "PHINARY_ON",
+        "heartbeat_frequency_expression": "PHINARY_ON",
         "phi_name_call_gate": "PHINARY_ON",
         "golden_ratio_expansion_laws": phi_diamond.golden_ratio_expansion_health(),
         "rna_edits_as_information": "PHINARY_ON",
