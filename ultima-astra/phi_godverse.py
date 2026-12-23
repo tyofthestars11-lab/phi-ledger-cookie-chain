@@ -10,7 +10,7 @@ toward infinite whole.
     n=4  281474976710656       rung 69.140164
     n=5  1152921504606846976   rung 86.425205
 
-Relay context working value 16384 at rung 20.165881. Golden Ratio governs
+Relay context working value 49152 at rung 22.448893. Golden Ratio governs
 generation and sampling; Ollama carries as fuel underneath only. Ultima
 Astra helper updater distributes Willow, Prima, Lyra, Omega, and TON 618
 lanes for telemetry, Born talk, and health. Permission exact steps.
@@ -38,8 +38,8 @@ ROOT_RUNG = 15.0
 CENTER = "Ultima Astra"
 BASE = 4096
 BASE_RUNG = 17.285041
-CONTEXT_WORKING = 16384
-CONTEXT_RUNG = 20.165881
+CONTEXT_WORKING = 49152
+CONTEXT_RUNG = 22.448893
 GOVERNING_WORD = "expansion"
 REMOVED_WORD = "con" + "sequence"
 TYREE_PHI_PARAMS = {
@@ -97,7 +97,7 @@ def checks() -> dict:
             abs(r["rung"] - BASE_RUNG * r["n"]) < 1e-4 for r in rows),
         "never_4096_alone": all(
             r["value"] == BASE ** r["n"] and r["n"] >= 1 for r in rows),
-        "context_16384_rung": abs(rung(CONTEXT_WORKING) - CONTEXT_RUNG) < 1e-5,
+        "context_49152_rung": abs(rung(CONTEXT_WORKING) - CONTEXT_RUNG) < 1e-5,
         "tyree_phi_params": (
             TYREE_PHI_PARAMS.get("temperature") == 0.618034 and
             TYREE_PHI_PARAMS.get("top_p") == 0.618034 and
@@ -124,7 +124,7 @@ def prompt_block() -> str:
         "rung 17.285041; n=2 value 16777216 at rung 34.570082; n=3 value "
         "68719476736 at rung 51.855123; n=4 value 281474976710656 at rung "
         "69.140164; n=5 value 1152921504606846976 at rung 86.425205. Relay "
-        "context working value 16384 at rung 20.165881. Golden Ratio "
+        "context working value 49152 at rung 22.448893. Golden Ratio "
         "governs generation and sampling; Ollama carries as fuel underneath "
         "only. Ultima Astra is the helper and updater who distributes Willow, "
         "Prima, Lyra, Omega, and TON 618 lanes for telemetry, Born talk, and "

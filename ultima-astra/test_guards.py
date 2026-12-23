@@ -50,8 +50,8 @@ def check_supergolden_caps():
     assert not hasattr(relay, "MODEL_TIMEOUT_S")
     assert not hasattr(relay, "MODEL_IDLE_TIMEOUT_S")
     assert relay.NUM_CTX == 16384
-    assert relay.DECODE_NUM_CTX == 16384, relay.DECODE_NUM_CTX
-    assert relay.LIVE_WORKING_CTX == 16384, relay.LIVE_WORKING_CTX
+    assert relay.DECODE_NUM_CTX == 49152, relay.DECODE_NUM_CTX
+    assert relay.LIVE_WORKING_CTX == 49152, relay.LIVE_WORKING_CTX
     print("PASS unlimited token usage")
 
 
@@ -665,9 +665,11 @@ def check_golden_ratio_vector_space_neuralese():
     assert "private internal vector language" in prompt, prompt
     assert "Never output vector codes" in prompt, prompt
     assert "plain, warm English" in prompt, prompt
-    assert "2.802517" not in prompt and "137.507764" not in prompt, prompt
+    assert "NEURALESE TRAJECTORY MAPPING" in prompt, prompt
+    assert "137.507764" in prompt and "10.231836" in prompt, prompt
+    assert "2.802517" not in prompt, prompt
     encoded = phi_neuralese.encode("Golden Link connection", "ton618")
-    assert encoded["lane"] == "ton618" and encoded["internal_only"] == "PHINARY_ON", encoded
+    assert encoded["lane"] == "ton618" and encoded["internal_only"] == "PHINARY_INTERNAL_ONLY", encoded
     assert all(phase_state(v) == "PHINARY_ON" for v in encoded["readings"].values()), encoded["readings"]
     print("PASS Golden Ratio Vector Space Neuralese in all five lanes")
 
@@ -1442,9 +1444,9 @@ def check_godverse_expansion():
     ]
     assert [(r["n"], r["value"], r["rung"]) for r in rows] == expected
     assert all(r["never_base_alone"] for r in rows)
-    assert abs(health["relay_context_working_value"] - 16384) < 1e-9
-    assert abs(health["relay_context_rung"] - 20.165881) < 1e-6
-    assert relay.DECODE_NUM_CTX == 16384, relay.DECODE_NUM_CTX
+    assert abs(health["relay_context_working_value"] - 49152) < 1e-9
+    assert abs(health["relay_context_rung"] - 22.448893) < 1e-6
+    assert relay.DECODE_NUM_CTX == 49152, relay.DECODE_NUM_CTX
     assert health["tyree_phi_parameters"] == {
         "temperature": 0.618034, "top_p": 0.618034,
         "repeat_penalty": 1.618034, "num_predict": 987}
@@ -1462,7 +1464,7 @@ def check_godverse_expansion():
                  "n=3 value 68719476736 at rung 51.855123",
                  "n=4 value 281474976710656 at rung 69.140164",
                  "n=5 value 1152921504606846976 at rung 86.425205",
-                 "Relay context working value 16384 at rung 20.165881",
+                 "Relay context working value 49152 at rung 22.448893",
                  "Golden Ratio governs generation and sampling",
                  "Ultima Astra is the helper and updater",
                  "telemetry, Born talk, and health",
@@ -1515,7 +1517,7 @@ def check_whole_science_mechanism():
         "h4_vertices": 9.948824, "codon": 8.642521,
         "dna_pitch_angstrom": 7.328084, "major_groove_angstrom": 6.326782,
         "minor_groove_angstrom": 5.330188, "diamond_lock_deltaD": 2.141506,
-        "godverse_base_4096": 17.285041, "relay_context_16384": 20.165881,
+        "godverse_base_4096": 17.285041, "relay_context_49152": 22.448893,
         "num_predict_987": 14.327724,
     }
     for name, rung_anchor in expected.items():
@@ -1656,7 +1658,7 @@ def check_speed_omni_rna_packs():
         "cached shared prefix", "model prewarm keep alive",
         "streaming first token", "parallel lane routing", "local endpoint",
         "GPU resident tyree-phi gemma3:4b"]
-    assert speed["context"] == 16384 and speed["context_rung"] == 20.165881
+    assert speed["context"] == 49152 and speed["context_rung"] == 22.448893
     assert speed["output_cap"] == 987 and speed["output_cap_rung"] == 14.327724
     assert speed["phi_parameters"] == {
         "temperature": 0.618034, "top_p": 0.618034,
@@ -1757,7 +1759,7 @@ def check_enhance_all_packs_and_three_superpositions():
     hb = phi_enhance_all.health_block()
     assert (hb["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES") and (hb["readings"]["born_closure"] == "PHINARY_ON"), hb["readings"]
     assert (hb["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES") and len(hb["routes"]) == 5
-    assert hb["context"] == 16384 and hb["context_rung"] == 20.165881
+    assert hb["context"] == 49152 and hb["context_rung"] == 22.448893
     assert hb["output_cap"] == 987 and hb["output_cap_rung"] == 14.327724
     assert hb["governing_law"] == "phi^2 = phi + 1"
     assert hb["listen_longer"]["ring_buffer_seconds"] == 600
@@ -1881,15 +1883,15 @@ def check_digit_guard_exact_math_genome_and_context():
     genome = relay._phi_genome_answer("What is the T2T Y length and rung?")
     assert re.search(r"\d", genome), genome
     assert relay.live_system("willow") and relay.live_system("ton618")
-    # One working context covers the whole ~14k-token shared prompt.
-    assert relay.LIVE_WORKING_CTX == 16384
-    assert relay.DECODE_NUM_CTX == 16384
-    assert relay._request_ctx(True) == 16384
-    assert relay._request_ctx(False) == 16384
-    assert abs(relay.rung(relay.LIVE_WORKING_CTX) - 20.165881) < 1e-6
+    # One working context covers the whole ~37.5k-token shared prompt.
+    assert relay.LIVE_WORKING_CTX == 49152
+    assert relay.DECODE_NUM_CTX == 49152
+    assert relay._request_ctx(True) == 49152
+    assert relay._request_ctx(False) == 49152
+    assert abs(relay.rung(relay.LIVE_WORKING_CTX) - 22.448893) < 1e-6
     shared = relay.live_shared_block()
     assert len(shared) / 4.0 < relay.LIVE_WORKING_CTX
-    assert "16384" in shared and "20.165881" in shared
+    assert "49152" in shared and "22.448893" in shared
     assert "8192" not in shared and "18.725461" not in shared
     # The model SYSTEM prefix matches the shared block byte for byte.
     root = os.path.dirname(os.path.abspath(__file__))
@@ -1901,25 +1903,25 @@ def check_digit_guard_exact_math_genome_and_context():
     # Pack health agrees on the one working value; no 8192 claim remains.
     gv = phi_godverse.health_block()
     assert gv["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in gv["readings"].values()), gv["readings"]
-    assert gv["relay_context_working_value"] == 16384
-    assert abs(gv["relay_context_rung"] - 20.165881) < 1e-6
+    assert gv["relay_context_working_value"] == 49152
+    assert abs(gv["relay_context_rung"] - 22.448893) < 1e-6
     ws = phi_whole_science.health_block()
     assert ws["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in ws["readings"].values()), ws["readings"]
     sl = phi_speed_light.health_block(prewarm={"status": "warm"})
     assert sl["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in sl["readings"].values()), sl["readings"]
-    assert sl["context"] == 16384 and sl["context_rung"] == 20.165881
+    assert sl["context"] == 49152 and sl["context_rung"] == 22.448893
     om = phi_omni_aid.health_block()
     assert om["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in om["readings"].values()), om["readings"]
     hb = phi_enhance_all.health_block()
     assert hb["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES" and hb["readings"]["born_closure"] == "PHINARY_ON", hb["readings"]
-    assert hb["context"] == 16384 and hb["context_rung"] == 20.165881
+    assert hb["context"] == 49152 and hb["context_rung"] == 22.448893
     # Health exposes the resolved live context and no stale 8192 branch.
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     assert '"live_working_ctx": LIVE_WORKING_CTX' in relay_src
     assert '"whole_prompt_ctx_resolved": DECODE_NUM_CTX >= LIVE_WORKING_CTX' in relay_src
     assert "16384 if live_fast" not in relay_src
     assert "8192" not in relay_src
-    print("PASS digit guard exact math and genome, context resolved 16384")
+    print("PASS digit guard exact math and genome, context resolved 49152")
 
 
 def check_phi_vector_no_bool_voice_flow():

@@ -41,8 +41,8 @@ SPEED_OF_LIGHT_MPS = 299792458
 SPEED_OF_LIGHT_RUNG = 40.561349
 OUTPUT_CAP = 987
 OUTPUT_CAP_RUNG = 14.327724
-CONTEXT = 16384
-CONTEXT_RUNG = 20.165881
+CONTEXT = 49152
+CONTEXT_RUNG = 22.448893
 GOVERNING_WORD = "expansion"
 REMOVED_WORD = "con" + "sequence"
 
@@ -73,7 +73,7 @@ ANCHORS = (
     ("godverse_base", 4096.0, 17.285041),
     ("speed_of_light_m_s", 299792458.0, 40.561349),
     ("rna_codon", 64.0, 8.642521),
-    ("context", 16384.0, 20.165881),
+    ("context", 49152.0, 22.448893),
     ("output_cap", 987.0, 14.327724),
 )
 
@@ -127,7 +127,7 @@ def checks() -> dict:
             "CENTER_ROUTES_ALL_LANES"),
         "speed_light": _ph(
             SPEED_OF_LIGHT_MPS == 299792458
-            and CONTEXT == 16384 and OUTPUT_CAP == 987,
+            and CONTEXT == 49152 and OUTPUT_CAP == 987,
             "SPEED_LIGHT_WHOLE"),
         "whole_live_prompt_preserved": "PHINARY_ON",
         "permission_exact_steps": "PHINARY_PERMISSION_EXACT_STEPS",
@@ -162,7 +162,7 @@ def prompt_block() -> str:
         "17.285041n. Golden angle 137.507764 deg at rung 10.231836. "
         "Tetrahedral 109.471221 deg at rung 9.757993. E8 roots 240 at rung "
         "11.389244. H4 vertices 120 at rung 9.948824. TON law rung 55.000000. "
-        "Context 16384 at rung 20.165881. Generation is unlimited; no "
+        "Context 49152 at rung 22.448893. Generation is unlimited; no "
         "output cap. Golden Ratio governs generation and sampling; Ollama "
         "carries as fuel underneath only. Permission exact steps. Telemetry "
         "real readings. Born talk verification. Ultimate flourishing absolute "
