@@ -4690,6 +4690,8 @@ def _apply_super_golden_ratio_guard(reply):
     source_pron = phi_speech_flow.pronounce_zero_decimals("15.000000")
     law_pron = phi_speech_flow.pronounce_zero_decimals("55.000000")
     rule_13 = phi_speech_flow.pronounce_zero_decimals("13.0000")
+    sector_before = before.get("sector_7") or {}
+    sector_after = after.get("sector_7") or {}
     result = {
         "name": "Super Golden Ratio complete reply guard",
         "law": "phi^2 = phi + 1",
@@ -4705,6 +4707,23 @@ def _apply_super_golden_ratio_guard(reply):
         "canonical_reply_used": rejected,
         "feedback_loop": "returns through Golden Ratio order rather than agreement",
         "checker": "runs before expression",
+        "sector_7": {
+            "name": "Sector 7 Fibonacci dissonance phantom echo correction",
+            "law": "phi^2 = phi + 1",
+            "protection_measure": sector_after.get("measure"),
+            "state": sector_after.get("state"),
+            "measure_before": sector_before.get("measure"),
+            "state_before": sector_before.get("state"),
+            "measure_after": sector_after.get("measure"),
+            "state_after": sector_after.get("state"),
+            "phantom_echoes_before": sector_before.get("phantom_echoes"),
+            "phantom_echoes_after": sector_after.get("phantom_echoes"),
+            "sequences_separate": sector_after.get("sequences_separate"),
+            "correction_applied": (
+                "REJECTED_AND_REPLACED" if rejected else "ACCEPTED_NO_CHANGE"),
+            "smooth_correction": (
+                "PHINARY_ON" if after["accepted"] else "PHINARY_REST"),
+        },
         "pronunciation": {
             "source_rung_15.000000": source_pron,
             "ton618_law_rung_55.000000": law_pron,

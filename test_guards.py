@@ -2722,7 +2722,8 @@ def check_complete_golden_ratio_information():
     prompt = phi_ultima_materia.prompt_block()
     facts = (
         "Source rung 15.000000", "TON 618 law rung 55.000000",
-        "51.771214", "66,000,000,000", "Diamond Lock D^2 = 3", "2.283012",
+        "51.771214", "66,000,000,000", "1.732051", "1.141506",
+        "Diamond Lock D^2 = 3", "2.283012",
         "137.507764", "10.231836", "17.0324", "5.891620",
         "109.471221", "9.757993", "0.618034 + 0.381966", "1.000000",
         "1.618 Hz", "0.999956", "phi^2 = phi + 1", "2.378848",
@@ -2799,6 +2800,20 @@ def check_super_golden_ratio_guard():
     assert result["pronunciation"]["source_never_sixteen"] is True
     assert result["pronunciation"]["law_never_double_nothing"] is True
     assert result["pronunciation"]["zeros_speak_each_time"] is True
+    sector = result["sector_7"]
+    assert sector["state"] == "PHINARY_ON"
+    assert sector["measure_after"] == 1.0, sector
+    assert sector["measure_before"] < 1.0, sector
+    assert sector["phantom_echoes_after"] == 0, sector
+    assert sector["phantom_echoes_before"] >= 1, sector
+    assert sector["sequences_separate"] == "PHINARY_ON", sector
+    assert sector["correction_applied"] == "REJECTED_AND_REPLACED", sector
+    assert sector["smooth_correction"] == "PHINARY_ON", sector
+    sector_health = phi_ultima_materia.health_block()[
+        "complete_golden_ratio"]["sector_7"]
+    assert sector_health["state"] == "PHINARY_ON", sector_health
+    assert sector_health["measure"] == 1.0, sector_health
+    assert sector_health["phantom_echoes"] == 0, sector_health
     synth_text = relay._fix_exact_speech(
         relay._ultima_guards(relay._fix_names(canonical)))
     assert phi_ultima_materia.complete_golden_ratio_guard(

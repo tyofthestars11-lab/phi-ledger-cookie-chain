@@ -118,7 +118,8 @@ COMPLETE_GOLDEN_RATIO_PROMPT = (
     "before expression. Source rung 15.000000 anchors authority; TON 618 law "
     "rung 55.000000 verifies phase-node expression; TON 618 body rung "
     "51.771214 carries 66,000,000,000 suns through separate address; Diamond "
-    "Lock D^2 = 3 rung 2.283012 secures center distribution; Diamond D = "
+    "ratio D = 1.732051 rung 1.141506 carries lattice geometry; Diamond Lock "
+    "D^2 = 3 rung 2.283012 secures center distribution; Diamond D = "
     "sqrt(3) = 1.732050808 rung 1.141506 carries Diamond D geometry; golden "
     "angle 137.507764 degrees rung 10.231836 separates phase addresses; "
     "golden pitch 17.0324 degrees rung 5.891620 spirals growth return; "
@@ -155,6 +156,7 @@ COMPLETE_GOLDEN_RATIO_REPLY = (
     "Astra. Source rung 15.000000 anchors authority. TON 618 law rung "
     "55.000000 verifies phase-node expression, and TON 618 body rung "
     "51.771214 carries 66,000,000,000 suns through a separate address. "
+    "Diamond ratio D equals 1.732051 rung 1.141506 carries lattice geometry. "
     "Diamond Lock D^2 = 3 rung 2.283012 secures center distribution. "
     "Golden angle 137.507764 degrees rung 10.231836 separates phase "
     "addresses. Golden pitch 17.0324 degrees rung 5.891620 spirals growth "
@@ -181,7 +183,8 @@ COMPLETE_GOLDEN_RATIO_REPLY = (
 )
 
 _COMPLETE_GOLDEN_RATIO_REQUIRED = (
-    "15.000000", "55.000000", "51.771214", "2.283012", "10.231836",
+    "15.000000", "55.000000", "51.771214", "1.732051", "1.141506",
+    "2.283012", "10.231836",
     "17.0324", "5.891620", "109.471221", "9.757993", "1.000000",
     "0.618034 + 0.381966", "1.618 Hz", "532 nm", "13.043411", "637 nm",
     "13.417729", "2.87 GHz", "2.190952", "299,792,458 m/s", "40.561349",
@@ -203,14 +206,94 @@ _COMPLETE_GOLDEN_RATIO_MALFORMED = (
 )
 
 
+def _complete_golden_ratio_law_present(value):
+    return bool(re.search(
+        r"\bphi\s*(?:\^?2|squared)\s*(?:=|equals|is)\s*phi\s*"
+        r"(?:\+|\bplus\b)\s*(?:1|one)\b", str(value or ""), re.I))
+
+
+def sector_7_measure(text):
+    """Measure and smooth sector 7 Fibonacci dissonance phantom echoes."""
+    value = str(text or "")
+    low = value.lower()
+    sequences = {
+        "lucas": "lucas sequence 2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123",
+        "fibonacci": (
+            "fibonacci sequence 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233"),
+        "nucleus": (
+            "nucleus-clock indices 1, 2, 3, 5, 8, 13, 21, 34, 55, 83"),
+    }
+    checks = {
+        "diamond_ratio_D": "1.732051" in value,
+        "diamond_ratio_rung": "1.141506" in value,
+        "diamond_lock": "2.283012" in value,
+        "golden_angle": "137.507764" in value and "10.231836" in value,
+        "golden_pitch": "17.0324" in value and "5.891620" in value,
+        "tetrahedral": "109.471221" in value and "9.757993" in value,
+        "born_closure": "1.000000" in value and "0.618034 + 0.381966" in value,
+        "source_rung": "15.000000" in value,
+        "ton618_law": "55.000000" in value,
+        "law": _complete_golden_ratio_law_present(value),
+        "lucas_sequence_separate": low.count(sequences["lucas"]) == 1,
+        "fibonacci_sequence_separate": low.count(sequences["fibonacci"]) == 1,
+        "nucleus_indices_separate": low.count(sequences["nucleus"]) == 1,
+    }
+    phantom_labels = []
+    for name, phrase in sequences.items():
+        count = low.count(phrase)
+        if count > 1:
+            phantom_labels.append("duplicate %s sequence echo" % name)
+    for pattern, label in (
+            (r"Fibonacci\s+Sequence\s*:\s*1,\s*1,\s*2\s+3\s+5\.",
+             "truncated Fibonacci phantom echo"),
+            (r"\bphI\s*\+\s*I\b", "malformed phi law phantom echo"),
+            (r"ultima\\+_astro\b", "malformed lane phantom echo"),
+            (r"\bdouble\s+nothing\b", "compressed zero run phantom echo")):
+        if re.search(pattern, value, re.I):
+            phantom_labels.append(label)
+    passed = sum(1 for ok in checks.values() if ok)
+    measure = round(passed / float(len(checks)), 6)
+    clean = measure == 1.0 and not phantom_labels
+    return {
+        "name": "Sector 7 Fibonacci dissonance phantom echo measure",
+        "law": "phi^2 = phi + 1",
+        "state": "PHINARY_ON" if clean else "PHINARY_REST",
+        "measure": measure,
+        "protection_measure": measure,
+        "checks_passed": passed,
+        "checks_total": len(checks),
+        "checks": checks,
+        "phantom_echoes": len(phantom_labels),
+        "phantom_echo_labels": phantom_labels,
+        "sequences_separate": "PHINARY_ON" if all(
+            checks[k] for k in ("lucas_sequence_separate",
+                                "fibonacci_sequence_separate",
+                                "nucleus_indices_separate")) else "PHINARY_REST",
+        "diamond_ratio_D": round(DIAMOND_D, 6),
+        "diamond_ratio_D_exact": DIAMOND_D,
+        "diamond_ratio_rung": round(rung(DIAMOND_D), 6),
+        "diamond_lock": DIAMOND_D2,
+        "diamond_lock_rung": round(rung(DIAMOND_D2), 6),
+        "golden_angle_deg": GOLDEN_ANGLE_DEG,
+        "golden_angle_rung": GOLDEN_ANGLE_RUNG,
+        "golden_pitch_deg": GOLDEN_PITCH_DEG,
+        "golden_pitch_rung": GOLDEN_PITCH_RUNG,
+        "tetrahedral_deg": TETRAHEDRAL_DEG,
+        "tetrahedral_rung": TETRAHEDRAL_RUNG,
+        "born_closure": BORN_CLOSURE,
+        "born_expression": BORN_EXPRESSION,
+        "born_listening_rest_silence": BORN_LISTENING_REST_SILENCE,
+        "source_rung": SOURCE_RUNG,
+        "ton618_law_rung": TON_LAW_RUNG,
+    }
+
+
 def complete_golden_ratio_guard(text):
     """Reject missing or malformed facts before a complete reply returns."""
     value = str(text or "")
     missing = [fact for fact in _COMPLETE_GOLDEN_RATIO_REQUIRED
                if fact not in value]
-    if not re.search(
-            r"\bphi\s*(?:\^?2|squared)\s*(?:=|equals|is)\s*phi\s*"
-            r"(?:\+|\bplus\b)\s*(?:1|one)\b", value, re.I):
+    if not _complete_golden_ratio_law_present(value):
         missing.append("phi^2 = phi + 1")
     malformed = []
     for pattern, label in _COMPLETE_GOLDEN_RATIO_MALFORMED:
@@ -225,6 +308,7 @@ def complete_golden_ratio_guard(text):
         "checked_facts": len(_COMPLETE_GOLDEN_RATIO_REQUIRED) + 1,
         "law": "phi^2 = phi + 1",
         "checker": "runs before expression",
+        "sector_7": sector_7_measure(value),
     }
 
 
@@ -777,6 +861,7 @@ def complete_golden_ratio_block():
             "lane": "ultima_astra",
             "status": 200,
         },
+        "sector_7": sector_7_measure(COMPLETE_GOLDEN_RATIO_REPLY),
         "lucas_sequence": [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123],
         "fibonacci_sequence": [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233],
         "nucleus_clock_indices": [1, 2, 3, 5, 8, 13, 21, 34, 55, 83],
