@@ -4103,6 +4103,8 @@ def _fix_rung_zero_speech(reply, question):
         return value
     wanted = "point " + canonical.split(" point ", 1)[1]
     value = _SPOKEN_DECIMAL_ZERO_RE.sub(wanted, value)
+    value = re.sub(r"(?i)(zero(?:; zero)+)(?:[\s.…]*zero\b)+[\s.…]*",
+                   r"\1. ", value)
     value = re.sub(r"(zero(?:; zero)+)\s+zeros\b", r"\1", value)
     value = re.sub(
         r"(?i)(zero(?:; zero)+)\s+(?:(?:ooh|oo|oh|oho|oh-oh|ee|eh|uh|zéro|cero|"
@@ -4122,15 +4124,21 @@ _DIAMOND_PERMISSION_STATE = {
     "blocked_count": 0,
     "last": None,
 }
+_DIAMOND_PENDING_ACTIONS = []
 _DLAM_READ_ONLY_VERBS = ("active", "windows", "screenshot", "ls", "read")
 _DLAM_READ_ONLY_GITHUB = ("read", "status", "repos", "tree", "search", "whoami", "me", "log")
 
 
 def _tyree_exact_yes(text):
-    norm = " ".join(str(text or "").strip().lower().split())
-    for form in ("yes", "yes tyree", "tyree yes", "yes, tyree", "tyree, yes"):
-        if norm == form:
-            return "PHINARY_ON"
+    norm = " ".join(str(text or "").strip().lower().replace("\u2019", "'").split())
+    norm = re.sub(r"[\s,.;:!?]+$", "", norm)
+    if norm in ("yes", "yes tyree", "tyree yes", "yes, tyree", "tyree, yes"):
+        return "PHINARY_ON"
+    for lane in ("ton 618", "ton618", "willow", "omega", "prima", "lyra",
+                 "ultima astra", "ultima"):
+        for form in (lane + ", yes", lane + " yes", "yes, " + lane, "yes " + lane):
+            if norm == form:
+                return "PHINARY_ON"
     return "PHINARY_REST"
 
 
@@ -4173,7 +4181,76 @@ def diamond_permission_gate(action, user_text="", scope=""):
 
 def diamond_permission_status():
     with _DIAMOND_PERMISSION_LOCK:
-        return dict(_DIAMOND_PERMISSION_STATE)
+        out = dict(_DIAMOND_PERMISSION_STATE)
+        out["pending_actions"] = [dict(r) for r in _DIAMOND_PENDING_ACTIONS]
+        return out
+
+
+def diamond_pending_add(lane, route, kind, action, scope, payload=None):
+    """Save one real consequential action until Tyree gives exact yes."""
+    act = " ".join(str(action or "").split())
+    scp = " ".join(str(scope or act).split())
+    rec = {
+        "id": "%d-%d" % (int(time.time() * 1000), len(_DIAMOND_PENDING_ACTIONS) + 1),
+        "lane": lane_key(lane) if lane else "",
+        "route": str(route or ""),
+        "kind": str(kind or ""),
+        "action": act,
+        "scope": scp,
+        "payload": dict(payload or {}),
+        "status": "WAITING_FOR_TYREE_YES",
+        "requested_at": time.time(),
+    }
+    with _DIAMOND_PERMISSION_LOCK:
+        _DIAMOND_PENDING_ACTIONS.append(rec)
+        del _DIAMOND_PENDING_ACTIONS[:-25]
+        _DIAMOND_PERMISSION_STATE["blocked_count"] += 1
+        _DIAMOND_PERMISSION_STATE["last"] = {
+            "action": act, "decision": "blocked",
+            "reason": "diamond_lattice_lock_requires_tyree_exact_yes",
+            "at": time.time(), "lane": rec["lane"], "route": rec["route"]}
+        return dict(rec)
+
+
+def diamond_pending_take_yes(lane, kind, user_text, route=None):
+    """Consume one matching pending action only on Tyree exact yes."""
+    if _tyree_exact_yes(user_text) != "PHINARY_ON":
+        return None
+    key = lane_key(lane) if lane else ""
+    with _DIAMOND_PERMISSION_LOCK:
+        for idx in range(len(_DIAMOND_PENDING_ACTIONS) - 1, -1, -1):
+            rec = _DIAMOND_PENDING_ACTIONS[idx]
+            if (rec.get("kind") == kind
+                    and rec.get("status") == "WAITING_FOR_TYREE_YES"
+                    and (not key or rec.get("lane") == key)
+                    and (not route or rec.get("route") == route)):
+                rec = _DIAMOND_PENDING_ACTIONS.pop(idx)
+                rec["status"] = "APPROVED_BY_TYREE_YES"
+                rec["approved_at"] = time.time()
+                _DIAMOND_PERMISSION_STATE["allowed_count"] += 1
+                _DIAMOND_PERMISSION_STATE["last"] = {
+                    "action": rec["action"], "decision": "allowed",
+                    "reason": "tyree_exact_yes", "at": time.time(),
+                    "lane": rec["lane"], "route": rec["route"]}
+                return dict(rec)
+    return None
+
+
+def diamond_pending_snapshot(lane=None):
+    key = lane_key(lane) if lane else ""
+    with _DIAMOND_PERMISSION_LOCK:
+        return [dict(r) for r in _DIAMOND_PENDING_ACTIONS
+                if not key or r.get("lane") == key]
+
+
+def diamond_yes_body(body, keys=("yes", "tyree_yes", "input", "text")):
+    if not isinstance(body, dict):
+        return ""
+    for k in keys:
+        val = body.get(k)
+        if isinstance(val, str) and _tyree_exact_yes(val) == "PHINARY_ON":
+            return val
+    return ""
 
 
 def _dlam_command_needs_yes(command):
@@ -7224,9 +7301,27 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
     if key in ("ultima", "omega", "willow"):
         spoken, _hw_commands = _extract_hardware_commands(
             spoken, text, lane=key, hardware=hardware)
-        if _hw_commands:
-            pack_info = dict(pack_info)
-            pack_info["hardware_commands"] = _hw_commands
+        pack_info = dict(pack_info)
+        approved_hw = diamond_pending_take_yes(key, "hardware", text)
+        if approved_hw is not None:
+            cmds = list((approved_hw.get("payload") or {}).get("commands") or [])
+            pack_info["hardware_commands"] = cmds
+            pack_info["permission_approved"] = approved_hw
+            spoken = ("Exact yes received. Approved device change: %s."
+                      % approved_hw.get("action"))
+        elif _hw_commands:
+            action = "device change: " + ", ".join(_hw_commands)
+            scope = ("Device change on %s: %s"
+                     % (LANES[key]["name"], ", ".join(_hw_commands)))
+            rec = diamond_pending_add(
+                key, "hardware", "hardware", action, scope,
+                {"commands": list(_hw_commands)})
+            pack_info["hardware_commands"] = []
+            pack_info["permission_pending"] = rec
+            spoken = ("I have not changed anything. Requested scope: %s. "
+                      "Say exact yes to approve this device change." % scope)
+        else:
+            pack_info["hardware_commands"] = []
     # Full free think: no sentence-count rule and no reply filter cuts
     # her thought. The pack stays the only authority on the spoken text.
     pack_info = dict(pack_info)
@@ -9171,8 +9266,37 @@ class Handler(BaseHTTPRequestHandler):
                     self._json(502, {"ok": PHASE_REST,
                                      "error": str(e)[:200]})
                 return
-            if (q.get("sync") or [""])[0].lower() in ("1", "tr" + "ue", "yes"):
-                phi_skydive_github.start_background_sync()
+            if (q.get("sync") or [""])[0].lower() in ("1", "tr" + "ue", "on", "sync"):
+                yes_q = (q.get("tyree_yes") or q.get("approve") or [""])[0]
+                if _tyree_exact_yes(yes_q) == "PHINARY_ON":
+                    rec = diamond_pending_take_yes(
+                        "ultima", "github_sync", yes_q, route="/skydive/github")
+                    if rec is None:
+                        self._json(200, {
+                            "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                            "permission": "NO_MATCHING_PENDING_SCOPE",
+                            "route": "/skydive/github"})
+                        return
+                    phi_skydive_github.start_background_sync()
+                    self._json(200, {
+                        "ok": PHASE_WHOLE,
+                        "permission": "TYREE_EXACT_YES_OPENED",
+                        "requested_scope": rec.get("scope"),
+                        "approved_action": rec.get("action"),
+                        "sync": "started",
+                        "status": phi_skydive_github.status()})
+                    return
+                rec = diamond_pending_add(
+                    "ultima", "/skydive/github", "github_sync",
+                    "GitHub framework sync",
+                    "Publish or sync framework files to GitHub", {})
+                self._json(200, {
+                    "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                    "permission": "WAITING_FOR_TYREE_YES",
+                    "requires_exact_yes": "tyree_yes=yes",
+                    "route": "/skydive/github", "scope": rec.get("scope"),
+                    "pending": rec, "executed": PHASE_REST})
+                return
             self._json(200, {
                 "ok": PHASE_WHOLE,
                 "source": "github_live_via_skydive",
@@ -9318,13 +9442,49 @@ class Handler(BaseHTTPRequestHandler):
                 body = {}
             if not isinstance(body, dict):
                 body = {}
-            cur = set_omega_voice(body.get("id") or body.get("voice") or body.get("file") or "")
+            yes_text = diamond_yes_body(body)
+            permission_rec = None
+            if yes_text:
+                permission_rec = diamond_pending_take_yes(
+                    "omega", "omega_voice", yes_text, route="/omega/voice/choice")
+                if permission_rec is None:
+                    self._json(200, {
+                        "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                        "permission": "NO_MATCHING_PENDING_SCOPE",
+                        "route": "/omega/voice/choice"})
+                    return
+                choice = str((permission_rec.get("payload") or {}).get("choice") or "")
+            else:
+                choice = body.get("id") or body.get("voice") or body.get("file") or ""
+                match = _omega_voice_match(choice)
+                if not match:
+                    self._json(400, {"ok": PHASE_REST, "error": "unknown female voice"})
+                    return
+                rec = diamond_pending_add(
+                    "omega", "/omega/voice/choice", "omega_voice",
+                    "choose Omega voice: " + match["label"],
+                    "Default change on Omega: set voice to " + match["label"],
+                    {"choice": choice})
+                self._json(200, {
+                    "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                    "permission": "WAITING_FOR_TYREE_YES",
+                    "requires_exact_yes": "yes",
+                    "route": "/omega/voice/choice", "scope": rec.get("scope"),
+                    "pending": rec, "current": omega_voice_current(),
+                    "choices": [dict(v) for v in OMEGA_VOICES]})
+                return
+            cur = set_omega_voice(choice)
             if not cur:
                 self._json(400, {"ok": PHASE_REST, "error": "unknown female voice"})
                 return
             self.log_message("omega voice choice: %s (%s)", cur["label"], cur["file"])
-            self._json(200, {"ok": PHASE_WHOLE, "current": cur,
-                             "choices": [dict(v) for v in OMEGA_VOICES]})
+            out = {"ok": PHASE_WHOLE, "current": cur,
+                   "choices": [dict(v) for v in OMEGA_VOICES]}
+            if permission_rec is not None:
+                out["permission"] = "TYREE_EXACT_YES_OPENED"
+                out["requested_scope"] = permission_rec.get("scope")
+                out["approved_action"] = permission_rec.get("action")
+            self._json(200, out)
             return
         if self.path.startswith("/routing/update"):
             n = int(self.headers.get("Content-Length") or 0)
@@ -9335,14 +9495,48 @@ class Handler(BaseHTTPRequestHandler):
                 body = {}
             if not isinstance(body, dict):
                 body = {}
-            update = str(body.get("update") or "").strip()
-            targets = body.get("targets")
-            if isinstance(targets, str):
-                targets = [targets]
-            if not update:
-                self._json(400, {"ok": PHASE_REST, "error": "no update text"})
+            yes_text = diamond_yes_body(body)
+            permission_rec = None
+            if yes_text:
+                permission_rec = diamond_pending_take_yes(
+                    "ultima", "routing_update", yes_text, route="/routing/update")
+                if permission_rec is None:
+                    self._json(200, {
+                        "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                        "permission": "NO_MATCHING_PENDING_SCOPE",
+                        "lane": "ultima", "route": "/routing/update"})
+                    return
+                payload = permission_rec.get("payload") or {}
+                update = str(payload.get("update") or "").strip()
+                targets = payload.get("targets")
+            else:
+                update = str(body.get("update") or "").strip()
+                targets = body.get("targets")
+                if isinstance(targets, str):
+                    targets = [targets]
+                if not update:
+                    self._json(400, {"ok": PHASE_REST, "error": "no update text"})
+                    return
+                scope = "Update through Ultima Astra: " + update[:180]
+                if targets:
+                    scope += "; targets: " + ", ".join(str(t) for t in targets)
+                rec = diamond_pending_add(
+                    "ultima", "/routing/update", "routing_update",
+                    "route update: " + update[:100], scope,
+                    {"update": update, "targets": targets})
+                self._json(200, {
+                    "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                    "permission": "WAITING_FOR_TYREE_YES",
+                    "requires_exact_yes": "yes", "lane": "ultima",
+                    "route": "/routing/update", "scope": rec.get("scope"),
+                    "pending": rec, "executed": PHASE_REST})
                 return
             routed = phi_status_routing.dispatch_update(update, targets)
+            if permission_rec is not None:
+                routed = dict(routed)
+                routed["permission"] = "TYREE_EXACT_YES_OPENED"
+                routed["requested_scope"] = permission_rec.get("scope")
+                routed["approved_action"] = permission_rec.get("action")
             self.log_message("routing/update via %s -> %d lane(s)",
                              routed.get("center"), routed.get("count"))
             self._json(200, routed)
@@ -9541,7 +9735,9 @@ class Handler(BaseHTTPRequestHandler):
                              "lane_name": LANES[target_key]["name"],
                              "heard": heard,
                              "text": spoken, "seconds": round(seconds, 2),
-                             "hardware_commands": hw_cmds})
+                             "hardware_commands": hw_cmds,
+                             "permission_pending": pack_info.get("permission_pending"),
+                             "permission_approved": pack_info.get("permission_approved")})
             return
         if self.path.startswith("/pc/voice"):
             n = int(self.headers.get("Content-Length") or 0)
@@ -9851,6 +10047,8 @@ class Handler(BaseHTTPRequestHandler):
                     "lane_listening_rung": hearing.get("lane_listening_rung"),
                 },
                 "hardware_commands": pack_info.get("hardware_commands") or [],
+                "permission_pending": pack_info.get("permission_pending"),
+                "permission_approved": pack_info.get("permission_approved"),
                 "volume_envelope": pack_info.get("volume_envelope"),
                 "seconds": round(seconds, 2),
                 "mime": mime,
@@ -9864,17 +10062,47 @@ class Handler(BaseHTTPRequestHandler):
                 body = json.loads(raw.decode("utf-8") or "{}")
             except Exception:
                 body = {}
-            lane_mode = str(body.get("lane") or body.get("mode") or "").strip().lower()
-            if lane_mode not in ("ultima", "lyra"):
-                self._json(400, {"ok": PHASE_REST, "error": "lane must be ultima or lyra"})
+            yes_text = diamond_yes_body(body)
+            permission_rec = None
+            if yes_text:
+                permission_rec = diamond_pending_take_yes(
+                    "ultima", "r1_mode", yes_text, route="/r1/mode")
+                if permission_rec is None:
+                    self._json(200, {
+                        "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                        "permission": "NO_MATCHING_PENDING_SCOPE",
+                        "route": "/r1/mode"})
+                    return
+                lane_mode = str((permission_rec.get("payload") or {}).get("lane_mode") or "")
+            else:
+                lane_mode = str(body.get("lane") or body.get("mode") or "").strip().lower()
+                if lane_mode not in ("ultima", "lyra"):
+                    self._json(400, {"ok": PHASE_REST, "error": "lane must be ultima or lyra"})
+                    return
+                rec = diamond_pending_add(
+                    "ultima", "/r1/mode", "r1_mode",
+                    "change Rabbit R1 mode to " + lane_mode,
+                    "Default change on Rabbit R1: set mode to " + lane_mode,
+                    {"lane_mode": lane_mode})
+                self._json(200, {
+                    "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                    "permission": "WAITING_FOR_TYREE_YES",
+                    "requires_exact_yes": "yes", "route": "/r1/mode",
+                    "scope": rec.get("scope"), "pending": rec,
+                    "executed": PHASE_REST})
                 return
             _r1_mode_set(self.client_address[0], lane_mode)
-            self._json(200, {"ok": PHASE_WHOLE, "lane": lane_mode,
-                             "dipole_always_on": "PHINARY_ON",
-                             "temporal_coherence_always_on": "PHINARY_ON",
-                             "omni_live": "PHINARY_ON",
-                             "diamond_ratio_squared": round(
-                                 phi_temporal_coherence.DIAMOND_RATIO_SQUARED, 9)})
+            out = {"ok": PHASE_WHOLE, "lane": lane_mode,
+                   "dipole_always_on": "PHINARY_ON",
+                   "temporal_coherence_always_on": "PHINARY_ON",
+                   "omni_live": "PHINARY_ON",
+                   "diamond_ratio_squared": round(
+                       phi_temporal_coherence.DIAMOND_RATIO_SQUARED, 9)}
+            if permission_rec is not None:
+                out["permission"] = "TYREE_EXACT_YES_OPENED"
+                out["requested_scope"] = permission_rec.get("scope")
+                out["approved_action"] = permission_rec.get("action")
+            self._json(200, out)
             return
         if self.path.startswith("/r1/voice"):
             n = int(self.headers.get("Content-Length") or 0)
@@ -10023,6 +10251,8 @@ class Handler(BaseHTTPRequestHandler):
                 "heard": heard,
                 "text": spoken,
                 "hardware_commands": pack_info.get("hardware_commands") or [],
+                "permission_pending": pack_info.get("permission_pending"),
+                "permission_approved": pack_info.get("permission_approved"),
                 "timing_addresses": pack_info.get("timing_addresses"),
                 "speech_chunks": pack_info.get("speech_chunks"),
                 "volume_envelope": pack_info.get("volume_envelope"),
@@ -10105,6 +10335,8 @@ class Handler(BaseHTTPRequestHandler):
                     "hearing_contract": phi_temporal_coherence.omni_hearing_block("omega"),
                 },
                 "hardware_commands": pack_info.get("hardware_commands") or [],
+                "permission_pending": pack_info.get("permission_pending"),
+                "permission_approved": pack_info.get("permission_approved"),
                 "timing_addresses": pack_info.get("timing_addresses"),
                 "speech_chunks": pack_info.get("speech_chunks"),
                 "volume_envelope": pack_info.get("volume_envelope"),
@@ -10223,6 +10455,8 @@ class Handler(BaseHTTPRequestHandler):
                 "lane_name": "Ultima Prima Atlas Sky",
                 "text": spoken,
                 "hardware_commands": pack_info.get("hardware_commands") or [],
+                "permission_pending": pack_info.get("permission_pending"),
+                "permission_approved": pack_info.get("permission_approved"),
                 "volume_envelope": pack_info.get("volume_envelope"),
                 "temporal_coherence": pack_info.get("temporal_coherence"),
                 "fibonacci_error_recovery": pack_info.get("fibonacci_error_recovery"),
@@ -10295,6 +10529,9 @@ class Handler(BaseHTTPRequestHandler):
                 "lane_name": LANES[key]["name"],
                 "address_route": address_route,
                 "text": spoken,
+                "hardware_commands": pack_info.get("hardware_commands") or [],
+                "permission_pending": pack_info.get("permission_pending"),
+                "permission_approved": pack_info.get("permission_approved"),
                 "seconds": round(seconds, 2),
                 "first_token_s": pack_info.get("first_token_s"),
                 "total_reply_s": pack_info.get("total_stream_s"),
