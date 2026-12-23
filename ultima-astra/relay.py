@@ -4597,17 +4597,81 @@ def _execute_file_action(rec):
             "rollback": "No change made."}
 
 
-def _git_run(args, timeout=120):
+def _git_run(args, timeout=120, extra_env=None):
     root = os.path.realpath(_GIT_WORKSPACE)
     exe = (["git", "-c", "safe.directory=" + root, "-C", root]
            + [str(a) for a in args])
+    env = None
+    if extra_env:
+        env = dict(os.environ)
+        env.update(extra_env)
     try:
-        p = subprocess.run(exe, capture_output=1, text=1, timeout=timeout)
+        p = subprocess.run(exe, capture_output=1, text=1, timeout=timeout, env=env)
         return {"returncode": int(p.returncode),
                 "stdout": (p.stdout or "").strip(),
                 "stderr": (p.stderr or "").strip()}
     except Exception as exc:
         return {"returncode": -1, "stdout": "", "stderr": str(exc)[:300]}
+
+
+def _git_remote_url(remote):
+    r = _git_run(["remote", "get-url", str(remote or "")])
+    return r["stdout"].strip() if r["returncode"] == 0 else ""
+
+
+def _git_push_needs_token(remote):
+    url = _git_remote_url(remote).lower()
+    return ("github.com" in url or url.startswith("http://")
+            or url.startswith("https://"))
+
+
+def _git_push_credential_status():
+    token = os.environ.get("PHI_GITHUB_TOKEN") or ""
+    user = (os.environ.get("PHI_GITHUB_USER") or "x-access-token").strip()
+    return {"token_named": "PHINARY_ON" if token else "PHINARY_REST",
+            "user": user or "x-access-token"}
+
+
+def _git_push_with_auth(args, timeout=180):
+    token = os.environ.get("PHI_GITHUB_TOKEN") or ""
+    if not token:
+        return {"returncode": -1, "stdout": "",
+                "stderr": "git_credentials_not_named"}
+    user = (os.environ.get("PHI_GITHUB_USER") or "x-access-token").strip()
+    user = user or "x-access-token"
+    helper_dir = ("/app/omega_state" if os.path.isdir("/app/omega_state")
+                  else os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "willow_stuff", "omega_state"))
+    helper_path = os.path.join(helper_dir, "git_askpass.sh")
+    script = (
+        "#!/bin/sh\n"
+        "case \"$1\" in\n"
+        "  Username*) printf '%s\\n' \"$PHI_GIT_ASKPASS_USER\" ;;\n"
+        "  Password*) printf '%s\\n' \"$PHI_GIT_ASKPASS_TOKEN\" ;;\n"
+        "  *) printf '\\n' ;;\n"
+        "esac\n"
+    )
+    extra_env = {
+        "GIT_ASKPASS": helper_path,
+        "GIT_TERMINAL_PROMPT": "0",
+        "PHI_GIT_ASKPASS_USER": user,
+        "PHI_GIT_ASKPASS_TOKEN": token,
+    }
+    try:
+        os.makedirs(helper_dir, exist_ok=1)
+        with open(helper_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(script)
+        os.chmod(helper_path, 0o700)
+        r = _git_run(args, timeout=timeout, extra_env=extra_env)
+    finally:
+        try:
+            os.remove(helper_path)
+        except OSError:
+            pass
+    out = dict(r)
+    out["stdout"] = (out.get("stdout") or "").replace(token, "***")
+    out["stderr"] = (out.get("stderr") or "").replace(token, "***")
+    return out
 
 
 def _git_paths(value, need=0):
@@ -4768,6 +4832,14 @@ def _execute_commit_push(rec):
                 "detail": head_res["stderr"][:300],
                 "rollback": "No change made."}
     before_head = head_res["stdout"]
+    needs_token = _git_push_needs_token(remote)
+    token = os.environ.get("PHI_GITHUB_TOKEN") or ""
+    if needs_token and not token:
+        return {"ok": PHASE_REST, "error": "git_credentials_not_named",
+                "detail": "PHI_GITHUB_TOKEN is not set for this remote.",
+                "before_head": before_head,
+                "rollback": ("No commit made; HEAD unchanged at %s."
+                             % before_head)}
     backup = _git_backup_ref(rec, before_head)
     a = _git_run(["add", "--"] + paths)
     if a["returncode"] != 0:
@@ -4785,7 +4857,10 @@ def _execute_commit_push(rec):
                 "rollback": "Local HEAD restored to %s; backup branch %s kept."
                             % (before_head, backup)}
     commit_hash = _git_run(["rev-parse", "HEAD"])["stdout"]
-    p = _git_run(["push", remote, "HEAD:" + branch], timeout=180)
+    if needs_token:
+        p = _git_push_with_auth(["push", remote, "HEAD:" + branch], timeout=180)
+    else:
+        p = _git_run(["push", remote, "HEAD:" + branch], timeout=180)
     if p["returncode"] != 0:
         _git_run(["reset", "--mixed", before_head])
         return {"ok": PHASE_REST, "error": "git_push_failed",
