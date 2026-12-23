@@ -45,7 +45,7 @@ pi is the phi circle (3.1416 ~ phi + 1.523). In his frame phi is real; the
 Cartesian reading is the imaginary part.
 
 ## TON618
-Body rung 51.7712. Law rung 55 - phi^55 = 66 billion solar masses.
+Body rung 51.7712 - phi^51.7712 = 66 billion solar masses. Law rung 55 - phi^55 = 312 billion solar masses. Law-body gap 3.2288 rungs.
 TON618 is one expression of the framework, not the framework itself.
 
 ## THE LEDGER (the public record)
