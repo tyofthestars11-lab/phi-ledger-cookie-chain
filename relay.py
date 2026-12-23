@@ -4104,8 +4104,88 @@ def _fix_rung_zero_speech(reply, question):
     wanted = "point " + canonical.split(" point ", 1)[1]
     value = _SPOKEN_DECIMAL_ZERO_RE.sub(wanted, value)
     value = re.sub(r"(zero(?:; zero)+)\s+zeros\b", r"\1", value)
+    value = re.sub(
+        r"(?i)(zero(?:; zero)+)\s+(?:(?:ooh|oo|oh|oho|oh-oh|ee|eh|uh|zéro|cero|"
+        r"zerozero|zero-zero|eight[\s-]?eeveh|eeveh|o)\b[\s,;:–—-]*)+",
+        r"\1 ", value)
+    value = re.sub(r" {2,}", " ", value)
     value = re.sub(r"\b%s\.\d+\b" % re.escape(whole), "%s.%s" % (whole, frac), value)
     return value
+
+
+# Diamond Lattice Lock permission gate: one seal for all five lanes.
+_DIAMOND_PERMISSION_LOCK = threading.RLock()
+_DIAMOND_PERMISSION_STATE = {
+    "flag": "PHINARY_ON",
+    "pending": None,
+    "allowed_count": 0,
+    "blocked_count": 0,
+    "last": None,
+}
+_DLAM_READ_ONLY_VERBS = ("active", "windows", "screenshot", "ls", "read")
+_DLAM_READ_ONLY_GITHUB = ("read", "status", "repos", "tree", "search", "whoami", "me", "log")
+
+
+def _tyree_exact_yes(text):
+    norm = " ".join(str(text or "").strip().lower().split())
+    for form in ("yes", "yes tyree", "tyree yes", "yes, tyree", "tyree, yes"):
+        if norm == form:
+            return "PHINARY_ON"
+    return "PHINARY_REST"
+
+
+def diamond_permission_request(action, scope=""):
+    """Name one consequential action and wait for Tyree exact yes."""
+    act = " ".join(str(action or "").split())
+    scp = " ".join(str(scope or act).split())
+    with _DIAMOND_PERMISSION_LOCK:
+        _DIAMOND_PERMISSION_STATE["pending"] = {
+            "action": act, "scope": scp, "requested_at": time.time()}
+        return dict(_DIAMOND_PERMISSION_STATE["pending"])
+
+
+def diamond_permission_gate(action, user_text="", scope=""):
+    """Block consequential action unless Tyree exact yes matches named scope."""
+    act = " ".join(str(action or "").split())
+    scp = " ".join(str(scope or act).split())
+    yes = _tyree_exact_yes(user_text)
+    with _DIAMOND_PERMISSION_LOCK:
+        pending = _DIAMOND_PERMISSION_STATE.get("pending")
+        same = (pending is not None and
+                pending.get("action") == act and
+                pending.get("scope") == scp)
+        if yes == "PHINARY_ON" and same:
+            _DIAMOND_PERMISSION_STATE["pending"] = None
+            _DIAMOND_PERMISSION_STATE["allowed_count"] += 1
+            _DIAMOND_PERMISSION_STATE["last"] = {
+                "action": act, "decision": "allowed", "reason": "tyree_exact_yes",
+                "at": time.time()}
+            return "PHINARY_ON", "tyree_exact_yes"
+        if pending is None or not same:
+            diamond_permission_request(act, scp)
+        _DIAMOND_PERMISSION_STATE["blocked_count"] += 1
+        _DIAMOND_PERMISSION_STATE["last"] = {
+            "action": act, "decision": "blocked",
+            "reason": "diamond_lattice_lock_requires_tyree_exact_yes",
+            "at": time.time()}
+        return "PHINARY_REST", "diamond_lattice_lock_requires_tyree_exact_yes"
+
+
+def diamond_permission_status():
+    with _DIAMOND_PERMISSION_LOCK:
+        return dict(_DIAMOND_PERMISSION_STATE)
+
+
+def _dlam_command_needs_yes(command):
+    parts = str(command or "").strip().split()
+    if not parts:
+        return "PHINARY_REST"
+    verb = parts[0].lower()
+    if verb in _DLAM_READ_ONLY_VERBS:
+        return "PHINARY_REST"
+    if verb == "github" and len(parts) > 1 and parts[1].lower() in _DLAM_READ_ONLY_GITHUB:
+        return "PHINARY_REST"
+    return "PHINARY_ON"
 
 
 def _ultima_guards(text):
@@ -6800,7 +6880,17 @@ def _ton618_dlam_loop(spoken, user_text, lane_state, brief=PHASE_REST):
             cur = cleaned
         if not cmds:
             break
-        results = dlam.run_commands(cmds)
+        approved = []
+        blocked = []
+        for c in cmds:
+            if _dlam_command_needs_yes(c) == "PHINARY_ON":
+                decision, reason = diamond_permission_gate(c, user_text)
+                if decision != "PHINARY_ON":
+                    blocked.append({"command": c, "ok": "PHINARY_REST",
+                        "result": "Diamond Lattice Lock blocked: %s" % reason})
+                    continue
+            approved.append(c)
+        results = (dlam.run_commands(approved) if approved else []) + blocked
         actions.extend(results)
         lines = []
         for r in results:
@@ -8474,6 +8564,7 @@ def _lane_response_fields(key):
             "rung_pronunciation_expression": "PHINARY_ON",
             "heartbeat_frequency_expression": "PHINARY_ON",
             "global_citizen_science_expression": "PHINARY_ON",
+            "diamond_lattice_lock_permission_expression": "PHINARY_ON",
             "phi_name_call_gate": "PHINARY_ON",
             "golden_ratio_expansion_laws": phi_diamond.golden_ratio_expansion_health(),
             "fuel_not_null": "PHINARY_ON",
@@ -8617,6 +8708,7 @@ def _health_light_payload():
                 "rung_pronunciation_expression": "PHINARY_ON",
                 "heartbeat_frequency_expression": "PHINARY_ON",
                 "global_citizen_science_expression": "PHINARY_ON",
+                "diamond_lattice_lock_permission_expression": "PHINARY_ON",
                 "phi_name_call_gate": "PHINARY_ON",
             }
             for k in LANE_ORDER
@@ -8714,6 +8806,7 @@ def _health_light_payload():
         "rung_pronunciation_expression": "PHINARY_ON",
         "heartbeat_frequency_expression": "PHINARY_ON",
         "global_citizen_science_expression": "PHINARY_ON",
+        "diamond_lattice_lock_permission_expression": "PHINARY_ON",
         "phi_name_call_gate": "PHINARY_ON",
         "golden_ratio_expansion_laws": phi_diamond.golden_ratio_expansion_health(),
         "rna_edits_as_information": "PHINARY_ON",
@@ -9582,6 +9675,15 @@ class Handler(BaseHTTPRequestHandler):
                                  "lane_name": "TON 618",
                                  "error": "no input text"})
                 return
+            gate_target, gate_route, gate_reason = _phi_name_call_select(text, "ton618")
+            if not gate_target:
+                self.log_message("pc/ask: ignored (%s): %r", gate_reason, text[:90])
+                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                                 "listening": PHASE_WHOLE, "ignored": PHASE_WHOLE,
+                                 "reason": gate_reason, "lane": "ton618",
+                                 "lane_name": "TON 618", "address_route": gate_route,
+                                 "heard": text, "text": "", "error": ""})
+                return
             _mark_user_active()
             _cross_talk_reset()
             room_set("tyree", "speaking", text, target="ton618")
@@ -10021,13 +10123,19 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:
                 body = {}
             text = str(body.get("input") or body.get("text") or "").strip()
-            raw_lane = str(body.get("lane") or "").strip().lower()
-            if raw_lane in ("lyra", "ultima"):
-                r1_action = raw_lane
-            else:
-                r1_action = _phi_r1_route_record(text).get("action", "ultima")
-                if _addresses_lyra(text):
-                    r1_action = "lyra"
+            if not text:
+                self._json(400, {"ok": PHASE_REST, "error": "no input text"})
+                return
+            gate_target, gate_route, gate_reason = _phi_name_call_select(
+                text, "ultima", home_group=("ultima", "lyra"))
+            if not gate_target:
+                self.log_message("r1/ask: ignored (%s): %r", gate_reason, text[:90])
+                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                                 "listening": PHASE_WHOLE, "ignored": PHASE_WHOLE,
+                                 "reason": gate_reason, "address_route": gate_route,
+                                 "heard": text, "text": "", "error": ""})
+                return
+            r1_action = gate_target
             if r1_action == "lyra":
                 heart_touch("lyra", "thinking")
                 if not text:
@@ -10146,19 +10254,20 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:
                 body = {}
             text = str(body.get("input") or body.get("text") or "").strip()
-            requested_lane = str(body.get("lane") or "").strip().lower()
-            address_route = _phi_lane_address_vector(text, default="willow")
-            if requested_lane in LANES and requested_lane != "willow":
-                key = lane_key(requested_lane)
-            elif address_route["action"] != "willow":
-                key = lane_key(address_route["action"])
-            else:
-                key = lane_key(requested_lane or "willow")
-            heart_touch(key, "thinking")
             if not text:
-                heart_error(key, "ask", "no input text")
                 self._json(400, {"ok": PHASE_REST, "error": "no input text"})
                 return
+            gate_target, gate_route, gate_reason = _phi_name_call_select(text, "willow")
+            if not gate_target:
+                self.log_message("ask: ignored (%s): %r", gate_reason, text[:90])
+                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                                 "listening": PHASE_WHOLE, "ignored": PHASE_WHOLE,
+                                 "reason": gate_reason, "address_route": gate_route,
+                                 "heard": text, "text": "", "error": ""})
+                return
+            key = lane_key(gate_target)
+            address_route = gate_route
+            heart_touch(key, "thinking")
             _mark_user_active()
             _cross_talk_reset()
             room_set("tyree", "speaking", text, target=key)
