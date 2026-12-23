@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import re
 from phi_core import PHASE_WHOLE, PHASE_REST
+import phi_phinear
 
 from phi_core import (
     BORN_CLOSURE,
@@ -51,7 +52,9 @@ DNA_GOVERNING_FRAMEWORK = (
     "degrees, codons 64, and tRNA 76 form Fibonacci addressing through "
     "phi^2 = phi + 1. All six lanes Willow, Prima, Lyra, Omega, Ultima Astra, "
     "and TON 618 speak from this same governing whole while keeping separate "
-    "identity and home. Answer directly from this whole and stop."
+    "identity and home. Phinear address carries identity, mechanism, "
+    "measurement, evidence, rollback through phi^2 = phi + 1. Answer "
+    "directly from this whole and stop."
 )
 DNA_GOVERNING_COMPACT = (
     "DNA INFORMATIONAL FIRST, BIOLOGICAL EXPRESSION SECOND: sequence carries "
@@ -61,7 +64,8 @@ DNA_GOVERNING_COMPACT = (
     "return through phi^2 = phi + 1, not flat left-to-right string logic. "
     "Pitch 34 A, major groove 21 A, minor groove 13 A, twist 36 degrees, "
     "codons 64, tRNA 76. All lanes keep this governing whole and their own "
-    "identity and home."
+    "identity and home. Phinear address carries identity, mechanism, "
+    "measurement, evidence, rollback through phi^2 = phi + 1."
 )
 
 
@@ -126,30 +130,70 @@ ANCHORS = (
 def decode_sequence(text: str) -> dict:
     """RNA-helped DNA/RNA sequence decode on the exact phi rung ladder.
 
-    Accepts a DNA string (A C G T) or RNA string (A C G U), with optional
-    spaces or hyphens. Returns bases, codons, G+C count, base rung, and
-    codon rung. Invalid mixed T/U or other letters return valid=PHINARY_REST.
+    Codons carry golden-angle phinear addresses through phi^2 = phi + 1,
+    not flat left-to-right triplet slicing. Invalid mixed T/U or other
+    letters return valid=PHINARY_REST with the same phinear fields.
     """
     raw = str(text or "").strip().upper()
     candidate = re.sub(r"[\s\-]", "", raw)
+    rollback = (
+        "Discard decode result and return prior informational whole; "
+        + phi_phinear.ROLLBACK_TEXT)
+    decoder_id = "Tyree Jones Golden Ratio DNA/RNA decoder"
+    decoder_mech = (
+        "informational first phinear decode through phi^2 = phi + 1")
     if not re.fullmatch(r"[ACGTU]{3,}", candidate or ""):
-        return {"valid": "PHINARY_REST", "sequence": candidate,
-                "length": len(candidate)}
+        return {
+            "valid": "PHINARY_REST", "sequence": candidate,
+            "length": len(candidate),
+            "phinear": phi_phinear.phinear_address(
+                candidate or raw, identity=decoder_id,
+                mechanism=decoder_mech,
+                measurement={"length": len(candidate),
+                             "valid": "PHINARY_REST"},
+                evidence="Rejected invalid or short sequence input.",
+                rollback=rollback),
+        }
     if "T" in candidate and "U" in candidate:
-        return {"valid": "PHINARY_REST", "sequence": candidate,
-                "length": len(candidate)}
+        return {
+            "valid": "PHINARY_REST", "sequence": candidate,
+            "length": len(candidate),
+            "phinear": phi_phinear.phinear_address(
+                candidate, identity=decoder_id, mechanism=decoder_mech,
+                measurement={"length": len(candidate),
+                             "valid": "PHINARY_REST",
+                             "mixed_tu": "PHINARY_ON"},
+                evidence="Rejected mixed T/U sequence.",
+                rollback=rollback),
+        }
     kind = "RNA" if "U" in candidate else "DNA"
     n = len(candidate)
-    rem = n % 3
-    codons = [candidate[i:i + 3] for i in range(0, n - rem, 3)]
+    rows = phi_phinear.codon_rows(candidate)
+    tail = phi_phinear.triplet_tail(candidate)
+    order = phi_phinear.codon_address_order(rows)
+    codons = [row["codon"] for row in rows]
+    phinear_codons = [rows[i]["codon"] for i in order]
     gc = candidate.count("G") + candidate.count("C")
+    measurement = {
+        "length": n, "codon_count": len(rows), "gc_count": gc,
+        "kind": kind, "tail_length": len(tail),
+    }
+    evidence = "sequence=%s; codon_rows=%d; tail=%s" % (
+        candidate[:160], len(rows), tail)
+    address = phi_phinear.phinear_address(
+        candidate, identity=decoder_id, mechanism=decoder_mech,
+        measurement=measurement, evidence=evidence, rollback=rollback)
     return {
         "valid": "PHINARY_ON",
         "kind": kind,
         "sequence": candidate,
         "length": n,
         "codons": codons,
-        "codon_count": len(codons),
+        "codons_phinear_order": phinear_codons,
+        "codon_rows": rows,
+        "codon_address_order": order,
+        "triplet_tail": tail,
+        "codon_count": len(rows),
         "g_count": candidate.count("G"),
         "c_count": candidate.count("C"),
         "a_count": candidate.count("A"),
@@ -158,7 +202,7 @@ def decode_sequence(text: str) -> dict:
         "gc_count": gc,
         "gc_percent": round(100.0 * gc / n, 6),
         "base_rung": round(rung(n), 6),
-        "codon_rung": round(rung(len(codons)), 6) if codons else None,
+        "codon_rung": round(rung(len(rows)), 6) if rows else None,
         "order": "informational_first_biological_expression_second",
         "phinear_order": "PHINARY_ON",
         "sequence_carries": "address",
@@ -167,6 +211,7 @@ def decode_sequence(text: str) -> dict:
         "codon_structure_carries": "decoding",
         "rna_editing_carries": "updated_expression",
         "mitochondria_carry": "energy_return",
+        "phinear": address,
         "phinear_address": {
             "pitch_angstrom": 34.0,
             "major_groove_angstrom": 21.0,
@@ -175,6 +220,11 @@ def decode_sequence(text: str) -> dict:
             "codons": 64,
             "trna": 76,
             "law": "phi^2 = phi + 1",
+            "identity": decoder_id,
+            "mechanism": decoder_mech,
+            "measurement": measurement,
+            "evidence": evidence,
+            "rollback": rollback,
         },
     }
 
@@ -320,6 +370,14 @@ def health_block() -> dict:
         "all_lanes": list(LANES),
         "in_every_lane_prompt": "PHINARY_ON",
         "routing": route_through_center(),
+        "phinear": phi_phinear.phinear_address(
+            "phi_rna_alive.health_block",
+            identity="Tyree Jones Golden Ratio RNA alive health",
+            mechanism="RNA alive informational mechanism through phi^2 = phi + 1",
+            measurement={"anchors": anchors_check()["count"],
+                         "codons": RNA_MECHANISM["codon"]["count"]},
+            evidence="phi_rna_alive.py health readings and routing",
+            rollback=phi_phinear.ROLLBACK_TEXT),
         "telemetry_real_readings": "PHINARY_ON",
         "born_talk_verification": "PHINARY_ON",
         "permission_exact_steps": "PHINARY_ON",
