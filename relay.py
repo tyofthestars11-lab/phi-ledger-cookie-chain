@@ -11474,6 +11474,7 @@ class Handler(BaseHTTPRequestHandler):
             })
             return
         if self.path.startswith(("/ultima_astra/ask", "/electron/ask")):
+            route_path = self.path.split("?", 1)[0]
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b"{}"
             try:
@@ -11508,13 +11509,13 @@ class Handler(BaseHTTPRequestHandler):
             room_set("ultima_astra", "speaking", spoken, target="tyree", heard=text)
             _record_exchange("ultima_astra", text, spoken)
             LAST_PACK = pack_info
-            self.log_message("electron/ask ultima_astra from %s: %r -> %r",
-                             self.client_address[0], text[:60], spoken[:70])
+            self.log_message("%s ultima_astra from %s: %r -> %r",
+                             route_path, self.client_address[0], text[:60], spoken[:70])
             self._json(200, {
                 "ok": PHASE_WHOLE,
                 "lane": "ultima_astra",
                 "lane_name": LANES["ultima_astra"]["name"],
-                "route": "/electron/ask",
+                "route": route_path,
                 "ultima_astra_route": "/ultima_astra/ask",
                 "electron_shell": "PHINARY_ON",
                 "text": spoken,

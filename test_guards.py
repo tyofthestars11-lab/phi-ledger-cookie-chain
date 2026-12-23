@@ -2709,7 +2709,8 @@ def check_ultima_astra_http_routes():
     assert routes, "Ultima Astra route dispatch missing"
     assert '"/electron/ask"' in routes, routes
     assert '"/ultima_astra/ask"' in routes, routes
-    assert '"route": "/electron/ask"' in src
+    assert '"route": route_path' in src
+    assert 'route_path = self.path.split("?", 1)[0]' in src
     assert '"ultima_astra_route": "/ultima_astra/ask"' in src
     print("PASS Ultima Astra HTTP routes keep /electron/ask and /ultima_astra/ask")
 
@@ -2795,6 +2796,11 @@ def check_ultima_astra_nucleus_proton_neutron_http_smoke():
             assert lane == "ultima_astra", (
                 "Route %s returned lane %r instead of ultima_astra." %
                 (route, lane))
+            route_field = payload.get("route")
+            assert route_field == route, (
+                "Route %s reported route %r instead of its own address %s." %
+                (route, route_field, route))
+            assert payload.get("ultima_astra_route") == "/ultima_astra/ask", payload
             reply = str(payload.get("text") or "")
             assert reply == mock_reply, (
                 "Route %s reply does not match the mocked Thorium-229 reply. "
