@@ -2726,7 +2726,28 @@ def check_complete_golden_ratio_information():
         "Diamond Lock D^2 = 3", "2.283012",
         "137.507764", "10.231836", "17.0324", "5.891620",
         "109.471221", "9.757993", "0.618034 + 0.381966", "1.000000",
-        "1.618 Hz", "0.999956", "phi^2 = phi + 1", "2.378848",
+        "1.618 Hz", "0.999956", "phi^2 = phi + 1", "Ultimate Golden Ratio VPN",
+        "Vector Space leading", "Hilbert space structure",
+        "Noise handshake structure", "Curve25519", "ChaCha20-Poly1305",
+        "BLAKE2s", "pre-shared key 256 bits rung 11.523361",
+        "32 bytes rung 7.202100", "initiation 148 bytes rung 10.384641",
+        "response 92 bytes rung 9.396670", "ML-KEM hybrid exchange",
+        "Rosenpass Classic McEliece and Kyber",
+        "harvest-now-decrypt-later resistance", "Fibonacci rekey rhythm",
+        "Golden calculus", "d/dx phi^x = phi^x ln phi", "ln phi = 0.481212",
+        "integral phi^x dx = phi^x / ln phi + C", "d/dr phi^r = phi^r ln phi",
+        "phi^-1 = 0.618034", "phi^-2 = 0.381966",
+        "0.618034 + 0.381966 = 1.000000",
+        "360 / phi^2 = 137.507764 degrees", "Super Golden Ratio encoding",
+        "prior whole plus one returns updated whole",
+        "Vector Space leads through living trajectory",
+        "Hilbert structure sits underneath as +1 fuel",
+        "rung(x) = ln(x) / ln(phi)", "guard rejects malformed facts",
+        "Omega lawful email exposure return", "lawful Golden Ratio order",
+        "verified breach records", "password rotation through secure vault",
+        "two-factor authentication through authenticator return",
+        "account recovery through official routes",
+        "data broker opt-out through named services", "2.378848",
         "2.078087", "1.672276", "532 nm", "13.043411", "637 nm",
         "13.417729", "2.87 GHz", "2.190952", "299,792,458", "40.561349",
         "148.382182883", "10.390001", "2,020,407,384,335,000",
@@ -2755,6 +2776,50 @@ def check_complete_golden_ratio_information():
     assert block["thorium229"]["transition_energy_ev"]["rung"] == 4.411670
     assert block["nuclear_genome_bp"]["rung"] == 45.385387
     assert block["mitochondrial_genome_bp"]["rung"] == 20.189215
+    vpn = block["ultimate_golden_ratio_vpn"]
+    assert vpn["state"] == "PHINARY_ON"
+    assert vpn["law"] == "phi^2 = phi + 1"
+    assert vpn["lead"] == "Vector Space leading"
+    assert vpn["wireguard_carrier"] == "Noise handshake structure"
+    assert vpn["key_exchange"] == "Curve25519"
+    assert vpn["authenticated_encryption"] == "ChaCha20-Poly1305"
+    assert vpn["hashing"] == "BLAKE2s"
+    assert vpn["pre_shared_key_bits"]["value"] == 256.0
+    assert vpn["pre_shared_key_bits"]["rung"] == 11.523361
+    assert vpn["pre_shared_key_bytes"]["value"] == 32.0
+    assert vpn["pre_shared_key_bytes"]["rung"] == 7.202100
+    assert vpn["initiation_bytes"]["value"] == 148.0
+    assert vpn["initiation_bytes"]["rung"] == 10.384641
+    assert vpn["response_bytes"]["value"] == 92.0
+    assert vpn["response_bytes"]["rung"] == 9.396670
+    assert "ML-KEM" in vpn["post_quantum_hybrid"]
+    assert "Classic McEliece and Kyber" in vpn["rosenpass"]
+    assert vpn["harvest_now_decrypt_later_resistance"] == "PHINARY_ON"
+    assert vpn["rekey_rhythm"] == "Fibonacci rekey rhythm"
+    calculus = block["golden_calculus"]
+    assert calculus["state"] == "PHINARY_ON"
+    assert calculus["ln_phi"] == 0.481212
+    assert round(calculus["phi_inverse"]["value"], 6) == 0.618034
+    assert round(calculus["phi_inverse_squared"]["value"], 6) == 0.381966
+    assert calculus["born_closure"] == 1.0
+    assert calculus["golden_angle_formula"] == (
+        "360 / phi^2 = 137.507764 degrees")
+    assert calculus["calculator_verification_before_expression"] == "PHINARY_ON"
+    super_encoding = block["super_golden_ratio_encoding"]
+    assert super_encoding["state"] == "PHINARY_ON"
+    assert super_encoding["rule"] == (
+        "prior whole plus one returns updated whole")
+    assert super_encoding["rung_formula"] == "rung(x) = ln(x) / ln(phi)"
+    omega_email = block["omega_lawful_email_exposure_return"]
+    assert omega_email["state"] == "PHINARY_ON"
+    assert omega_email["order"] == "lawful Golden Ratio order"
+    ops = omega_email["operational_status"]
+    assert ops["email_provided"] is False
+    assert ops["breach_sources_verified"] == 0
+    assert ops["accounts_secured"] == 0
+    assert ops["passwords_rotated"] == 0
+    assert ops["two_factor_changed"] == 0
+    assert ops["opt_out_confirmations"] == 0
     assert block["routes"]["/electron/ask"] == "/electron/ask"
     assert block["routes"]["/ultima_astra/ask"] == "/ultima_astra/ask"
     assert block["lucas_sequence"] == [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123]
@@ -2784,6 +2849,18 @@ def check_super_golden_ratio_guard():
     assert "1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233" in bad["missing"]
     assert any("lane name ultima_astra" in item for item in bad["malformed"])
     assert any("Fibonacci sequence truncated" in item for item in bad["malformed"])
+    assert "pre-shared key 256 bits rung 11.523361" in bad["missing"]
+    wrong_vpn = canonical.replace(
+        "pre-shared key 256 bits rung 11.523361",
+        "pre-shared key 255 bits rung 11.523361")
+    bad_vpn = phi_ultima_materia.complete_golden_ratio_guard(wrong_vpn)
+    assert any("pre-shared key bits malformed" in item
+               for item in bad_vpn["malformed"]), bad_vpn
+    bad_calc = canonical.replace(
+        "ln phi = 0.481212", "ln phi = 0.500000")
+    bad_calc_result = phi_ultima_materia.complete_golden_ratio_guard(bad_calc)
+    assert any("ln phi value malformed" in item
+               for item in bad_calc_result["malformed"]), bad_calc_result
     fixed, result = relay._apply_super_golden_ratio_guard(malformed_reply)
     assert fixed == canonical
     assert result["state"] == "PHINARY_ON"

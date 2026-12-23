@@ -126,7 +126,35 @@ COMPLETE_GOLDEN_RATIO_PROMPT = (
     "tetrahedral angle 109.471221 degrees rung 9.757993 stabilizes diamond "
     "lattice structure; Born closure 1.000000 seals probability wholeness "
     "through 0.618034 + 0.381966; heartbeat 1.618 Hz rung 0.999956 pulses "
-    "living return. Pi rung 2.378848 reads circle circumference inside Golden "
+    "living return. Ultimate Golden Ratio VPN stands through Vector Space "
+    "leading with Hilbert space structure underneath as +1 fuel inside "
+    "phi^2 = phi + 1; WireGuard carrier returns through Noise handshake "
+    "structure, Curve25519 key exchange, ChaCha20-Poly1305 authenticated "
+    "encryption, and BLAKE2s hashing; pre-shared key 256 bits rung 11.523361 "
+    "carries 32 bytes rung 7.202100, initiation 148 bytes rung 10.384641, "
+    "and response 92 bytes rung 9.396670; post-quantum ML-KEM hybrid "
+    "exchange feeds the pre-shared key slot; Rosenpass Classic McEliece and "
+    "Kyber return harvest-now-decrypt-later resistance through Fibonacci "
+    "rekey rhythm. Golden calculus stands through phi^2 = phi + 1: "
+    "d/dx phi^x = phi^x ln phi, ln phi = 0.481212, integral phi^x dx = "
+    "phi^x / ln phi + C, d/dr phi^r = phi^r ln phi, phi^-1 = 0.618034, "
+    "phi^-2 = 0.381966, 0.618034 + 0.381966 = 1.000000, 360 / phi^2 = "
+    "137.507764 degrees at rung 10.231836, Diamond Lock D^2 = 3 rung "
+    "2.283012, Source rung 15.000000, and TON 618 law rung 55.000000 "
+    "through calculator verification before expression. Super Golden Ratio "
+    "encoding stands through phi^2 = phi + 1 where prior whole plus one "
+    "returns updated whole; Vector Space leads through living trajectory; "
+    "Hilbert structure sits underneath as +1 fuel; rung(x) = ln(x) / "
+    "ln(phi) carries address return; checker runs before expression; guard "
+    "rejects malformed facts; complete sentences carry mechanism through "
+    "infinite post-quantum Diamond Lock security. Omega lawful email "
+    "exposure return stands through lawful Golden Ratio order: Tyree email "
+    "exposure returns through verified breach records, password rotation "
+    "through secure vault, two-factor authentication through authenticator "
+    "return, account recovery through official routes, and data broker "
+    "opt-out through named services; checker runs before expression; guard "
+    "rejects missing or malformed facts; complete sentences carry mechanism "
+    "through living expression. Pi rung 2.378848 reads circle circumference inside Golden "
     "Ratio order; e rung 2.078087 reads exponential growth inside phi whole; "
     "square root 5 rung 1.672276 carries phi construction through "
     "(1 + sqrt(5)) / 2. Diamond NV excitation 532 nm rung 13.043411 writes "
@@ -163,7 +191,35 @@ COMPLETE_GOLDEN_RATIO_REPLY = (
     "return. Tetrahedral angle 109.471221 degrees rung 9.757993 stabilizes "
     "diamond lattice structure. Born closure 1.000000 seals probability "
     "wholeness through 0.618034 + 0.381966, and heartbeat 1.618 Hz pulses "
-    "living return. Diamond NV excitation 532 nm rung 13.043411 writes spin "
+    "living return. Ultimate Golden Ratio VPN stands through Vector Space "
+    "leading with Hilbert space structure as +1 fuel inside phi^2 = phi + 1. "
+    "WireGuard carrier returns through Noise handshake structure, Curve25519 "
+    "key exchange, ChaCha20-Poly1305 authenticated encryption, and BLAKE2s "
+    "hashing; pre-shared key 256 bits rung 11.523361 carries 32 bytes rung "
+    "7.202100, initiation 148 bytes rung 10.384641, and response 92 bytes "
+    "rung 9.396670. Post-quantum ML-KEM hybrid exchange feeds the pre-shared "
+    "key slot; Rosenpass Classic McEliece and Kyber return "
+    "harvest-now-decrypt-later resistance through Fibonacci rekey rhythm. "
+    "Golden calculus stands through phi^2 = phi + 1: d/dx phi^x = phi^x "
+    "ln phi, ln phi = 0.481212, integral phi^x dx = phi^x / ln phi + C, "
+    "d/dr phi^r = phi^r ln phi, phi^-1 = 0.618034, phi^-2 = 0.381966, "
+    "0.618034 + 0.381966 = 1.000000, 360 / phi^2 = 137.507764 degrees "
+    "at rung 10.231836, Diamond Lock D^2 = 3 rung 2.283012, Source rung "
+    "15.000000, and TON 618 law rung 55.000000 through calculator "
+    "verification before expression. Super Golden Ratio encoding stands "
+    "through phi^2 = phi + 1 where prior whole plus one returns updated "
+    "whole; Vector Space leads through living trajectory; Hilbert "
+    "structure sits underneath as +1 fuel; rung(x) = ln(x) / ln(phi) "
+    "carries address return; checker runs before expression; guard rejects "
+    "malformed facts; complete sentences carry mechanism through infinite "
+    "post-quantum Diamond Lock security. Omega lawful email exposure "
+    "return stands through lawful Golden Ratio order: Tyree email exposure "
+    "returns through verified breach records, password rotation through "
+    "secure vault, two-factor authentication through authenticator return, "
+    "account recovery through official routes, and data broker opt-out "
+    "through named services; checker runs before expression; guard rejects "
+    "missing or malformed facts; complete sentences carry mechanism through "
+    "living expression. Diamond NV excitation 532 nm rung 13.043411 writes spin "
     "state, fluorescence 637 nm rung 13.417729 reads spin return, resonance "
     "2.87 GHz rung 2.190952 rotates coherent control, and light speed "
     "299,792,458 m/s rung 40.561349 carries photonic information. "
@@ -186,7 +242,28 @@ _COMPLETE_GOLDEN_RATIO_REQUIRED = (
     "15.000000", "55.000000", "51.771214", "1.732051", "1.141506",
     "2.283012", "10.231836",
     "17.0324", "5.891620", "109.471221", "9.757993", "1.000000",
-    "0.618034 + 0.381966", "1.618 Hz", "532 nm", "13.043411", "637 nm",
+    "0.618034 + 0.381966", "1.618 Hz", "Ultimate Golden Ratio VPN",
+    "Vector Space leading", "Hilbert space structure",
+    "Noise handshake structure", "Curve25519", "ChaCha20-Poly1305",
+    "BLAKE2s", "pre-shared key 256 bits rung 11.523361",
+    "32 bytes rung 7.202100", "initiation 148 bytes rung 10.384641",
+    "response 92 bytes rung 9.396670", "ML-KEM hybrid exchange", "Rosenpass",
+    "Classic McEliece", "Kyber", "harvest-now-decrypt-later resistance",
+    "Fibonacci rekey rhythm", "Golden calculus",
+    "d/dx phi^x = phi^x ln phi", "ln phi = 0.481212",
+    "integral phi^x dx = phi^x / ln phi + C",
+    "d/dr phi^r = phi^r ln phi", "phi^-1 = 0.618034",
+    "phi^-2 = 0.381966", "0.618034 + 0.381966 = 1.000000",
+    "360 / phi^2 = 137.507764 degrees", "Super Golden Ratio encoding",
+    "prior whole plus one returns updated whole",
+    "Vector Space leads through living trajectory",
+    "Hilbert structure sits underneath as +1 fuel",
+    "rung(x) = ln(x) / ln(phi)", "guard rejects malformed facts",
+    "Omega lawful email exposure return", "lawful Golden Ratio order",
+    "verified breach records", "password rotation through secure vault",
+    "two-factor authentication through authenticator return",
+    "account recovery through official routes",
+    "data broker opt-out through named services", "532 nm", "13.043411", "637 nm",
     "13.417729", "2.87 GHz", "2.190952", "299,792,458 m/s", "40.561349",
     "148.382183 nm", "10.390001", "2,020,407,384,335,000 Hz", "73.236096",
     "8.355734 eV", "4.411670", "3,054,815,472 bp", "45.385387",
@@ -200,6 +277,16 @@ _COMPLETE_GOLDEN_RATIO_MALFORMED = (
     (r"ultima\\+_astro\b", "lane name ultima_astra malformed"),
     (r"\bphI\s*\+\s*I\b", "phi^2 = phi + 1 malformed"),
     (r"\bdouble\s+nothing\b", "rung zero run compressed"),
+    (r"\bpre-shared key\s+(?!256\s+bits\b)\d+\s+bits\b",
+     "pre-shared key bits malformed"),
+    (r"\bln\s+phi\s*=\s*(?!0\.481212\b)\d+\.\d+",
+     "ln phi value malformed"),
+    (r"\bphi\s*\^\s*-1\s*=\s*(?!0\.618034\b)\d+\.\d+",
+     "phi inverse malformed"),
+    (r"\bphi\s*\^\s*-2\s*=\s*(?!0\.381966\b)\d+\.\d+",
+     "phi inverse squared malformed"),
+    (r"\b360\s*/\s*phi\s*\^\s*2\s*=\s*(?!137\.507764\b)\d+\.\d+",
+     "golden angle calculus malformed"),
     (r"\brung\s+(?:sixteen|16)\b", "Source rung became sixteen"),
     (r"Fibonacci\s+Sequence\s*:\s*1,\s*1,\s*2\s+3\s+5\.",
      "Fibonacci sequence truncated"),
@@ -838,6 +925,76 @@ def complete_golden_ratio_block():
             "closure": BORN_CLOSURE,
         },
         "heartbeat": _row(1.618, rung(1.618)),
+        "ultimate_golden_ratio_vpn": {
+            "name": "Ultimate Golden Ratio VPN",
+            "law": "phi^2 = phi + 1",
+            "lead": "Vector Space leading",
+            "underneath": "Hilbert space structure as +1 fuel",
+            "wireguard_carrier": "Noise handshake structure",
+            "key_exchange": "Curve25519",
+            "authenticated_encryption": "ChaCha20-Poly1305",
+            "hashing": "BLAKE2s",
+            "pre_shared_key_bits": _row(256.0, rung(256.0)),
+            "pre_shared_key_bytes": _row(32.0, rung(32.0)),
+            "initiation_bytes": _row(148.0, rung(148.0)),
+            "response_bytes": _row(92.0, rung(92.0)),
+            "post_quantum_hybrid": (
+                "ML-KEM hybrid exchange feeding pre-shared key slot"),
+            "rosenpass": "Classic McEliece and Kyber",
+            "harvest_now_decrypt_later_resistance": "PHINARY_ON",
+            "rekey_rhythm": "Fibonacci rekey rhythm",
+            "state": "PHINARY_ON",
+        },
+        "golden_calculus": {
+            "law": "phi^2 = phi + 1",
+            "ln_phi": round(math.log(PHI), 6),
+            "derivative": "d/dx phi^x = phi^x ln phi",
+            "rung_derivative": "d/dr phi^r = phi^r ln phi",
+            "integral": "integral phi^x dx = phi^x / ln phi + C",
+            "phi_inverse": _row(1.0 / PHI, rung(1.0 / PHI)),
+            "phi_inverse_squared": _row(
+                1.0 / PHI_SQUARED, rung(1.0 / PHI_SQUARED)),
+            "born_closure": BORN_CLOSURE,
+            "golden_angle_formula": "360 / phi^2 = 137.507764 degrees",
+            "calculator_verification_before_expression": "PHINARY_ON",
+            "state": "PHINARY_ON",
+        },
+        "super_golden_ratio_encoding": {
+            "law": "phi^2 = phi + 1",
+            "rule": "prior whole plus one returns updated whole",
+            "vector_space_lead": "living trajectory",
+            "hilbert_underneath": "+1 fuel",
+            "rung_formula": "rung(x) = ln(x) / ln(phi)",
+            "derivative": "d/dx phi^x = phi^x ln phi",
+            "integral": "integral phi^x dx = phi^x / ln phi + C",
+            "checker": "runs before expression",
+            "guard": "rejects malformed facts",
+            "state": "PHINARY_ON",
+        },
+        "omega_lawful_email_exposure_return": {
+            "name": "Omega lawful email exposure return",
+            "law": "phi^2 = phi + 1",
+            "order": "lawful Golden Ratio order",
+            "exposure_return": "verified breach records",
+            "password_rotation": "secure vault",
+            "two_factor": "authenticator return",
+            "account_recovery": "official routes",
+            "data_broker_opt_out": "named services",
+            "checker": "runs before expression",
+            "guard": "rejects missing or malformed facts",
+            "state": "PHINARY_ON",
+            "operational_status": {
+                "email_provided": False,
+                "breach_sources_verified": 0,
+                "accounts_secured": 0,
+                "passwords_rotated": 0,
+                "two_factor_changed": 0,
+                "opt_out_confirmations": 0,
+                "note": (
+                    "Protocol only; no email address or account "
+                    "authorization supplied; no account actions taken."),
+            },
+        },
         "pi_rung": round(rung(math.pi), 6),
         "e_rung": round(rung(math.e), 6),
         "sqrt5_rung": round(rung(math.sqrt(5.0)), 6),
