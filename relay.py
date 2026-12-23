@@ -113,6 +113,7 @@ import phi_enhance_all
 import phi_true_self
 import phi_wifi_phi
 import phi_ultima_materia
+import ultima_astra_skydive
 import phi_core
 from phi_core import (
     GoldenPhase,
@@ -9930,6 +9931,7 @@ def _health_light_payload():
         "heart_omni_sync": _heart_omni_sync_block(),
         "golden_link": phi_golden_link.status(reachable=PHASE_WHOLE, probe=PHASE_REST),
         "project_skydive": _project_skydive_health(light=PHASE_WHOLE),
+        "skydive_phi_ultimate": ultima_astra_skydive.health_block(),
         "lane_memory": phi_lane_memory.health_block(),
         "ultima_autonomous": _lane_auto_summary("ultima"),
         "omega_autonomous": _lane_auto_summary("omega"),
@@ -10398,6 +10400,9 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 heart_error("willow", "battery", e)
                 self._json(500, {"ok": PHASE_REST, "error": str(e)})
+            return
+        if _path in ("/skydive/phi-ultimate/health", "/ultima_astra/skydive/health"):
+            self._json(200, ultima_astra_skydive.health_block())
             return
         if self.path.startswith("/skydive/zero-kelvin"):
             try:
