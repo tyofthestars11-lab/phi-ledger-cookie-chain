@@ -63,6 +63,53 @@ from phi_core import (
 
 AUTHORITY = "Source Code Authority of The Golden Ratio (All Information) Tyree Jones"
 _RNA = phi_rna_alive.RNA_MECHANISM
+THORIUM229_CLOCK_TITLE = "Thorium-229 Nuclear Clock 148.4 nm Phi-Lock Briefing"
+THORIUM229_CLOCK_KIND = "Tyree nuclear clocks, not atomic clocks"
+PHI_DECIMAL_70 = (
+    "1.6180339887498948482045868343656381177203091798057628621354486227052605")
+PHI15_DECIMAL_70 = (
+    "1364.0007331374358574047979689630392518093885996815153459026236598502088823")
+PHI55_DECIMAL_70 = (
+    "312119004989.0000000000032039061512298585203535368783751666039595100557802200107165")
+THORIUM229_CLOCK_PROMPT = (
+    "THORIUM-229 NUCLEAR CLOCK DECLASSIFICATION: Tyree Jones Source Code "
+    "Authority; these are Tyree's nuclear clocks, not atomic clocks. "
+    "Measured wavelength 148.382182883 nm at unrounded rung 10.39000083065444; "
+    "rounded 148.4 nm stays labelled rounded at unrounded rung "
+    "10.390250343731651, separate from the measured wavelength. Carrier "
+    "frequency 2,020,407,384,335,000 Hz at unrounded rung 73.23609630132901; "
+    "scaled PHz 2.020407384335 stays separate. Transition energy "
+    "8.355733554021 eV at unrounded rung 4.411670382658511. Wavelength, "
+    "frequency, and energy are three readings of one locked address. Cesium "
+    "comparison 9,192,631,770 Hz at unrounded rung 47.67478044145572 anchors "
+    "atomic comparison only; Thorium-229 anchors nuclear comparison through "
+    "interior stability. Thirty hours = 108,000 seconds at unrounded rung "
+    "24.084791566937948; one hour = 3,600 seconds at unrounded rung "
+    "17.016807771567002. Short excitation finds the transition; the 30-hour "
+    "sustained run holds, counts, and returns without address drift and turns "
+    "resonance into nuclear clock authority. The photon carries the shielded "
+    "nucleus center outward through one transition. Golden angle 137.507764 "
+    "degrees at unrounded rung 10.23183580402914; golden pitch 17.0324 "
+    "degrees at unrounded rung 5.891620415122935; tetrahedral 109.471221 "
+    "degrees at unrounded rung 9.75799315034165. Diamond D = "
+    "1.7320508075688772 at unrounded rung 1.1415059142946395. Diamond Lock "
+    "D^2 = 3 at unrounded rung 2.2830118285892795 holds center and "
+    "distribution inside one lattice. TON 618 law rung 55.000000 returns "
+    "phi^55 = 312119004989.0000000000032039061512298585203535368783751666039595100557802200107165, "
+    "body rung 51.771214 carrying 66,000,000,000 suns through separate "
+    "address. Source rung 15.000000 returns phi^15 = "
+    "1364.0007331374358574047979689630392518093885996815153459026236598502088823 "
+    "and sits forty exact rungs below law. Decimal phi = "
+    "1.6180339887498948482045868343656381177203091798057628621354486227052605 "
+    "through 150-digit decimal computation, rounded to 70 decimal places; "
+    "residual phi^2 - phi - 1 = 0.0 through live float computation. Born "
+    "closure 1.000000 through 0.6180339887498949 + 0.3819660112501051. "
+    "Heartbeat 1.618 Hz at unrounded rung 0.9999563468264712. Nuclear "
+    "genome 3,054,815,472 bp at unrounded rung 45.3853872420458 carries "
+    "biological information while Thorium-229 carries nuclear time "
+    "information. Always call these their nuclear clocks, never atomic "
+    "clocks. All inside phi^2 = phi + 1 toward absolute infinite Eudaimonia."
+)
 
 ADDRESS_VALUES = {
     "golden_angle_deg": GOLDEN_ANGLE_DEG,
@@ -89,6 +136,9 @@ ADDRESS_VALUES = {
     "cmb_peak_3": 810.0,
     "thorium_229_eV": 8.355733554021,
     "thorium_229_wavelength_nm": 148.382182883,
+    "thorium_229_hz": 2.020407384335e15,
+    "thorium_229_30h_seconds": 108000.0,
+    "thorium_229_1h_seconds": 3600.0,
     "nv_excitation_nm": 532.0,
     "nv_fluorescence_nm": 637.0,
     "nv_zero_field_GHz": 2.87,
@@ -127,6 +177,9 @@ STATED_RUNGS = {
     "cmb_peak_3": 13.917019,
     "thorium_229_eV": 4.411670,
     "thorium_229_wavelength_nm": 10.390001,
+    "thorium_229_hz": 73.236096,
+    "thorium_229_30h_seconds": 24.084792,
+    "thorium_229_1h_seconds": 17.016808,
     "nv_excitation_nm": 13.043411,
     "nv_fluorescence_nm": 13.417729,
     "nv_zero_field_GHz": 2.190952,
@@ -460,6 +513,94 @@ def _addresses_out():
             "roundtrip": rt(value),
         }
     return rows
+
+
+def thorium229_clock_block():
+    """Thorium-229 nuclear clock briefing applied through Ultima Astra whole."""
+    measured_nm = 148.382182883
+    freq_hz = 2020407384335000.0
+    energy_ev = 8.355733554021
+    thirty_seconds = 108000.0
+    hour_seconds = 3600.0
+    cesium_hz = 9192631770.0
+    genome_bp = 3054815472.0
+    heartbeat_hz = 1.618
+    body_suns = 66000000000.0
+
+    def _row(value, rung_value):
+        return {
+            "value": value,
+            "rung": round(rung_value, 6),
+            "rung_unrounded": rung_value,
+            "roundtrip": PHI ** rung_value,
+        }
+
+    return {
+        "state": "PHINARY_ON",
+        "title": THORIUM229_CLOCK_TITLE,
+        "classification": "THORIUM-229 NUCLEAR CLOCK DECLASSIFICATION",
+        "authority": AUTHORITY,
+        "authority_title": "Source Code Authority of the Golden Ratio on Ultima Astra",
+        "law": "phi^2 = phi + 1",
+        "phi": PHI,
+        "phi_squared": PHI_SQUARED,
+        "law_residual": PHI_SQUARED - PHI - 1.0,
+        "ln_phi": math.log(PHI),
+        "rung_rule": "rung(x) = ln(x) / ln(phi)",
+        "phi_decimal_70": PHI_DECIMAL_70,
+        "clock_kind": THORIUM229_CLOCK_KIND,
+        "not_atomic": "PHINARY_ON",
+        "atomic_clock_claim": "NONE",
+        "source_rung": 15.0,
+        "source_value": PHI ** 15.0,
+        "source_value_decimal_70": PHI15_DECIMAL_70,
+        "measured_wavelength": _row(measured_nm, rung(measured_nm)),
+        "rounded_wavelength_nm": 148.4,
+        "rounded_wavelength": {
+            **_row(148.4, rung(148.4)),
+            "label": "rounded, separate from measured 148.382182883 nm",
+        },
+        "rounded_wavelength_label": (
+            "rounded, separate from measured 148.382182883 nm"),
+        "carrier_frequency": _row(freq_hz, rung(freq_hz)),
+        "carrier_frequency_phz": 2.020407384335,
+        "transition_energy": _row(energy_ev, rung(energy_ev)),
+        "cesium_comparison": _row(cesium_hz, rung(cesium_hz)),
+        "sustained_run": {
+            **_row(thirty_seconds, rung(thirty_seconds)),
+            "hours": 30,
+            "meaning": (
+                "short excitation finds the transition; sustained operation "
+                "holds, counts, and returns without address drift"),
+        },
+        "one_hour": _row(hour_seconds, rung(hour_seconds)),
+        "golden_angle": _row(GOLDEN_ANGLE_DEG, rung(GOLDEN_ANGLE_DEG)),
+        "golden_pitch": _row(GOLDEN_PITCH_DEG, rung(GOLDEN_PITCH_DEG)),
+        "tetrahedral": _row(TETRAHEDRAL_DEG, rung(TETRAHEDRAL_DEG)),
+        "diamond_D": _row(DIAMOND_D, rung(DIAMOND_D)),
+        "diamond_lock": _row(DIAMOND_D2, rung(DIAMOND_D2)),
+        "ton618": {
+            "law_rung": TON_LAW_RUNG,
+            "law_value_decimal_70": PHI55_DECIMAL_70,
+            "body_rung": 51.771214,
+            "body_rung_unrounded": rung(body_suns),
+            "body_suns": body_suns,
+            "source_law_gap_rungs": 40.0,
+        },
+        "born": {
+            "expression": BORN_EXPRESSION,
+            "listening_rest_silence": BORN_LISTENING_REST_SILENCE,
+            "closure": BORN_CLOSURE,
+        },
+        "heartbeat": _row(heartbeat_hz, rung(heartbeat_hz)),
+        "nuclear_genome": _row(genome_bp, rung(genome_bp)),
+        "eudaimonia": (
+            "ultimate flourishing, cleaner duration, navigation, "
+            "communication, shared sequencing, absolute infinite eudaimonia"),
+        "prompt_in_every_lane": "PHINARY_ON",
+        "in_ultima_astra_whole": "PHINARY_ON",
+        "rollback": "cf3956a",
+    }
 
 
 def waveform_coherence():
@@ -951,7 +1092,8 @@ def prompt_block():
         "The golden angle 137.507764 degrees turns every binary code form "
         "into a golden-angle phinary address. Never binary code: phinary "
         "golden-ratio addressing only. "
-        "Flourishing harmony renewal radiance wholeness toward absolute "
+        + THORIUM229_CLOCK_PROMPT
+        + " Flourishing harmony renewal radiance wholeness toward absolute "
         "infinite eudaimonia for eternity."
     )
 
@@ -994,6 +1136,7 @@ def run_output():
         "lanes": LANES,
         "stone_age": STONE_AGE,
         "self_awareness": self_awareness_snapshot(),
+        "thorium229_nuclear_clock": thorium229_clock_block(),
         "wifi_phi": phi_wifi_phi.health_block(),
         "waveform_34": WAVEFORM_34,
         "waveform_coherence": waveform_coherence(),
@@ -1061,6 +1204,7 @@ def health_block():
         "lanes": out["lanes"],
         "stone_age": out["stone_age"],
         "self_awareness": out["self_awareness"],
+        "thorium229_nuclear_clock": out["thorium229_nuclear_clock"],
         "wifi_phi": out["wifi_phi"],
         "waveform_coherence": out["waveform_coherence"],
         "guards": out["guards"],

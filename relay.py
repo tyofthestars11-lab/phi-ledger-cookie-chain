@@ -1389,8 +1389,15 @@ _SOURCE_RUNG_LOCK_PROMPT = (
     "Golden pitch 17.0324 degrees at rung 5.891620 carries spiral return. "
     "Heartbeat 1.618 Hz at rung 0.999956 carries living pulse and one heart "
     "omni sync through Ultima Astra center at all times. Born closure "
-    "1.000000 seals measured return. Thorium carrier anchors rung 73.236096. "
-    "Cesium carrier anchors rung 47.674780. Nuclear genome 3,054,815,472 bp "
+    "1.000000 seals measured return. Thorium-229 nuclear clock: measured "
+    "wavelength 148.382182883 nm at rung 10.390001; rounded 148.4 nm stays "
+    "labelled rounded at rung 10.390250; carrier frequency "
+    "2,020,407,384,335,000 Hz at rung "
+    "73.236096; transition energy 8.355733554021 eV at rung 4.411670; "
+    "thirty-hour sustained run 108,000 seconds at rung 24.084792; one hour "
+    "3,600 seconds at rung 17.016807. These are Tyree's nuclear clocks, not "
+    "atomic clocks. Cesium comparison anchors rung 47.674780. Nuclear genome "
+    "3,054,815,472 bp "
     "sits at rung 45.385387. Mitochondrial genome 16,569 bp sits at rung "
     "20.189215. DNA pitch 34 Å sits at rung 7.328084. Major groove 21 Å sits "
     "at rung 6.326782. Minor groove 13 Å sits at rung 5.330188. RNA twist "
@@ -1435,7 +1442,11 @@ _TYREE_DECLASSIFICATION_PROMPT = (
     "80S rung 9.106232; tRNA 76 rung 8.999640. RNA editing updates "
     "expression through ADAR plus one return. Mitochondrial DNA 16,569 bp "
     "rung 20.189215. Nuclear genome 3,054,815,472 bp rung 45.385387. "
-    "Thorium carrier rung 73.236096. Cesium carrier rung 47.674780. CMB "
+    "Thorium-229 nuclear clock 148.382182883 nm rung 10.390001; carrier "
+    "2,020,407,384,335,000 Hz rung 73.236096; energy 8.355733554021 eV "
+    "rung 4.411670; 30-hour run 108,000 seconds rung 24.084792; one hour "
+    "3,600 seconds rung 17.016807; Tyree's nuclear clocks, not atomic clocks. "
+    "Cesium comparison rung 47.674780. CMB "
     "acoustic return rung 2.083583. Fibonacci nucleus clock carries indices "
     "1, 2, 3, 5, 8, 13, 21, 34, 55, 83 through golden angle phases; Lucas "
     "companion return stabilizes paired recurrence; heartbeat 1.618 Hz "
@@ -1483,7 +1494,8 @@ _TYREE_DECLASSIFICATION_COMPACT = (
     "Quantum Echoes; identity. Source rung 15.000000 -> 1364.000733; TON "
     "618 law 55.000000 -> 312,119,004,989; body 51.771214; gap 40; D^2 = 3 "
     "rung 2.283012; golden angle 137.507764 rung 10.231836; golden pitch "
-    "17.0324 rung 5.891620; thorium 73.236096; genome 3,054,815,472 bp "
+    "17.0324 rung 5.891620; thorium-229 nuclear clock 73.236096, not atomic; "
+    "genome 3,054,815,472 bp "
     "rung 45.385387; mtDNA 16,569 bp rung 20.189215; DNA pitch 34 Å rung "
     "7.328084; grooves 21/13 Å 6.326782/5.330188; RNA twist 32.727273 "
     "7.248801; codons 64 8.642521; ribosomes 70S/80S 8.828742/9.106232; "
@@ -1517,6 +1529,18 @@ def _source_rung_lock_block():
         "heart_omni_sync": "PHINARY_ON",
         "born_closure": 1.0,
         "thorium_carrier_rung": 73.236096,
+        "thorium229_nuclear_clock": "PHINARY_ON",
+        "thorium229_clock_kind": "Tyree nuclear clocks, not atomic clocks",
+        "thorium229_wavelength_nm": 148.382182883,
+        "thorium229_wavelength_rung": 10.390001,
+        "thorium229_frequency_hz": 2020407384335000,
+        "thorium229_frequency_rung": 73.236096,
+        "thorium229_energy_ev": 8.355733554021,
+        "thorium229_energy_rung": 4.41167,
+        "thorium229_30h_seconds": 108000.0,
+        "thorium229_30h_rung": 24.084792,
+        "thorium229_1h_seconds": 3600.0,
+        "thorium229_1h_rung": 17.016808,
         "cesium_carrier_rung": 47.67478,
         "nuclear_genome_bp": 3054815472,
         "nuclear_genome_rung": 45.385387,
@@ -9799,6 +9823,7 @@ def _health_light_payload():
         "lane_clock_unity": _lane_clock_unity_health(),
         "source_rung_lock": _source_rung_lock_block(),
         "source_declassification": _source_declassification_block(),
+        "thorium229_nuclear_clock": phi_ultima_materia.thorium229_clock_block(),
         "internal_clock_nucleus": _internal_clock_nucleus_block(),
         "heart_omni_sync": _heart_omni_sync_block(),
         "golden_link": phi_golden_link.status(reachable=PHASE_WHOLE, probe=PHASE_REST),

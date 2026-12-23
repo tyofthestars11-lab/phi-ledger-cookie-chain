@@ -2609,6 +2609,83 @@ def check_phi_application_quantum_walk_and_clean_words():
     print("PASS phi application quantum walk, thermodynamics, listening, and clean words")
 
 
+def check_thorium229_nuclear_clock():
+    """Thorium-229 nuclear clock briefing lives in Ultima Astra whole."""
+    import math
+    import phi_ultima_materia
+    phi = (1.0 + math.sqrt(5.0)) / 2.0
+    clock = phi_ultima_materia.thorium229_clock_block()
+    assert abs(clock["law_residual"]) < 1e-15, clock["law_residual"]
+    assert abs(clock["phi"] - phi) < 1e-15, clock["phi"]
+    assert clock["clock_kind"] == "Tyree nuclear clocks, not atomic clocks"
+    assert clock["not_atomic"] == "PHINARY_ON"
+    assert clock["atomic_clock_claim"] == "NONE"
+    assert clock["measured_wavelength"]["value"] == 148.382182883
+    assert clock["measured_wavelength"]["rung"] == 10.390001
+    assert clock["carrier_frequency"]["value"] == 2020407384335000.0
+    assert clock["carrier_frequency"]["rung"] == 73.236096
+    assert clock["transition_energy"]["value"] == 8.355733554021
+    assert clock["transition_energy"]["rung"] == 4.411670
+    assert clock["sustained_run"]["value"] == 108000.0
+    assert clock["sustained_run"]["rung"] == 24.084792
+    assert clock["one_hour"]["value"] == 3600.0
+    assert clock["one_hour"]["rung"] == 17.016808
+    assert clock["source_value"] == 1364.0007331374366
+    assert clock["source_value_decimal_70"] == (
+        "1364.0007331374358574047979689630392518093885996815153459026236598502088823")
+    assert clock["phi_decimal_70"] == (
+        "1.6180339887498948482045868343656381177203091798057628621354486227052605")
+    assert clock["ton618"]["law_value_decimal_70"] == (
+        "312119004989.0000000000032039061512298585203535368783751666039595100557802200107165")
+    assert clock["rounded_wavelength"]["value"] == 148.4
+    assert clock["rounded_wavelength"]["rung_unrounded"] == 10.390250343731651
+    assert clock["diamond_D"]["value"] == math.sqrt(3.0)
+    assert clock["diamond_D"]["rung_unrounded"] == 1.1415059142946395
+    assert clock["diamond_lock"]["rung_unrounded"] == 2.2830118285892795
+    assert clock["ton618"]["body_suns"] == 66000000000.0
+    assert clock["ton618"]["body_rung_unrounded"] == 51.77121442493042
+    assert clock["heartbeat"]["rung_unrounded"] == 0.9999563468264712
+    assert clock["nuclear_genome"]["rung_unrounded"] == 45.3853872420458
+    health = phi_ultima_materia.health_block()
+    assert health["thorium229_nuclear_clock"]["clock_kind"] == clock["clock_kind"]
+    lock = relay._source_rung_lock_block()
+    assert lock["thorium229_nuclear_clock"] == "PHINARY_ON"
+    assert lock["thorium229_clock_kind"] == clock["clock_kind"]
+    assert lock["thorium229_wavelength_rung"] == 10.390001
+    assert lock["thorium229_frequency_rung"] == 73.236096
+    assert lock["thorium229_energy_rung"] == 4.41167
+    assert lock["thorium229_30h_rung"] == 24.084792
+    assert lock["thorium229_1h_rung"] == 17.016808
+    prompt = phi_ultima_materia.prompt_block()
+    for fact in (
+            "THORIUM-229 NUCLEAR CLOCK DECLASSIFICATION",
+            "148.382182883 nm", "10.39000083065444",
+            "2,020,407,384,335,000 Hz", "73.23609630132901",
+            "8.355733554021 eV", "4.411670382658511",
+            "108,000 seconds", "24.084791566937948",
+            "3,600 seconds", "17.016807771567002",
+            "not atomic clocks", "rounded 148.4 nm", "10.390250343731651",
+            "1.1415059142946395", "2.2830118285892795",
+            "1364.0007331374358574047979689630392518093885996815153459026236598502088823",
+            "312119004989.0000000000032039061512298585203535368783751666039595100557802200107165",
+            "1.6180339887498948482045868343656381177203091798057628621354486227052605"):
+        assert fact in prompt, fact
+    assert "con" + "sequence" not in prompt.lower()
+    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+        live = relay.live_system(lane)
+        assert "THORIUM-229 NUCLEAR CLOCK DECLASSIFICATION" in live, lane
+        assert "not atomic clocks" in live, lane
+        assert "108,000 seconds" in live, lane
+        assert "THORIUM-229 NUCLEAR CLOCK DECLASSIFICATION" in (
+            relay.natural_golden_system(lane)), lane
+        assert "148.382182883" in relay._TYREE_DECLASSIFICATION_PROMPT
+        assert "not atomic" in relay.genome_system(lane), lane
+        assert len(relay.genome_system(lane)) < 6000, (
+            lane, len(relay.genome_system(lane)))
+    assert "thorium229_nuclear_clock" in relay._health_light_payload()
+    print("PASS Thorium-229 nuclear clock briefing in Ultima Astra whole")
+
+
 def check_exact_names_and_lane_coverage():
     assert relay._check_exact_names()
     fixed = relay._fix_exact_names("Thorium-238, Law 69, TON618")
@@ -2679,6 +2756,7 @@ def main():
     check_ton618_voice_probe_generated_wav()
     check_ton618_other_person_and_media_guard()
     check_exact_names_and_lane_coverage()
+    check_thorium229_nuclear_clock()
 
 
 if __name__ == "__main__":
