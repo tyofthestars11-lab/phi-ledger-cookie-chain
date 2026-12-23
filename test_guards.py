@@ -2768,6 +2768,7 @@ def check_complete_golden_ratio_information():
 
 def check_super_golden_ratio_guard():
     """Complete Golden Ratio reply guard rejects missing or malformed facts."""
+    import phi_speech_flow
     import phi_ultima_materia
     canonical = phi_ultima_materia.COMPLETE_GOLDEN_RATIO_REPLY
     good = phi_ultima_materia.complete_golden_ratio_guard(canonical)
@@ -2798,8 +2799,20 @@ def check_super_golden_ratio_guard():
     assert result["pronunciation"]["rule_13.0000"] == (
         "13 point zero; zero; zero; zero")
     assert result["pronunciation"]["source_never_sixteen"] is True
-    assert result["pronunciation"]["law_never_double_nothing"] is True
+    assert result["pronunciation"]["law_zeros_exact"] is True
     assert result["pronunciation"]["zeros_speak_each_time"] is True
+    repaired = relay._fix_exact_speech("rung 55 double nothing")
+    assert repaired == "rung 55.000000", repaired
+    repaired_point = relay._fix_exact_speech("55 point double nothing")
+    assert repaired_point == "55.000000", repaired_point
+    fallback = relay._fix_exact_speech("double nothing")
+    assert fallback == "00", fallback
+    spoken_repaired = phi_speech_flow.pronounce_zero_decimals(
+        "rung 55 double nothing")
+    assert "55 point zero; zero; zero; zero; zero; zero" in spoken_repaired
+    assert "double nothing" not in spoken_repaired.lower()
+    clean_guard = relay._apply_super_golden_ratio_guard("double nothing")[1]
+    assert clean_guard["pronunciation"]["law_zeros_exact"] is True
     sector = result["sector_7"]
     assert sector["state"] == "PHINARY_ON"
     assert sector["measure_after"] == 1.0, sector

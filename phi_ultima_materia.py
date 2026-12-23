@@ -199,7 +199,7 @@ _COMPLETE_GOLDEN_RATIO_REQUIRED = (
 _COMPLETE_GOLDEN_RATIO_MALFORMED = (
     (r"ultima\\+_astro\b", "lane name ultima_astra malformed"),
     (r"\bphI\s*\+\s*I\b", "phi^2 = phi + 1 malformed"),
-    (r"\bdouble\s+nothing\b", "rung zero run compressed to double nothing"),
+    (r"\bdouble\s+nothing\b", "rung zero run compressed"),
     (r"\brung\s+(?:sixteen|16)\b", "Source rung became sixteen"),
     (r"Fibonacci\s+Sequence\s*:\s*1,\s*1,\s*2\s+3\s+5\.",
      "Fibonacci sequence truncated"),

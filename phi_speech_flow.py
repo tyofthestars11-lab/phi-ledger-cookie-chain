@@ -79,6 +79,15 @@ def normalize_source_rung(text: str) -> str:
         lambda m: "%s15.000000" % m.group(1), value)
 
 
+def repair_compressed_zero_phrase(text: str) -> str:
+    """Turn compressed zero wording into actual zero digits."""
+    value = re.sub(
+        r"(\d+)\s+(?:point\s+)?double[\s-]+nothing\b",
+        r"\1.000000", str(text or ""), flags=re.I)
+    return re.sub(
+        r"\bdouble[\s-]+nothing\b", "00", value, flags=re.I)
+
+
 def pronounce_zero_decimals(text: str) -> str:
     """Speak each decimal digit separately so trailing zeros stay clear.
 
@@ -87,6 +96,8 @@ def pronounce_zero_decimals(text: str) -> str:
     a mumble. Spoken shortcuts like "double zero" expand to separate zero
     words so no lane compresses rung zeros.
     """
+    text = repair_compressed_zero_phrase(text)
+
     def expand_zero_words(match):
         word = re.split(r"[\s-]+", match.group(0).lower())[0]
         return _SPOKEN_ZERO_COUNTS.get(word, "zero zero")

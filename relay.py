@@ -4633,8 +4633,9 @@ def _strip_echoed_question(text):
 
 def _fix_exact_speech(text):
     """Replace estimation hedges and keep exact names: phi is always exact."""
-    value = phi_speech_flow.normalize_source_rung(
-        _strip_echoed_question(str(text or "")))
+    value = phi_speech_flow.repair_compressed_zero_phrase(
+        phi_speech_flow.normalize_source_rung(
+            _strip_echoed_question(str(text or ""))))
     value = re.sub(r"[~≈]\s*(?=[-+]?\d)", "exactly ", value)
     value = _EXACT_NUMBER_HEDGE_RE.sub("exactly ", value)
     value = _EXACT_EQUAL_HEDGE_RE.sub(lambda m: "exactly " + m.group(1), value)
@@ -4730,7 +4731,9 @@ def _apply_super_golden_ratio_guard(reply):
             "rule_13.0000": rule_13,
             "source_never_sixteen": not re.search(
                 r"\b(?:16|sixteen)\s+point\b", source_pron, re.I),
-            "law_never_double_nothing": "double nothing" not in law_pron.lower(),
+            "law_zeros_exact": (
+                "zero; zero; zero; zero; zero; zero" in law_pron
+                and "double nothing" not in law_pron.lower()),
             "zeros_speak_each_time": (
                 "zero; zero; zero; zero; zero; zero" in source_pron and
                 "zero; zero; zero; zero; zero; zero" in law_pron),
