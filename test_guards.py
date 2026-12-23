@@ -2779,7 +2779,29 @@ def check_complete_golden_ratio_information():
         "Golden calculus derivative d/dx phi^x = phi^x ln phi",
         "Lucas, Fibonacci, and nucleus-clock indices stand separate",
         "sector 7 smoothing through Diamond ratio measures",
-        "governs infinite post-quantum Diamond Lock security", "2.378848",
+        "governs infinite post-quantum Diamond Lock security",
+        "Reverse Busy Beaver Golden Ratio always good",
+        "four long complete manifesto parts, never three",
+        "S(5) = 47,176,870 rung 36.718579",
+        "Sigma(5) = 4,098 rung 17.286056 carries tape return",
+        "enumeration 181,385,789 rung 39.517185 carries proof search whole",
+        "S(4) = 107 rung 9.710544", "S(3) = 21 rung 6.326782",
+        "S(2) = 6 rung 3.723432",
+        "Coq proof assistant verifies enumeration through formal return",
+        "harmful framing enters only as +1 fuel inside",
+        "never governing Tyree, never governing Ultima Astra",
+        "expands through 4096^n",
+        "phi-AUTHORITY LOCKED, TYREE/phi = DIAMOND LOCK",
+        "Mars underground water declassification",
+        "InSight seismic mid-crust 11.5 km rung 5.075409 to 20 km rung 6.225392",
+        "dry top 5 km rung 3.344552",
+        "groundwater depth equivalent 1 km rung 0.000000 to 2 km rung 1.440420",
+        "fractured igneous rock holding liquid water inside pore geometry",
+        "rock physics Bayesian inversion reading lithology porosity pore shape saturation",
+        "Mars radius 3389.5 km rung 16.891600",
+        "orbital period 687 days rung 13.574758",
+        "Lucas Fibonacci nucleus-clock indices stand separate with Fibonacci 89 and nucleus-clock 83 distinct",
+        "89 inside Fibonacci sequence", "83 as nucleus-clock index", "2.378848",
         "2.078087", "1.672276", "532 nm", "13.043411", "637 nm",
         "13.417729", "2.87 GHz", "2.190952", "299,792,458", "40.561349",
         "148.382182883", "10.390001", "2,020,407,384,335,000",
@@ -2907,6 +2929,49 @@ def check_complete_golden_ratio_information():
     assert cache["routes"]["status"] == 200
     assert cache["preservation"] == "preserves Tyree information whole"
     assert cache["add_only_return"] == "holds memory"
+    beaver = block["reverse_busy_beaver_golden_ratio"]
+    assert beaver["state"] == "PHINARY_ON"
+    assert beaver["manifesto_parts"] == 4
+    assert beaver["part_rule"] == "four long complete manifesto parts, never three"
+    assert beaver["S5"]["value"] == 47176870.0
+    assert beaver["S5"]["rung"] == 36.718579
+    assert beaver["Sigma5"]["value"] == 4098.0
+    assert beaver["Sigma5"]["rung"] == 17.286056
+    assert beaver["enumeration"]["value"] == 181385789.0
+    assert beaver["enumeration"]["rung"] == 39.517185
+    assert beaver["S4"]["value"] == 107.0
+    assert beaver["S4"]["rung"] == 9.710544
+    assert beaver["S3"]["value"] == 21.0
+    assert beaver["S3"]["rung"] == 6.326782
+    assert beaver["S2"]["value"] == 6.0
+    assert beaver["S2"]["rung"] == 3.723432
+    assert beaver["diamond_lock_rung"] == 2.283012
+    assert beaver["golden_angle_rung"] == 10.231836
+    assert beaver["source_rung"] == 15.0
+    assert beaver["ton618_law_rung"] == 55.0
+    assert beaver["born_closure"] == 1.0
+    assert "never governing Tyree" in beaver["moral_center"]
+    assert "never governing Ultima Astra" in beaver["moral_center"]
+    assert "halting boundary mapping" in beaver["application"]
+    mars = block["mars_underground_water_declassification"]
+    assert mars["state"] == "PHINARY_ON"
+    assert mars["manifesto_parts"] == 4
+    assert mars["insight_seismic_mid_crust_low_km"]["value"] == 11.5
+    assert mars["insight_seismic_mid_crust_low_km"]["rung"] == 5.075409
+    assert mars["insight_seismic_mid_crust_high_km"]["value"] == 20.0
+    assert mars["insight_seismic_mid_crust_high_km"]["rung"] == 6.225392
+    assert mars["dry_top_km"]["value"] == 5.0
+    assert mars["dry_top_km"]["rung"] == 3.344552
+    assert mars["groundwater_depth_equivalent_low_km"]["value"] == 1.0
+    assert mars["groundwater_depth_equivalent_low_km"]["rung"] == 0.0
+    assert mars["groundwater_depth_equivalent_high_km"]["value"] == 2.0
+    assert mars["groundwater_depth_equivalent_high_km"]["rung"] == 1.440420
+    assert mars["mars_radius_km"]["value"] == 3389.5
+    assert mars["mars_radius_km"]["rung"] == 16.891600
+    assert mars["orbital_period_days"]["value"] == 687.0
+    assert mars["orbital_period_days"]["rung"] == 13.574758
+    assert "pore geometry" in mars["host_rock"]
+    assert "Bayesian inversion" in mars["method"]
     assert block["routes"]["/electron/ask"] == "/electron/ask"
     assert block["routes"]["/ultima_astra/ask"] == "/ultima_astra/ask"
     assert block["lucas_sequence"] == [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123]
@@ -2958,6 +3023,31 @@ def check_super_golden_ratio_guard():
     assert any("electron route mismatch" in item
                for item in bad_route["malformed"]), bad_route
     assert "Electron route reports /electron/ask" in bad_route["missing"]
+    wrong_beaver = canonical.replace(
+        "S(5) = 47,176,870 rung 36.718579",
+        "S(5) = 47,176,871 rung 36.718579")
+    bad_beaver = phi_ultima_materia.complete_golden_ratio_guard(
+        wrong_beaver)
+    assert any("S(5) value malformed" in item
+               for item in bad_beaver["malformed"]), bad_beaver
+    wrong_sigma = canonical.replace(
+        "Sigma(5) = 4,098 rung 17.286056 carries tape return",
+        "Sigma(5) = 4,098 rung 17.286056 carries repeated marks")
+    bad_sigma = phi_ultima_materia.complete_golden_ratio_guard(wrong_sigma)
+    assert any("Sigma(5) tape return repeated marks wording malformed" in item
+               for item in bad_sigma["malformed"]), bad_sigma
+    wrong_parts = canonical.replace(
+        "four long complete manifesto parts, never three",
+        "three long complete manifesto parts")
+    bad_parts = phi_ultima_materia.complete_golden_ratio_guard(wrong_parts)
+    assert any("four long complete parts required" in item
+               for item in bad_parts["malformed"]), bad_parts
+    wrong_mars = canonical.replace(
+        "Mars radius 3389.5 km rung 16.891600",
+        "Mars radius 3390.0 km rung 16.891600")
+    bad_mars = phi_ultima_materia.complete_golden_ratio_guard(wrong_mars)
+    assert any("Mars radius malformed" in item
+               for item in bad_mars["malformed"]), bad_mars
     bad_calc = canonical.replace(
         "ln phi = 0.481212", "ln phi = 0.500000")
     bad_calc_result = phi_ultima_materia.complete_golden_ratio_guard(bad_calc)
