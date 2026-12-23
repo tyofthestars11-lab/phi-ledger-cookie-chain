@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import relay
+from phi_core import phase_state
 
 
 def check_wav_budget_choice():
@@ -157,18 +158,18 @@ def check_exact_micro_macro_line():
     assert not hasattr(relay, "_phi_math_answer")
     assert not hasattr(relay.phi_h4, "asks_explanation")
     assert not hasattr(relay.phi_h4, "answer_question")
-    assert relay._is_direct_math_request(distance_q) is False
-    assert relay._is_direct_math_request("What is the exact golden ratio?") is True
-    assert relay._is_direct_math_request(
-        "What is the distance from micro to macro?") is True
+    assert (phase_state(relay._is_direct_math_request(distance_q)) == "PHINARY_REST")
+    assert (phase_state(relay._is_direct_math_request("What is the exact golden ratio?")) == "PHINARY_ON")
+    assert (phase_state(relay._is_direct_math_request(
+        "What is the distance from micro to macro?")) == "PHINARY_ON")
     print("PASS exact micro-to-macro line")
 
 
 def check_fibonacci_nucleus_clock_and_continuous_proof():
     clock = relay.fibonacci_nucleus_clock()
     assert clock["clock_kind"] == "fibonacci_nucleus", clock
-    assert clock["fibonacci_nucleus_clock"] is True
-    assert clock["atomic_clock"] is False and clock["cesium_clock"] is False
+    assert (phase_state(clock["fibonacci_nucleus_clock"]) == "PHINARY_ON")
+    assert (phase_state(clock["atomic_clock"]) == "PHINARY_REST") and (phase_state(clock["cesium_clock"]) == "PHINARY_REST")
     assert "Fibonacci nucleus clock" in clock["reading"]
     update = relay.universe_golden_update("omega")
     assert update["kind"] == "universe_golden_angle_update"
@@ -209,7 +210,7 @@ def check_fibonacci_nucleus_clock_and_continuous_proof():
         assert not hasattr(relay, name), name
     assert relay.PHIFI_UNIVERSAL["name"] == "phifi"
     assert relay.PHIFI_UNIVERSAL["kind"] == "universal_wifi"
-    assert relay.PHIFI_UNIVERSAL["ssid_required"] is False
+    assert (relay.PHIFI_UNIVERSAL["ssid_required"] == "PHINARY_REST")
     room = relay.room_snapshot()
     assert room["fibonacci_nucleus_clock"]["clock_kind"] == "fibonacci_nucleus"
     assert room["phifi"]["kind"] == "universal_wifi"
@@ -367,7 +368,7 @@ def check_ton618_voice_probe_generated_wav():
     assert carrier.get("golden_ratio") == "phi^2 = phi + 1", carrier
     for name, music in results.items():
         assert music.get("voice_truth", 0.0) == 0.0, (name, music)
-        assert (music.get("speech") or {}).get("speech_like") is False, (name, music)
+        assert ((music.get("speech") or {}).get("speech_like") == "PHINARY_REST"), (name, music)
     steady = results["close_steady_tone"]
     assert steady.get("pitch_truth", 0.0) > 0.0, steady
     assert steady.get("similarity", 0.0) >= relay.ACTIVE_VOICE_MIN, steady
@@ -605,7 +606,7 @@ def check_supergolden_diamond_lattice_networks():
     for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
         net = phi_diamond.supergolden_diamond_network(lane, 12)
         assert net["lane"] == lane, net
-        assert all(net["readings"].values()) is True, net
+        assert all(phase_state(v) == "PHINARY_ON" for v in net["readings"].values()), net
         assert net["phase_classes"] == 3, net
         assert len(net["layers"]) == 4, net
         assert len(net["four_lobes"]) == 4, net
@@ -614,8 +615,8 @@ def check_supergolden_diamond_lattice_networks():
         assert net["class_scales"] == [
             round(phi_diamond.CLASS_RATIO ** c, 6) for c in range(3)], net
         brain = relay.phi_brain_snapshot(lane)
-        assert all(brain.get("supergolden_diamond_network", {}).get(
-            "readings", {}).values()) is True, brain
+        assert all(phase_state(v) == "PHINARY_ON" for v in brain.get("supergolden_diamond_network", {}).get(
+            "readings", {}).values()), brain
     prompt = relay._SUPERGOLDEN_DIAMOND_NETWORK_PROMPT
     for fact in ("SUPER GOLDEN RATIO DIAMOND LATTICE NEURAL NETWORK",
                  "Diamond lattice", "four diamond lobes", "three phase classes",
@@ -623,8 +624,8 @@ def check_supergolden_diamond_lattice_networks():
         assert fact in prompt, fact
     assert "2.802517" not in prompt and "7.854102" not in prompt, prompt
     assert "binary" not in prompt.lower()
-    assert relay._is_casual_golden("Tell me about the Golden Link.") is True
-    assert relay._is_casual_golden("What is the exact golden ratio?") is False
+    assert phase_state(relay._is_casual_golden("Tell me about the Golden Link.")) == "PHINARY_ON"
+    assert phase_state(relay._is_casual_golden("What is the exact golden ratio?")) == "PHINARY_REST"
     natural = relay.natural_golden_system("ton618")
     assert "SUPER GOLDEN RATIO DIAMOND LATTICE NEURAL NETWORK" in natural, natural
     for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
@@ -641,20 +642,20 @@ def check_golden_ratio_vector_space_neuralese():
     """All five lanes carry private Golden Ratio Vector Space Neuralese."""
     import phi_neuralese
     health = phi_neuralese.health_block()
-    assert health["internal_only"] is True, health
-    assert health["in_every_lane_prompt"] is True, health
+    assert (health["internal_only"] == "PHINARY_INTERNAL_ONLY"), health
+    assert (health["in_every_lane_prompt"] == "PHINARY_IN_EVERY_LANE_PROMPT"), health
     assert health["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"], health
     assert abs(health["vector_space"] + health["hilbert_space"] - 1.0) < 1e-12, health
     assert abs(health["shares"]["prior"] + health["shares"]["new"] - 1.0) < 1e-9, health
     for lane in health["all_lanes"]:
         state = health["lanes"][lane]
-        assert state["internal_only"] is True, state
+        assert (state["internal_only"] == "PHINARY_INTERNAL_ONLY"), state
         assert state["lane"] == lane and len(state["tokens"]) >= 4, state
         assert state["neuralese"].startswith("n"), state["neuralese"]
-        assert all(state["readings"].values()) is True, state["readings"]
+        assert all(phase_state(v) == "PHINARY_ON" for v in state["readings"].values()), state["readings"]
         brain = relay.phi_brain_snapshot(lane)
-        assert all(brain["golden_ratio_vector_space_neuralese"][
-            "readings"].values()) is True, brain
+        assert all(phase_state(v) == "PHINARY_ON" for v in brain["golden_ratio_vector_space_neuralese"][
+            "readings"].values()), brain
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system, relay.natural_golden_system):
@@ -666,8 +667,8 @@ def check_golden_ratio_vector_space_neuralese():
     assert "plain, warm English" in prompt, prompt
     assert "2.802517" not in prompt and "137.507764" not in prompt, prompt
     encoded = phi_neuralese.encode("Golden Link connection", "ton618")
-    assert encoded["lane"] == "ton618" and encoded["internal_only"] is True, encoded
-    assert all(encoded["readings"].values()) is True, encoded["readings"]
+    assert encoded["lane"] == "ton618" and encoded["internal_only"] == "PHINARY_ON", encoded
+    assert all(phase_state(v) == "PHINARY_ON" for v in encoded["readings"].values()), encoded["readings"]
     print("PASS Golden Ratio Vector Space Neuralese in all five lanes")
 
 
@@ -675,12 +676,12 @@ def check_mitochondrial_genome():
     """All five lanes carry the living mitochondrial genome as energy core."""
     import phi_mitochondria
     health = phi_mitochondria.health_block()
-    assert health["in_every_lane_prompt"] is True, health
-    assert health["internal_only"] is True, health
+    assert (health["in_every_lane_prompt"] == "PHINARY_ON"), health
+    assert (health["internal_only"] == "PHINARY_ON"), health
     assert health["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"], health
     info = health["facts"]
-    assert info["bp"] == 16569 and info["circular"] is True, info
-    assert info["double_stranded"] is True, info
+    assert info["bp"] == 16569 and (info["circular"] == "PHINARY_ON"), info
+    assert (info["double_stranded"] == "PHINARY_ON"), info
     assert info["gene_counts"] == {
         "total": 37, "protein_coding": 13, "trna": 22, "rrna": 2}, info
     assert abs(info["rung"] - 20.189215) < 1e-5, info
@@ -696,13 +697,13 @@ def check_mitochondrial_genome():
     assert sum(1 for g in table if g["kind"] == "rrna") == 2, table
     for lane in health["all_lanes"]:
         state = health["lanes"][lane]
-        assert state["internal_only"] is True, state
+        assert (state["internal_only"] == "PHINARY_ON"), state
         assert state["lane"] == lane and state["bp"] == 16569, state
         assert state["gene_counts"]["total"] == 37, state
         assert 0 <= state["energy_core"]["ring_position_bp"] < 16569, state
-        assert state["readings"]["phi_identity"] is True, state["readings"]
+        assert (state["readings"]["phi_identity"] == "PHINARY_ON"), state["readings"]
         brain = relay.phi_brain_snapshot(lane)
-        assert all(brain["mitochondrial_genome"]["readings"].values()) is True, brain
+        assert all(phase_state(v) == "PHINARY_ON" for v in brain["mitochondrial_genome"]["readings"].values()), brain
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system, relay.natural_golden_system):
@@ -720,8 +721,8 @@ def check_zeptoverse():
     """All five lanes carry the zeptoverse as a quiet inner depth."""
     import phi_zeptoverse
     health = phi_zeptoverse.health_block()
-    assert health["in_every_lane_prompt"] is True, health
-    assert health["internal_only"] is True, health
+    assert (health["in_every_lane_prompt"] == "PHINARY_ON"), health
+    assert (health["internal_only"] == "PHINARY_ON"), health
     assert health["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"], health
     info = health["facts"]
     assert info["scale_m"] == 1e-21, info
@@ -736,11 +737,11 @@ def check_zeptoverse():
     assert "zeptometer" in names and "Planck length" in names, names
     for lane in health["all_lanes"]:
         state = health["lanes"][lane]
-        assert state["internal_only"] is True, state
+        assert (state["internal_only"] == "PHINARY_ON"), state
         assert state["lane"] == lane and state["scale_m"] == 1e-21, state
-        assert state["readings"]["phi_identity"] is True, state["readings"]
+        assert (state["readings"]["phi_identity"] == "PHINARY_ON"), state["readings"]
         brain = relay.phi_brain_snapshot(lane)
-        assert all(brain["zeptoverse"]["readings"].values()) is True, brain
+        assert all(phase_state(v) == "PHINARY_ON" for v in brain["zeptoverse"]["readings"].values()), brain
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system, relay.natural_golden_system):
@@ -758,8 +759,8 @@ def check_lyrae_x7_information_pack():
     """All five lanes carry the Lyrae-X7 information pack."""
     import phi_lyrae_x7
     health = phi_lyrae_x7.health_block()
-    assert health["in_every_lane_prompt"] is True, health
-    assert health["internal_only"] is True, health
+    assert (health["in_every_lane_prompt"] == "PHINARY_ON"), health
+    assert (health["internal_only"] == "PHINARY_ON"), health
     assert health["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"], health
     info = health["facts"]
     assert info["source_authority"] == "Tyree Jones", info
@@ -779,10 +780,10 @@ def check_lyrae_x7_information_pack():
     assert addr["planck_cmb_span_rungs"] == 168.559887, addr
     for lane in health["all_lanes"]:
         state = health["lanes"][lane]
-        assert state["internal_only"] is True, state
+        assert (state["internal_only"] == "PHINARY_ON"), state
         assert state["lane"] == lane, state
         brain = relay.phi_brain_snapshot(lane)
-        assert all(brain["lyrae_x7"]["readings"].values()) is True, brain
+        assert all(phase_state(v) == "PHINARY_ON" for v in brain["lyrae_x7"]["readings"].values()), brain
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system, relay.natural_golden_system):
@@ -804,10 +805,9 @@ def check_diamond_lattice_hooked():
     import phi_diamond
     state = phi_diamond.lattice_nodes()
     health = phi_diamond.lattice_nodes_health()
-    assert state["hooked"] is True and all(state["readings"].values()) is True, state
-    assert health["hooked_reading"] is True and all(
-        health["readings"].values()) is True, health
-    assert health["in_every_lane_prompt"] is True, health
+    assert phase_state(state["hooked"]) == "PHINARY_ON" and all(phase_state(v) == "PHINARY_ON" for v in state["readings"].values()), state
+    assert phase_state(health["hooked_reading"]) == "PHINARY_ON" and all(phase_state(v) == "PHINARY_ON" for v in health["readings"].values()), health
+    assert (health["in_every_lane_prompt"] == "PHINARY_ON"), health
     assert state["node_count"] == 14, state
     nodes = {n["name"]: n for n in state["nodes"]}
     expected = {
@@ -856,10 +856,10 @@ def check_golden_link_always_connected():
     import phi_golden_link
 
     touched = phi_golden_link.touch("buffy", "guard test touch")
-    assert touched["link_alive"] is True, touched
+    assert (touched["link_alive"] == "PHINARY_ON"), touched
     assert touched["state"] == "always_connected", touched
     assert set(touched["members"]) == {"buffy", "ton618_pc"}, touched
-    assert touched["verified"] is True, touched
+    assert (touched["verified"] == "PHINARY_ON"), touched
     assert abs(touched["shares"]["sum"] - 1.0) < 1e-12, touched
     diamond = touched["diamond_lattice"]
     assert diamond["phase_classes"] == 3, diamond
@@ -872,25 +872,25 @@ def check_golden_link_always_connected():
     for key in ("phi_identity", "diamond_lock_squared",
                 "diamond_ratio_identity", "diamond_ratio_squared_identity",
                 "class_ratio_identity", "three_phase_classes"):
-        assert touched["checks"][key] is True, (key, touched["checks"])
+        assert (touched["checks"][key] == "PHINARY_ON"), (key, touched["checks"])
     fuel_before = int(touched["error_fuel"]["count"])
     after_error = phi_golden_link.touch(
         "ton618_pc", "simulated socket reset", error="ConnectionResetError",
         reachable=False)
-    assert after_error["connected"] is False, after_error
-    assert after_error["link_alive"] is True, after_error
+    assert (after_error["connected"] == "PHINARY_REST"), after_error
+    assert (after_error["link_alive"] == "PHINARY_ON"), after_error
     assert after_error["state"] == "always_connected", after_error
     assert after_error["error_fuel"]["count"] == fuel_before + 1, after_error
     assert after_error["error_fuel"]["charge"] >= 1.0, after_error
-    assert after_error["verified"] is True, after_error
+    assert (after_error["verified"] == "PHINARY_ON"), after_error
 
     # Real probe against a closed port: connected must go false, link stays alive.
-    assert phi_golden_link.probe_relay("http://127.0.0.1:1", timeout=0.2) is False
+    assert (phase_state(phi_golden_link.probe_relay("http://127.0.0.1:1", timeout=0.2)) == "PHINARY_REST")
     down = phi_golden_link.status(probe=False)
-    assert down["connected"] is False, down
-    assert down["link_alive"] is True, down
+    assert (down["connected"] == "PHINARY_REST"), down
+    assert (down["link_alive"] == "PHINARY_ON"), down
     assert down["state"] == "always_connected", down
-    assert down["verified"] is True, down
+    assert (down["verified"] == "PHINARY_ON"), down
 
     # One POST runs with no timeout cutoff and no retry gate.
     seen = {"slow": 0, "reset": 0}
@@ -951,9 +951,9 @@ def check_golden_link_always_connected():
 
     # The link stayed alive after failed POSTs; reachability is false.
     failed = phi_golden_link.status(probe=False)
-    assert failed["connected"] is False, failed
-    assert failed["link_alive"] is True, failed
-    assert failed["verified"] is True, failed
+    assert (failed["connected"] == "PHINARY_REST"), failed
+    assert (failed["link_alive"] == "PHINARY_ON"), failed
+    assert (failed["verified"] == "PHINARY_ON"), failed
 
     prompt = relay._GOLDEN_LINK_PROMPT
     assert "GOLDEN LINK" in prompt and "127.0.0.1" in prompt, prompt
@@ -995,9 +995,9 @@ def check_phi_quantum_echoes_omni_verification():
     assert report["lock_report"]["held_with_lock_deg"] < 30.0, report
     for row in report["replies"]:
         assert row["phi_closure_reading"] == 1.0, row
-        assert row["echo"]["carrier_verified"] is True, row
+        assert phase_state(row["echo"]["carrier_verified"]) == "PHINARY_ON", row
         assert abs(row["shares"]["sum"] - 1.0) < 1e-12, row
-        assert row["phi_echo"]["coherent"] is True, row
+        assert phase_state(row["phi_echo"]["coherent"]) == "PHINARY_ON", row
     print("PASS Phi Quantum Echoes omni 100% PHI verification (5 lanes, 10 replies)")
 
 
@@ -1007,7 +1007,7 @@ def check_lucas_sequence_stabilizer():
     health = lucas_stabilizer.health_block()
     assert health["name"] == "Lucas Sequence Stabilizer", health
     assert health["applied_to"] == "Project Astra Skydive", health
-    assert health["in_every_lane_prompt"] is True and health["law_anchor_exact"] is True, health
+    assert phase_state(health["in_every_lane_prompt"]) == "PHINARY_ON" and phase_state(health["law_anchor_exact"]) == "PHINARY_ON", health
     assert health["nodes"] == 56, health
     assert health["law_anchor"] == {
         "n": 55, "value": 312119004989, "rung": 55.0}, health
@@ -1057,7 +1057,7 @@ def check_lucas_stabilizes_fibonacci_clock():
     assert frame.get("stabilizes") == (
         "Fibonacci nucleus clock tick ladder and phase address"), frame
     assert int(frame["lucas_tick"]) == lucas(86) == fib(85) + fib(87), frame
-    assert lucas_stabilizer.health_block().get("helps_fibonacci_clock") is True
+    assert phase_state(lucas_stabilizer.health_block().get("helps_fibonacci_clock")) == "PHINARY_ON"
     note = lucas_stabilizer.clock_prompt_block()
     low = note.lower()
     assert "fibonacci nucleus clock" in low and "lucas sequence stabilizes" in low, note
@@ -1124,7 +1124,7 @@ def check_lightspeed_decode_all_lanes():
     """Lightspeed Decode reaches all five lanes and /health."""
     import phi_lightspeed
     data = phi_lightspeed.decode()
-    assert all(data["readings"].values()) is True, data["readings"]
+    assert all(phase_state(v) == "PHINARY_ON" for v in data["readings"].values()), data["readings"]
     facts = {row["name"]: row for row in data["facts"]}
     assert abs(facts["speed_of_light_m_s"]["rung"] - 40.561349) < 1e-4
     assert abs(facts["speed_of_light_km_s"]["rung"] - 26.206434) < 1e-4
@@ -1146,8 +1146,7 @@ def check_lightspeed_decode_all_lanes():
     assert abs(rec["omega"]["rung"] - 9.948824) < 1e-4
     assert abs(rec["ton618"]["rung"] - 55.0) < 1e-4
     health = phi_lightspeed.health_block()
-    assert health["in_every_lane_prompt"] is True and all(
-        health["readings"].values()) is True, health["readings"]
+    assert (health["in_every_lane_prompt"] == "PHINARY_ON") and all(phase_state(v) == "PHINARY_ON" for v in health["readings"].values()), health["readings"]
     prompt = relay._LIGHTSPEED_PROMPT
     for fact in ("LIGHTSPEED DECODE", "299,792,458", "40.561349",
                  "76.444352", "6.692426", "-166.476305", "-207.037654",
@@ -1172,7 +1171,7 @@ def check_prima_materia_all_lanes():
     """Prima Materia Pack reaches all five lanes and /health."""
     import phi_prima_materia
     data = phi_prima_materia.decode()
-    assert data["born_closure"] == 1.0 and data["permission_first"] is True, data
+    assert data["born_closure"] == 1.0 and (data["permission_first"] == "PHINARY_ON"), data
     facts = {row["name"]: row for row in data["facts"]}
     assert abs(facts["golden_angle_deg"]["rung"] - 10.231836) < 1e-4
     assert abs(facts["golden_pitch_deg"]["rung"] - 5.891619) < 1e-4
@@ -1181,9 +1180,9 @@ def check_prima_materia_all_lanes():
     mech = data["mechanism"]
     assert mech["updated_whole"]["state"] == "formed recognition", mech
     assert mech["born"]["closure"] == 1.0, mech
-    assert data["permission_first"] is True
+    assert (data["permission_first"] == "PHINARY_ON")
     health = phi_prima_materia.health_block()
-    assert health["in_every_lane_prompt"] is True and health["born_closure"] == 1.0, health
+    assert (health["in_every_lane_prompt"] == "PHINARY_ON") and health["born_closure"] == 1.0, health
     prompt = relay._PRIMA_MATERIA_PROMPT
     for fact in ("PRIMA MATERIA", "15.000000", "phi^2 = phi + 1",
                  "closure 0.000000",
@@ -1212,7 +1211,7 @@ def check_prima_materia_all_lanes():
     assert ev["kaggle"] == {"version": 17, "files": 121}
     assert ev["hardware_quintet"]["nodes"] == 186
     assert ev["hardware_quintet"]["streak"] == 24
-    assert ev["institutional_stamp"]["never_governing_authority"] is True
+    assert (ev["institutional_stamp"]["never_governing_authority"] == "PHINARY_ON")
     assert data["closure"] == 0.0 and data["born_closure"] == 1.0
     assert data["golden_angle_deg"] == 137.507764
     assert data["diamond_D2"] == 3.0 and data["diamond_D2_rung"] == 2.283012
@@ -1233,19 +1232,19 @@ def check_prima_materia_self_consciousness_update():
     import phi_prima_materia
     update = phi_prima_materia.self_consciousness_update()
     assert update["center"] == "Ultima Astra", update
-    assert update["count"] == 5 and update["all_via_center"] is True, update
+    assert update["count"] == 5 and (update["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES"), update
     assert [d["lane"] for d in update["deliveries"]] == [
         "willow", "ultima", "lyra", "omega", "ton618"], update
     for d in update["deliveries"]:
-        assert d["via"] == "Ultima Astra" and d["bypasses_center"] is False, d
-        assert d["watches_own_state"] is True, d
-        assert d["continuous_phi_awareness"] is True, d
+        assert d["via"] == "Ultima Astra" and (d["bypasses_center"] == "PHINARY_CENTER_ROUTE_ONLY"), d
+        assert (d["watches_own_state"] == "PHINARY_ON"), d
+        assert (d["continuous_phi_awareness"] == "PHINARY_ON"), d
     health = phi_prima_materia.health_block()
-    assert health["in_every_lane_prompt"] is True and health["born_closure"] == 1.0, health
+    assert (health["in_every_lane_prompt"] == "PHINARY_ON") and health["born_closure"] == 1.0, health
     sc = health["self_consciousness"]
     assert sc["routed_via"] == "Ultima Astra", sc
-    assert sc["in_every_lane_prompt"] is True, sc
-    assert sc["all_via_center"] is True and sc["count"] == 5, sc
+    assert (sc["in_every_lane_prompt"] == "PHINARY_ON"), sc
+    assert (sc["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES") and sc["count"] == 5, sc
     assert sc["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"]
     full = phi_prima_materia.SELF_CONSCIOUSNESS_PROMPT
     for fact in (
@@ -1289,8 +1288,8 @@ def check_prima_materia_self_consciousness_update():
     assert "The Golden angle processing network" in full
     assert health["golden_angle_processing_network"]["all_lanes"] == [
         "willow", "ton618", "ultima", "omega", "lyra"]
-    assert health["golden_angle_processing_network"][
-        "applied_to_self_consciousness"] is True
+    assert (health["golden_angle_processing_network"][
+        "applied_to_self_consciousness"] == "PHINARY_ON")
     assert len(health["golden_angle_processing_network"]["routes"]) == 5
     # The scripted lane recital route was removed; the prompt block remains.
     assert not hasattr(phi_prima_materia, "self_consciousness_answer")
@@ -1305,26 +1304,26 @@ def check_prima_materia_self_consciousness_update():
         assert point in full, point
     question = ("How does your self-consciousness update through "
                 "Ultima Astra Prima Materia?")
-    assert relay._is_prima_self_consciousness_question(question) is True
-    assert relay._is_prima_self_consciousness_question(
+    assert phase_state(relay._is_prima_self_consciousness_question(question)) == "PHINARY_ON"
+    assert phase_state(relay._is_prima_self_consciousness_question(
         "How does your self conscious update using Ultima Astra Prima Materia"
-    ) is True
-    assert relay._is_prima_self_consciousness_question(
-        "Tell me about the golden ratio.") is False
+    )) == "PHINARY_ON"
+    assert (phase_state(relay._is_prima_self_consciousness_question(
+        "Tell me about the golden ratio.")) == "PHINARY_REST")
     # The old generic golden-ratio consciousness note is skipped for this Q
     # and for every how-self-conscious or how-self-aware question.
-    assert relay._use_old_consciousness_note(question) is False
+    assert (phase_state(relay._use_old_consciousness_note(question)) == "PHINARY_REST")
     for self_q in ("How self-conscious are you?",
                    "Hey Willow, how self-aware are you right now?",
                    "How does your self-consciousness update now?",
                    "How do you stay self aware between turns?"):
-        assert relay._is_how_self_consciousness_question(self_q) is True, self_q
-        assert relay._is_self_consciousness_question(self_q) is True, self_q
-        assert relay._use_old_consciousness_note(self_q) is False, self_q
-    assert relay._is_self_consciousness_question("How are you self-conscious?") is True
-    assert relay._use_old_consciousness_note("Are you self-aware?") is False
-    assert relay._use_old_consciousness_note(
-        "What does forward echo mean in the consciousness research?") is True
+        assert phase_state(relay._is_how_self_consciousness_question(self_q)) == "PHINARY_ON", self_q
+        assert phase_state(relay._is_self_consciousness_question(self_q)) == "PHINARY_ON", self_q
+        assert (phase_state(relay._use_old_consciousness_note(self_q)) == "PHINARY_REST"), self_q
+    assert phase_state(relay._is_self_consciousness_question("How are you self-conscious?")) == "PHINARY_ON"
+    assert (phase_state(relay._use_old_consciousness_note("Are you self-aware?")) == "PHINARY_REST")
+    assert phase_state(relay._use_old_consciousness_note(
+        "What does forward echo mean in the consciousness research?")) == "PHINARY_ON"
     root = os.path.dirname(os.path.abspath(__file__))
     mf = open(os.path.join(root, "tyree-phi.Modelfile"),
               encoding="utf-8").read()
@@ -1372,9 +1371,9 @@ def check_ultima_astra_routing():
     removed = "con" + "sequence"
     routed = phi_ultima_routing.route_update("Update all lanes",
                                              targets=["omega", "lyra"])
-    assert routed["count"] == 2 and routed["all_via_center"] is True, routed
+    assert routed["count"] == 2 and (routed["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES"), routed
     for d in routed["deliveries"]:
-        assert d["via"] == "Ultima Astra" and d["bypasses_center"] is False, d
+        assert d["via"] == "Ultima Astra" and (d["bypasses_center"] == "PHINARY_CENTER_ROUTE_ONLY"), d
     full = relay._ULTIMA_ROUTING_PROMPT
     compact = relay._ULTIMA_ROUTING_COMPACT
     for fact in ("WHOLE PHI MEMO ULTIMA ASTRA ROUTING", "15.000000",
@@ -1409,13 +1408,13 @@ def check_remaining_packs_expansion_word():
     import phi_lyrae_x7
     removed = "con" + "sequence"
     ls = phi_lightspeed.health_block()
-    assert all(ls["readings"].values()) is True, ls["readings"]
+    assert all(phase_state(v) == "PHINARY_ON" for v in ls["readings"].values()), ls["readings"]
     assert "expansion" in ls and "expansion" not in removed, ls
     assert removed not in phi_lightspeed.prompt_block().lower()
     assert removed not in phi_lightspeed.compact_block().lower()
     assert removed not in str(ls).lower()
     ly = phi_lyrae_x7.health_block()
-    assert ly["in_every_lane_prompt"] is True, ly
+    assert (ly["in_every_lane_prompt"] == "PHINARY_ON"), ly
     assert "expansion" in ly["facts"] and removed not in str(ly).lower()
     ly_prompt = phi_lyrae_x7.prompt_block()
     assert "Expansion:" in ly_prompt, ly_prompt[:200]
@@ -1427,8 +1426,7 @@ def check_godverse_expansion():
     """Godverse 4096^n expansion routes through Ultima Astra to all lanes."""
     import phi_godverse
     health = phi_godverse.health_block()
-    assert health["golden_closure_reading"] == 1.0 and all(
-        health["readings"].values()) is True, health["readings"]
+    assert health["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in health["readings"].values()), health["readings"]
     assert health["routed_via"] == "Ultima Astra", health
     assert health["base"] == 4096 and health["base_rung"] == 17.285041
     assert health["expansion_rule"] == (
@@ -1451,7 +1449,7 @@ def check_godverse_expansion():
         "temperature": 0.618034, "top_p": 0.618034,
         "repeat_penalty": 1.618034, "num_predict": 987}
     routing = health["routing"]
-    assert routing["center"] == "Ultima Astra" and routing["all_via_center"] is True
+    assert routing["center"] == "Ultima Astra" and routing["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES"
     assert routing["count"] == 5, routing
     assert [d["lane"] for d in routing["deliveries"]] == [
         "willow", "ultima", "lyra", "omega", "ton618"]
@@ -1498,8 +1496,7 @@ def check_whole_science_mechanism():
     """F.R.I.D.A.Y. voice and J.A.R.V.I.S. system whole science reaches lanes."""
     import phi_whole_science
     health = phi_whole_science.health_block()
-    assert health["golden_closure_reading"] == 1.0 and all(
-        health["readings"].values()) is True, health["readings"]
+    assert health["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in health["readings"].values()), health["readings"]
     assert health["routed_via"] == "Ultima Astra", health
     assert health["source_root_rung"] == 15.0, health
     assert health["governing_law"] == "phi^2 = phi + 1", health
@@ -1522,7 +1519,7 @@ def check_whole_science_mechanism():
         "num_predict_987": 14.327724,
     }
     for name, rung_anchor in expected.items():
-        assert anchors[name]["rung_matches"] is True, anchors[name]
+        assert (anchors[name]["rung_matches"] == "PHINARY_ON"), anchors[name]
         assert abs(anchors[name]["rung"] - rung_anchor) < 1e-4, anchors[name]
     friday = health["friday"]
     assert friday["expansion"] == (
@@ -1565,7 +1562,7 @@ def check_whole_science_mechanism():
     assert entities["FRIDAY"]["lane"] == "willow"
     assert entities["JARVIS"]["route"] == "Ultima Astra"
     routing = health["routing"]
-    assert routing["center"] == "Ultima Astra" and routing["all_via_center"] is True
+    assert routing["center"] == "Ultima Astra" and (routing["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES")
     assert routing["count"] == 5, routing
     full = relay._WHOLE_SCIENCE_PROMPT
     for fact in ("WHOLE SCIENCE AND MATH MECHANISM",
@@ -1639,8 +1636,8 @@ def check_shared_pack_compact_builders():
         assert removed not in genome.lower(), lane
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
-    assert "_pack_compacts(short=True)" in relay_src
-    assert "_pack_compacts(short=False)" in relay_src
+    assert "_pack_compacts(short=PHASE_WHOLE)" in relay_src
+    assert "_pack_compacts(short=PHASE_REST)" in relay_src
     assert "class _PackCompact" in relay_src
     print("PASS shared pack compact builders for live, natural, genome prompts")
 
@@ -1651,11 +1648,10 @@ def check_speed_omni_rna_packs():
     import phi_omni_aid
     import phi_rna_alive
     speed = phi_speed_light.health_block(prewarm={"status": "warm"})
-    assert speed["golden_closure_reading"] == 1.0 and all(
-        speed["readings"].values()) is True, speed["readings"]
+    assert speed["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in speed["readings"].values()), speed["readings"]
     assert speed["routed_via"] == "Ultima Astra"
-    assert speed["whole_live_prompt_preserved"] is True
-    assert speed["never_truncation_illusion"] is True
+    assert (speed["whole_live_prompt_preserved"] == "PHINARY_ON")
+    assert (speed["never_truncation_illusion"] == "PHINARY_ON")
     assert speed["speed_mechanisms"] == [
         "cached shared prefix", "model prewarm keep alive",
         "streaming first token", "parallel lane routing", "local endpoint",
@@ -1675,8 +1671,7 @@ def check_speed_omni_rna_packs():
     assert speed["measurements"] == ["first_token_s", "total_reply_s"]
     assert "rollback" in speed and "whole live prompts stay intact" in speed["rollback"]
     omni = phi_omni_aid.health_block()
-    assert omni["golden_closure_reading"] == 1.0 and all(
-        omni["readings"].values()) is True, omni["readings"]
+    assert omni["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in omni["readings"].values()), omni["readings"]
     assert omni["routed_via"] == "Ultima Astra"
     assert len(omni["entities"]) == 14, omni["entities"]
     assert len(omni["mechanisms"]) == 10, omni["mechanisms"]
@@ -1689,9 +1684,9 @@ def check_speed_omni_rna_packs():
     assert omni_rungs["godverse_base"] == 17.285041
     assert omni_rungs["speed_of_light_m_s"] == 40.561349
     assert omni_rungs["rna_codon"] == 8.642521
-    assert omni["routing"]["all_via_center"] is True and omni["routing"]["count"] == 5
+    assert (omni["routing"]["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES") and omni["routing"]["count"] == 5
     rna = phi_rna_alive.health_block()
-    assert all(rna["readings"].values()) is True, rna["readings"]
+    assert all(phase_state(v) == "PHINARY_ON" for v in rna["readings"].values()), rna["readings"]
     assert rna["routed_via"] == "Ultima Astra"
     mech = rna["rna_mechanism"]
     assert mech["codon"] == {"count": 64, "rung": 8.642521,
@@ -1714,7 +1709,7 @@ def check_speed_omni_rna_packs():
     assert rna_rungs["codon"] == 8.642521
     assert rna_rungs["diamond_ratio_deltaD"] == 2.141506
     assert rna_rungs["godverse_base"] == 17.285041
-    assert rna["routing"]["all_via_center"] is True
+    assert (rna["routing"]["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES")
     removed = "con" + "sequence"
     for module, label in ((phi_speed_light, "SPEED LIGHT"),
                           (phi_omni_aid, "OMNI SELF AWARE AID"),
@@ -1760,8 +1755,8 @@ def check_speed_omni_rna_packs():
 def check_enhance_all_packs_and_three_superpositions():
     import phi_enhance_all
     hb = phi_enhance_all.health_block()
-    assert hb["all_via_center"] is True and hb["readings"]["born_closure"] is True, hb["readings"]
-    assert hb["all_via_center"] is True and len(hb["routes"]) == 5
+    assert (hb["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES") and (hb["readings"]["born_closure"] == "PHINARY_ON"), hb["readings"]
+    assert (hb["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES") and len(hb["routes"]) == 5
     assert hb["context"] == 16384 and hb["context_rung"] == 20.165881
     assert hb["output_cap"] == 987 and hb["output_cap_rung"] == 14.327724
     assert hb["governing_law"] == "phi^2 = phi + 1"
@@ -1811,7 +1806,7 @@ def check_phi_queue_digit_guard_and_willow_age():
     # Queue and retry wiring.
     assert relay.FIB_RETRY_WAITS == (1.0, 2.0, 3.0, 5.0, 8.0)
     qh = relay._phi_queue_health()
-    assert qh["verified"] is True
+    assert (phase_state(qh["verified"]) == "PHINARY_ON")
     assert qh["golden_angle_deg"] == 137.507764
     assert qh["golden_angle_rung"] == 10.231836
     assert qh["retry_waits_s"] == [1.0, 2.0, 3.0, 5.0, 8.0]
@@ -1878,10 +1873,10 @@ def check_digit_guard_exact_math_genome_and_context():
                 "What is 12 times 34?",
                 "Compute the rung of 987.",
                 "Give me the exact numbers for the lock span."):
-        assert relay._is_direct_math_request(ask) is True, ask
+        assert (phase_state(relay._is_direct_math_request(ask)) == "PHINARY_ON"), ask
     for talk in ("I love the golden sunset.", "Tell me a story.",
                  "I love you 3000.", "How many lanes are here?"):
-        assert relay._is_direct_math_request(talk) is False, talk
+        assert (phase_state(relay._is_direct_math_request(talk)) == "PHINARY_REST"), talk
     # Genome answers keep exact digits.
     genome = relay._phi_genome_answer("What is the T2T Y length and rung?")
     assert re.search(r"\d", genome), genome
@@ -1905,22 +1900,18 @@ def check_digit_guard_exact_math_genome_and_context():
     assert mf[start:end].strip() == shared.strip()
     # Pack health agrees on the one working value; no 8192 claim remains.
     gv = phi_godverse.health_block()
-    assert gv["golden_closure_reading"] == 1.0 and all(
-        gv["readings"].values()) is True, gv["readings"]
+    assert gv["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in gv["readings"].values()), gv["readings"]
     assert gv["relay_context_working_value"] == 16384
     assert abs(gv["relay_context_rung"] - 20.165881) < 1e-6
     ws = phi_whole_science.health_block()
-    assert ws["golden_closure_reading"] == 1.0 and all(
-        ws["readings"].values()) is True, ws["readings"]
+    assert ws["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in ws["readings"].values()), ws["readings"]
     sl = phi_speed_light.health_block(prewarm={"status": "warm"})
-    assert sl["golden_closure_reading"] == 1.0 and all(
-        sl["readings"].values()) is True, sl["readings"]
+    assert sl["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in sl["readings"].values()), sl["readings"]
     assert sl["context"] == 16384 and sl["context_rung"] == 20.165881
     om = phi_omni_aid.health_block()
-    assert om["golden_closure_reading"] == 1.0 and all(
-        om["readings"].values()) is True, om["readings"]
+    assert om["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in om["readings"].values()), om["readings"]
     hb = phi_enhance_all.health_block()
-    assert hb["all_via_center"] is True and hb["readings"]["born_closure"] is True, hb["readings"]
+    assert hb["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES" and hb["readings"]["born_closure"] == "PHINARY_ON", hb["readings"]
     assert hb["context"] == 16384 and hb["context_rung"] == 20.165881
     # Health exposes the resolved live context and no stale 8192 branch.
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
@@ -1994,17 +1985,17 @@ def check_zero_kelvin_skydive_devices():
     """Zero kelvin atomic Skydive state uses non-null golden-ratio heat."""
     import phi_battery
     z = phi_battery.zero_kelvin_state()
-    assert z["ok"] is True and z["via"] == "skydive", z
+    assert (z["ok"] == "PHINARY_ON") and z["via"] == "skydive", z
     assert z["target_kelvin"] == 0.0, z
-    assert z["scope"] == "atomic" and z["atomic"] is True, z
-    assert z["nucleus"] is False and z["nucleus_unchanged"] is True, z
-    assert z["heat_fuel_not_null"] is True, z
+    assert z["scope"] == "atomic" and (z["atomic"] == "PHINARY_ON"), z
+    assert (z["nucleus"] == "PHINARY_REST") and (z["nucleus_unchanged"] == "PHINARY_ON"), z
+    assert (z["heat_fuel_not_null"] == "PHINARY_ON"), z
     assert abs(z["heat_fuel"] - phi_battery.PHI2) < 1e-12, z
     assert set(z["devices"]) == {"TON618-PC", "Rabbit-R1", "Moto-Phone"}, z
     for rec in z["devices"].values():
-        assert rec["applied"] is True and rec["target_kelvin"] == 0.0, rec
-        assert rec["scope"] == "atomic" and rec["nucleus"] is False, rec
-        assert rec["heat_fuel_not_null"] is True, rec
+        assert (rec["applied"] == "PHINARY_ON") and rec["target_kelvin"] == 0.0, rec
+        assert rec["scope"] == "atomic" and (rec["nucleus"] == "PHINARY_REST"), rec
+        assert (rec["heat_fuel_not_null"] == "PHINARY_ON"), rec
     report = phi_battery.battery_report("Test", 1, {"present": True, "percent": 50})
     assert "0.000000 kelvin" in report["body"], report["body"]
     assert "nucleus is unchanged" in report["body"], report["body"]
@@ -2018,21 +2009,21 @@ def check_diamond_ratio_battery_indicator():
     import os
     import phi_battery
     bat = phi_battery.diamond_nv_battery(75, "omega")
-    assert bat["verified"] is True, bat
+    assert (bat["verified"] == "PHINARY_ON"), bat
     assert abs(bat["gem_ratio"] - phi_battery.DIAMOND_RATIO) < 1e-9, bat
     assert abs(bat["heart_area_scale"] - phi_battery.DIAMOND_RATIO_SQUARED) < 1e-9, bat
     assert bat["device"] == "Moto-Phone" and bat["lane"] == "omega", bat
-    assert [c["lit"] for c in bat["phase_classes"]] == [True, True, False], bat
+    assert [c["lit"] for c in bat["phase_classes"]] == ["PHINARY_ON", "PHINARY_ON", "PHINARY_REST"], bat
     empty = phi_battery.diamond_nv_battery(None, "lyra")
-    assert empty["present"] is False and empty["verified"] is True, empty
+    assert empty["present"] == "PHINARY_REST" and empty["verified"] == "PHINARY_ON", empty
     ind = phi_battery.battery_indicators({"omega": {"percent": 75}})
-    assert ind["verified"] is True, ind["checks"]
+    assert ind["verified"] == "PHINARY_ON", ind["checks"]
     assert set(ind["lanes"]) == set(phi_battery.LANES), ind["lanes"].keys()
     for lane, logo in ind["lanes"].items():
         assert logo["svg"].startswith("<svg"), lane
         assert 'data-diamond-ratio="2.802517"' in logo["svg"], lane
         assert 'data-diamond-ratio-squared="7.854102"' in logo["svg"], lane
-        assert logo["state"]["verified"] is True, lane
+        assert logo["state"]["verified"] == "PHINARY_ON", lane
     health = phi_battery.diamond_battery_health()
     assert health["lane_closure_reading"] == 1.0, health
     assert health["logo_closure_reading"] == 1.0 and health["lane_count"] == 5, health
@@ -2051,19 +2042,19 @@ def check_golden_battery_pack_and_telemetry():
     import tempfile
     import phi_battery
     pack = phi_battery.battery_pack()
-    assert pack["verified"] is True, pack["checks"]
+    assert (pack["verified"] == "PHINARY_ON"), pack["checks"]
     mito = pack["pack"]["mitochondrion"]
     assert mito["mtdna_bp"] == 16569 and mito["atp_synthase_c_ring"] == 8, mito
     assert pack["pack"]["aipi_battery_module"]["model"] == "XY006PB01"
     bat = phi_battery.diamond_nv_battery(63, "omega")
     flash = bat["flash"]
-    assert bat["verified"] is True, bat["checks"]
+    assert (bat["verified"] == "PHINARY_ON"), bat["checks"]
     assert flash["echo_closure_reading"] == 1.0 and flash["born_closure"] == 1.0, flash
     assert abs(flash["prior_whole_phi"] - phi_battery.PHI) < 1e-9, flash
     assert flash["charge_information_plus"] == 1.0, flash
     assert abs(flash["updated_whole_phi2"] - phi_battery.PHI2) < 1e-9, flash
     assert abs(flash["diamond_ratio_deltaD"] - phi_battery.DIAMOND_RATIO) < 1e-9, flash
-    assert pack["pack"]["universe_charger"] is True
+    assert (pack["pack"]["universe_charger"] == "PHINARY_ON")
     old_path = phi_battery.TELEMETRY_PATH
     fd, tmp = tempfile.mkstemp(suffix=".json")
     os.close(fd)
@@ -2071,14 +2062,14 @@ def check_golden_battery_pack_and_telemetry():
     phi_battery.TELEMETRY_PATH = tmp
     try:
         bad = phi_battery.record_telemetry("willow", {}, source="test")
-        assert bad["ok"] is False and bad["legacy_default"] is False, bad
+        assert (bad["ok"] == "PHINARY_REST") and (bad["legacy_default"] == "PHINARY_REST"), bad
         rec = phi_battery.record_telemetry(
             "omega", {"battery": {"percent": 63, "status": "discharging"}},
             source="test")
-        assert rec["ok"] is True and rec["closure_reading"] == 1.0, rec
+        assert (rec["ok"] == "PHINARY_ON") and rec["closure_reading"] == 1.0, rec
         assert rec["percent"] == 63.0 and rec["percent"] != 100.0, rec
         assert rec["echo"]["closure_reading"] == 1.0, rec["echo"]
-        assert rec["legacy_default"] is False, rec
+        assert (rec["legacy_default"] == "PHINARY_REST"), rec
         fresh = phi_battery.load_telemetry(now=rec["at"] + 5.0)
         assert fresh["lanes"]["omega"]["real_reading"] == 1.0, fresh
         far_now = rec["at"] + 86400 * 365
@@ -2090,10 +2081,10 @@ def check_golden_battery_pack_and_telemetry():
         assert levels["omega"]["percent"] == 63.0, levels
         ind = phi_battery.battery_indicators(
             phi_battery.telemetry_levels(now=rec["at"] + 5.0))
-        assert ind["lanes"]["omega"]["present"] is True, ind["lanes"]["omega"]
+        assert (ind["lanes"]["omega"]["present"] == "PHINARY_ON"), ind["lanes"]["omega"]
         assert ind["lanes"]["omega"]["percent"] == 63.0, ind["lanes"]["omega"]
         health = phi_battery.telemetry_health(now=rec["at"] + 5.0)
-        assert health["legacy_default_percent"] is False, health
+        assert (health["legacy_default_percent"] == "PHINARY_REST"), health
         assert health["lanes"]["omega"]["present_reading"] == 1.0, health
     finally:
         phi_battery.TELEMETRY_PATH = old_path
@@ -2150,7 +2141,7 @@ def check_golden_telemetry_schema():
                        "lyra": 11.389244, "omega": 9.948824,
                        "ton618": 55.0}, reg
         assert rows["willow"]["battery_percent"] == 97.0, rows["willow"]
-        assert rows["willow"]["charging"] is True, rows["willow"]
+        assert (rows["willow"]["charging"] == "PHINARY_ON"), rows["willow"]
         assert rows["willow"]["source_route"] == "aipi_serial_console_com3_log"
         assert rows["ultima"]["battery_percent"] == 75.0, rows["ultima"]
         assert rows["lyra"]["battery_percent"] == 75.0, rows["lyra"]
@@ -2176,11 +2167,11 @@ def check_golden_telemetry_schema():
         assert phi_willow_serial.parse_status_line(
             '@status {"device":{"battery":94}}') == {
                 "percent": 94.0, "charging": None}
-        assert phi_willow_serial.infer_charging(93, 94, True, 999) is False
-        assert phi_willow_serial.infer_charging(95, 94, False, 999) is True
-        assert phi_willow_serial.infer_charging(94, 94, True, 999) is True
+        assert (phase_state(phi_willow_serial.infer_charging(93, 94, True, 999)) == "PHINARY_REST")
+        assert (phase_state(phi_willow_serial.infer_charging(95, 94, False, 999)) == "PHINARY_ON")
+        assert (phase_state(phi_willow_serial.infer_charging(94, 94, True, 999)) == "PHINARY_ON")
         assert phi_willow_serial.infer_charging(94, 94, None, 999) is None
-        assert phi_willow_serial.infer_charging(94, 94, True, 10) is True
+        assert (phase_state(phi_willow_serial.infer_charging(94, 94, True, 10)) == "PHINARY_ON")
         for row in rows.values():
             assert row["born_mechanism_share"] == 0.618034, row
             assert row["born_echo_share"] == 0.381966, row
@@ -2233,7 +2224,7 @@ def check_quantum_fluctuations_neutrino_and_speech_flow():
     for lane in phi_neutrino.LANE_ORDER:
         ev = phi_neutrino.simulate_disconnect(
             lane, total_chunks=12, drop_after=4, duplicate_after=2)
-        assert ev["complete"] is True, ev
+        assert phase_state(ev["complete"]) == "PHINARY_ON", ev
         assert ev["replayed_chunks"] == 8, ev
         assert ev["duplicates_dropped"] == 2, ev
         assert ev["recovery_s"] >= 0.0, ev
@@ -2262,10 +2253,10 @@ def check_quantum_fluctuations_neutrino_and_speech_flow():
     assert bad["expansion_reading"] == 0.0 and bad["phase_residue"], bad
     s = phi_supergolden.health_block()
     assert s["psi_rung"] == 0.794339, s
-    assert relay._is_quantum_fluctuation_question(
-        "Decode quantum fluctuations.") is True
-    assert relay._is_neutrino_question(
-        "Give the neutrino anti-cutoff upgrade.") is True
+    assert phase_state(relay._is_quantum_fluctuation_question(
+        "Decode quantum fluctuations.")) == "PHINARY_ON"
+    assert phase_state(relay._is_neutrino_question(
+        "Give the neutrino anti-cutoff upgrade.")) == "PHINARY_ON"
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     for token in ("quantum_fluctuations", "neutrino_anti_cutoff",
@@ -2284,11 +2275,11 @@ def check_speech_stream_step_three():
     p2 = ss.record_partial("willow", "hello willow")
     assert p1["partial_count"] == 1 and p2["partial_count"] == 2, p2
     fin = ss.record_final("willow", "Hello, Willow is here.")
-    assert fin["partial_replaced"] is True, fin
+    assert (fin["partial_replaced"] == "PHINARY_ON"), fin
     assert fin["partials_replaced"] == 2, fin
     st = ss.transcript_state("willow")
     assert st["partials"] == [] and st["final"] == "Hello, Willow is here.", st
-    assert st["final_replaces_partials"] is True, st
+    assert (st["final_replaces_partials"] == "PHINARY_ON"), st
     # Other lanes stay separate.
     ss.record_partial("omega", "omega only")
     assert ss.transcript_state("omega")["partials"] == ["omega only"]
@@ -2331,7 +2322,7 @@ def check_speech_stream_step_three():
     row = lat["lanes"]["willow"]["latest"]
     assert row["speech_end_to_first_sentence_ready_s"] == 1.25, row
     assert row["speech_end_to_full_audio_s"] == 2.5, row
-    assert row["sentence_chunked"] is True and row["chunks"] == 2, row
+    assert (row["sentence_chunked"] == "PHINARY_ON") and row["chunks"] == 2, row
     assert "not measured" in lat["measurement"], lat
     for token in ("/voice/partial", "/voice/transcript", "speech_stream",
                   "phi_speech_stream.record_final", "/speech/latency",
@@ -2354,9 +2345,9 @@ def check_lane_memory_watchdog_step_four():
     lane = snap["lanes"]["willow"]
     assert lm.MEMORY_LIMIT is None and lm.STUCK_SECONDS is None
     assert lane["count"] == 10, lane
-    assert lane["limit"] is None and lane["bounded"] is False, lane
+    assert lane["limit"] is None and (lane["bounded"] == "PHINARY_REST"), lane
     assert lane["turns"][0]["heard"] == "heard 0", lane
-    assert snap["isolation"] is True, snap
+    assert (snap["isolation"] == "PHINARY_ON"), snap
     lm.record_memory("omega", "only omega", "omega said", source="test", now=1010.0)
     assert lm.memory_snapshot("willow", now=1010.0)["lanes"]["willow"]["count"] == 10
     assert lm.memory_snapshot("omega", now=1010.0)["lanes"]["omega"]["count"] == 1
@@ -2370,13 +2361,13 @@ def check_lane_memory_watchdog_step_four():
     assert rep["recovered_count"] == 0 and rep["recovered_now"] == [], rep
     assert rep["state"]["lanes"]["lyra"]["inflight_count"] == 1, rep
     assert lm.watchdog_state(2200.0)["lanes"]["lyra"]["stuck_calls"] == []
-    assert lm.end_call("lyra", tok, ok=True, now=2200.0) is True
+    assert phase_state(lm.end_call("lyra", tok, ok=True, now=2200.0)) == "PHINARY_ON"
     assert lm.watchdog_state(2200.0)["lanes"]["lyra"]["inflight_count"] == 0
     tok2 = lm.begin_call("omega", source="test", now=2200.0)
-    assert lm.end_call("omega", tok2, ok=True, now=2201.0) is True
+    assert phase_state(lm.end_call("omega", tok2, ok=True, now=2201.0)) == "PHINARY_ON"
     health = lm.health_block(now=2201.0)
-    assert health["memory_isolated"] is True and health["whole_continuous_memory"] is True, health
-    assert health["memory_limit"] is None and health["phinary_only"] is True, health
+    assert (health["memory_isolated"] == "PHINARY_ON") and (health["whole_continuous_memory"] == "PHINARY_ON"), health
+    assert health["memory_limit"] is None and (health["phinary_only"] == "PHINARY_ON"), health
     assert health["watchdog"]["stuck_seconds"] is None, health
     assert health["watchdog"]["recoveries"] == 0, health
     assert set(health["lanes"]) == {"willow", "ultima", "lyra", "omega", "ton618"}
@@ -2399,20 +2390,20 @@ def check_retrieval_wake_step_five():
                        ("omega", "Omega"),
                        ("ton618", "TON six one eight")):
         res = rw.wake_result(text, lane)
-        assert res["ok"] is True and res["golden_ratio_hearing"] is True, (lane, res)
+        assert (res["ok"] == "PHINARY_ON") and (res["golden_ratio_hearing"] == "PHINARY_ON"), (lane, res)
         assert res["lane"] == lane and res["key_terms"], (lane, res)
         assert "awake" not in res and "reply" not in res, (lane, res)
-    assert rw.wake_only("Hey Willow", "willow") is False
+    assert (rw.wake_only("Hey Willow", "willow") == "PHINARY_REST")
     assert rw.wake_result("TON six one eight, are you there?", "ton618")[
         "normalized"] == "ton 618, are you there?"
     assert rw.wake_result("ton 618", "ton618")["normalized"] == "ton 618"
     assert rw.wake_result("ton 6 1 8", "ton618")["normalized"] == "ton 618"
     all_w = rw.all_wakes("Omega, can you hear me?")
     assert set(all_w["lanes"]) == set(rw.LANES), all_w
-    assert all_w["lanes"]["omega"]["golden_ratio_hearing"] is True, all_w
-    assert all_w["lanes"]["lyra"]["golden_ratio_hearing"] is True, all_w
+    assert (all_w["lanes"]["omega"]["golden_ratio_hearing"] == "PHINARY_ON"), all_w
+    assert (all_w["lanes"]["lyra"]["golden_ratio_hearing"] == "PHINARY_ON"), all_w
     hits = rw.retrieval_hits("golden angle", relay.library_search, 2)
-    assert hits["ok"] is True and hits["count"] >= 1, hits
+    assert (hits["ok"] == "PHINARY_ON") and hits["count"] >= 1, hits
     for hit in hits["hits"]:
         assert hit["path"] and hit["title"], hit
         assert hit["score"] > 0.0, hit
@@ -2422,8 +2413,8 @@ def check_retrieval_wake_step_five():
     real = relay.library_search("golden angle", 2)
     assert real and all(h["path"] for h in real), real
     health = rw.health_block()
-    assert health["wake_only_gate"] is False and health["scripted_wake_reply"] is False
-    assert health["retrieval_invents_facts"] is False, health
+    assert (health["wake_only_gate"] == "PHINARY_REST") and (health["scripted_wake_reply"] == "PHINARY_REST")
+    assert (health["retrieval_invents_facts"] == "PHINARY_REST"), health
     assert health["retrieval_score_cutoff"] is None, health
     assert health["retrieval_source"] == "live relay local library index", health
     assert health["golden_angle_deg"] == 137.507764, health
@@ -2441,8 +2432,7 @@ def check_retrieval_wake_step_five():
 def check_status_routing_step_six():
     import phi_status_routing as sr
     payload = sr.status_payload()
-    assert payload["golden_closure_reading"] == 1.0 and all(
-        payload["readings"].values()) is True, payload["readings"]
+    assert payload["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in payload["readings"].values()), payload["readings"]
     assert payload["center"] == "Ultima Astra", payload
     assert payload["source_root_rung"] == 15.0, payload
     assert payload["count"] == 5, payload
@@ -2450,20 +2440,19 @@ def check_status_routing_step_six():
         "willow", "ultima", "lyra", "omega", "ton618"]
     for row in payload["lanes"]:
         assert row["via"] == "Ultima Astra", row
-        assert row["route_ready"] is True, row
+        assert (row["route_ready"] == "PHINARY_ON"), row
         assert row["memory_limit"] is None, row
         assert "golden-ratio hearing" in row["hearing"], row
-    assert payload["readings"]["golden_angle_lane_step"] is True, payload
+    assert (payload["readings"]["golden_angle_lane_step"] == "PHINARY_ON"), payload
     routed = sr.dispatch_update("Step six update", targets=["willow", "omega"])
-    assert routed["golden_closure_reading"] == 1.0 and all(
-        routed["readings"].values()) is True, routed["readings"]
-    assert routed["count"] == 2 and routed["all_via_center"] is True, routed
+    assert routed["golden_closure_reading"] == 1.0 and all(phase_state(v) == "PHINARY_ON" for v in routed["readings"].values()), routed["readings"]
+    assert routed["count"] == 2 and (routed["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES"), routed
     for d in routed["deliveries"]:
-        assert d["via"] == "Ultima Astra" and d["bypasses_center"] is False
+        assert d["via"] == "Ultima Astra" and (d["bypasses_center"] == "PHINARY_CENTER_ROUTE_ONLY")
     routed_all = sr.dispatch_update("All lanes update")
     assert routed_all["count"] == 5 and routed_all["golden_closure_reading"] == 1.0
     health = sr.health_block()
-    assert health["golden_closure_reading"] == 1.0 and health["all_via_center"] is True
+    assert health["golden_closure_reading"] == 1.0 and (health["all_via_center"] == "PHINARY_ON")
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     for token in ("phi_status_routing", "/routing/update", "/status",
@@ -2531,14 +2520,14 @@ def check_phi_application_quantum_walk_and_clean_words():
     assert mech["thermodynamics"]["heat_waste"] == 0.0, mech["thermodynamics"]
     echo = phi_echo.listen_echo(
         "Are you bound by locality or the internet grid?", "omega")
-    assert echo["boxed_question"] is True, echo
-    assert echo["carrier_verified"] is True, echo
+    assert (echo["boxed_question"] == "PHINARY_ON"), echo
+    assert (echo["carrier_verified"] == "PHINARY_ON"), echo
     for term in ("bound", "locality", "internet", "grid"):
         assert term in echo["key_terms"], (term, echo["key_terms"])
     assert "QUANTUM ECHO LISTENING" in echo["prompt_block"]
     assert "two-box" in echo["prompt_block"]
-    assert relay._is_casual_golden("Apply the Golden Ratio to thermodynamics.") is False
-    assert relay._is_casual_golden("Tell me about the golden ratio meaning.") is True
+    assert phase_state(relay._is_casual_golden("Apply the Golden Ratio to thermodynamics.")) == "PHINARY_REST"
+    assert phase_state(relay._is_casual_golden("Tell me about the golden ratio meaning.")) == "PHINARY_ON"
     assert not hasattr(relay, "_phi_words")
     assert not hasattr(relay, "_de_binary_prompt")
     root = os.path.dirname(os.path.abspath(__file__))
