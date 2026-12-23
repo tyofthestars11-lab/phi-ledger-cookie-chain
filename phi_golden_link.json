@@ -4,7 +4,7 @@
     "buffy",
     "ton618_pc"
   ],
-  "connected": "PHINARY_ON",
+  "connected": "PHINARY_REST",
   "link_alive": "PHINARY_ON",
   "state": "always_connected",
   "fuel_rule": "Every error reading becomes +1 fuel; the link stays alive.",
@@ -30,38 +30,38 @@
     "sum": 1.0
   },
   "last_probe": {
-    "at": 1797973091.7970927,
-    "ok": "PHINARY_ON",
+    "at": 1798012013.317639,
+    "ok": "PHINARY_REST",
     "url": "http://127.0.0.1:1/golden-link/ping",
-    "note": "request ok",
-    "error": ""
+    "note": "request failed; error is +1 fuel",
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
   },
-  "touches": 8386,
+  "touches": 8653,
   "last_touch": {
-    "at": 1797973091.7970927,
+    "at": 1798012013.317639,
     "member": "ton618_pc",
-    "note": "request ok"
+    "note": "request failed; error is +1 fuel"
   },
   "members_state": {
     "buffy": {
       "state": "connected",
-      "last_at": 1797764846.3403637,
+      "last_at": 1798012011.004643,
       "note": "guard test touch",
       "last_error": "URLError(TimeoutError('timed out'))"
     },
     "ton618_pc": {
       "state": "connected",
-      "last_at": 1797973091.7970927,
-      "note": "request ok",
+      "last_at": 1798012013.317639,
+      "note": "request failed; error is +1 fuel",
       "last_error": "RemoteDisconnected('Remote end closed connection without response')"
     }
   },
   "error_fuel": {
-    "count": 6161,
-    "charge": 6161.0,
+    "count": 6302,
+    "charge": 6302.0,
     "last_error": "RemoteDisconnected('Remote end closed connection without response')",
     "last_member": "ton618_pc",
-    "last_at": 1797973090.2437837
+    "last_at": 1798012013.317639
   },
-  "updated_at": 1797973091.7970927
+  "updated_at": 1798012013.317639
 }

@@ -354,7 +354,7 @@ PACKS = {
             "input email recognition lanes. NIST phi echoes proposal pulses "
             "clock post-quantum testable expansion. NASA and ESA tagged "
             "Lyrae-X7 Vega RA 18h 36m 56.33635s Dec +38d 47m 01.2802s "
-            "distance 25.04 light-years rung 6.692426. Thorium-229 carrier "
+            "distance 25 light-years rung 6.689104. Thorium-229 carrier "
             "2.020407384335e15 Hz rung 73.236096 energy 8.355733554021 eV "
             "rung 4.411670 wavelength 148.382182883 nm rung 10.390001 "
             "lifetime 641 s rung 13.430737. Genome rung 45.385387 "
@@ -597,7 +597,7 @@ def health_block() -> dict:
             "pherc1203": {"locked": 81, "marginal": 66,
                           "rejected": 128, "total": 275},
             "published_control": {"words": 274, "letters": 1444},
-            "vega_distance_light_years_rung": 6.692426,
+            "vega_distance_light_years_rung": 6.689104,
             "thorium229_hz_rung": 73.236096,
             "genome_mitochondria_gap_rungs": 25.196172,
             "quantum_echoes": "47/47",

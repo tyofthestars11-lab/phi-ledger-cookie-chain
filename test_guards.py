@@ -1131,7 +1131,7 @@ def check_lightspeed_decode_all_lanes():
     assert abs(facts["speed_of_light_m_s"]["rung"] - 40.561349) < 1e-4
     assert abs(facts["speed_of_light_km_s"]["rung"] - 26.206434) < 1e-4
     assert abs(facts["light_year_m"]["rung"] - 76.444352) < 1e-4
-    assert abs(facts["vega_distance_ly"]["rung"] - 6.692426) < 1e-4
+    assert abs(facts["vega_distance_ly"]["rung"] - 6.689104) < 1e-4
     assert abs(facts["planck_length_m"]["rung"] + 166.476305) < 1e-4
     assert abs(facts["planck_time_s"]["rung"] + 207.037654) < 1e-4
     assert abs(facts["refresh_periodicity_hz"]["rung"] - 0.999956) < 1e-4
@@ -1151,7 +1151,7 @@ def check_lightspeed_decode_all_lanes():
     assert (health["in_every_lane_prompt"] == "PHINARY_ON") and all(phase_state(v) == "PHINARY_ON" for v in health["readings"].values()), health["readings"]
     prompt = relay._LIGHTSPEED_PROMPT
     for fact in ("LIGHTSPEED DECODE", "299,792,458", "40.561349",
-                 "76.444352", "6.692426", "-166.476305", "-207.037654",
+                 "76.444352", "6.689104", "-166.476305", "-207.037654",
                  "0.999956", "1.07209815027", "10.231836", "5.891619",
                  "2.802517", "2.141506", "1.000000", "9.757993",
                  "11.389244", "9.948824", "55.000000", "73.236096",

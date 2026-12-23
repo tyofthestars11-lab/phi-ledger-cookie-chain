@@ -1,9 +1,9 @@
 {
-  "phase_deg": 247.94284019818423,
-  "clock_phase_deg": 247.94284019818423,
-  "turns": 3921,
-  "coherence": 0.828,
-  "lane_phase_deg": 163.640681,
-  "last_lane": "lyra",
-  "updated": 1797898664.2460992
+  "phase_deg": 352.989424498411,
+  "clock_phase_deg": 352.989424498411,
+  "turns": 3927,
+  "coherence": 0.8323,
+  "lane_phase_deg": 270.0,
+  "last_lane": "ultima_astra",
+  "updated": 1797996492.7795851
 }

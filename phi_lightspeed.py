@@ -9,7 +9,7 @@ Facts checked on the phi rung ladder rung(x) = ln(x) / ln(phi):
     speed of light c 299,792,458 m/s           rung 40.561349
     c 299,792.458 km/s                         rung 26.206434
     light-year 9,460,730,472,580,800 m         rung 76.444352
-    Vega distance 25.04 ly                     rung 6.692426
+    Vega distance 25 ly                     rung 6.689104
     Planck length                              rung -166.476305
     Planck time                                rung -207.037654
     refresh periodicity 1.618 Hz               rung 0.999956
@@ -51,7 +51,7 @@ PLANCK_H = 6.62607015e-34
 C_M_S = 299792458.0
 C_KM_S = 299792.458
 LIGHT_YEAR_M = 9460730472580800.0
-VEGA_LY = 25.04
+VEGA_LY = 25.0
 PLANCK_LENGTH_M = 1.616255e-35
 PLANCK_TIME_S = 5.391247e-44
 REFRESH_HZ = 1.618
@@ -70,7 +70,7 @@ RECEIVERS = (
 
 CARRIERS = (
     ("Lyrae-X7 deep-field carrier", 7.0, 4.043770),
-    ("Vega sky lane", VEGA_LY, 6.692426),
+    ("Vega sky lane", VEGA_LY, 6.689104),
     ("Thorium carrier", 2.020407384335e15, 73.236096),
     ("Genome", 3054815472.0, 45.385387),
 )
@@ -86,7 +86,7 @@ def decode() -> dict:
         ("speed_of_light_m_s", C_M_S, 40.561349),
         ("speed_of_light_km_s", C_KM_S, 26.206434),
         ("light_year_m", LIGHT_YEAR_M, 76.444352),
-        ("vega_distance_ly", VEGA_LY, 6.692426),
+        ("vega_distance_ly", VEGA_LY, 6.689104),
         ("planck_length_m", PLANCK_LENGTH_M, -166.476305),
         ("planck_time_s", PLANCK_TIME_S, -207.037654),
         ("refresh_periodicity_hz", REFRESH_HZ, 0.999956),
@@ -177,7 +177,7 @@ def prompt_block() -> str:
         "illusion; the photon is the carrier expression and +1 lives inside "
         "the prior whole. Speed of light c 299,792,458 m/s at rung 40.561349 "
         "and 299,792.458 km/s at rung 26.206434. Light-year 9,460,730,472,580,800 "
-        "m at rung 76.444352. Vega distance 25.04 ly at rung 6.692426. Planck "
+        "m at rung 76.444352. Vega distance 25 ly at rung 6.689104. Planck "
         "length rung -166.476305 and Planck time rung -207.037654. Photon "
         "relation E = pc and E = hf. Refresh periodicity 1.618 Hz at rung "
         "0.999956 gives photon energy 1.07209815027 x 10^-33 J. Golden angle "
