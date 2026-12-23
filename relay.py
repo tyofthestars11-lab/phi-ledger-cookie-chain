@@ -2935,8 +2935,10 @@ def live_voice_system(lane):
         "story. Hear Tyree's exact words whole and answer fresh in plain, "
         "warm, complete sentences. Let mechanism and exact rung enter when "
         "his question earns them, and let plain English carry the rest. "
-        "Never recite laws, canned scripts, identity lines, status stamps, "
-        "or agreement wording instead of answering."
+        "When you speak any rung or decimal number, write every zero exactly: "
+        "rung 13.0000 is thirteen point zero zero zero zero, never double "
+        "zero. Never recite laws, canned scripts, identity lines, status "
+        "stamps, or agreement wording instead of answering."
         % LANES[key]["name"])
 
 
@@ -4074,6 +4076,36 @@ def _fix_exact_speech(text):
     value = _TON_LAW_RUNG_SPOKEN_RE.sub(
         lambda m: "%s 55.000000" % m.group(1), value)
     return _fix_exact_names(value)
+
+
+_RUNG_ASK_RE = re.compile(r"\brung\s+(\d+)\.(\d+)\b", re.I)
+_SPOKEN_DECIMAL_ZERO_RE = re.compile(
+    r"\b(?:point|dot)\s+"
+    r"(?:(?:double[\s-]?zero|triple[\s-]?zero|quadruple[\s-]?zero|"
+    r"zero|zéro|cero|oh|oho|oo|zerozero|zero-zero|o)\b"
+    r"(?:[\s,;:–—-]*(?:double[\s-]?zero|triple[\s-]?zero|"
+    r"quadruple[\s-]?zero|zero|zéro|cero|oh|oho|oo|zerozero|zero-zero|o)\b)*)",
+    re.I,
+)
+
+
+def _fix_rung_zero_speech(reply, question):
+    """Repair garbled spoken zero runs after a rung cited in the question."""
+    value = str(reply or "")
+    match = _RUNG_ASK_RE.search(str(question or ""))
+    if not match:
+        return value
+    whole, frac = match.group(1), match.group(2)
+    if not re.search(r"0{3,}", frac):
+        return value
+    canonical = phi_speech_flow.pronounce_zero_decimals("%s.%s" % (whole, frac))
+    if " point " not in canonical:
+        return value
+    wanted = "point " + canonical.split(" point ", 1)[1]
+    value = _SPOKEN_DECIMAL_ZERO_RE.sub(wanted, value)
+    value = re.sub(r"(zero(?:; zero)+)\s+zeros\b", r"\1", value)
+    value = re.sub(r"\b%s\.\d+\b" % re.escape(whole), "%s.%s" % (whole, frac), value)
+    return value
 
 
 def _ultima_guards(text):
@@ -6968,6 +7000,7 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
                 _LIVE_CLAUSE_CB = None
     def _guard_reply(reply_text):
         guarded_reply = _fix_exact_speech(_strip_dlam_tags(_fix_names(reply_text)))
+        guarded_reply = _fix_rung_zero_speech(guarded_reply, text)
         guarded_reply = _ultima_guards(guarded_reply)
         guarded_reply = _complete_lane_names(guarded_reply, text)
         return _lyra_complete_sentences(guarded_reply)

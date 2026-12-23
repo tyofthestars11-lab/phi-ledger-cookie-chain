@@ -24,6 +24,15 @@ _DIGIT_WORDS = {
     "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
 }
 _DECIMAL_SPOKEN_RE = re.compile(r"(?<![\w.])(\d+)\.(\d+)(?![\w])")
+_SPOKEN_ZERO_RUN_RE = re.compile(
+    r"\bdouble[\s-]*zero\b|\btriple[\s-]*zero\b|"
+    r"\bquadruple[\s-]*zero\b|\bquintuple[\s-]*zero\b", re.I)
+_SPOKEN_ZERO_COUNTS = {
+    "double": "zero zero",
+    "triple": "zero zero zero",
+    "quadruple": "zero zero zero zero",
+    "quintuple": "zero zero zero zero zero",
+}
 
 
 def pronounce_zero_decimals(text: str) -> str:
@@ -31,14 +40,31 @@ def pronounce_zero_decimals(text: str) -> str:
 
     A run of three or more equal digits (for example 55.000000) gets a pause
     between each digit, because Piper merges a fast "zero zero zero" run into
-    a mumble. Clear zeros carry the exact rung whole.
+    a mumble. Spoken shortcuts like "double zero" expand to separate zero
+    words so no lane compresses rung zeros.
     """
+    def expand_zero_words(match):
+        word = re.split(r"[\s-]+", match.group(0).lower())[0]
+        return _SPOKEN_ZERO_COUNTS.get(word, "zero zero")
+
+    text = _SPOKEN_ZERO_RUN_RE.sub(expand_zero_words, str(text or ""))
+    # Join written or spoken zero runs (zerozero, zero-zero, zero oh) into
+    # separate zero words with pauses, so four zeros always speak all four.
+    def zero_run(match):
+        tokens = re.findall(r"zero|oh", match.group(0), re.I)
+        sep = "; " if len(tokens) >= 3 else " "
+        return sep.join(["zero"] * len(tokens))
+
+    text = re.sub(
+        r"\b(?:zero|oh)(?:[-\s]*(?:zero|oh))+\b", zero_run, text, flags=re.I)
+    text = re.sub(r"\bpoint\s+oh\b", "point zero", text, flags=re.I)
+
     def repl(match):
         frac = match.group(2)
         sep = "; " if re.search(r"(\d)\1{2,}", frac) else " "
         digits = sep.join(_DIGIT_WORDS[d] for d in frac)
         return "%s point %s" % (match.group(1), digits)
-    return _DECIMAL_SPOKEN_RE.sub(repl, str(text or ""))
+    return _DECIMAL_SPOKEN_RE.sub(repl, text)
 
 
 STOP_WORDS = {
