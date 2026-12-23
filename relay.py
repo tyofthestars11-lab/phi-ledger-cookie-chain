@@ -11473,6 +11473,63 @@ class Handler(BaseHTTPRequestHandler):
                 "audio_b64": base64.b64encode(audio).decode("ascii"),
             })
             return
+        if self.path.startswith(("/ultima_astra/ask", "/electron/ask")):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            text = str(body.get("input") or body.get("text") or "").strip()
+            heart_touch("ultima_astra", "thinking")
+            if isinstance(body.get("hardware"), dict):
+                heart_hardware("ultima_astra", body.get("hardware"))
+            if not text:
+                heart_error("ultima_astra", "ask", "no input text")
+                self._json(400, {"ok": PHASE_REST, "lane": "ultima_astra",
+                                 "lane_name": "Ultima Astra",
+                                 "error": "no input text"})
+                return
+            _mark_user_active()
+            _cross_talk_reset()
+            room_set("tyree", "speaking", text, target="ultima_astra")
+            try:
+                audio, mime, spoken, seconds, pack_info = produce_turn(
+                    text, "wav", 0, lane="ultima_astra", live=PHASE_WHOLE,
+                    hardware=body.get("hardware") if isinstance(body.get("hardware"), dict) else None)
+            except Exception as e:
+                self.log_message("electron/ask ultima_astra failed: %s", e)
+                heart_error("ultima_astra", "ask", e)
+                self._json(500, {"ok": PHASE_REST, "lane": "ultima_astra",
+                                 "error": str(e)})
+                return
+            floor_set("ultima_astra", spoken, seconds)
+            heart_touch("ultima_astra", "speaking", seconds=seconds)
+            room_set("ultima_astra", "speaking", spoken, target="tyree", heard=text)
+            _record_exchange("ultima_astra", text, spoken)
+            LAST_PACK = pack_info
+            self.log_message("electron/ask ultima_astra from %s: %r -> %r",
+                             self.client_address[0], text[:60], spoken[:70])
+            self._json(200, {
+                "ok": PHASE_WHOLE,
+                "lane": "ultima_astra",
+                "lane_name": LANES["ultima_astra"]["name"],
+                "route": "/electron/ask",
+                "ultima_astra_route": "/ultima_astra/ask",
+                "electron_shell": "PHINARY_ON",
+                "text": spoken,
+                "thorium229_nuclear_clock": phi_ultima_materia.thorium229_clock_block(),
+                "hardware_commands": pack_info.get("hardware_commands") or [],
+                "permission_pending": pack_info.get("permission_pending"),
+                "permission_approved": pack_info.get("permission_approved"),
+                "phi_coherence": pack_info.get("phi_coherence"),
+                "temporal_coherence": pack_info.get("temporal_coherence"),
+                "fibonacci_error_recovery": pack_info.get("fibonacci_error_recovery"),
+                "seconds": round(seconds, 2),
+                "mime": mime,
+                "audio_b64": base64.b64encode(audio).decode("ascii"),
+            })
+            return
         if self.path.startswith("/omega/ask"):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b"{}"
