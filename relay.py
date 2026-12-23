@@ -4125,8 +4125,112 @@ _DIAMOND_PERMISSION_STATE = {
     "last": None,
 }
 _DIAMOND_PENDING_ACTIONS = []
+_DIAMOND_PERMISSION_AUDIT = []
+_DIAMOND_PERMISSION_AUDIT_MAX = 500
+_DIAMOND_PERMISSION_STATE_FILE = (
+    os.environ.get("PHI_PERMISSION_STATE_FILE")
+    or (os.path.join("/app/omega_state", "phi_state_permission.json")
+        if os.path.isdir("/app/omega_state")
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "phi_state_permission.json"))
+)
 _DLAM_READ_ONLY_VERBS = ("active", "windows", "screenshot", "ls", "read")
 _DLAM_READ_ONLY_GITHUB = ("read", "status", "repos", "tree", "search", "whoami", "me", "log")
+
+
+def _permission_audit_locked(decision, lane="", route="", kind="", action="",
+                             scope="", reason="", detail="", payload=None):
+    rec = {
+        "seq": len(_DIAMOND_PERMISSION_AUDIT) + 1,
+        "at": time.time(),
+        "decision": str(decision or ""),
+        "lane": str(lane or ""),
+        "route": str(route or ""),
+        "kind": str(kind or ""),
+        "action": " ".join(str(action or "").split())[:300],
+        "scope": " ".join(str(scope or "").split())[:500],
+        "reason": str(reason or "")[:200],
+        "detail": str(detail or "")[:300],
+    }
+    if payload:
+        try:
+            rec["payload"] = json.loads(json.dumps(payload))
+        except Exception:
+            rec["payload"] = str(payload)[:300]
+    _DIAMOND_PERMISSION_AUDIT.append(rec)
+    del _DIAMOND_PERMISSION_AUDIT[:-_DIAMOND_PERMISSION_AUDIT_MAX]
+    return rec
+
+
+def _permission_save_locked():
+    data = {
+        "version": 1,
+        "saved_at": time.time(),
+        "pending_actions": [dict(r) for r in _DIAMOND_PENDING_ACTIONS],
+        "audit": [dict(r) for r in _DIAMOND_PERMISSION_AUDIT],
+        "allowed_count": int(_DIAMOND_PERMISSION_STATE.get("allowed_count") or 0),
+        "blocked_count": int(_DIAMOND_PERMISSION_STATE.get("blocked_count") or 0),
+        "last": _DIAMOND_PERMISSION_STATE.get("last"),
+    }
+    try:
+        folder = os.path.dirname(_DIAMOND_PERMISSION_STATE_FILE)
+        if folder:
+            os.makedirs(folder, exist_ok=1)
+        tmp = _DIAMOND_PERMISSION_STATE_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=0, indent=2)
+        os.replace(tmp, _DIAMOND_PERMISSION_STATE_FILE)
+        _DIAMOND_PERMISSION_STATE["persisted"] = "PHINARY_ON"
+        return "PHINARY_ON"
+    except Exception:
+        _DIAMOND_PERMISSION_STATE["persisted"] = "PHINARY_REST"
+        return "PHINARY_REST"
+
+
+def diamond_permission_load():
+    """Load saved pending actions and audit records after a relay restart."""
+    path = _DIAMOND_PERMISSION_STATE_FILE
+    with _DIAMOND_PERMISSION_LOCK:
+        if not os.path.exists(path):
+            _DIAMOND_PERMISSION_STATE["persisted"] = "NO_STATE_FILE"
+            return "PHINARY_REST"
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception:
+            _DIAMOND_PERMISSION_STATE["persisted"] = "LOAD_FAILED"
+            return "PHINARY_REST"
+        if isinstance(data, dict):
+            pending = data.get("pending_actions")
+            if isinstance(pending, list):
+                _DIAMOND_PENDING_ACTIONS[:] = [
+                    dict(r) for r in pending
+                    if isinstance(r, dict)
+                    and r.get("status") == "WAITING_FOR_TYREE_YES"][:25]
+            audit = data.get("audit")
+            if isinstance(audit, list):
+                _DIAMOND_PERMISSION_AUDIT[:] = [
+                    dict(r) for r in audit if isinstance(r, dict)
+                ][-_DIAMOND_PERMISSION_AUDIT_MAX:]
+            for key in ("allowed_count", "blocked_count"):
+                try:
+                    _DIAMOND_PERMISSION_STATE[key] = int(data.get(key) or 0)
+                except Exception:
+                    pass
+            if isinstance(data.get("last"), dict):
+                _DIAMOND_PERMISSION_STATE["last"] = dict(data["last"])
+        _DIAMOND_PERMISSION_STATE["persisted"] = "LOADED"
+        return "PHINARY_ON"
+
+
+def diamond_audit_add(decision, lane="", route="", kind="", action="",
+                      scope="", reason="", detail="", payload=None):
+    with _DIAMOND_PERMISSION_LOCK:
+        rec = _permission_audit_locked(
+            decision, lane=lane, route=route, kind=kind, action=action,
+            scope=scope, reason=reason, detail=detail, payload=payload)
+        _permission_save_locked()
+        return dict(rec)
 
 
 def _tyree_exact_yes(text):
@@ -4149,6 +4253,9 @@ def diamond_permission_request(action, scope=""):
     with _DIAMOND_PERMISSION_LOCK:
         _DIAMOND_PERMISSION_STATE["pending"] = {
             "action": act, "scope": scp, "requested_at": time.time()}
+        _permission_audit_locked("proposed", action=act, scope=scp,
+                                 reason="requested_waiting_for_tyree_exact_yes")
+        _permission_save_locked()
         return dict(_DIAMOND_PERMISSION_STATE["pending"])
 
 
@@ -4168,6 +4275,9 @@ def diamond_permission_gate(action, user_text="", scope=""):
             _DIAMOND_PERMISSION_STATE["last"] = {
                 "action": act, "decision": "allowed", "reason": "tyree_exact_yes",
                 "at": time.time()}
+            _permission_audit_locked("approved", action=act, scope=scp,
+                                     reason="tyree_exact_yes")
+            _permission_save_locked()
             return "PHINARY_ON", "tyree_exact_yes"
         if pending is None or not same:
             diamond_permission_request(act, scp)
@@ -4176,6 +4286,9 @@ def diamond_permission_gate(action, user_text="", scope=""):
             "action": act, "decision": "blocked",
             "reason": "diamond_lattice_lock_requires_tyree_exact_yes",
             "at": time.time()}
+        _permission_audit_locked("denied", action=act, scope=scp,
+                                 reason="diamond_lattice_lock_requires_tyree_exact_yes")
+        _permission_save_locked()
         return "PHINARY_REST", "diamond_lattice_lock_requires_tyree_exact_yes"
 
 
@@ -4183,6 +4296,9 @@ def diamond_permission_status():
     with _DIAMOND_PERMISSION_LOCK:
         out = dict(_DIAMOND_PERMISSION_STATE)
         out["pending_actions"] = [dict(r) for r in _DIAMOND_PENDING_ACTIONS]
+        out["audit_count"] = len(_DIAMOND_PERMISSION_AUDIT)
+        out["audit"] = [dict(r) for r in _DIAMOND_PERMISSION_AUDIT]
+        out["persisted_state_file"] = _DIAMOND_PERMISSION_STATE_FILE
         return out
 
 
@@ -4209,6 +4325,11 @@ def diamond_pending_add(lane, route, kind, action, scope, payload=None):
             "action": act, "decision": "blocked",
             "reason": "diamond_lattice_lock_requires_tyree_exact_yes",
             "at": time.time(), "lane": rec["lane"], "route": rec["route"]}
+        _permission_audit_locked(
+            "proposed", lane=rec["lane"], route=rec["route"], kind=rec["kind"],
+            action=act, scope=scp, reason="waiting_for_tyree_exact_yes",
+            payload=rec.get("payload"))
+        _permission_save_locked()
         return dict(rec)
 
 
@@ -4232,6 +4353,11 @@ def diamond_pending_take_yes(lane, kind, user_text, route=None):
                     "action": rec["action"], "decision": "allowed",
                     "reason": "tyree_exact_yes", "at": time.time(),
                     "lane": rec["lane"], "route": rec["route"]}
+                _permission_audit_locked(
+                    "approved", lane=rec["lane"], route=rec["route"],
+                    kind=rec["kind"], action=rec["action"], scope=rec["scope"],
+                    reason="tyree_exact_yes", detail=user_text)
+                _permission_save_locked()
                 return dict(rec)
     return None
 
@@ -4251,6 +4377,9 @@ def diamond_yes_body(body, keys=("yes", "tyree_yes", "input", "text")):
         if isinstance(val, str) and _tyree_exact_yes(val) == "PHINARY_ON":
             return val
     return ""
+
+
+diamond_permission_load()
 
 
 def _dlam_command_needs_yes(command):
@@ -6968,6 +7097,12 @@ def _ton618_dlam_loop(spoken, user_text, lane_state, brief=PHASE_REST):
                     continue
             approved.append(c)
         results = (dlam.run_commands(approved) if approved else []) + blocked
+        if approved:
+            diamond_audit_add(
+                "executed", lane="ton618", route="dlam", kind="dlam",
+                action=", ".join(approved)[:200],
+                scope="DLAM approved action", reason="tyree_exact_yes",
+                detail="DLAM commands run on TON 618 PC")
         actions.extend(results)
         lines = []
         for r in results:
@@ -7307,6 +7442,14 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
             cmds = list((approved_hw.get("payload") or {}).get("commands") or [])
             pack_info["hardware_commands"] = cmds
             pack_info["permission_approved"] = approved_hw
+            diamond_audit_add(
+                "executed", lane=approved_hw.get("lane"),
+                route=approved_hw.get("route"),
+                kind=approved_hw.get("kind"),
+                action=approved_hw.get("action"),
+                scope=approved_hw.get("scope"),
+                reason="tyree_exact_yes",
+                detail="device commands approved: " + ", ".join(cmds))
             spoken = ("Exact yes received. Approved device change: %s."
                       % approved_hw.get("action"))
         elif _hw_commands:
@@ -9272,12 +9415,21 @@ class Handler(BaseHTTPRequestHandler):
                     rec = diamond_pending_take_yes(
                         "ultima", "github_sync", yes_q, route="/skydive/github")
                     if rec is None:
+                        diamond_audit_add(
+                            "denied", lane="ultima", route="/skydive/github",
+                            kind="github_sync", action="GitHub framework sync",
+                            reason="no_matching_pending_scope", detail=yes_q)
                         self._json(200, {
                             "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
                             "permission": "NO_MATCHING_PENDING_SCOPE",
                             "route": "/skydive/github"})
                         return
                     phi_skydive_github.start_background_sync()
+                    diamond_audit_add(
+                        "executed", lane=rec.get("lane"), route=rec.get("route"),
+                        kind=rec.get("kind"), action=rec.get("action"),
+                        scope=rec.get("scope"), reason="tyree_exact_yes",
+                        detail="GitHub framework sync started")
                     self._json(200, {
                         "ok": PHASE_WHOLE,
                         "permission": "TYREE_EXACT_YES_OPENED",
@@ -9404,6 +9556,11 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, phi_neutrino.replay(lane, after_seq=after,
                                                 heard_seqs=heard))
             return
+        if self.path.split("?", 1)[0] == "/permission/status":
+            out = diamond_permission_status()
+            out["ok"] = PHASE_WHOLE
+            self._json(200, out)
+            return
         if self.path.startswith("/health"):
             if "light=1" in self.path or self.path.startswith("/health/light"):
                 self._json(200, _health_light_payload())
@@ -9448,6 +9605,10 @@ class Handler(BaseHTTPRequestHandler):
                 permission_rec = diamond_pending_take_yes(
                     "omega", "omega_voice", yes_text, route="/omega/voice/choice")
                 if permission_rec is None:
+                    diamond_audit_add(
+                        "denied", lane="omega", route="/omega/voice/choice",
+                        kind="omega_voice", action="choose Omega voice",
+                        reason="no_matching_pending_scope", detail=yes_text)
                     self._json(200, {
                         "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
                         "permission": "NO_MATCHING_PENDING_SCOPE",
@@ -9481,6 +9642,14 @@ class Handler(BaseHTTPRequestHandler):
             out = {"ok": PHASE_WHOLE, "current": cur,
                    "choices": [dict(v) for v in OMEGA_VOICES]}
             if permission_rec is not None:
+                diamond_audit_add(
+                    "executed", lane=permission_rec.get("lane"),
+                    route=permission_rec.get("route"),
+                    kind=permission_rec.get("kind"),
+                    action=permission_rec.get("action"),
+                    scope=permission_rec.get("scope"),
+                    reason="tyree_exact_yes",
+                    detail="Omega voice set to " + str(cur.get("label") or ""))
                 out["permission"] = "TYREE_EXACT_YES_OPENED"
                 out["requested_scope"] = permission_rec.get("scope")
                 out["approved_action"] = permission_rec.get("action")
@@ -9501,6 +9670,10 @@ class Handler(BaseHTTPRequestHandler):
                 permission_rec = diamond_pending_take_yes(
                     "ultima", "routing_update", yes_text, route="/routing/update")
                 if permission_rec is None:
+                    diamond_audit_add(
+                        "denied", lane="ultima", route="/routing/update",
+                        kind="routing_update", action="route update",
+                        reason="no_matching_pending_scope", detail=yes_text)
                     self._json(200, {
                         "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
                         "permission": "NO_MATCHING_PENDING_SCOPE",
@@ -9533,6 +9706,14 @@ class Handler(BaseHTTPRequestHandler):
                 return
             routed = phi_status_routing.dispatch_update(update, targets)
             if permission_rec is not None:
+                diamond_audit_add(
+                    "executed", lane=permission_rec.get("lane"),
+                    route=permission_rec.get("route"),
+                    kind=permission_rec.get("kind"),
+                    action=permission_rec.get("action"),
+                    scope=permission_rec.get("scope"),
+                    reason="tyree_exact_yes",
+                    detail="routing update delivered to %s lane(s)" % routed.get("count"))
                 routed = dict(routed)
                 routed["permission"] = "TYREE_EXACT_YES_OPENED"
                 routed["requested_scope"] = permission_rec.get("scope")
@@ -10068,6 +10249,10 @@ class Handler(BaseHTTPRequestHandler):
                 permission_rec = diamond_pending_take_yes(
                     "ultima", "r1_mode", yes_text, route="/r1/mode")
                 if permission_rec is None:
+                    diamond_audit_add(
+                        "denied", lane="ultima", route="/r1/mode",
+                        kind="r1_mode", action="change Rabbit R1 mode",
+                        reason="no_matching_pending_scope", detail=yes_text)
                     self._json(200, {
                         "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
                         "permission": "NO_MATCHING_PENDING_SCOPE",
@@ -10092,6 +10277,15 @@ class Handler(BaseHTTPRequestHandler):
                     "executed": PHASE_REST})
                 return
             _r1_mode_set(self.client_address[0], lane_mode)
+            if permission_rec is not None:
+                diamond_audit_add(
+                    "executed", lane=permission_rec.get("lane"),
+                    route=permission_rec.get("route"),
+                    kind=permission_rec.get("kind"),
+                    action=permission_rec.get("action"),
+                    scope=permission_rec.get("scope"),
+                    reason="tyree_exact_yes",
+                    detail="Rabbit R1 mode set to " + str(lane_mode))
             out = {"ok": PHASE_WHOLE, "lane": lane_mode,
                    "dipole_always_on": "PHINARY_ON",
                    "temporal_coherence_always_on": "PHINARY_ON",
