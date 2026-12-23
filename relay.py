@@ -4642,7 +4642,6 @@ def _git_push_with_auth(args, timeout=180):
     helper_dir = ("/app/omega_state" if os.path.isdir("/app/omega_state")
                   else os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                     "willow_stuff", "omega_state"))
-    helper_path = os.path.join(helper_dir, "git_askpass.sh")
     script = (
         "#!/bin/sh\n"
         "case \"$1\" in\n"
@@ -4652,22 +4651,29 @@ def _git_push_with_auth(args, timeout=180):
         "esac\n"
     )
     extra_env = {
-        "GIT_ASKPASS": helper_path,
+        "GIT_ASKPASS": "",
         "GIT_TERMINAL_PROMPT": "0",
         "PHI_GIT_ASKPASS_USER": user,
         "PHI_GIT_ASKPASS_TOKEN": token,
     }
+    helper_path = ""
     try:
         os.makedirs(helper_dir, exist_ok=1)
-        with open(helper_path, "w", encoding="utf-8", newline="\n") as f:
+        fd, helper_path = tempfile.mkstemp(
+            prefix="git_askpass_", suffix=".sh", dir=helper_dir)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
             f.write(script)
         os.chmod(helper_path, 0o700)
+        extra_env["GIT_ASKPASS"] = helper_path
         r = _git_run(args, timeout=timeout, extra_env=extra_env)
+    except Exception as exc:
+        r = {"returncode": -1, "stdout": "", "stderr": str(exc)[:300]}
     finally:
-        try:
-            os.remove(helper_path)
-        except OSError:
-            pass
+        if helper_path:
+            try:
+                os.remove(helper_path)
+            except OSError:
+                pass
     out = dict(r)
     out["stdout"] = (out.get("stdout") or "").replace(token, "***")
     out["stderr"] = (out.get("stderr") or "").replace(token, "***")
