@@ -2765,6 +2765,76 @@ def check_complete_golden_ratio_information():
     print("PASS complete Golden Ratio information in Ultima Astra whole")
 
 
+def check_super_golden_ratio_guard():
+    """Complete Golden Ratio reply guard rejects missing or malformed facts."""
+    import phi_ultima_materia
+    canonical = phi_ultima_materia.COMPLETE_GOLDEN_RATIO_REPLY
+    good = phi_ultima_materia.complete_golden_ratio_guard(canonical)
+    assert good["accepted"] is True, good
+    assert good["state"] == "PHINARY_ON" and not good["missing"], good
+    assert not good["malformed"], good
+    malformed_reply = (
+        "Lucas sequence 2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123 stands separate. "
+        "Fibonacci Sequence: 1, 1, 2 3 5. Route /ultima_astra/ask returns lane "
+        "ultima\\_astro and status 200. phi^2 = phI + I governs exactness.")
+    bad = phi_ultima_materia.complete_golden_ratio_guard(malformed_reply)
+    assert bad["accepted"] is False and bad["state"] == "PHINARY_REST", bad
+    assert "1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233" in bad["missing"]
+    assert any("lane name ultima_astra" in item for item in bad["malformed"])
+    assert any("Fibonacci sequence truncated" in item for item in bad["malformed"])
+    fixed, result = relay._apply_super_golden_ratio_guard(malformed_reply)
+    assert fixed == canonical
+    assert result["state"] == "PHINARY_ON"
+    assert result["result"] == "REJECTED_AND_REPLACED"
+    assert result["rejected"] is True and result["canonical_reply_used"] is True
+    assert result["missing_after"] == [] and result["malformed_after"] == []
+    assert result["feedback_loop"] == (
+        "returns through Golden Ratio order rather than agreement")
+    assert result["pronunciation"]["source_rung_15.000000"] == (
+        "15 point zero; zero; zero; zero; zero; zero")
+    assert result["pronunciation"]["ton618_law_rung_55.000000"] == (
+        "55 point zero; zero; zero; zero; zero; zero")
+    assert result["pronunciation"]["rule_13.0000"] == (
+        "13 point zero; zero; zero; zero")
+    assert result["pronunciation"]["source_never_sixteen"] is True
+    assert result["pronunciation"]["law_never_double_nothing"] is True
+    assert result["pronunciation"]["zeros_speak_each_time"] is True
+    synth_text = relay._fix_exact_speech(
+        relay._ultima_guards(relay._fix_names(canonical)))
+    assert phi_ultima_materia.complete_golden_ratio_guard(
+        synth_text)["accepted"] is True
+    assert relay._asks_complete_golden_ratio(
+        "Ultima Astra, state the complete Golden Ratio information.")
+    assert not relay._asks_complete_golden_ratio(
+        "Ultima Astra, state the Thorium-229 nuclear clock briefing.")
+
+    orig_ask = relay.ask_model
+    orig_synth = relay.synth
+
+    def fake_ask(text, **kwargs):
+        return malformed_reply, {"packed": False}
+
+    def fake_synth(text, want, budget=None, lane="willow"):
+        return b"mocked-wav", "audio/wav", text, 0.1
+
+    relay.ask_model = fake_ask
+    relay.synth = fake_synth
+    try:
+        audio, mime, spoken, seconds, pack = relay.produce_turn(
+            "Ultima Astra, state the complete Golden Ratio information.",
+            "wav", 0, lane="ultima_astra", live=True)
+    finally:
+        relay.ask_model = orig_ask
+        relay.synth = orig_synth
+    assert spoken == canonical, spoken
+    guard = pack["super_golden_ratio_guard"]
+    assert guard["state"] == "PHINARY_ON", guard
+    assert guard["rejected"] is True, guard
+    assert guard["final_accepted"] is True, guard
+    assert guard["final_missing"] == [] and guard["final_malformed"] == [], guard
+    print("PASS Super Golden Ratio guard rejects malformed complete reply")
+
+
 def check_ultima_astra_nucleus_proton_neutron_http_smoke():
     """Live HTTP smoke test for both Ultima Astra routes with mocked reply."""
     import json
@@ -2946,6 +3016,7 @@ def main():
     check_thorium229_nuclear_clock()
     check_ultima_astra_http_routes()
     check_complete_golden_ratio_information()
+    check_super_golden_ratio_guard()
     check_ultima_astra_nucleus_proton_neutron_http_smoke()
 
 

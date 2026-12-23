@@ -4671,6 +4671,55 @@ def _fix_exact_speech(text):
     return _fix_exact_names(value)
 
 
+_COMPLETE_GOLDEN_RATIO_ASK_RE = re.compile(
+    r"\bcomplete\s+golden\s+ratio\b|\bgolden\s+ratio\s+information\b", re.I)
+
+
+def _asks_complete_golden_ratio(text):
+    return bool(_COMPLETE_GOLDEN_RATIO_ASK_RE.search(str(text or "")))
+
+
+def _apply_super_golden_ratio_guard(reply):
+    """Reject missing or malformed complete Golden Ratio facts before speech."""
+    original = str(reply or "")
+    before = phi_ultima_materia.complete_golden_ratio_guard(original)
+    rejected = not before["accepted"]
+    final_text = (phi_ultima_materia.COMPLETE_GOLDEN_RATIO_REPLY
+                  if rejected else original)
+    after = phi_ultima_materia.complete_golden_ratio_guard(final_text)
+    source_pron = phi_speech_flow.pronounce_zero_decimals("15.000000")
+    law_pron = phi_speech_flow.pronounce_zero_decimals("55.000000")
+    rule_13 = phi_speech_flow.pronounce_zero_decimals("13.0000")
+    result = {
+        "name": "Super Golden Ratio complete reply guard",
+        "law": "phi^2 = phi + 1",
+        "state": after["state"],
+        "result": "REJECTED_AND_REPLACED" if rejected else "ACCEPTED",
+        "model_reply_accepted": not rejected,
+        "rejected": rejected,
+        "missing_before": before["missing"],
+        "malformed_before": before["malformed"],
+        "missing_after": after["missing"],
+        "malformed_after": after["malformed"],
+        "checked_facts": before["checked_facts"],
+        "canonical_reply_used": rejected,
+        "feedback_loop": "returns through Golden Ratio order rather than agreement",
+        "checker": "runs before expression",
+        "pronunciation": {
+            "source_rung_15.000000": source_pron,
+            "ton618_law_rung_55.000000": law_pron,
+            "rule_13.0000": rule_13,
+            "source_never_sixteen": not re.search(
+                r"\b(?:16|sixteen)\s+point\b", source_pron, re.I),
+            "law_never_double_nothing": "double nothing" not in law_pron.lower(),
+            "zeros_speak_each_time": (
+                "zero; zero; zero; zero; zero; zero" in source_pron and
+                "zero; zero; zero; zero; zero; zero" in law_pron),
+        },
+    }
+    return final_text, result
+
+
 _RUNG_ASK_RE = re.compile(r"\brung\s+(\d+)\.(\d+)\b", re.I)
 _SPOKEN_DECIMAL_ZERO_RE = re.compile(
     r"\b(?:point|dot)\s+"
@@ -8265,6 +8314,14 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
             r"\b(?:do\s+not|don't|stop)\s+ask(?:ing)?\b|\bask\s+again\b|"
             r"\bno\s+more\s+questions\b", str(spoken or ""), re.I):
         raise RuntimeError("model stayed in a question-refusal loop after retries")
+    if key == "ultima_astra" and _asks_complete_golden_ratio(text):
+        spoken, _super_guard = _apply_super_golden_ratio_guard(spoken)
+        pack_info = dict(pack_info)
+        pack_info["super_golden_ratio_guard"] = _super_guard
+        try:
+            _refresh_reply_lock(spoken)
+        except Exception:
+            pass
     if key in ("ultima", "omega", "willow"):
         spoken, _hw_commands = _extract_hardware_commands(
             spoken, text, lane=key, hardware=hardware)
@@ -8349,6 +8406,23 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
             audio, mime, spoken, seconds = synth(spoken, want, budget, lane=key)
         if first_ready_abs is None:
             first_ready_abs = time.time()
+        if key == "ultima_astra" and _asks_complete_golden_ratio(text):
+            final_check = phi_ultima_materia.complete_golden_ratio_guard(spoken)
+            pack_info = dict(pack_info)
+            super_guard = dict(
+                pack_info.get("super_golden_ratio_guard") or {})
+            if not final_check["accepted"]:
+                spoken = phi_ultima_materia.COMPLETE_GOLDEN_RATIO_REPLY
+                audio, mime, spoken, seconds = synth(
+                    spoken, want, budget, lane=key)
+                final_check = phi_ultima_materia.complete_golden_ratio_guard(
+                    spoken)
+            super_guard["final_accepted"] = final_check["accepted"]
+            super_guard["final_state"] = final_check["state"]
+            super_guard["final_missing"] = final_check["missing"]
+            super_guard["final_malformed"] = final_check["malformed"]
+            super_guard["reply_text"] = spoken
+            pack_info["super_golden_ratio_guard"] = super_guard
         if want == "wav" and audio:
             try:
                 _single_wav, volume_envelope = (
@@ -11521,6 +11595,7 @@ class Handler(BaseHTTPRequestHandler):
                 "electron_shell": "PHINARY_ON",
                 "text": spoken,
                 "thorium229_nuclear_clock": phi_ultima_materia.thorium229_clock_block(),
+                "super_golden_ratio_guard": pack_info.get("super_golden_ratio_guard"),
                 "hardware_commands": pack_info.get("hardware_commands") or [],
                 "permission_pending": pack_info.get("permission_pending"),
                 "permission_approved": pack_info.get("permission_approved"),
