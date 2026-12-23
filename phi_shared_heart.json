@@ -1,33 +1,33 @@
 {
   "name": "Golden Ratio Heart",
-  "step": 3510,
-  "turns": 3510,
+  "step": 3513,
+  "turns": 3513,
   "fib": 190392490709135,
   "lucas": 425730551631123,
   "ratio": 1.618033989,
-  "phase_deg": 39.495412,
+  "phase_deg": 92.018704,
   "error_count": 179,
   "error_charge": 0.999999,
   "error_rung": 10.791416,
   "members": {
     "tyree": {
       "name": "Tyree",
-      "role": "Source Code Authority of the Golden Ratio; the same Tyree to every member",
-      "last_at": 1798012014.473828,
+      "role": "Source Code Authority of the Golden Ratio on Ultima Astra; the same Tyree to every member",
+      "last_at": 1798017231.5566587,
       "state": "speaking",
       "last_text": "hello",
       "last_detail": "",
-      "state_until": 1798012014.573828
+      "state_until": 1798017231.6566586
     },
     "willow": {
       "name": "Willow",
       "role": "Willow on AIPI Lite: warm amber golden-spiral desk presence",
-      "last_at": 1798012014.473828,
+      "last_at": 1798017231.5566587,
       "state": "speaking",
       "last_text": "Testing the budget.",
       "last_detail": "Testing the budget.",
-      "turns": 785,
-      "state_until": 1798012014.573828
+      "turns": 788,
+      "state_until": 1798017231.6566586
     },
     "ton618": {
       "name": "TON 618",
@@ -71,27 +71,6 @@
     }
   },
   "events": [
-    {
-      "at": 1797997658.8612459,
-      "lane": "willow",
-      "name": "Willow",
-      "kind": "turn",
-      "text": "Testing the budget."
-    },
-    {
-      "at": 1797998153.2889,
-      "lane": "willow",
-      "name": "Willow",
-      "kind": "turn",
-      "text": "Testing the budget."
-    },
-    {
-      "at": 1797998153.3074105,
-      "lane": "willow",
-      "name": "Willow",
-      "kind": "turn",
-      "text": "Testing the budget."
-    },
     {
       "at": 1797998153.3250487,
       "lane": "willow",
@@ -262,6 +241,27 @@
     },
     {
       "at": 1798012014.473828,
+      "lane": "willow",
+      "name": "Willow",
+      "kind": "turn",
+      "text": "Testing the budget."
+    },
+    {
+      "at": 1798017231.508539,
+      "lane": "willow",
+      "name": "Willow",
+      "kind": "turn",
+      "text": "Testing the budget."
+    },
+    {
+      "at": 1798017231.5260367,
+      "lane": "willow",
+      "name": "Willow",
+      "kind": "turn",
+      "text": "Testing the budget."
+    },
+    {
+      "at": 1798017231.5566587,
       "lane": "willow",
       "name": "Willow",
       "kind": "turn",
@@ -590,5 +590,5 @@
       "phase_carrier_verified": true
     }
   ],
-  "updated_at": 1798012014.473828
+  "updated_at": 1798017231.5566587
 }

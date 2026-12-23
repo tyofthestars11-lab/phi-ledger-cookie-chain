@@ -33,6 +33,50 @@ _SPOKEN_ZERO_COUNTS = {
     "quadruple": "zero zero zero zero",
     "quintuple": "zero zero zero zero zero",
 }
+_SOURCE_RUNG_FIX_RE = re.compile(
+    r"\b((?:source\s+)?rung\s+)15\.0+"
+    r"(?:\s*(?:double|triple)?[\s-]*(?:three|3))?"
+    r"(?![\d.])",
+    re.I,
+)
+_SOURCE_RUNG_PLAIN_RE = re.compile(
+    r"\b(source\s+rung\s+)15(?![\d.])", re.I)
+_SOURCE_RUNG_TYPO_RE = re.compile(
+    r"\b((?:source\s+)?)(?:rungs|rongs|rungg)\s+(?=15(?:\b|\.))",
+    re.I)
+_SOURCE_RUNG_SPOKEN_RE = re.compile(
+    r"\b((?:source\s+)?rung\s+)fifteen\s+point\s+zero"
+    r"(?:(?:\s*[;,]\s*|\s+|-"
+    r")(?:zero|oh|ooh|double[\s-]*(?:zero|oh|ooh|three|3)|"
+    r"triple[\s-]*(?:zero|oh|ooh|three|3)))+",
+    re.I)
+_SOURCE_RUNG_POISON_RE = re.compile(
+    r"(?:\bdouble[\s-]*zero\b|\btriple[\s-]*zero\b|"
+    r"\bquadruple[\s-]*zero\b|\bsource\s+ring\b|"
+    r"\brungg\b|\brongs\b|\brungs\s+\d|"
+    r"\brung\s+sixteen\s+point\b|\brung\s+(?:16|26)\.\d|"
+    r"\bfifteen\s+point\s+zero\b)", re.I)
+
+
+def source_rung_speech_clean(text: str) -> bool:
+    """Return True when text has no malformed Source rung speech."""
+    return not bool(_SOURCE_RUNG_POISON_RE.search(str(text or "")))
+
+
+def normalize_source_rung(text: str) -> str:
+    """Keep the Source rung exact: 15.000000 with all six zeros."""
+    value = re.sub(
+        r"\b(Source|source)\s+ring\b",
+        lambda m: m.group(1) + " rung", str(text or ""))
+    value = _SOURCE_RUNG_TYPO_RE.sub(
+        lambda m: (m.group(1) or "") + ("rung " if m.group(1) else "Rung "),
+        value)
+    value = _SOURCE_RUNG_SPOKEN_RE.sub(
+        lambda m: m.group(1) + "15.000000", value)
+    value = _SOURCE_RUNG_PLAIN_RE.sub(
+        lambda m: m.group(1) + "15.000000", value)
+    return _SOURCE_RUNG_FIX_RE.sub(
+        lambda m: "%s15.000000" % m.group(1), value)
 
 
 def pronounce_zero_decimals(text: str) -> str:
@@ -47,7 +91,8 @@ def pronounce_zero_decimals(text: str) -> str:
         word = re.split(r"[\s-]+", match.group(0).lower())[0]
         return _SPOKEN_ZERO_COUNTS.get(word, "zero zero")
 
-    text = _SPOKEN_ZERO_RUN_RE.sub(expand_zero_words, str(text or ""))
+    text = normalize_source_rung(text)
+    text = _SPOKEN_ZERO_RUN_RE.sub(expand_zero_words, text)
     # Join written or spoken zero runs (zerozero, zero-zero, zero oh) into
     # separate zero words with pauses, so four zeros always speak all four.
     def zero_run(match):

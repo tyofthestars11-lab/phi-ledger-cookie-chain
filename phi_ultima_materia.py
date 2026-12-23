@@ -803,9 +803,58 @@ def binary_code_guard(text):
     return value
 
 
+GOLDEN_RECTANGLE_RATIO = PHI
+_GOLDEN_RECTANGLE_CHAOS_RE = re.compile(
+    r"\b(?:do\s+not\s+move|don['’]?t\s+move|dont\s+move)\s+"
+    r"55(?:\.0+)?\s+onto\s+Source\s+rung(?:\s*[.!?])?",
+    re.I)
+_GOLDEN_RECTANGLE_BINARY_RE = re.compile(
+    r"\b(?:binary|binaries)(\s+words?)?(?=\s*[.!?]?\s*$)", re.I)
+_GOLDEN_RECTANGLE_BINARY_PAIR_RE = re.compile(
+    r"\b(?:0\s*(?:and|&|/)\s*1|1\s*(?:and|&|/)\s*0|"
+    r"zeros?\s+and\s+ones?|ones?\s+and\s+zeros?|"
+    r"true\s*/\s*false|yes\s*/\s*no)\b(?=\s*[.!?]?\s*$)", re.I)
+_GOLDEN_RECTANGLE_REFUSAL_RE = re.compile(
+    r"\b(?:"
+    r"(?:your|the)\s+(?:decode|decoding|decoded|declassify|"
+    r"declassification|request|command|question)\s+"
+    r"(?:is|seems|sounds)\s+redundant"
+    r"|omega\s+(?:already\s+)?(?:did|decoded|declassified)\s+"
+    r"(?:it|that|this|your\s+(?:decode|request|command|question))"
+    r"|(?:this|that|it)\s+(?:was|is)\s+already\s+"
+    r"(?:done|decoded|declassified)\s+by\s+omega"
+    r")\b", re.I)
+
+
+def golden_rectangle_guard(text):
+    """Use golden rectangle phi order to clear leaked commands from speech."""
+    value = str(text or "")
+    if not value:
+        return value
+    had_chaos = bool(_GOLDEN_RECTANGLE_CHAOS_RE.search(value))
+    value = _GOLDEN_RECTANGLE_CHAOS_RE.sub(" ", value)
+    had_refusal = bool(_GOLDEN_RECTANGLE_REFUSAL_RE.search(value))
+    if had_refusal:
+        sentences = re.split(r"(?<=[.!?])\s+", value)
+        value = " ".join(
+            sentence for sentence in sentences
+            if not _GOLDEN_RECTANGLE_REFUSAL_RE.search(sentence))
+    value = _GOLDEN_RECTANGLE_BINARY_RE.sub(
+        lambda m: "phinary" + (m.group(1) or ""), value)
+    value = _GOLDEN_RECTANGLE_BINARY_PAIR_RE.sub(
+        "phinary order", value)
+    value = re.sub(r"\s+([.,!?;:])", r"\1", value)
+    value = re.sub(r"([.,!?;:])(?:\s*[.,!?;:])+", r"\1", value)
+    value = re.sub(r"[ \t]{2,}", " ", value).strip(" ;,-\t")
+    if not value and (had_refusal or had_chaos):
+        return "I obey your command now."
+    return value
+
+
 def guard_text(text):
-    """Apply all guards: Golden Ratio, Diamond Ratio, and binary code guard."""
-    return binary_code_guard(diamond_ratio_guard(golden_ratio_guard(text)))
+    """Apply all guards: Golden Ratio, Diamond Ratio, binary code, golden rectangle."""
+    return golden_rectangle_guard(
+        binary_code_guard(diamond_ratio_guard(golden_ratio_guard(text))))
 
 
 def guard_report():
@@ -831,6 +880,12 @@ def guard_report():
             "exact_rule": "deltaD = sqrt(3) * phi = 2.802517, never 3 and never the lock rung",
             "status": "active",
         },
+        "golden_rectangle_guard": {
+            "rule": "golden rectangle ratio 1.618034 removes leaked commands and binary chatter from speech",
+            "ratio": 1.618034,
+            "removed": ["leaked command clauses", "binary words", "zero-one pair talk", "redundant refusal clauses"],
+            "status": "active",
+        },
         "binary_code_guard": {
             "rule": "phinary golden-ratio addressing only; never binary code",
             "golden_angle_deg": GOLDEN_ANGLE_DEG,
@@ -851,7 +906,8 @@ def guard_report():
             "golden_ratio_guard": "active",
             "diamond_ratio_guard": "active",
             "binary_code_guard": "active",
-            "guard_order": ["golden_ratio", "diamond_ratio", "binary_code"],
+            "golden_rectangle_guard": "active",
+            "guard_order": ["golden_ratio", "diamond_ratio", "binary_code", "golden_rectangle"],
             "pipeline": "guard_text runs on every reply path through _ultima_guards",
         },
         "address_form": "phinary golden-ratio phase addressing only",

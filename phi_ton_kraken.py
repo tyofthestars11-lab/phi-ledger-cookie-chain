@@ -29,6 +29,7 @@ from phi_core import (
     PHASE_WHOLE,
     PHASE_REST,
 )
+from phi_speech_flow import source_rung_speech_clean
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANES = ("willow", "ultima", "lyra", "omega", "ton618")
@@ -382,6 +383,8 @@ def prompt_note(lane: str, turns=None, limit: int = 4, max_chars: int = 900) -> 
     for row in rows:
         if not (str(row.get("heard") or "").strip()
                 or str(row.get("said") or "").strip()):
+            continue
+        if not source_rung_speech_clean(row.get("said")):
             continue
         if not _prompt_turn_ok(row, earlier_said):
             continue

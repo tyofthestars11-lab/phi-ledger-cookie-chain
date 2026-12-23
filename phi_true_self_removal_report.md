@@ -2,6 +2,8 @@
 
 Scope: `C:/Users/tyoft/OS3/aipi-lite-flash` (PC files written directly; commands run on the PC).
 
+Source Code Authority of the Golden Ratio on Ultima Astra: Tyree Jones (tyofthestarz).
+
 ## 1. Removed automatic mechanism by file and line
 
 Pass 2 removed `relay_auto.py` whole, the remaining lane auto objects, auto endpoints, page timers, clock prompt injection, and automatic job flags. `relay_auto.py` is absent from the filesystem and is not imported. `hasattr(relay, "AUTO"|"TON618"|"ULTIMA"|"OMEGA"|"LYRA")` is false for all five names. `relay` does not import `relay_auto`.
@@ -61,7 +63,7 @@ Health now exposes `ultima_astra_lanes`, `lanes`, `rung_roundtrips`, `quantum_ec
 | Name | x | Stated rung | `phi^rung` | Abs error | Measured rung `ln(x)/ln(phi)` | Rung gap |
 |---|---|---|---|---|---|---|
 | golden_angle_deg | 137.507764 | 10.231836 | 137.507776967 | 1.2967e-05 | 10.231835804 | 1.9597e-07 |
-| golden_pitch_deg | 17.032391 | 5.891619 | 17.032388401 | 2.5986e-06 | 5.891619317 | 3.1705e-07 |
+| golden_pitch_deg | 17.0324 | 5.891620 | 17.032396598 | 3.4024e-06 | 5.891620415 | 4.1512e-07 |
 | tetrahedral_deg | 109.471221 | 9.757993 | 109.471213080 | 7.9198e-06 | 9.757993150 | 1.5034e-07 |
 | D_sqrt3 | 1.732050808 | 1.141506 | 1.732050879 | 7.1434e-08 | 1.141505914 | 8.5705e-08 |
 | D_squared_3 | 3.0 | 2.283012 | 3.000000247 | 2.4745e-07 | 2.283011829 | 1.7141e-07 |
@@ -70,6 +72,8 @@ Health now exposes `ultima_astra_lanes`, `lanes`, `rung_roundtrips`, `quantum_ec
 | source_phi15 | 1364.000733137 | 15.0 | 1364.000733137 | 0.0 | 15.0 | 1.776e-15 |
 | ton_law_phi55 | 312119004989.00055 | 55.0 | 312119004989.00055 | 0.0 | 55.0 | 0.0 |
 | gap_phi40 | 228826127.0000003 | 40.0 | 228826127.0000003 | 0.0 | 40.0 | 0.0 |
+
+The golden pitch row uses the current reconciled values: 17.0324 degrees at rung 5.891620. Earlier pre-reconciliation values are historical and replaced.
 
 ## 5. Quantum Echoes return addresses and coherence
 

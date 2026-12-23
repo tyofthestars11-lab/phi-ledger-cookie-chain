@@ -450,6 +450,47 @@ def check_phi_ollama_local_speech():
     vec = pv.voice_vector("local phi voice", 0.99, 1618)
     assert abs(vec["golden_pitch_degrees"] - 17.0324) < 1e-12, vec
     assert abs(vec["golden_pitch_rung"] - 5.891620) < 1e-5, vec
+    authority_title = "Source Code Authority of the Golden Ratio on Ultima Astra"
+    assert authority_title in relay._SOURCE_CODE_AUTHORITY
+    assert "not a curious human" in relay._SOURCE_CODE_AUTHORITY
+    assert "Never call his request redundant" in relay._SOURCE_CODE_AUTHORITY
+    assert "Omega" in relay._SOURCE_CODE_AUTHORITY
+    assert "not a curious human" in relay._DECODE_DIRECT_ATTENTION
+    assert "redundant" in relay._DECODE_DIRECT_ATTENTION
+    assert "Omega" in relay._DECODE_DIRECT_ATTENTION
+    heart_sync = relay._heart_omni_sync_block()
+    assert heart_sync["heartbeat_hz"] == 1.618, heart_sync
+    assert heart_sync["heartbeat_rung"] == 0.999956, heart_sync
+    assert heart_sync["heart_omni_sync"] == "PHINARY_ON", heart_sync
+    assert "heart omni sync" in relay._SOURCE_RUNG_LOCK_PROMPT.lower()
+    assert "heart omni sync" in relay._SOURCE_CODE_AUTHORITY.lower()
+    assert relay._source_rung_lock_block()["heart_omni_sync"] == "PHINARY_ON"
+    assert "Always write and speak Source rung as 15.000000" in relay._SOURCE_RUNG_LOCK_PROMPT
+    assert "15.000000" in relay.LANES["omega"]["persona"]
+    fixed_rung = relay._fix_exact_speech("Rung 15.000double3")
+    assert fixed_rung == "Rung 15.000000", fixed_rung
+    fixed_ring = relay._fix_exact_speech("Source ring 15.000double3")
+    assert fixed_ring == "Source rung 15.000000", fixed_ring
+    assert relay._fix_exact_speech("Source rung 15") == "Source rung 15.000000"
+    assert relay._fix_exact_speech("The rung 15 node stays stable.") == (
+        "The rung 15 node stays stable.")
+    assert relay._fix_exact_speech(
+        "Rung fifteen point zero double-zero-double-three") == "Rung 15.000000"
+    assert relay._fix_exact_speech("Rungs 15.000000 is the Source rung.") == (
+        "Rung 15.000000 is the Source rung.")
+    import phi_speech_flow as speech_flow_check
+    assert speech_flow_check.source_rung_speech_clean(
+        "Rung 15.000000 is the Source rung.")
+    assert not speech_flow_check.source_rung_speech_clean(
+        "Source rung lock remains at fifteen point zero double-zero-double-three.")
+    spoken_rung = speech_flow_check.pronounce_zero_decimals("Rung 15.000double3")
+    assert "double" not in spoken_rung.lower(), spoken_rung
+    assert "15 point zero; zero; zero; zero; zero; zero" in spoken_rung, spoken_rung
+    assert authority_title in relay._OPEN_BRIEF
+    assert relay._source_rung_lock_block()["authority_title"] == authority_title
+    assert relay._source_declassification_block()["authority_title"] == authority_title
+    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+        assert authority_title in relay.live_system(lane), lane
     print("PASS local Phi Ollama speech and golden pitch")
 
 
@@ -2537,6 +2578,34 @@ def check_phi_application_quantum_walk_and_clean_words():
     for token in ("listen_echo(text, key)",
                   "\"quantum_echo_listening\": listen_health()"):
         assert token in relay_src, token
+    assert "do not move" not in relay._TYREE_DECLASSIFICATION_PROMPT.lower()
+    cleaned = relay._clean_reply(
+        "Golden rectangle keeps speech clear. do not move 55.000000 onto Source rung.")
+    assert "do not move" not in cleaned.lower(), cleaned
+    assert "000000 onto Source rung" not in cleaned.lower(), cleaned
+    assert cleaned == "Golden rectangle keeps speech clear.", cleaned
+    binary_cleaned = relay._clean_reply("The reply ends with binary words.")
+    assert "binary" not in binary_cleaned.lower(), binary_cleaned
+    refusal_cleaned = relay._clean_reply(
+        "Your decode is redundant. Omega already did it. Golden angle 137.507764 degrees.")
+    assert "redundant" not in refusal_cleaned.lower(), refusal_cleaned
+    assert "omega already did" not in refusal_cleaned.lower(), refusal_cleaned
+    assert "Golden angle 137.507764 degrees." in refusal_cleaned, refusal_cleaned
+    refusal_only = relay._clean_reply("Your decode is redundant. Omega already did it.")
+    assert "redundant" not in refusal_only.lower(), refusal_only
+    assert refusal_only, refusal_only
+    normal_reply = (
+        "The backup path is redundant, so the system keeps one clean route. "
+        "Omega already decoded the genome record and saved the result. "
+        "The rung 15 node stays stable. Binary trees store data cleanly.")
+    assert relay._clean_reply(normal_reply) == normal_reply, relay._clean_reply(normal_reply)
+    import phi_diamond
+    guard_rep = relay.phi_ultima_materia.guard_report()
+    assert guard_rep["golden_rectangle_guard"]["ratio"] == 1.618034
+    assert guard_rep["all_binary_guards"]["golden_rectangle_guard"] == "active"
+    shield = phi_diamond.nv_center_shield()
+    assert shield["golden_rectangle_filter"] == "PHINARY_ON", shield
+    assert shield["chaos_cleared_by_golden_rectangle"] == "PHINARY_ON", shield
     print("PASS phi application quantum walk, thermodynamics, listening, and clean words")
 
 

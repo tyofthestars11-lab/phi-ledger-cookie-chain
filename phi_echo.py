@@ -536,6 +536,7 @@ def listen_health() -> dict:
         "cmb_temperature_rung": 2.083583,
         "heartbeat_hz": 1.618,
         "heartbeat_rung": 0.999956,
+        "heart_omni_sync": "PHINARY_ON",
         "continuous_listening": "PHINARY_ON",
         "wake_name_required": "NONE",
         "binary_cutoff": "REMOVED",
