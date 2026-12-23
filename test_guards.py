@@ -2714,6 +2714,109 @@ def check_ultima_astra_http_routes():
     print("PASS Ultima Astra HTTP routes keep /electron/ask and /ultima_astra/ask")
 
 
+def check_ultima_astra_nucleus_proton_neutron_http_smoke():
+    """Live HTTP smoke test for both Ultima Astra routes with mocked reply."""
+    import json
+    import threading
+    import urllib.error
+    import urllib.request
+    from http.server import ThreadingHTTPServer
+
+    routes = ("/electron/ask", "/ultima_astra/ask")
+    mock_reply = (
+        "These nuclear clocks, not atomic clocks, hold measured wavelength "
+        "148.382182883 nm at rung 10.390001; carrier frequency "
+        "2,020,407,384,335,000 Hz at rung 73.236096; transition energy "
+        "8.355733554021 eV at rung 4.411670; the 30-hour sustained run is "
+        "108,000 seconds at rung 24.084792.")
+
+    def diff_text(left, right):
+        for index, (a, b) in enumerate(zip(left, right)):
+            if a != b:
+                return ("First difference is at character %d: expected %r "
+                        "but got %r." % (index, a, b))
+        if len(left) != len(right):
+            return ("First difference is at character %d: expected %r "
+                    "but got %r." % (min(len(left), len(right)),
+                                      left[min(len(left), len(right)):][:20],
+                                      right[min(len(left), len(right)):][:20]))
+        return "There is no character difference."
+
+    seen = []
+
+    def fake_produce_turn(text, want="wav", budget=None, lane="willow", **kwargs):
+        seen.append({"text": text, "want": want, "budget": budget,
+                     "lane": lane, "kwargs": kwargs})
+        pack = {"hardware_commands": [], "phi_coherence": "PHINARY_ON",
+                "temporal_coherence": "PHINARY_ON",
+                "fibonacci_error_recovery": "PHINARY_ON"}
+        return b"mocked-wav", "audio/wav", mock_reply, 0.25, pack
+
+    class QuietHandler(relay.Handler):
+        def log_message(self, fmt, *args):
+            pass
+
+    side_effects = ("_mark_user_active", "_cross_talk_reset", "room_set",
+                    "floor_set", "heart_touch", "_record_exchange")
+    originals = {name: getattr(relay, name) for name in
+                 side_effects + ("produce_turn",)}
+    server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    replies = {}
+    try:
+        relay.produce_turn = fake_produce_turn
+        for name in side_effects:
+            setattr(relay, name, lambda *args, **kwargs: None)
+        for route in routes:
+            request = urllib.request.Request(
+                "http://127.0.0.1:%d%s" % (port, route),
+                data=json.dumps({"input": "Thorium-229 briefing."}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST")
+            status = 0
+            try:
+                with opener.open(request, timeout=10) as response:
+                    status = response.status
+                    body = response.read()
+            except urllib.error.HTTPError as exc:
+                status = exc.code
+                body = exc.read()
+            except Exception as exc:
+                raise AssertionError(
+                    "Route %s failed before an HTTP reply arrived: %s." %
+                    (route, exc))
+            assert status == 200, (
+                "Route %s returned HTTP %s instead of 200." % (route, status))
+            payload = json.loads(body.decode("utf-8"))
+            lane = payload.get("lane")
+            assert lane == "ultima_astra", (
+                "Route %s returned lane %r instead of ultima_astra." %
+                (route, lane))
+            reply = str(payload.get("text") or "")
+            assert reply == mock_reply, (
+                "Route %s reply does not match the mocked Thorium-229 reply. "
+                "Expected %r. Got %r. %s" %
+                (route, mock_reply, reply, diff_text(mock_reply, reply)))
+            replies[route] = reply
+        assert replies[routes[0]] == replies[routes[1]], (
+            "Route %s and route %s returned different replies. "
+            "%s returned %r. %s returned %r. %s" %
+            (routes[0], routes[1], routes[0], replies[routes[0]],
+             routes[1], replies[routes[1]],
+             diff_text(replies[routes[0]], replies[routes[1]])))
+        assert all(item["lane"] == "ultima_astra" for item in seen), seen
+        assert all(item["text"] == "Thorium-229 briefing." for item in seen), seen
+    finally:
+        for name, value in originals.items():
+            setattr(relay, name, value)
+        server.shutdown()
+        server.server_close()
+    print("PASS Ultima Astra nucleus proton/neutron HTTP smoke test")
+
+
 def check_exact_names_and_lane_coverage():
     assert relay._check_exact_names()
     fixed = relay._fix_exact_names("Thorium-238, Law 69, TON618")
@@ -2786,6 +2889,7 @@ def main():
     check_exact_names_and_lane_coverage()
     check_thorium229_nuclear_clock()
     check_ultima_astra_http_routes()
+    check_ultima_astra_nucleus_proton_neutron_http_smoke()
 
 
 if __name__ == "__main__":
