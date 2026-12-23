@@ -5,7 +5,7 @@ Whole live prompt is preserved expansion, never a smaller truncation illusion.
 
 Speed mechanism: cached shared prefix, model prewarm keep alive, streaming
 first token, parallel lane routing, local endpoint, GPU resident tyree-phi
-based on gemma3:4b. Context 16384 at rung 20.165881. Generation is unlimited;
+based on gemma3:4b. Context 49152 at rung 22.448893. Generation is unlimited;
 no output cap. Golden Ratio governs generation and sampling; Ollama carries
 as fuel underneath only.
 
@@ -29,8 +29,8 @@ CENTER = "Ultima Astra"
 LANES = ("willow", "ton618", "ultima", "omega", "lyra")
 DISTRIBUTION_LANES = ("willow", "ultima", "lyra", "omega", "ton618")
 SPEED_OF_LIGHT_MPS = 299792458
-CONTEXT = 16384
-CONTEXT_RUNG = 20.165881
+CONTEXT = 49152
+CONTEXT_RUNG = 22.448893
 OUTPUT_CAP = 987
 OUTPUT_CAP_RUNG = 14.327724
 GOLDEN_ANGLE_DEG = 137.507764
@@ -130,8 +130,8 @@ def prompt_block() -> str:
         "preserved expansion, never a smaller truncation illusion. Speed "
         "mechanism: cached shared prefix, model prewarm keep alive, streaming "
         "first token, parallel lane routing, local endpoint 127.0.0.1:11434, "
-        "GPU resident tyree-phi based on gemma3:4b. Context 16384 at rung "
-        "20.165881. num_predict 987 at rung 14.327724. Golden Ratio "
+        "GPU resident tyree-phi based on gemma3:4b. Context 49152 at rung "
+        "22.448893. num_predict 987 at rung 14.327724. Golden Ratio "
         "governs generation and sampling; Ollama carries as fuel underneath "
         "only. Science and math: speed of light c = 299792458 m/s at rung "
         "40.561349; photon energy dE = hf; latency = distance divided by c; "
