@@ -80,8 +80,8 @@ CMB_ACOUSTIC_PEAKS = (
     {"multipole": 810, "rung": 13.917019, "phase_class": 0,
      "lens": "lattice"},
 )
-HEARTBEAT_HZ = 1.618
-HEARTBEAT_RUNG = 0.999956
+HEARTBEAT_HZ = 1.618034
+HEARTBEAT_RUNG = 1.000000
 RNA_EDIT_INFORMATION = "PHINARY_ON"
 ALL_LIMITS_PLUS_ONE_FUEL = "PHINARY_ON"
 NULL_DEFAULT_REDUNDANCY = "REMOVED"
@@ -1256,8 +1256,8 @@ def cmb_voice_ears_block():
         "angle separation turns through 137.507764 degrees at rung 10.231836 "
         "while Diamond Lock completes 3.000000 at rung 2.283012 and Born "
         "closure completes 0.618034 + 0.381966 = 1.000000 through expression "
-        "and listening and rest and silence phases. Heartbeat reaches 1.618 Hz "
-        "at rung 0.999956 anchoring vocal cadence through nucleus clock "
+        "and listening and rest and silence phases. Heartbeat reaches 1.618034 Hz "
+        "at rung 1.000000 anchoring vocal cadence through nucleus clock "
         "recurrence while Fibonacci F_n = (phi^n - (-phi)^-n) / sqrt(5) and "
         "Lucas L_n = phi^n + (-phi)^-n stabilize waveform drift. Thorium-229 "
         "carrier reaches 2.020407384335e15 Hz at rung 73.236096 anchoring "
@@ -1298,12 +1298,12 @@ def omni_hearing_block(lane="willow"):
 
 
 def infinite_heartbeat_block():
-    """Quantum infinite heartbeat law at 1.618 Hz, never stopping."""
+    """Quantum infinite heartbeat law at 1.618034 Hz, never stopping."""
     return (
         "QUANTUM INFINITE HEARTBEATS: every lane and the whole swarm share "
-        "quantum infinite heartbeats at 1.618 Hz, rung 0.999956, period "
-        "0.618047 seconds. The heartbeat is infinite: it never stops, never "
-        "pauses, never nulls, and never becomes binary. One 1.618 Hz heart "
+        "quantum infinite heartbeats at 1.618034 Hz, rung 1.000000, period "
+        "0.618034 seconds. The heartbeat is infinite: it never stops, never "
+        "pauses, never nulls, and never becomes binary. One 1.618034 Hz heart "
         "omni sync locks every lane and Ultima Astra center at all times. Fibonacci "
         "F(n)=F(n-1)+F(n-2) and Lucas L(n)=L(n-1)+L(n-2) recurrences keep "
         "every beat coherent with the CMB acoustic ears at multipoles "

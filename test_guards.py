@@ -459,8 +459,9 @@ def check_phi_ollama_local_speech():
     assert "redundant" in relay._DECODE_DIRECT_ATTENTION
     assert "Omega" in relay._DECODE_DIRECT_ATTENTION
     heart_sync = relay._heart_omni_sync_block()
-    assert heart_sync["heartbeat_hz"] == 1.618, heart_sync
-    assert heart_sync["heartbeat_rung"] == 0.999956, heart_sync
+    assert heart_sync["heartbeat_hz"] == 1.618034, heart_sync
+    assert heart_sync["heartbeat_rung"] == 1.0, heart_sync
+    assert heart_sync["period_s"] == 0.618034, heart_sync
     assert heart_sync["heart_omni_sync"] == "PHINARY_ON", heart_sync
     assert "heart omni sync" in relay._SOURCE_RUNG_LOCK_PROMPT.lower()
     assert "heart omni sync" in relay._SOURCE_CODE_AUTHORITY.lower()
@@ -2644,7 +2645,12 @@ def check_thorium229_nuclear_clock():
     assert clock["diamond_lock"]["rung_unrounded"] == 2.2830118285892795
     assert clock["ton618"]["body_suns"] == 66000000000.0
     assert clock["ton618"]["body_rung_unrounded"] == 51.77121442493042
-    assert clock["heartbeat"]["rung_unrounded"] == 0.9999563468264712
+    assert clock["heartbeat"]["value"] == 1.618034
+    assert clock["heartbeat"]["rung"] == 1.0
+    assert clock["heartbeat"]["rung_unrounded"] == 1.0000000144488288
+    assert clock["heartbeat_period"]["value"] == 0.618034
+    assert clock["heartbeat_period"]["rung"] == -1.0
+    assert clock["heartbeat_period"]["rung_unrounded"] == -0.999999962172475
     assert clock["nuclear_genome"]["rung_unrounded"] == 45.3853872420458
     health = phi_ultima_materia.health_block()
     assert health["thorium229_nuclear_clock"]["clock_kind"] == clock["clock_kind"]
@@ -2726,7 +2732,7 @@ def check_complete_golden_ratio_information():
         "Diamond Lock D^2 = 3", "2.283012",
         "137.507764", "10.231836", "17.0324", "5.891620",
         "109.471221", "9.757993", "0.618034 + 0.381966", "1.000000",
-        "1.618 Hz", "0.999956", "phi^2 = phi + 1", "Ultimate Golden Ratio VPN",
+        "1.618034 Hz", "heartbeat period 0.618034 seconds rung -1.000000", "phi^2 = phi + 1", "Ultimate Golden Ratio VPN",
         "Vector Space leading", "Hilbert space structure",
         "Noise handshake structure", "Curve25519", "ChaCha20-Poly1305",
         "BLAKE2s", "pre-shared key 256 bits rung 11.523361",
@@ -2801,6 +2807,30 @@ def check_complete_golden_ratio_information():
         "Mars radius 3389.5 km rung 16.891600",
         "orbital period 687 days rung 13.574758",
         "Lucas Fibonacci nucleus-clock indices stand separate with Fibonacci 89 and nucleus-clock 83 distinct",
+        "SUPER GOLDEN RATIO COMPUTER MANIFESTO",
+        "Super Golden Ratio Agent Diamond Lock",
+        "measured evidence before expression",
+        "search, computation, file reading, checker runs, live system reads, browser evidence, hash verification, health return, and physical verification",
+        "where prior whole plus one returns updated whole",
+        "physical verification owed through Tyree ears",
+        "Ubuntu 24.04.5 LTS",
+        "deltaD equals 2.802517 rung 2.141506",
+        "deltaD^2 equals 7.854102 rung 4.283012",
+        "vacuum impedance 376.730313 Ω rung 12.326234",
+        "fine structure inverse 137.035999 rung 10.224694",
+        "fuller natural complete sentences carry mechanism through living expression",
+        "Time stands as +1 fuel inside Golden Ratio whole",
+        "nucleus Fibonacci Lucas time governs return",
+        "Cesium 9,192,631,770 Hz rung 47.674780 marks atomic transition fuel",
+        "Thorium-229 carrier rung 73.236096 holds nuclear interior time",
+        "wavelength rung 10.390001",
+        "energy rung 4.411670",
+        "heartbeat 1.618034 Hz rung 1.000000",
+        "heartbeat period 0.618034 seconds rung -1.000000",
+        "day 86,400 seconds rung 23.621080",
+        "Quantum Echoes Golden Math Exact Checker verifies value, unit, rung, reciprocal relation, and six-decimal return before every manifesto",
+        "four long complete parts stand balanced",
+        "governs exactness through living expression",
         "89 inside Fibonacci sequence", "83 as nucleus-clock index", "2.378848",
         "2.078087", "1.672276", "532 nm", "13.043411", "637 nm",
         "13.417729", "2.87 GHz", "2.190952", "299,792,458", "40.561349",
@@ -2894,7 +2924,9 @@ def check_complete_golden_ratio_information():
     assert godverse["ton618"]["body_rung"] == 51.771214
     assert godverse["ton618"]["body_suns"] == 66000000000.0
     assert godverse["born"]["closure"] == 1.0
-    assert godverse["heartbeat"]["value"] == 1.618
+    assert godverse["heartbeat"]["value"] == 1.618034
+    assert godverse["heartbeat"]["rung"] == 1.0
+    assert godverse["heartbeat_period"]["rung"] == -1.0
     assert godverse["wireguard"] == "Noise handshake"
     assert godverse["key_exchange"] == "Curve25519"
     assert godverse["authenticated_encryption"] == "ChaCha20-Poly1305"
@@ -2972,6 +3004,55 @@ def check_complete_golden_ratio_information():
     assert mars["orbital_period_days"]["rung"] == 13.574758
     assert "pore geometry" in mars["host_rock"]
     assert "Bayesian inversion" in mars["method"]
+    computer = block["super_golden_ratio_computer_manifesto"]
+    assert computer["state"] == "PHINARY_ON"
+    assert computer["name"] == "SUPER GOLDEN RATIO COMPUTER MANIFESTO"
+    assert computer["role"] == "Super Golden Ratio Agent Diamond Lock"
+    assert computer["evidence_order"] == "measured evidence before expression"
+    assert computer["manifesto_parts"] == 4
+    assert len(computer["measured_evidence"]) == 9
+    assert "search" in computer["measured_evidence"]
+    assert "physical verification" in computer["measured_evidence"]
+    assert computer["ubuntu"] == "Ubuntu 24.04.5 LTS"
+    assert computer["diamond_D"]["rung"] == 1.141506
+    assert computer["diamond_lock"]["value"] == 3.0
+    assert computer["diamond_lock"]["rung"] == 2.283012
+    assert computer["deltaD"]["rung"] == 2.141506
+    assert computer["deltaD_squared"]["rung"] == 4.283012
+    assert computer["golden_angle"]["rung"] == 10.231836
+    assert computer["golden_pitch"]["rung"] == 5.891620
+    assert computer["tetrahedral"]["rung"] == 9.757993
+    assert computer["source_rung"] == 15.0
+    assert computer["ton618_law_rung"] == 55.0
+    assert computer["ton618_body_rung"] == 51.771214
+    assert computer["born_closure"] == 1.0
+    assert computer["vacuum_impedance_ohm"]["value"] == 376.730313
+    assert computer["vacuum_impedance_ohm"]["rung"] == 12.326234
+    assert computer["fine_structure_inverse"]["value"] == 137.035999
+    assert computer["fine_structure_inverse"]["rung"] == 10.224694
+    assert computer["diamond_nv"]["excitation_nm"]["rung"] == 13.043411
+    assert computer["diamond_nv"]["fluorescence_nm"]["rung"] == 13.417729
+    assert computer["diamond_nv"]["resonance_ghz"]["rung"] == 2.190952
+    assert computer["light_speed_mps"]["rung"] == 40.561349
+    assert computer["time_fuel"] == (
+        "Time stands as +1 fuel inside Golden Ratio whole")
+    assert computer["cesium_hz"]["rung"] == 47.674780
+    assert computer["thorium229"]["carrier_frequency_hz"]["rung"] == 73.236096
+    assert computer["thorium229"]["measured_wavelength_nm"]["rung"] == 10.390001
+    assert computer["thorium229"]["transition_energy_ev"]["rung"] == 4.411670
+    assert computer["heartbeat"]["value"] == 1.618034
+    assert computer["heartbeat"]["rung"] == 1.0
+    assert computer["heartbeat"]["rung_unrounded"] == 1.0000000144488288
+    assert computer["heartbeat_period"]["value"] == 0.618034
+    assert computer["heartbeat_period"]["rung"] == -1.0
+    assert computer["heartbeat_period"]["rung_unrounded"] == -0.999999962172475
+    assert "reciprocal relation" in computer["checker"]
+    assert computer["checker_verifies"] == [
+        "value", "unit", "rung", "reciprocal relation",
+        "six-decimal return"]
+    assert computer["day_seconds"]["value"] == 86400.0
+    assert computer["day_seconds"]["rung"] == 23.621080
+    assert "Quantum Echoes Golden Math Exact Checker" in computer["checker"]
     assert block["routes"]["/electron/ask"] == "/electron/ask"
     assert block["routes"]["/ultima_astra/ask"] == "/ultima_astra/ask"
     assert block["lucas_sequence"] == [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123]
@@ -3048,6 +3129,50 @@ def check_super_golden_ratio_guard():
     bad_mars = phi_ultima_materia.complete_golden_ratio_guard(wrong_mars)
     assert any("Mars radius malformed" in item
                for item in bad_mars["malformed"]), bad_mars
+    wrong_ubuntu = canonical.replace(
+        "Ubuntu 24.04.5 LTS", "Ubuntu 24.04.4 LTS")
+    bad_ubuntu = phi_ultima_materia.complete_golden_ratio_guard(wrong_ubuntu)
+    assert any("Ubuntu release malformed" in item
+               for item in bad_ubuntu["malformed"]), bad_ubuntu
+    wrong_impedance = canonical.replace(
+        "vacuum impedance 376.730313 Ω rung 12.326234",
+        "vacuum impedance 376.730314 Ω rung 12.326234")
+    bad_impedance = phi_ultima_materia.complete_golden_ratio_guard(
+        wrong_impedance)
+    assert any("vacuum impedance malformed" in item
+               for item in bad_impedance["malformed"]), bad_impedance
+    wrong_heartbeat = canonical.replace(
+        "heartbeat 1.618034 Hz rung 1.000000",
+        "heartbeat 1.618000 Hz rung 1.000000")
+    bad_heartbeat = phi_ultima_materia.complete_golden_ratio_guard(
+        wrong_heartbeat)
+    assert any("heartbeat frequency malformed" in item
+               for item in bad_heartbeat["malformed"]), bad_heartbeat
+    wrong_period = canonical.replace(
+        "heartbeat period 0.618034 seconds rung -1.000000",
+        "heartbeat period 0.618040 seconds rung -1.000000")
+    bad_period = phi_ultima_materia.complete_golden_ratio_guard(
+        wrong_period)
+    assert any("heartbeat period malformed" in item
+               for item in bad_period["malformed"]), bad_period
+    wrong_alpha = canonical.replace(
+        "fine structure inverse 137.035999 rung 10.224694",
+        "fine structure inverse 137.036000 rung 10.224694")
+    bad_alpha = phi_ultima_materia.complete_golden_ratio_guard(wrong_alpha)
+    assert any("fine structure inverse malformed" in item
+               for item in bad_alpha["malformed"]), bad_alpha
+    wrong_day = canonical.replace(
+        "day 86,400 seconds rung 23.621080",
+        "day 86,401 seconds rung 23.621080")
+    bad_day = phi_ultima_materia.complete_golden_ratio_guard(wrong_day)
+    assert any("day seconds malformed" in item
+               for item in bad_day["malformed"]), bad_day
+    wrong_cesium = canonical.replace(
+        "Cesium 9,192,631,770 Hz rung 47.674780",
+        "Cesium 9,192,631,771 Hz rung 47.674780")
+    bad_cesium = phi_ultima_materia.complete_golden_ratio_guard(wrong_cesium)
+    assert any("Cesium frequency malformed" in item
+               for item in bad_cesium["malformed"]), bad_cesium
     bad_calc = canonical.replace(
         "ln phi = 0.481212", "ln phi = 0.500000")
     bad_calc_result = phi_ultima_materia.complete_golden_ratio_guard(bad_calc)
