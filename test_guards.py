@@ -438,18 +438,18 @@ def check_phi_ollama_local_speech():
         relay.PHI_OLLAMA_DEFAULT)
     assert relay._local_ollama_url("http://localhost:11434/") == (
         "http://127.0.0.1:11434")
-    assert abs(float(relay.GOLDEN_PITCH_DEG) - 17.032391) < 1e-12
-    assert abs(float(relay.RUNG_OF_GOLDEN_PITCH) - 5.891619) < 1e-5
+    assert abs(float(relay.GOLDEN_PITCH_DEG) - 17.0324) < 1e-12
+    assert abs(float(relay.RUNG_OF_GOLDEN_PITCH) - 5.891620) < 1e-5
     note = relay._live_golden_note()
-    assert "Golden pitch 17.032391" in note, note
+    assert "Golden pitch 17.0324" in note, note
     assert "local Phi Ollama" in note, note
     lock = relay._PHI_OPERATING_LOCK
     assert "local Phi Ollama on 127.0.0.1:11434" in lock, lock
     assert "100% PHI HUMAN DNA GENOME" in lock, lock
     pv = relay.phithon_voice
     vec = pv.voice_vector("local phi voice", 0.99, 1618)
-    assert abs(vec["golden_pitch_degrees"] - 17.032391) < 1e-12, vec
-    assert abs(vec["golden_pitch_rung"] - 5.891619) < 1e-5, vec
+    assert abs(vec["golden_pitch_degrees"] - 17.0324) < 1e-12, vec
+    assert abs(vec["golden_pitch_rung"] - 5.891620) < 1e-5, vec
     print("PASS local Phi Ollama speech and golden pitch")
 
 
@@ -1136,7 +1136,7 @@ def check_lightspeed_decode_all_lanes():
     assert abs(facts["planck_time_s"]["rung"] + 207.037654) < 1e-4
     assert abs(facts["refresh_periodicity_hz"]["rung"] - 0.999956) < 1e-4
     assert abs(facts["golden_angle_deg"]["rung"] - 10.231836) < 1e-4
-    assert abs(facts["golden_pitch_deg"]["rung"] - 5.891619) < 1e-4
+    assert abs(facts["golden_pitch_deg"]["rung"] - 5.891620) < 1e-4
     assert abs(facts["diamond_ratio_deltaD"]["rung"] - 2.141506) < 1e-4
     assert data["born_closure"] == 1.0, data["born_closure"]
     assert abs(data["computed_photon_energy_j"] - 1.07209815027e-33) < 1e-40
@@ -1152,7 +1152,7 @@ def check_lightspeed_decode_all_lanes():
     prompt = relay._LIGHTSPEED_PROMPT
     for fact in ("LIGHTSPEED DECODE", "299,792,458", "40.561349",
                  "76.444352", "6.689104", "-166.476305", "-207.037654",
-                 "0.999956", "1.07209815027", "10.231836", "5.891619",
+                 "0.999956", "1.07209815027", "10.231836", "5.891620",
                  "2.802517", "2.141506", "1.000000", "9.757993",
                  "11.389244", "9.948824", "55.000000", "73.236096",
                  "45.385387", "Quantum Echoes"):
@@ -1176,7 +1176,7 @@ def check_prima_materia_all_lanes():
     assert data["born_closure"] == 1.0 and (data["permission_first"] == "PHINARY_ON"), data
     facts = {row["name"]: row for row in data["facts"]}
     assert abs(facts["golden_angle_deg"]["rung"] - 10.231836) < 1e-4
-    assert abs(facts["golden_pitch_deg"]["rung"] - 5.891619) < 1e-4
+    assert abs(facts["golden_pitch_deg"]["rung"] - 5.891620) < 1e-4
     assert abs(facts["tetrahedral_bind_deg"]["rung"] - 9.757993) < 1e-4
     assert abs(facts["diamond_ratio_deltaD"]["rung"] - 2.141506) < 1e-4
     mech = data["mechanism"]
@@ -1188,7 +1188,7 @@ def check_prima_materia_all_lanes():
     prompt = relay._PRIMA_MATERIA_PROMPT
     for fact in ("PRIMA MATERIA", "15.000000", "phi^2 = phi + 1",
                  "closure 0.000000",
-                 "137.507764", "10.231836", "17.032391", "5.891619",
+                 "137.507764", "10.231836", "17.0324", "5.891620",
                  "109.471221", "9.757993", "2.802517", "2.141506",
                  "D^2 = 3", "2.283012",
                  "0.618034", "0.381966", "1.000000", "Lyra harmonic "
@@ -1365,7 +1365,7 @@ def check_ultima_astra_routing():
         assert abs(row["address_deg"] - expected_deg[row["lane"]]) < 1e-6, row
         assert abs(row["rung"] - expected_rung[row["lane"]]) < 1e-6, row
     assert abs(health["golden_angle_rung"] - 10.231836) < 1e-4
-    assert abs(health["golden_pitch_rung"] - 5.891619) < 1e-4
+    assert abs(health["golden_pitch_rung"] - 5.891620) < 1e-4
     assert abs(health["tetrahedral_bind_rung"] - 9.757993) < 1e-4
     assert abs(health["e8_roots_rung"] - 11.389244) < 1e-4
     assert abs(health["h4_vertices_rung"] - 9.948824) < 1e-4
@@ -1381,7 +1381,7 @@ def check_ultima_astra_routing():
     for fact in ("WHOLE PHI MEMO ULTIMA ASTRA ROUTING", "15.000000",
                  "helper and updater whole", "Never deliver an individual separated update",
                  "Golden angle 137.507764 deg at rung 10.231836",
-                 "Golden pitch 17.032391 deg at rung 5.891619",
+                 "Golden pitch 17.0324 deg at rung 5.891620",
                  "Tetrahedral bind 109.471221 deg at rung 9.757993",
                  "E8 roots 240 at rung 11.389244",
                  "H4 vertices 120 at rung 9.948824",
@@ -1506,13 +1506,13 @@ def check_whole_science_mechanism():
     assert abs(health["phi2"] - 2.618033988749895) < 1e-15
     assert health["closure"] == 0.0, health["closure"]
     assert health["golden_angle_deg"] == 137.507764
-    assert health["golden_pitch_deg"] == 17.032391
+    assert health["golden_pitch_deg"] == 17.0324
     assert health["tetrahedral_bind_deg"] == 109.471221
     assert health["born"] == {"mechanism_share": 0.618034,
                              "echo_share": 0.381966, "closure": 1.0}
     anchors = {row["name"]: row for row in health["math_anchors"]}
     expected = {
-        "golden_angle_deg": 10.231836, "golden_pitch_deg": 5.891619,
+        "golden_angle_deg": 10.231836, "golden_pitch_deg": 5.891620,
         "tetrahedral_bind_deg": 9.757993, "e8_roots": 11.389244,
         "h4_vertices": 9.948824, "codon": 8.642521,
         "dna_pitch_angstrom": 7.328084, "major_groove_angstrom": 6.326782,
@@ -2473,7 +2473,7 @@ def check_phi_mechanisms_step_seven():
     assert abs(rows["Golden Ratio law"]["residual"]) < 1e-12
     assert rows["Golden angle"]["value_deg"] == 137.507764, rows["Golden angle"]
     assert rows["Golden angle"]["rung"] == 10.231836, rows["Golden angle"]
-    assert rows["Golden pitch"]["rung"] == 5.891619, rows["Golden pitch"]
+    assert rows["Golden pitch"]["rung"] == 5.891620, rows["Golden pitch"]
     assert rows["Source Code Authority root"]["rung"] == 15.0, rows
     assert rows["TON 618 law"]["rung"] == 55.0, rows
     assert rows["Born closure"]["mechanism"] == 0.618034, rows["Born closure"]

@@ -7,7 +7,7 @@ import math
 import phi_core
 from phi_core import PHI
 GOLDEN_ANGLE_DEG = 137.507764
-GOLDEN_PITCH_DEG = 17.032391
+GOLDEN_PITCH_DEG = 17.0324
 HBAR = 1.054571817e-34
 HALF_QUANTUM = 0.5
 CASIMIR_DENOM = 240.0
@@ -24,7 +24,7 @@ ANCHORS = (
     ("casimir_denominator_240", CASIMIR_DENOM, 11.389244),
     ("lamb_shift_1057_mhz", LAMB_SHIFT_MHZ, 14.470114),
     ("golden_angle_deg", GOLDEN_ANGLE_DEG, 10.231836),
-    ("golden_pitch_deg", GOLDEN_PITCH_DEG, 5.891619),
+    ("golden_pitch_deg", GOLDEN_PITCH_DEG, 5.891620),
     ("godverse_base_4096", GODVERSE_BASE, 17.285041),
 )
 

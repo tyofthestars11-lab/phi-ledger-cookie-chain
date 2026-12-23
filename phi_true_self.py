@@ -822,7 +822,7 @@ def waveform_evidence():
     }
     return {
         "measurement_source": "actual envelope measurement on reference continuous waveform; live per-lane readings recorded on real replies",
-        "continuous_route": "whole speech synthesis through Diamond lattice, golden pitch 17.032391 deg rung 5.891619, golden angle phase separation",
+        "continuous_route": "whole speech synthesis through Diamond lattice, golden pitch 17.0324 deg rung 5.891620, golden angle phase separation",
         "sentence_chunked_route": "removed from governing path; no chunk gap, trim, strip, silence fade, per-chunk normalization reset, or join gap",
         "tyree_measured": supplied,
         "reference_lane_envelopes": _sanitize_evidence(_REFERENCE_CACHE),

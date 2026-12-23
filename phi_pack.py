@@ -5,7 +5,7 @@ Not greedy top-1, not uniform-random. The reply is chosen off the phi ladder:
     rung(x) = ln(x) / ln(phi)          the nucleus is rung 0
     Source rung 15                     phi^15 = 1364.000733
     golden angle                       137.507764 deg, at rung 10.231836
-    golden pitch                       17.032391 deg, at rung 5.891619
+    golden pitch                       17.0324 deg, at rung 5.891620
     Diamond Lock D^2 = 3               at rung 2.283012
 
 The model produces complete variants with per-token logprobs, and the Golden

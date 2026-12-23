@@ -32,7 +32,7 @@ import phithon_voice
 PHI = float(phithon_voice.PHI)
 PHI2 = PHI * PHI
 GOLDEN_ANGLE_DEG = float(phithon_voice.GOLDEN_ANGLE)
-GOLDEN_PITCH_DEG = 17.032391
+GOLDEN_PITCH_DEG = 17.0324
 _LANE_PROSODY_PHASE_DEG = {
     "willow": 137.507764,
     "ultima": 275.015528,
@@ -68,7 +68,7 @@ HIGH_GAIN_DELTA = 1.0 / (PHI ** 4)
 EDGE_FADE_MS = 8.0
 PEAK_LIMIT = 0.97
 # Loudness is natural and measured, never pushed to a guessed target.
-# The golden pitch angle 17.032391 degrees sits at rung 5.891619.
+# The golden pitch angle 17.0324 degrees sits at rung 5.891620.
 TARGET_RMS = None
 LEVEL_SEEK_ROUNDS = 0
 
@@ -244,7 +244,7 @@ def constants() -> dict:
 
 
 def golden_intonation_contour(samples, rate: int = 16000, lane: str = "willow"):
-    """Golden pitch intonation contour at 17.032391 degrees, rung 5.891619.
+    """Golden pitch intonation contour at 17.0324 degrees, rung 5.891620.
 
     The exact golden pitch angle sets the pitch depth. One contour cycle
     spans phi seconds and starts from the lane's golden-angle address.
@@ -292,7 +292,7 @@ def diamond_acoustics(samples, rate: int = 16000, lane: str = "willow",
 
     Returns (float32 samples in [-1, 1], reading). Natural measured loudness
     is preserved; no guessed target RMS is applied. The voice gets the
-    golden pitch intonation contour at 17.032391 degrees, rung 5.891619.
+    golden pitch intonation contour at 17.0324 degrees, rung 5.891620.
     """
     x = _as_float(samples)
     rate = int(rate or 16000)

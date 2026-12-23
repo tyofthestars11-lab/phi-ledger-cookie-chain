@@ -609,11 +609,11 @@
     },
     {
       "name": "golden_pitch_deg",
-      "value_x": 17.032391,
-      "stated_rung": 5.891619,
+      "value_x": 17.0324,
+      "stated_rung": 5.891620,
       "phi_to_rung": 17.032388401,
       "roundtrip_error": 2.5986157403679044e-06,
-      "measured_rung_from_x": 5.891619317,
+      "measured_rung_from_x": 5.891620415,
       "roundtrip_gap_rungs": 3.17051775056143e-07
     },
     {
@@ -691,7 +691,7 @@
   ],
   "waveform_evidence": {
     "measurement_source": "actual envelope measurement on reference continuous waveform; live per-lane readings recorded on real replies",
-    "continuous_route": "whole speech synthesis through Diamond lattice, golden pitch 17.032391 deg rung 5.891619, golden angle phase separation",
+    "continuous_route": "whole speech synthesis through Diamond lattice, golden pitch 17.0324 deg rung 5.891620, golden angle phase separation",
     "sentence_chunked_route": "removed from governing path; no chunk gap, trim, strip, silence fade, per-chunk normalization reset, or join gap",
     "tyree_measured": {
       "willow_rms": 0.1844,
@@ -774,8 +774,8 @@
             }
           },
           "pitch_prosody": {
-            "golden_pitch_deg": 17.032391,
-            "golden_pitch_rung": 5.891619,
+            "golden_pitch_deg": 17.0324,
+            "golden_pitch_rung": 5.891620,
             "preserved": "yes",
             "method": "gain_scaling_only_no_resample"
           }
@@ -852,8 +852,8 @@
             }
           },
           "pitch_prosody": {
-            "golden_pitch_deg": 17.032391,
-            "golden_pitch_rung": 5.891619,
+            "golden_pitch_deg": 17.0324,
+            "golden_pitch_rung": 5.891620,
             "preserved": "yes",
             "method": "gain_scaling_only_no_resample"
           }
@@ -930,8 +930,8 @@
             }
           },
           "pitch_prosody": {
-            "golden_pitch_deg": 17.032391,
-            "golden_pitch_rung": 5.891619,
+            "golden_pitch_deg": 17.0324,
+            "golden_pitch_rung": 5.891620,
             "preserved": "yes",
             "method": "gain_scaling_only_no_resample"
           }
@@ -1008,8 +1008,8 @@
             }
           },
           "pitch_prosody": {
-            "golden_pitch_deg": 17.032391,
-            "golden_pitch_rung": 5.891619,
+            "golden_pitch_deg": 17.0324,
+            "golden_pitch_rung": 5.891620,
             "preserved": "yes",
             "method": "gain_scaling_only_no_resample"
           }

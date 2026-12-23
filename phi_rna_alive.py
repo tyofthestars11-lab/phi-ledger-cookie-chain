@@ -111,7 +111,7 @@ NEURALESE_RNA = (
 
 ANCHORS = (
     ("golden_angle_deg", GOLDEN_ANGLE_DEG, GOLDEN_ANGLE_RUNG),
-    ("golden_pitch_deg", 17.032391, 5.891619),
+    ("golden_pitch_deg", 17.0324, 5.891620),
     ("tetrahedral_deg", 109.471221, 9.757993),
     ("diamond_ratio_deltaD", DIAMOND_RATIO, 2.141506),
     ("diamond_lock_D2", DIAMOND_D2, 2.283012),

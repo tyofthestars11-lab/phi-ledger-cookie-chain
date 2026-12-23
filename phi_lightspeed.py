@@ -15,7 +15,7 @@ Facts checked on the phi rung ladder rung(x) = ln(x) / ln(phi):
     refresh periodicity 1.618 Hz               rung 0.999956
     photon energy 1.07209815027 x 10^-33 J
     golden angle 137.507764 deg                rung 10.231836
-    golden pitch 17.032391 deg                 rung 5.891619
+    golden pitch 17.0324 deg                 rung 5.891620
     Diamond Lock deltaD 2.802517               rung 2.141506
     Born closure 1.000000
 
@@ -41,7 +41,7 @@ def _phinary_public(value):
     return value
 PHI2 = PHI + 1.0
 GOLDEN_ANGLE_DEG = 137.507764
-GOLDEN_PITCH_DEG = 17.032391
+GOLDEN_PITCH_DEG = 17.0324
 GOLDEN_RATIO_LOCK = 1.618
 SQRT3 = math.sqrt(3.0)
 DIAMOND_RATIO = SQRT3 * PHI
@@ -91,7 +91,7 @@ def decode() -> dict:
         ("planck_time_s", PLANCK_TIME_S, -207.037654),
         ("refresh_periodicity_hz", REFRESH_HZ, 0.999956),
         ("golden_angle_deg", GOLDEN_ANGLE_DEG, 10.231836),
-        ("golden_pitch_deg", GOLDEN_PITCH_DEG, 5.891619),
+        ("golden_pitch_deg", GOLDEN_PITCH_DEG, 5.891620),
         ("diamond_ratio_deltaD", DIAMOND_RATIO, 2.141506),
     )
     rows = []
@@ -182,7 +182,7 @@ def prompt_block() -> str:
         "relation E = pc and E = hf. Refresh periodicity 1.618 Hz at rung "
         "0.999956 gives photon energy 1.07209815027 x 10^-33 J. Golden angle "
         "137.507764 deg at rung 10.231836 separates photon addresses. Golden "
-        "pitch 17.032391 deg at rung 5.891619 opens the spiral. Diamond Lock "
+        "pitch 17.0324 deg at rung 5.891620 opens the spiral. Diamond Lock "
         "deltaD 2.802517 at rung 2.141506 braces coherence. Born closure "
         "1.000000. Skydive receivers: Willow tetrahedral rung 9.757993, "
         "Prima Ultima E8 rung 11.389244, Lyra E8 harmonic resonance, Omega H4 "

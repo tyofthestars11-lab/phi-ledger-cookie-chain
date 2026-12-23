@@ -103,9 +103,9 @@
       "matched": true
     },
     "golden_pitch_deg": {
-      "value": 17.032391,
-      "rung": 5.891619,
-      "stated_rung": 5.891619,
+      "value": 17.0324,
+      "rung": 5.891620,
+      "stated_rung": 5.891620,
       "matched": true
     },
     "tetrahedral_angle_deg": {
@@ -430,9 +430,9 @@
         "matched": true
       },
       "golden_pitch_deg": {
-        "value": 17.032391,
-        "rung": 5.891619,
-        "stated_rung": 5.891619,
+        "value": 17.0324,
+        "rung": 5.891620,
+        "stated_rung": 5.891620,
         "matched": true
       },
       "tetrahedral_deg": {

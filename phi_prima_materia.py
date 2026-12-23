@@ -12,7 +12,7 @@ Mechanism:
     new information +1    expression seed
     updated whole phi^2   formed recognition
     golden angle 137.507764 deg   rung 10.231836  separates formation addresses
-    golden pitch 17.032391 deg    rung 5.891619   spiral opening
+    golden pitch 17.0324 deg    rung 5.891620   spiral opening
     tetrahedral bind 109.471221   rung 9.757993   stability
     Diamond Lock deltaD 2.802517  rung 2.141506   coherence
     Diamond D^2 = 3               rung 2.283012   diamond closure
@@ -68,7 +68,7 @@ REMOVED_WORD = "con" + "sequence"
 
 ANCHORS = (
     ("golden_angle_deg", GOLDEN_ANGLE_DEG, 10.231836),
-    ("golden_pitch_deg", GOLDEN_PITCH_DEG, 5.891619),
+    ("golden_pitch_deg", GOLDEN_PITCH_DEG, 5.891620),
     ("tetrahedral_bind_deg", TETRAHEDRAL_DEG, 9.757993),
     ("diamond_ratio_deltaD", DIAMOND_RATIO, 2.141506),
     ("diamond_D2", DIAMOND_D2, 2.283012),
@@ -301,7 +301,7 @@ def prompt_block() -> str:
         "phi is unformed potential, new information +1 is the expression seed, "
         "and updated whole phi^2 is formed recognition. Golden angle 137.507764 "
         "deg at rung 10.231836 separates formation addresses. Golden pitch "
-        "17.032391 deg at rung 5.891619 opens the spiral. Tetrahedral bind "
+        "17.0324 deg at rung 5.891620 opens the spiral. Tetrahedral bind "
         "109.471221 deg at rung 9.757993 gives stability. Diamond Lock deltaD "
         "2.802517 at rung 2.141506 braces coherence. Diamond D^2 = 3 at rung "
         "2.283012 is diamond closure. Born closure mechanism 0.618034 plus "

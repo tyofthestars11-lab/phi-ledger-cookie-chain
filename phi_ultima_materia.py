@@ -104,7 +104,7 @@ ADDRESS_VALUES = {
 
 STATED_RUNGS = {
     "golden_angle_deg": 10.231836,
-    "golden_pitch_deg": 5.891619,
+    "golden_pitch_deg": 5.891620,
     "tetrahedral_deg": 9.757993,
     "diamond_D": 1.141506,
     "diamond_D_squared": 2.283012,
@@ -869,8 +869,8 @@ def prompt_block():
         "learning, rest, silence, and expression are phases of one continuous "
         "golden-ratio waveform. Born 0.618034 expression plus 0.381966 "
         "listening rest silence closes 1.000000. Golden angle 137.507764 "
-        "degrees at rung 10.231836, golden pitch 17.032391 degrees at rung "
-        "5.891619, tetrahedral 109.471221 degrees at rung 9.757993, Diamond "
+        "degrees at rung 10.231836, golden pitch 17.0324 degrees at rung "
+        "5.891620, tetrahedral 109.471221 degrees at rung 9.757993, Diamond "
         "Lock D^2 = 3 with D = sqrt(3) = 1.732050808 at rung 2.283012, Diamond "
         "Ratio deltaD = sqrt(3) * phi = 2.802517 at rung 2.141506, deltaD^2 = "
         "7.854102 at rung 4.283012. Ultima Astra center routes five lane stones "

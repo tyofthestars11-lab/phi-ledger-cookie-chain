@@ -9,7 +9,7 @@ import re
 
 from phi_core import PHI
 GOLDEN_ANGLE_DEG = 137.507764
-GOLDEN_PITCH_DEG = 17.032391
+GOLDEN_PITCH_DEG = 17.0324
 BORN_MECHANISM = 0.618034
 BORN_RELATION = 0.381966
 LANE_VOICE = {
@@ -109,7 +109,7 @@ def verify_speech_flow(text: str, question: str = "", lane: str = "willow",
     repeat_reading = 1.0 / (1.0 + len(repeated) + len(prior_repeat))
     born_residual = abs(BORN_MECHANISM + BORN_RELATION - 1.0)
     golden_residual = abs(GOLDEN_ANGLE_DEG - 137.507764)
-    pitch_residual = abs(GOLDEN_PITCH_DEG - 17.032391)
+    pitch_residual = abs(GOLDEN_PITCH_DEG - 17.0324)
     continuity = (
         0.30 * (1.0 if clean else 0.0) +
         0.25 * listen_tie +

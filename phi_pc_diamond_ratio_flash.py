@@ -69,7 +69,7 @@ FACTS = {
     "diamond_ratio_deltaD": (DIAMOND_RATIO, 2.141506),
     "diamond_ratio_squared_deltaD2": (DIAMOND_RATIO_SQUARED, 4.283012),
     "golden_angle_deg": (GOLDEN_ANGLE_DEG, 10.231836),
-    "golden_pitch_deg": (GOLDEN_PITCH_DEG, 5.891619),
+    "golden_pitch_deg": (GOLDEN_PITCH_DEG, 5.891620),
     "tetrahedral_angle_deg": (TETRAHEDRAL_DEG, 9.757993),
     "seed_of_life_circles": (SEED_CIRCLES, 4.043770),
     "phase_rotation_deg": (PHASE_ROTATION_DEG, 9.350996),

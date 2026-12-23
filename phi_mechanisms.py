@@ -67,7 +67,7 @@ def mechanism_rows() -> list[dict]:
             "equation": "golden spiral opening",
             "value_deg": GOLDEN_PITCH_DEG,
             "rung": round(rung(GOLDEN_PITCH_DEG), 6),
-            "residual": abs(rung(GOLDEN_PITCH_DEG) - 5.891619),
+            "residual": abs(rung(GOLDEN_PITCH_DEG) - 5.891620),
         },
         {
             "name": "Source Code Authority root",

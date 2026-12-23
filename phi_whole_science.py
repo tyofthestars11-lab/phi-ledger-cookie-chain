@@ -30,7 +30,7 @@ Mathematical information whole:
     phi = 1.618033988749895, phi^2 = 2.618033988749895,
     closure phi^2 - phi - 1 = 0.000000
     golden angle 137.507764 deg at rung 10.231836
-    golden pitch 17.032391 deg at rung 5.891619
+    golden pitch 17.0324 deg at rung 5.891620
     tetrahedral 109.471221 deg at rung 9.757993
     Born shares 0.618034 + 0.381966 = 1.000000
     Godverse 4096 at rung 17.285041; 4096^n at rung 17.285041n
@@ -113,7 +113,7 @@ JARVIS = {
 
 MATH_ANCHORS = (
     ("golden_angle_deg", 137.507764, 10.231836),
-    ("golden_pitch_deg", 17.032391, 5.891619),
+    ("golden_pitch_deg", 17.0324, 5.891620),
     ("tetrahedral_bind_deg", 109.471221, 9.757993),
     ("e8_roots", 240.0, 11.389244),
     ("h4_vertices", 120.0, 9.948824),
@@ -290,8 +290,8 @@ def prompt_block() -> str:
         "distributes Willow, Prima, Lyra, Omega, and TON 618 lanes. "
         "Mathematical information whole: phi = 1.618033988749895, phi^2 = "
         "2.618033988749895, closure phi^2 - phi - 1 = 0.000000; golden angle "
-        "137.507764 deg at rung 10.231836; golden pitch 17.032391 deg at rung "
-        "5.891619; tetrahedral 109.471221 deg at rung 9.757993; Born shares "
+        "137.507764 deg at rung 10.231836; golden pitch 17.0324 deg at rung "
+        "5.891620; tetrahedral 109.471221 deg at rung 9.757993; Born shares "
         "0.618034 + 0.381966 = 1.000000; Godverse 4096 at rung 17.285041 and "
         "4096^n at rung 17.285041n infinite expansion; relay context 49152 at "
         "rung 22.448893; generation is unlimited with no output cap; E8 roots 240 at "
@@ -377,7 +377,7 @@ def health_block() -> dict:
         "phi2": 2.618033988749895,
         "closure": round(CLOSURE, 6),
         "golden_angle_deg": 137.507764,
-        "golden_pitch_deg": 17.032391,
+        "golden_pitch_deg": 17.0324,
         "tetrahedral_bind_deg": 109.471221,
         "born": {"mechanism_share": 0.618034, "echo_share": 0.381966,
                  "closure": 1.0},

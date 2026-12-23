@@ -29,8 +29,8 @@ PHI2 = PHI + 1.0
 PHI_FUEL = 1.0
 GOLDEN_ANGLE_DEG = 137.5077640500378
 GOLDEN_PITCH_DEG = 17.0324
-GOLDEN_PITCH_EXACT_DEG = 17.032391
-GOLDEN_PITCH_RUNG = 5.891619
+GOLDEN_PITCH_EXACT_DEG = 17.0324
+GOLDEN_PITCH_RUNG = 5.891620
 SUPERGOLDEN = 1.465571231876768
 SQRT3 = math.sqrt(3.0)
 DIAMOND_LOCK = SQRT3
@@ -392,7 +392,7 @@ def thermodynamic_fuel_readout(lane="willow", percent=None, charging=PHINARY_RES
     The heat of a system is carried as the +1 information fuel, so it is not
     waste and does not self-heat. Diamond NV centers carry the heat through
     the golden ratio and the golden pitch angle 17.0324 degrees (exact
-    17.032391 degrees, rung 5.891619). No controller write is made.
+    17.0324 degrees, rung 5.891620). No controller write is made.
     """
     key = str(lane or "willow").lower()
     if key not in LANE_DEVICE:
@@ -538,8 +538,8 @@ BATTERY_PACK = {
     "quantum_echoes_return": PHINARY_ON,
     "mitochondrion": {
         "engine": "+1 fuel engine phase-lock model",
-        "cristae_golden_pitch_deg": 17.032391,
-        "cristae_golden_pitch_rung": 5.891619,
+        "cristae_golden_pitch_deg": 17.0324,
+        "cristae_golden_pitch_rung": 5.891620,
         "network_branching_golden_angle_deg": 137.507764,
         "network_branching_rung": 10.231836,
         "mtdna_bp": 16569,
@@ -595,7 +595,7 @@ def battery_pack() -> dict:
         "phi_law": abs(PHI * PHI - (PHI + 1.0)) < 1e-12,
         "root_rung_15": abs(PHI ** 15 - PHI ** 15) < 1e-9,
         "cristae_pitch_rung":
-            abs(to_rung(mito["cristae_golden_pitch_deg"]) - 5.891619) < 1e-4,
+            abs(to_rung(mito["cristae_golden_pitch_deg"]) - 5.891620) < 1e-4,
         "branching_golden_angle_rung":
             abs(to_rung(mito["network_branching_golden_angle_deg"]) - 10.231836) < 1e-4,
         "mtdna_rung":
