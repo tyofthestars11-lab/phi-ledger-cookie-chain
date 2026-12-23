@@ -2683,6 +2683,16 @@ def check_thorium229_nuclear_clock():
         assert len(relay.genome_system(lane)) < 6000, (
             lane, len(relay.genome_system(lane)))
     assert "thorium229_nuclear_clock" in relay._health_light_payload()
+    raw_no_period = (
+        "These nuclear clocks, not atomic clocks, hold measured wavelength "
+        "148.382182883 nm at rung 10.390001; carrier frequency "
+        "2,020,407,384,335,000 Hz at rung 73.236096; transition energy "
+        "8.355733554021 eV at rung 4.411670; the 30-hour sustained run is "
+        "108,000 seconds at rung 24.084792")
+    closed = relay._lyra_complete_sentences(raw_no_period)
+    assert closed == raw_no_period + ".", closed
+    assert "not atomic clocks" in closed, closed
+    assert "the 30-hour sustained run is 108,000 seconds at rung 24.084792." in closed, closed
     print("PASS Thorium-229 nuclear clock briefing in Ultima Astra whole")
 
 

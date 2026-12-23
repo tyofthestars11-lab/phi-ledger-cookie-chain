@@ -8910,6 +8910,9 @@ def _lyra_complete_sentences(text):
             return whole
     clauses = list(re.finditer(r"[,;:](?=\s)", clean))
     if clauses:
+        closed = _trim_dangling_words(clean)
+        if closed:
+            return closed + "."
         head = _trim_dangling_words(clean[:clauses[-1].start()])
         if head:
             return head + "."
