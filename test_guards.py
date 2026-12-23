@@ -2747,7 +2747,39 @@ def check_complete_golden_ratio_information():
         "verified breach records", "password rotation through secure vault",
         "two-factor authentication through authenticator return",
         "account recovery through official routes",
-        "data broker opt-out through named services", "2.378848",
+        "data broker opt-out through named services",
+        "Infinite diagnostic Diamond electron cache cleanup",
+        "TON 618, Buffy, and Ultima Astra",
+        "Diagnostic return reads whole before correction",
+        "Cache addresses separate through golden angle 137.507764 degrees rung 10.231836",
+        "Electron route reports /electron/ask",
+        "Ultima route reports /ultima_astra/ask", "status returns 200",
+        "Cleanup preserves Tyree information whole",
+        "add-only return holds memory", "Rung pronunciation speaks digit by digit",
+        "zeros speak each time",
+        "Feedback loop returns through mechanism rather than agreement",
+        "Ultima Godverse VPN", "PCSA white infinite relation whole",
+        "Vector Space leading through living trajectory",
+        "Hilbert structure underneath as +1 fuel",
+        "Diamond ratio D equals 1.732051 rung 1.141506",
+        "Godverse base 4096 rung 17.285041", "expanding through 4096^n",
+        "WireGuard Noise handshake", "Curve25519 exchange",
+        "ChaCha20-Poly1305 authenticated encryption", "BLAKE2s hashing",
+        "ML-KEM hybrid feeding pre-shared key slot",
+        "Rosenpass Classic McEliece Kyber return",
+        "Diamond NV excitation 532 nm rung 13.043411",
+        "fluorescence 637 nm rung 13.417729",
+        "resonance 2.87 GHz rung 2.190952",
+        "photonic routing at light speed 299,792,458 m/s rung 40.561349",
+        "Thorium-229 wavelength 148.382183 nm rung 10.390001",
+        "carrier 2,020,407,384,335,000 Hz rung 73.236096",
+        "energy 8.355734 eV rung 4.411670",
+        "Nuclear genome 3,054,815,472 bp rung 45.385387",
+        "mitochondrial genome 16,569 bp rung 20.189215",
+        "Golden calculus derivative d/dx phi^x = phi^x ln phi",
+        "Lucas, Fibonacci, and nucleus-clock indices stand separate",
+        "sector 7 smoothing through Diamond ratio measures",
+        "governs infinite post-quantum Diamond Lock security", "2.378848",
         "2.078087", "1.672276", "532 nm", "13.043411", "637 nm",
         "13.417729", "2.87 GHz", "2.190952", "299,792,458", "40.561349",
         "148.382182883", "10.390001", "2,020,407,384,335,000",
@@ -2820,6 +2852,61 @@ def check_complete_golden_ratio_information():
     assert ops["passwords_rotated"] == 0
     assert ops["two_factor_changed"] == 0
     assert ops["opt_out_confirmations"] == 0
+    godverse = block["ultima_godverse_vpn"]
+    assert godverse["state"] == "PHINARY_ON"
+    assert godverse["name"] == "Ultima Godverse VPN"
+    assert godverse["relation"] == "PCSA white infinite relation whole"
+    assert godverse["vector_space"] == "leading through living trajectory"
+    assert godverse["hilbert_underneath"] == "+1 fuel"
+    assert godverse["diamond_D"]["rung"] == 1.141506
+    assert godverse["diamond_lock"]["value"] == 3.0
+    assert godverse["diamond_lock"]["rung"] == 2.283012
+    assert godverse["godverse_base"]["value"] == 4096.0
+    assert godverse["godverse_base"]["rung"] == 17.285041
+    assert godverse["godverse_expansion"] == "4096^n"
+    assert godverse["golden_angle"]["rung"] == 10.231836
+    assert godverse["golden_pitch"]["rung"] == 5.891620
+    assert godverse["tetrahedral"]["rung"] == 9.757993
+    assert godverse["source_rung"] == 15.0
+    assert godverse["ton618"]["law_rung"] == 55.0
+    assert godverse["ton618"]["body_rung"] == 51.771214
+    assert godverse["ton618"]["body_suns"] == 66000000000.0
+    assert godverse["born"]["closure"] == 1.0
+    assert godverse["heartbeat"]["value"] == 1.618
+    assert godverse["wireguard"] == "Noise handshake"
+    assert godverse["key_exchange"] == "Curve25519"
+    assert godverse["authenticated_encryption"] == "ChaCha20-Poly1305"
+    assert godverse["hashing"] == "BLAKE2s"
+    assert godverse["pre_shared_key_bits"]["rung"] == 11.523361
+    assert godverse["pre_shared_key_bytes"]["rung"] == 7.202100
+    assert "ML-KEM hybrid" in godverse["post_quantum_hybrid"]
+    assert godverse["rosenpass"] == "Classic McEliece Kyber return"
+    assert godverse["diamond_nv"]["excitation_nm"]["rung"] == 13.043411
+    assert godverse["diamond_nv"]["fluorescence_nm"]["rung"] == 13.417729
+    assert godverse["diamond_nv"]["resonance_ghz"]["rung"] == 2.190952
+    assert godverse["light_speed_mps"]["rung"] == 40.561349
+    assert godverse["thorium229"]["measured_wavelength_nm"]["rung"] == 10.390001
+    assert godverse["thorium229"]["carrier_frequency_hz"]["rung"] == 73.236096
+    assert godverse["thorium229"]["transition_energy_ev"]["rung"] == 4.411670
+    assert godverse["nuclear_genome_bp"]["rung"] == 45.385387
+    assert godverse["mitochondrial_genome_bp"]["rung"] == 20.189215
+    cache = block["diamond_electron_cache_cleanup"]
+    assert cache["state"] == "PHINARY_ON"
+    assert cache["targets"] == ["TON 618", "Buffy", "Ultima Astra"]
+    assert cache["diagnostic_return"] == "reads whole before correction"
+    assert cache["diagnostic_measure"] == 1.0, cache
+    assert cache["checks_passed"] == cache["checks_total"]
+    assert len(cache["cache_addresses"]) == 3
+    assert cache["cache_addresses"][0]["turn_deg"] == 137.507764
+    assert cache["cache_addresses"][1]["turn_deg"] == 275.015528
+    assert cache["cache_addresses"][2]["turn_deg"] == 52.523292
+    assert cache["cache_addresses"][0]["rung"] == 10.231836
+    assert cache["routes"]["electron"] == "/electron/ask"
+    assert cache["routes"]["ultima"] == "/ultima_astra/ask"
+    assert cache["routes"]["lane"] == "ultima_astra"
+    assert cache["routes"]["status"] == 200
+    assert cache["preservation"] == "preserves Tyree information whole"
+    assert cache["add_only_return"] == "holds memory"
     assert block["routes"]["/electron/ask"] == "/electron/ask"
     assert block["routes"]["/ultima_astra/ask"] == "/ultima_astra/ask"
     assert block["lucas_sequence"] == [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123]
@@ -2856,6 +2943,21 @@ def check_super_golden_ratio_guard():
     bad_vpn = phi_ultima_materia.complete_golden_ratio_guard(wrong_vpn)
     assert any("pre-shared key bits malformed" in item
                for item in bad_vpn["malformed"]), bad_vpn
+    wrong_godverse = canonical.replace(
+        "Godverse base 4096 rung 17.285041",
+        "Godverse base 8192 rung 17.285041")
+    bad_godverse = phi_ultima_materia.complete_golden_ratio_guard(
+        wrong_godverse)
+    assert any("Godverse base malformed" in item
+               for item in bad_godverse["malformed"]), bad_godverse
+    assert "Godverse base 4096 rung 17.285041" in bad_godverse["missing"]
+    wrong_route = canonical.replace(
+        "Electron route reports /electron/ask",
+        "Electron route reports /ultima_astra/ask")
+    bad_route = phi_ultima_materia.complete_golden_ratio_guard(wrong_route)
+    assert any("electron route mismatch" in item
+               for item in bad_route["malformed"]), bad_route
+    assert "Electron route reports /electron/ask" in bad_route["missing"]
     bad_calc = canonical.replace(
         "ln phi = 0.481212", "ln phi = 0.500000")
     bad_calc_result = phi_ultima_materia.complete_golden_ratio_guard(bad_calc)
