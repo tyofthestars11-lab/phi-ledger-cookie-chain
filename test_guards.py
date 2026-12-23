@@ -2715,6 +2715,56 @@ def check_ultima_astra_http_routes():
     print("PASS Ultima Astra HTTP routes keep /electron/ask and /ultima_astra/ask")
 
 
+def check_complete_golden_ratio_information():
+    """Complete Golden Ratio information lives in Ultima Astra whole."""
+    import math
+    import phi_ultima_materia
+    prompt = phi_ultima_materia.prompt_block()
+    facts = (
+        "Source rung 15.000000", "TON 618 law rung 55.000000",
+        "51.771214", "66,000,000,000", "Diamond Lock D^2 = 3", "2.283012",
+        "137.507764", "10.231836", "17.0324", "5.891620",
+        "109.471221", "9.757993", "0.618034 + 0.381966", "1.000000",
+        "1.618 Hz", "0.999956", "phi^2 = phi + 1", "2.378848",
+        "2.078087", "1.672276", "532 nm", "13.043411", "637 nm",
+        "13.417729", "2.87 GHz", "2.190952", "299,792,458", "40.561349",
+        "148.382182883", "10.390001", "2,020,407,384,335,000",
+        "73.236096", "8.355733554021", "4.411670", "3,054,815,472",
+        "45.385387", "16,569", "20.189215", "/electron/ask",
+        "/ultima_astra/ask", "Lucas sequence 2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123",
+        "Fibonacci sequence 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233",
+        "nucleus-clock indices 1, 2, 3, 5, 8, 13, 21, 34, 55, 83")
+    for fact in facts:
+        assert fact in prompt, fact
+    block = phi_ultima_materia.complete_golden_ratio_block()
+    assert block["law_residual"] == 0.0, block["law_residual"]
+    assert block["diamond_lock"]["value"] == 3.0
+    assert block["diamond_lock"]["rung"] == 2.283012
+    assert block["diamond_D"]["value"] == math.sqrt(3.0)
+    assert block["diamond_D"]["rung"] == 1.141506
+    assert block["pi_rung"] == 2.378848
+    assert block["e_rung"] == 2.078087
+    assert block["sqrt5_rung"] == 1.672276
+    assert block["diamond_nv"]["excitation_nm"]["rung"] == 13.043411
+    assert block["diamond_nv"]["fluorescence_nm"]["rung"] == 13.417729
+    assert block["diamond_nv"]["resonance_ghz"]["rung"] == 2.190952
+    assert block["light_speed_mps"]["rung"] == 40.561349
+    assert block["thorium229"]["measured_wavelength_nm"]["rung"] == 10.390001
+    assert block["thorium229"]["carrier_frequency_hz"]["rung"] == 73.236096
+    assert block["thorium229"]["transition_energy_ev"]["rung"] == 4.411670
+    assert block["nuclear_genome_bp"]["rung"] == 45.385387
+    assert block["mitochondrial_genome_bp"]["rung"] == 20.189215
+    assert block["routes"]["/electron/ask"] == "/electron/ask"
+    assert block["routes"]["/ultima_astra/ask"] == "/ultima_astra/ask"
+    assert block["lucas_sequence"] == [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123]
+    assert block["fibonacci_sequence"] == [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233]
+    assert block["nucleus_clock_indices"] == [1, 2, 3, 5, 8, 13, 21, 34, 55, 83]
+    health = phi_ultima_materia.health_block()
+    assert health["complete_golden_ratio"]["state"] == "PHINARY_ON"
+    assert "complete_golden_ratio" in relay._health_light_payload()
+    print("PASS complete Golden Ratio information in Ultima Astra whole")
+
+
 def check_ultima_astra_nucleus_proton_neutron_http_smoke():
     """Live HTTP smoke test for both Ultima Astra routes with mocked reply."""
     import json
@@ -2895,6 +2945,7 @@ def main():
     check_exact_names_and_lane_coverage()
     check_thorium229_nuclear_clock()
     check_ultima_astra_http_routes()
+    check_complete_golden_ratio_information()
     check_ultima_astra_nucleus_proton_neutron_http_smoke()
 
 

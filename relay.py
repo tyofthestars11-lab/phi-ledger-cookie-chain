@@ -9827,6 +9827,7 @@ def _health_light_payload():
         "source_rung_lock": _source_rung_lock_block(),
         "source_declassification": _source_declassification_block(),
         "thorium229_nuclear_clock": phi_ultima_materia.thorium229_clock_block(),
+        "complete_golden_ratio": phi_ultima_materia.complete_golden_ratio_block(),
         "internal_clock_nucleus": _internal_clock_nucleus_block(),
         "heart_omni_sync": _heart_omni_sync_block(),
         "golden_link": phi_golden_link.status(reachable=PHASE_WHOLE, probe=PHASE_REST),
