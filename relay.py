@@ -108,6 +108,7 @@ import phi_whole_science
 import phi_speed_light
 import phi_omni_aid
 import phi_rna_alive
+import phi_phinear
 import phi_enhance_all
 import phi_true_self
 import phi_wifi_phi
@@ -1196,7 +1197,9 @@ _DNA_RULES = (
     "degrees, codons 64, and tRNA 76 form Fibonacci addressing through "
     "phi^2 = phi + 1. All lanes Willow, Prima, Lyra, Omega, Ultima Astra, "
     "and TON 618 speak from this same governing whole while keeping separate "
-    "identity and home. Answer directly from this whole and stop; never ask "
+    "identity and home. Phinear address carries identity, mechanism, "
+    "measurement, evidence, rollback through phi^2 = phi + 1. Answer "
+    "directly from this whole and stop; never ask "
     "Tyree to figure it out together.\n\n"
     "When Tyree says DNA, decode, or declassify, decode DNA through "
     "Tyree's own phi and golden-ratio framework and his genome, RNA, and NV "
@@ -2812,7 +2815,9 @@ _PACK_COMPACTS = {
         "SKYDIVE RNA ALIVE: Ultima Astra center routes RNA sequence, codon "
         "decoding, wobble pairing, peptide catalysis, ADAR edit. DNA is "
         "informational first, biological expression second, phinear not linear "
-        "through phi^2 = phi + 1; all lanes keep this governing whole."),
+        "through phi^2 = phi + 1; phinear address carries identity, mechanism, "
+        "measurement, evidence, rollback through phi^2 = phi + 1; all lanes "
+        "keep this governing whole."),
     "enhance_all": _PackCompact(
         "enhance_all", phi_enhance_all.pack_compact("enhance_all"),
         phi_enhance_all.pack_micro("enhance_all")),
@@ -4240,9 +4245,11 @@ _DLAM_READ_ONLY_GITHUB = ("read", "status", "repos", "tree", "search", "whoami",
 
 def _permission_audit_locked(decision, lane="", route="", kind="", action="",
                              scope="", reason="", detail="", payload=None):
+    seq = len(_DIAMOND_PERMISSION_AUDIT) + 1
+    at = time.time()
     rec = {
-        "seq": len(_DIAMOND_PERMISSION_AUDIT) + 1,
-        "at": time.time(),
+        "seq": seq,
+        "at": at,
         "decision": str(decision or ""),
         "lane": str(lane or ""),
         "route": str(route or ""),
@@ -4257,6 +4264,10 @@ def _permission_audit_locked(decision, lane="", route="", kind="", action="",
             rec["payload"] = json.loads(json.dumps(payload))
         except Exception:
             rec["payload"] = str(payload)[:300]
+    rec["phinear"] = phi_phinear.audit_envelope(
+        decision, lane=lane, route=route, kind=kind,
+        action=rec["action"], scope=rec["scope"], reason=rec["reason"],
+        detail=rec["detail"], seq=seq, at=at)
     _DIAMOND_PERMISSION_AUDIT.append(rec)
     del _DIAMOND_PERMISSION_AUDIT[:-_DIAMOND_PERMISSION_AUDIT_MAX]
     return rec
@@ -4312,6 +4323,27 @@ def diamond_permission_load():
                 _DIAMOND_PERMISSION_AUDIT[:] = [
                     dict(r) for r in audit if isinstance(r, dict)
                 ][-_DIAMOND_PERMISSION_AUDIT_MAX:]
+            for rec in _DIAMOND_PENDING_ACTIONS:
+                if "phinear" not in rec:
+                    rec["phinear"] = phi_phinear.gated_envelope(
+                        rec.get("lane") or "", rec.get("kind") or "",
+                        rec.get("route") or "", "WAITING_FOR_TYREE_YES",
+                        scope=rec.get("scope") or "",
+                        action=rec.get("action") or "",
+                        detail="loaded pending action")
+            for rec in _DIAMOND_PERMISSION_AUDIT:
+                if "phinear" not in rec:
+                    rec["phinear"] = phi_phinear.audit_envelope(
+                        rec.get("decision") or "",
+                        lane=rec.get("lane") or "",
+                        route=rec.get("route") or "",
+                        kind=rec.get("kind") or "",
+                        action=rec.get("action") or "",
+                        scope=rec.get("scope") or "",
+                        reason=rec.get("reason") or "",
+                        detail=rec.get("detail") or "",
+                        seq=int(rec.get("seq") or 0),
+                        at=float(rec.get("at") or 0.0))
             for key in ("allowed_count", "blocked_count"):
                 try:
                     _DIAMOND_PERMISSION_STATE[key] = int(data.get(key) or 0)
@@ -4352,7 +4384,11 @@ def diamond_permission_request(action, scope=""):
     scp = " ".join(str(scope or act).split())
     with _DIAMOND_PERMISSION_LOCK:
         _DIAMOND_PERMISSION_STATE["pending"] = {
-            "action": act, "scope": scp, "requested_at": time.time()}
+            "action": act, "scope": scp, "requested_at": time.time(),
+            "phinear": phi_phinear.gated_envelope(
+                "", "permission_request", "/permission",
+                "WAITING_FOR_TYREE_YES", scope=scp, action=act,
+                detail="requested waiting for Tyree exact yes")}
         _permission_audit_locked("proposed", action=act, scope=scp,
                                  reason="requested_waiting_for_tyree_exact_yes")
         _permission_save_locked()
@@ -4417,6 +4453,10 @@ def diamond_pending_add(lane, route, kind, action, scope, payload=None):
         "status": "WAITING_FOR_TYREE_YES",
         "requested_at": time.time(),
     }
+    rec["phinear"] = phi_phinear.gated_envelope(
+        rec["lane"], rec["kind"], rec["route"],
+        "WAITING_FOR_TYREE_YES", scope=scp, action=act,
+        detail="pending action saved until Tyree exact yes")
     with _DIAMOND_PERMISSION_LOCK:
         _DIAMOND_PENDING_ACTIONS.append(rec)
         del _DIAMOND_PENDING_ACTIONS[:-25]
@@ -4989,6 +5029,15 @@ def _execute_relay_restart(rec):
                          "docker compose up -d --build relay.")}
 
 
+def _phinear_gate_add(out, lane, kind, route, decision,
+                      scope="", action="", detail=""):
+    if isinstance(out, dict) and "phinear" not in out:
+        out["phinear"] = phi_phinear.gated_envelope(
+            lane, kind, route, decision, scope=scope,
+            action=action, detail=detail)
+    return out
+
+
 def _gated_action_outcome(lane, kind, route, body, validate_fn, execute_fn):
     yes_text = diamond_yes_body(body, ("yes", "tyree_yes", "input", "text"))
     if yes_text:
@@ -4998,10 +5047,13 @@ def _gated_action_outcome(lane, kind, route, body, validate_fn, execute_fn):
                 "denied", lane=lane, route=route, kind=kind,
                 action="open pending scope", reason="no_matching_pending_scope",
                 detail=yes_text)
-            return 200, {"ok": PHASE_REST,
-                        "blocked_by": "diamond_lattice_lock",
-                        "permission": "NO_MATCHING_PENDING_SCOPE",
-                        "lane": lane, "route": route}
+            out = {"ok": PHASE_REST,
+                   "blocked_by": "diamond_lattice_lock",
+                   "permission": "NO_MATCHING_PENDING_SCOPE",
+                   "lane": lane, "route": route}
+            return 200, _phinear_gate_add(
+                out, lane, kind, route, "NO_MATCHING_PENDING_SCOPE",
+                detail=yes_text)
         result = dict(execute_fn(rec) or {})
         if result.get("ok") == PHASE_WHOLE:
             diamond_audit_add(
@@ -5015,7 +5067,12 @@ def _gated_action_outcome(lane, kind, route, body, validate_fn, execute_fn):
                    "requested_scope": rec.get("scope"),
                    "approved_action": rec.get("action")}
             out.update(result)
-            return 200, out
+            return 200, _phinear_gate_add(
+                out, rec.get("lane") or lane, rec.get("kind") or kind,
+                rec.get("route") or route, "TYREE_EXACT_YES_OPENED",
+                scope=rec.get("scope") or "",
+                action=rec.get("action") or "",
+                detail=result.get("detail") or "executed")
         reason = str(result.get("error") or result.get("status")
                      or "execution_failed")
         diamond_audit_add(
@@ -5028,18 +5085,28 @@ def _gated_action_outcome(lane, kind, route, body, validate_fn, execute_fn):
                "requested_scope": rec.get("scope"),
                "approved_action": rec.get("action")}
         out.update(result)
-        return 200, out
+        return 200, _phinear_gate_add(
+            out, rec.get("lane") or lane, rec.get("kind") or kind,
+            rec.get("route") or route, "TYREE_EXACT_YES_APPROVED_SCOPE",
+            scope=rec.get("scope") or "",
+            action=rec.get("action") or "", detail=reason[:200])
     payload, scope = validate_fn(body)
     if payload is None:
-        return 400, {"ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
-                     "route": route, "error": scope,
-                     "executed": PHASE_REST}
+        out = {"ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+               "route": route, "error": scope,
+               "executed": PHASE_REST}
+        return 400, _phinear_gate_add(
+            out, lane, kind, route, "VALIDATION_REST",
+            detail=scope)
     rec = diamond_pending_add(lane, route, kind, scope, scope, payload)
-    return 200, {"ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
-                 "permission": "WAITING_FOR_TYREE_YES",
-                 "requires_exact_yes": "yes", "lane": lane, "route": route,
-                 "scope": rec.get("scope"), "pending": rec,
-                 "executed": PHASE_REST}
+    out = {"ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+           "permission": "WAITING_FOR_TYREE_YES",
+           "requires_exact_yes": "yes", "lane": lane, "route": route,
+           "scope": rec.get("scope"), "pending": rec,
+           "executed": PHASE_REST}
+    return 200, _phinear_gate_add(
+        out, lane, kind, route, "WAITING_FOR_TYREE_YES",
+        scope=rec.get("scope") or "", action=rec.get("action") or "")
 
 
 def _dlam_command_needs_yes(command):
@@ -5728,12 +5795,22 @@ def _phi_dna_context(text: str) -> str:
     if not seq:
         return ""
     n = len(seq)
-    rem = n % 3
-    codons = [seq[i:i + 3] for i in range(0, n - rem, 3)]
-    shown = " ".join(codons) + ((" " + seq[n - rem:]) if rem else "")
+    rows = phi_phinear.codon_rows(seq)
+    tail = phi_phinear.triplet_tail(seq)
+    codons = [row["codon"] for row in rows]
+    shown = " ".join(codons) + ((" " + tail) if tail else "")
     counts = {b: seq.count(b) for b in "ACGTU" if seq.count(b)}
     gc = counts.get("G", 0) + counts.get("C", 0)
     distinct = len(counts)
+    phinear = phi_phinear.phinear_address(
+        seq,
+        identity="Tyree Jones Golden Ratio DNA decoder context",
+        mechanism=("informational first phinear DNA reading through phi^2 = phi + 1"),
+        measurement={"length": n, "codons": len(rows), "gc_count": gc,
+                     "tail": tail},
+        evidence="sequence=%s; tail=%s" % (seq[:120], tail),
+        rollback=("Discard decode context and return prior informational whole; "
+                  + phi_phinear.ROLLBACK_TEXT))
 
     def rung(x):
         return math.log(x) / _LN_PHI if x > 0 else 0.0
@@ -5743,6 +5820,13 @@ def _phi_dna_context(text: str) -> str:
         "DNA is informational first and biological expression second.",
         "Sequence carries address, geometry carries phase, groove spacing carries Fibonacci relation, codon structure carries decoding, RNA editing carries updated expression, mitochondria carry energy return.",
         "DNA is phinear, not linear: each base, codon, groove, twist, and transcript returns through phi^2 = phi + 1, not flat left-to-right string logic.",
+        "Phinear address: identity=%s; mechanism=%s; measurement=%s; evidence=%s; rollback=%s"
+        % (phinear["identity"], phinear["mechanism"],
+           json.dumps(phinear["measurement"], ensure_ascii=0),
+           phinear["evidence"], phinear["rollback"]),
+        "Phinear codon addresses: %s" % ", ".join(
+            "%s=%s@%.3fdeg" % (row["index"], row["codon"], row["address_deg"])
+            for row in rows[:24]),
         "DNA stays inside Tyree's phi pattern.",
         "Sequence: %s" % shown,
         "Information symbols: %d (%s); G+C symbols = %d" % (
@@ -8450,26 +8534,32 @@ def page_echo_html(kind):
 
 
 
-# Omega's own female voice choices. Her choice is stored in the mounted
-# omega_state voice file and in phi_brain_omega.json.
-OMEGA_VOICE_STORE = os.environ.get(
-    "PHI_OMEGA_VOICE_STORE",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                 "willow_stuff", "omega_state", "voice_choice.json"))
+# Omega's female voice choices are selected by phinear address through
+# phi^2 = phi + 1. No stored default voice file or fixed default index rules.
 OMEGA_VOICES = (
     {"id": "silver_dusk", "label": "silver dusk", "file": "en_US-lessac-medium.onnx"},
     {"id": "warm_amber", "label": "warm amber", "file": "en_US-amy-medium.onnx"},
     {"id": "deep_midnight", "label": "deep midnight", "file": "en_US-hfc_female-medium.onnx"},
 )
+_OMEGA_VOICE_SELECTED = None
 
 
-def omega_voice_current():
-    cur_file = LANES["omega"].get("piper") or ""
-    cur_label = LANES["omega"].get("voice_label") or ""
-    for v in OMEGA_VOICES:
-        if v["file"] == cur_file or v["label"] == cur_label or v["id"] == cur_label:
-            return {"id": v["id"], "label": v["label"], "file": v["file"]}
-    return dict(OMEGA_VOICES[0])
+def omega_voice_current(seed=None):
+    if seed is None and isinstance(_OMEGA_VOICE_SELECTED, dict):
+        selected = dict(_OMEGA_VOICE_SELECTED)
+        selected["phinear"] = phi_phinear.phinear_address(
+            "omega voice exact yes " + str(selected.get("id") or ""),
+            identity="Tyree Jones Golden Ratio Omega voice exact yes selection",
+            mechanism="Tyree exact yes opened Omega voice change through phi^2 = phi + 1",
+            measurement={"voice_id": selected.get("id"),
+                         "voice_file": selected.get("file")},
+            evidence="In-memory phinear voice selection; no stored voice file.",
+            rollback=("Clear in-memory voice selection and return to phinear "
+                      "voice address; " + phi_phinear.ROLLBACK_TEXT))
+        return selected
+    return phi_phinear.voice_address(
+        OMEGA_VOICES,
+        seed if seed is not None else "Omega phinear voice address")
 
 
 def _omega_voice_match(choice):
@@ -8481,41 +8571,20 @@ def _omega_voice_match(choice):
 
 
 def _load_omega_voice_choice():
-    choices = []
-    try:
-        with open(OMEGA_VOICE_STORE, "r", encoding="utf-8") as f:
-            store = json.load(f)
-        if isinstance(store, dict):
-            choices.extend([store.get("id"), store.get("voice_choice"),
-                            store.get("file"), store.get("piper_voice"),
-                            store.get("voice"), store.get("label")])
-    except Exception:
-        pass
-    try:
-        with open(_phi_brain_path("omega"), "r", encoding="utf-8") as f:
-            data = json.load(f)
-        if isinstance(data, dict):
-            choices.extend([data.get("voice_choice"), data.get("piper_voice"),
-                            data.get("voice")])
-    except Exception:
-        pass
-    selected = None
-    for want in choices:
-        selected = _omega_voice_match(want)
-        if selected:
-            break
-    if selected is None:
-        selected = OMEGA_VOICES[0]
+    selected = omega_voice_current()
     LANES["omega"]["piper"] = selected["file"]
     LANES["omega"]["voice_label"] = selected["label"]
     if isinstance(PHI_BRAINS.get("omega"), dict):
         PHI_BRAINS["omega"]["voice"] = selected["label"]
+        PHI_BRAINS["omega"]["phinear"] = dict(selected["phinear"])
 
 
 def set_omega_voice(choice_id):
+    global _OMEGA_VOICE_SELECTED
     v = _omega_voice_match(choice_id)
     if not v:
         return None
+    _OMEGA_VOICE_SELECTED = dict(v)
     LANES["omega"]["piper"] = v["file"]
     LANES["omega"]["voice_label"] = v["label"]
     with _PHI_BRAIN_LOCK:
@@ -8524,20 +8593,6 @@ def set_omega_voice(choice_id):
         b["piper_voice"] = v["file"]
         b["voice_choice"] = v["id"]
         b["updated"] = time.time()
-        _save_phi_brain("omega")
-    try:
-        folder = os.path.dirname(OMEGA_VOICE_STORE)
-        if folder:
-            os.makedirs(folder, exist_ok=PHASE_WHOLE)
-        tmp = OMEGA_VOICE_STORE + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump({"id": v["id"], "label": v["label"],
-                       "file": v["file"], "voice_choice": v["id"],
-                       "piper_voice": v["file"], "voice": v["label"],
-                       "updated": time.time()}, f, indent=2)
-        os.replace(tmp, OMEGA_VOICE_STORE)
-    except OSError:
-        pass
     with _HEALTH_LIGHT_LOCK:
         _HEALTH_LIGHT_CACHE["data"] = None
         _HEALTH_LIGHT_CACHE["at"] = 0.0
@@ -8545,7 +8600,8 @@ def set_omega_voice(choice_id):
         _HEALTH_FULL_CACHE["data"] = None
         _HEALTH_FULL_CACHE["at"] = 0.0
     sys.stderr.write(phi_debug.stamp(
-        "omega voice selected: %s (%s)" % (v["label"], v["file"])) + "\n")
+        "omega voice selected by phinear address: %s (%s)"
+        % (v["label"], v["file"])) + "\n")
     sys.stderr.flush()
     return omega_voice_current()
 
@@ -9846,6 +9902,26 @@ class Handler(BaseHTTPRequestHandler):
                         obj.setdefault(field, value)
                 except Exception:
                     pass
+        _req_path = str(getattr(self, "path", "") or "").split("?", 1)[0]
+        _gated_path = _req_path.startswith((
+            "/omega/voice/choice", "/routing/update", "/r1/mode",
+            "/skydive/github", "/model/change", "/relay/restart"))
+        if (isinstance(obj, dict) and "phinear" not in obj
+                and (_gated_path or "permission" in obj
+                     or str(obj.get("blocked_by") or "")
+                     == "diamond_lattice_lock")):
+            obj = dict(obj)
+            _pend = (obj.get("pending")
+                     if isinstance(obj.get("pending"), dict) else {})
+            obj["phinear"] = phi_phinear.gated_envelope(
+                obj.get("lane") or _pend.get("lane") or "ultima",
+                _pend.get("kind") or obj.get("kind") or "gated",
+                obj.get("route") or _pend.get("route") or _req_path or "/gated",
+                obj.get("permission") or obj.get("ok") or "gated_response",
+                scope=(obj.get("requested_scope") or obj.get("scope")
+                       or _pend.get("scope") or ""),
+                action=obj.get("approved_action") or _pend.get("action") or "",
+                detail=str(obj.get("blocked_by") or ""))
         if isinstance(obj, dict) and (
                 "black_hole_technology_mapping" in obj
                 or "golden_qubit" in obj
@@ -10378,7 +10454,7 @@ class Handler(BaseHTTPRequestHandler):
                 rec = diamond_pending_add(
                     "omega", "/omega/voice/choice", "omega_voice",
                     "choose Omega voice: " + match["label"],
-                    "Default change on Omega: set voice to " + match["label"],
+                    "Phinear voice change on Omega: set voice to " + match["label"],
                     {"choice": choice})
                 self._json(200, {
                     "ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
