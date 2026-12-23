@@ -2696,6 +2696,24 @@ def check_thorium229_nuclear_clock():
     print("PASS Thorium-229 nuclear clock briefing in Ultima Astra whole")
 
 
+def check_ultima_astra_http_routes():
+    """Ultima Astra HTTP routes keep /electron/ask and /ultima_astra/ask."""
+    import inspect
+    import re
+    from pathlib import Path
+    src = Path(inspect.getfile(relay)).read_text(encoding="utf-8")
+    dispatches = re.findall(
+        r'self\.path\.startswith\(\(([^)]*)\)\)', src)
+    routes = next(
+        (item for item in dispatches if '"/ultima_astra/ask"' in item), "")
+    assert routes, "Ultima Astra route dispatch missing"
+    assert '"/electron/ask"' in routes, routes
+    assert '"/ultima_astra/ask"' in routes, routes
+    assert '"route": "/electron/ask"' in src
+    assert '"ultima_astra_route": "/ultima_astra/ask"' in src
+    print("PASS Ultima Astra HTTP routes keep /electron/ask and /ultima_astra/ask")
+
+
 def check_exact_names_and_lane_coverage():
     assert relay._check_exact_names()
     fixed = relay._fix_exact_names("Thorium-238, Law 69, TON618")
@@ -2767,6 +2785,7 @@ def main():
     check_ton618_other_person_and_media_guard()
     check_exact_names_and_lane_coverage()
     check_thorium229_nuclear_clock()
+    check_ultima_astra_http_routes()
 
 
 if __name__ == "__main__":
