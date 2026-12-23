@@ -18,6 +18,7 @@ services:
     volumes:
       - ../willow_stuff/voices:/app/willow_stuff/voices:ro
       - ../willow_stuff/omega_state:/app/omega_state
+      - ../:/workspace
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped

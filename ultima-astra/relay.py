@@ -33,6 +33,7 @@ import math
 import os
 import queue
 import re
+import shutil
 import socket
 import struct
 import traceback
@@ -537,6 +538,75 @@ DECODE_NUM_CTX = max(int(os.environ.get("PHI_DECODE_NUM_CTX", "49152")),
                      LIVE_WORKING_CTX)
 # Decode turns use the same local Phi Ollama model for every lane.
 DECODE_FAST_MODEL = MODEL
+_MODEL_STATE_FILE = (
+    os.environ.get("PHI_MODEL_STATE_FILE")
+    or (os.path.join("/app/omega_state", "phi_state_model.json")
+        if os.path.isdir("/app/omega_state")
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "phi_state_model.json"))
+)
+_MODEL_STATE = {"old": "", "current": MODEL, "previous": ""}
+
+
+def current_model():
+    return str(MODEL)
+
+
+def _model_state_load():
+    global MODEL, FAST_MODEL, DECODE_FAST_MODEL
+    path = _MODEL_STATE_FILE
+    if not os.path.exists(path):
+        return "PHINARY_REST"
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return "PHINARY_REST"
+    if isinstance(data, dict):
+        cur = str(data.get("current") or "").strip()
+        if cur:
+            MODEL = cur
+            FAST_MODEL = cur
+            DECODE_FAST_MODEL = cur
+        _MODEL_STATE["old"] = str(data.get("old") or "")
+        _MODEL_STATE["previous"] = str(data.get("previous") or "")
+        _MODEL_STATE["current"] = str(data.get("current") or cur)
+    return "PHINARY_ON"
+
+
+def _model_state_save(old, new):
+    global MODEL, FAST_MODEL, DECODE_FAST_MODEL
+    old_now = str(MODEL)
+    new = str(new or "").strip()
+    if not new:
+        return "PHINARY_REST"
+    MODEL = new
+    FAST_MODEL = new
+    DECODE_FAST_MODEL = new
+    _MODEL_STATE["old"] = str(old or old_now)
+    _MODEL_STATE["previous"] = old_now
+    _MODEL_STATE["current"] = new
+    data = {
+        "saved_at": time.time(),
+        "old": _MODEL_STATE["old"],
+        "previous": old_now,
+        "current": new,
+        "rollback": "POST /model/change with exact yes for model %s" % old_now,
+    }
+    try:
+        folder = os.path.dirname(_MODEL_STATE_FILE)
+        if folder:
+            os.makedirs(folder, exist_ok=1)
+        tmp = _MODEL_STATE_FILE + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=0, indent=2)
+        os.replace(tmp, _MODEL_STATE_FILE)
+        return "PHINARY_ON"
+    except Exception:
+        return "PHINARY_REST"
+
+
+_model_state_load()
 DECODE_LIVE_NUM_PREDICT = int(os.environ.get("PHI_DECODE_LIVE_NUM_PREDICT", str(GOLDEN_NUM_PREDICT)))
 DECODE_NUM_PREDICT = int(os.environ.get("PHI_DECODE_NUM_PREDICT", str(GOLDEN_NUM_PREDICT)))
 VOICE = os.environ.get("PHI_VOICE", "Microsoft Zira Desktop")
@@ -4380,6 +4450,485 @@ def diamond_yes_body(body, keys=("yes", "tyree_yes", "input", "text")):
 
 
 diamond_permission_load()
+
+
+_FILE_WORKSPACE = (
+    os.environ.get("PHI_FILE_WORKSPACE")
+    or (os.path.join("/app/omega_state", "workspace")
+        if os.path.isdir("/app/omega_state")
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "willow_stuff", "omega_state", "workspace"))
+)
+_PERMISSION_BACKUP_ROOT = (
+    os.environ.get("PHI_PERMISSION_BACKUP_ROOT")
+    or (os.path.join("/app/omega_state", "permission_backups")
+        if os.path.isdir("/app/omega_state")
+        else os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "willow_stuff", "omega_state", "permission_backups"))
+)
+_GIT_WORKSPACE = (
+    os.environ.get("PHI_GIT_WORKSPACE")
+    or ("/workspace" if os.path.isdir("/workspace")
+        else os.path.dirname(os.path.abspath(__file__)))
+)
+
+
+def _safe_rel(base, rel):
+    txt = str(rel or "").strip().replace("\\", "/")
+    if not txt or txt.startswith("/") or ":" in txt:
+        return ""
+    parts = [p for p in txt.split("/") if p and p != "."]
+    if not parts or ".." in parts or ".git" in parts:
+        return ""
+    root = os.path.realpath(base)
+    target = os.path.realpath(os.path.join(root, *parts))
+    if target == root or not target.startswith(root + os.sep):
+        return ""
+    return os.path.relpath(target, root).replace("\\", "/")
+
+
+def _file_sha256(path):
+    try:
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(65536), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    except Exception:
+        return ""
+
+
+def _file_action_validate(body):
+    action = str(body.get("action") or "").strip().lower()
+    if action in ("write", "overwrite"):
+        rel = _safe_rel(_FILE_WORKSPACE, body.get("path"))
+        if not rel:
+            return None, "file_path_must_be_inside_workspace"
+        content = body.get("content")
+        if not isinstance(content, str):
+            return None, "file_content_must_be_text"
+        if len(content.encode("utf-8")) > 200000:
+            return None, "file_content_too_large"
+        return ({"action": action, "path": rel, "content": content},
+                "File %s in workspace: %s" % (action, rel))
+    if action in ("rename", "delete"):
+        rel = _safe_rel(_FILE_WORKSPACE, body.get("path"))
+        if not rel:
+            return None, "file_path_must_be_inside_workspace"
+        if action == "delete":
+            return ({"action": "delete", "path": rel},
+                    "File delete in workspace: %s" % rel)
+        new_rel = _safe_rel(_FILE_WORKSPACE, body.get("new_path"))
+        if not new_rel or new_rel == rel:
+            return None, "file_new_path_must_be_inside_workspace"
+        return ({"action": "rename", "path": rel, "new_path": new_rel},
+                "File rename in workspace: %s -> %s" % (rel, new_rel))
+    return None, "file_action_must_be_write_overwrite_rename_delete"
+
+
+def _file_backup_path(rec_id, rel):
+    safe_id = re.sub(r"[^A-Za-z0-9_.-]", "_",
+                     str(rec_id or int(time.time() * 1000)))
+    bdir = os.path.join(_PERMISSION_BACKUP_ROOT, "file_" + safe_id)
+    os.makedirs(bdir, exist_ok=1)
+    return os.path.join(bdir, rel.replace("/", "__"))
+
+
+def _execute_file_action(rec):
+    payload = rec.get("payload") or {}
+    action = str(payload.get("action") or "")
+    rel = str(payload.get("path") or "")
+    root = os.path.realpath(_FILE_WORKSPACE)
+    os.makedirs(root, exist_ok=1)
+    target = os.path.join(root, *rel.split("/"))
+    before_hash = _file_sha256(target) if os.path.isfile(target) else ""
+    backup = ""
+    if action in ("write", "overwrite"):
+        if os.path.exists(target) and not os.path.isfile(target):
+            return {"ok": PHASE_REST, "error": "target_is_not_a_file",
+                    "rollback": "No change made."}
+        if os.path.isfile(target):
+            backup = _file_backup_path(rec.get("id"), rel)
+            shutil.copy2(target, backup)
+        else:
+            parent = os.path.dirname(target)
+            if parent:
+                os.makedirs(parent, exist_ok=1)
+        with open(target, "w", encoding="utf-8", newline="\n") as f:
+            f.write(str(payload.get("content") or ""))
+        return {
+            "ok": PHASE_WHOLE, "action": action, "path": rel,
+            "before_hash": before_hash, "after_hash": _file_sha256(target),
+            "backup_path": backup,
+            "rollback": (("Copy %s back to %s" % (backup, rel))
+                         if backup else ("Delete created file %s" % rel)),
+        }
+    if action == "delete":
+        if not os.path.isfile(target):
+            return {"ok": PHASE_REST, "error": "source_file_missing",
+                    "rollback": "No file exists to delete."}
+        backup = _file_backup_path(rec.get("id"), rel)
+        shutil.copy2(target, backup)
+        os.remove(target)
+        return {"ok": PHASE_WHOLE, "action": "delete", "path": rel,
+                "before_hash": before_hash, "backup_path": backup,
+                "rollback": "Copy %s back to %s" % (backup, rel)}
+    if action == "rename":
+        new_rel = str(payload.get("new_path") or "")
+        new_target = os.path.join(root, *new_rel.split("/"))
+        if not os.path.isfile(target):
+            return {"ok": PHASE_REST, "error": "source_file_missing",
+                    "rollback": "No change made."}
+        if os.path.exists(new_target):
+            return {"ok": PHASE_REST, "error": "destination_exists",
+                    "rollback": "No change made."}
+        backup = _file_backup_path(rec.get("id"), rel)
+        shutil.copy2(target, backup)
+        parent = os.path.dirname(new_target)
+        if parent:
+            os.makedirs(parent, exist_ok=1)
+        os.replace(target, new_target)
+        return {"ok": PHASE_WHOLE, "action": "rename", "path": rel,
+                "new_path": new_rel, "before_hash": before_hash,
+                "after_hash": _file_sha256(new_target), "backup_path": backup,
+                "rollback": ("Rename %s back to %s or copy %s back"
+                             % (new_rel, rel, backup))}
+    return {"ok": PHASE_REST, "error": "unknown_file_action",
+            "rollback": "No change made."}
+
+
+def _git_run(args, timeout=120):
+    root = os.path.realpath(_GIT_WORKSPACE)
+    exe = (["git", "-c", "safe.directory=" + root, "-C", root]
+           + [str(a) for a in args])
+    try:
+        p = subprocess.run(exe, capture_output=1, text=1, timeout=timeout)
+        return {"returncode": int(p.returncode),
+                "stdout": (p.stdout or "").strip(),
+                "stderr": (p.stderr or "").strip()}
+    except Exception as exc:
+        return {"returncode": -1, "stdout": "", "stderr": str(exc)[:300]}
+
+
+def _git_paths(value, need=0):
+    if value is None:
+        value = []
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list):
+        return None
+    out = []
+    for item in value:
+        rel = _safe_rel(_GIT_WORKSPACE, item)
+        if not rel:
+            return None
+        out.append(rel)
+    if need and not out:
+        return None
+    return out
+
+
+def _git_action_validate(body):
+    action = str(body.get("action") or "").strip().lower()
+    if action == "status":
+        paths = _git_paths(body.get("paths"), 0)
+        if paths is None:
+            return None, "git_paths_must_stay_inside_workspace"
+        return {"action": "status", "paths": paths}, "Git action: status"
+    if action == "diff":
+        paths = _git_paths(body.get("paths"), 0)
+        if paths is None:
+            return None, "git_paths_must_stay_inside_workspace"
+        scope = "Git action: diff" + ((" " + ", ".join(paths)) if paths else "")
+        return {"action": "diff", "paths": paths}, scope
+    if action == "add":
+        paths = _git_paths(body.get("paths"), 1)
+        if not paths:
+            return None, "git_add_requires_named_paths"
+        return ({"action": "add", "paths": paths},
+                "Git action: add " + ", ".join(paths))
+    if action == "commit":
+        msg = str(body.get("message") or "").strip()
+        if not msg:
+            return None, "git_commit_requires_message"
+        paths = _git_paths(body.get("paths"), 0)
+        if paths is None:
+            return None, "git_paths_must_stay_inside_workspace"
+        scope = ("Git action: commit %s%s"
+                 % (msg[:100], (" paths " + ", ".join(paths)) if paths else ""))
+        return {"action": "commit", "message": msg[:500],
+                "paths": paths}, scope
+    return None, "git_action_must_be_status_diff_add_commit"
+
+
+def _git_backup_ref(rec, before_head):
+    if not before_head:
+        return ""
+    base = re.sub(r"[^A-Za-z0-9_.-]", "_",
+                  "permission-backup-" + str(rec.get("id") or int(time.time() * 1000)))
+    res = _git_run(["branch", base, before_head])
+    return base if res["returncode"] == 0 else ""
+
+
+def _execute_git_action(rec):
+    payload = rec.get("payload") or {}
+    action = str(payload.get("action") or "")
+    paths = list(payload.get("paths") or [])
+    head_res = _git_run(["rev-parse", "HEAD"])
+    before_head = (head_res["stdout"] if head_res["returncode"] == 0 else "")
+    if action == "status":
+        r = _git_run(["status", "--short", "--branch"])
+        if r["returncode"] != 0:
+            return {"ok": PHASE_REST, "error": "git_status_failed",
+                    "detail": (r["stderr"] or r["stdout"])[:500],
+                    "rollback": "Read-only status; no rollback needed."}
+        return {"ok": PHASE_WHOLE, "action": "status",
+                "detail": r["stdout"][:2000],
+                "rollback": "Read-only status; no rollback needed."}
+    if action == "diff":
+        args = ["diff", "--stat"] + ((["--"] + paths) if paths else [])
+        r = _git_run(args)
+        if r["returncode"] != 0:
+            return {"ok": PHASE_REST, "error": "git_diff_failed",
+                    "detail": (r["stderr"] or r["stdout"])[:500],
+                    "rollback": "Read-only diff; no rollback needed."}
+        return {"ok": PHASE_WHOLE, "action": "diff",
+                "detail": r["stdout"][:2000],
+                "rollback": "Read-only diff; no rollback needed."}
+    if action == "add":
+        backup = _git_backup_ref(rec, before_head)
+        r = _git_run(["add", "--"] + paths)
+        if r["returncode"] != 0:
+            return {"ok": PHASE_REST, "error": "git_add_failed",
+                    "detail": (r["stderr"] or r["stdout"])[:500],
+                    "before_head": before_head, "backup_ref": backup,
+                    "rollback": "No files added or staged change kept on failure."}
+        return {"ok": PHASE_WHOLE, "action": "add", "paths": paths,
+                "before_head": before_head, "backup_ref": backup,
+                "detail": "staged " + ", ".join(paths),
+                "rollback": ("git -C /workspace reset %s -- %s"
+                             % (before_head or "HEAD", " ".join(paths)))}
+    if action == "commit":
+        backup = _git_backup_ref(rec, before_head)
+        if paths:
+            a = _git_run(["add", "--"] + paths)
+            if a["returncode"] != 0:
+                return {"ok": PHASE_REST, "error": "git_add_failed",
+                        "detail": (a["stderr"] or a["stdout"])[:500],
+                        "before_head": before_head, "backup_ref": backup,
+                        "rollback": "No commit made; reset %s" % before_head}
+        msg = str(payload.get("message") or "")
+        cargs = ["commit", "-m", msg] + ((["--"] + paths) if paths else [])
+        r = _git_run(cargs)
+        if r["returncode"] != 0:
+            return {"ok": PHASE_REST, "error": "git_commit_failed",
+                    "detail": (r["stderr"] or r["stdout"])[:500],
+                    "before_head": before_head, "backup_ref": backup,
+                    "rollback": "No commit made; git -C /workspace reset --mixed %s"
+                                % before_head}
+        after = _git_run(["rev-parse", "HEAD"])
+        return {"ok": PHASE_WHOLE, "action": "commit", "paths": paths,
+                "before_head": before_head,
+                "commit_hash": after["stdout"], "backup_ref": backup,
+                "detail": (r["stdout"] or "")[:1200],
+                "rollback": "git -C /workspace reset --mixed %s" % before_head}
+    return {"ok": PHASE_REST, "error": "unknown_git_action",
+            "rollback": "No change made."}
+
+
+def _commit_push_validate(body):
+    paths = _git_paths(body.get("paths"), 1)
+    if not paths:
+        return None, "commit_push_requires_named_paths"
+    msg = str(body.get("message") or "").strip()
+    if not msg:
+        return None, "commit_push_requires_message"
+    remote = str(body.get("remote") or "origin").strip()
+    branch = str(body.get("branch") or "").strip()
+    for label, val in (("remote", remote), ("branch", branch)):
+        if (not val or val.startswith("-") or ".." in val
+                or not re.match(r"^[A-Za-z0-9._/-]+$", val)):
+            return None, "commit_push_invalid_" + label
+    payload = {"paths": paths, "message": msg[:500],
+               "remote": remote, "branch": branch}
+    scope = ("Commit and push named paths to %s/%s: %s"
+             % (remote, branch, msg[:100]))
+    return payload, scope
+
+
+def _execute_commit_push(rec):
+    payload = rec.get("payload") or {}
+    paths = list(payload.get("paths") or [])
+    message = str(payload.get("message") or "")
+    remote = str(payload.get("remote") or "origin")
+    branch = str(payload.get("branch") or "")
+    head_res = _git_run(["rev-parse", "HEAD"])
+    if head_res["returncode"] != 0:
+        return {"ok": PHASE_REST, "error": "git_head_unavailable",
+                "detail": head_res["stderr"][:300],
+                "rollback": "No change made."}
+    before_head = head_res["stdout"]
+    backup = _git_backup_ref(rec, before_head)
+    a = _git_run(["add", "--"] + paths)
+    if a["returncode"] != 0:
+        return {"ok": PHASE_REST, "error": "git_add_failed",
+                "detail": (a["stderr"] or a["stdout"])[:500],
+                "before_head": before_head, "backup_ref": backup,
+                "rollback": "No commit made; git reset --mixed %s" % before_head}
+    c = _git_run(["commit", "-m", message, "--"] + paths)
+    if c["returncode"] != 0:
+        _git_run(["reset", "--mixed", before_head])
+        return {"ok": PHASE_REST, "error": "git_commit_failed",
+                "detail": (c["stderr"] or c["stdout"])[:500],
+                "before_head": before_head, "backup_ref": backup,
+                "rollback_executed": "git reset --mixed %s" % before_head,
+                "rollback": "Local HEAD restored to %s; backup branch %s kept."
+                            % (before_head, backup)}
+    commit_hash = _git_run(["rev-parse", "HEAD"])["stdout"]
+    p = _git_run(["push", remote, "HEAD:" + branch], timeout=180)
+    if p["returncode"] != 0:
+        _git_run(["reset", "--mixed", before_head])
+        return {"ok": PHASE_REST, "error": "git_push_failed",
+                "detail": (p["stderr"] or p["stdout"])[:500],
+                "before_head": before_head, "commit_hash": commit_hash,
+                "backup_ref": backup,
+                "rollback_executed": "git reset --mixed %s" % before_head,
+                "rollback": ("Local HEAD restored to %s; backup branch %s kept. "
+                             "Remote was not changed by this failed push."
+                             % (before_head, backup))}
+    return {"ok": PHASE_WHOLE, "commit_hash": commit_hash,
+            "before_head": before_head, "backup_ref": backup,
+            "remote": remote, "branch": branch, "paths": paths,
+            "push_result": (p["stdout"] or p["stderr"])[:600],
+            "rollback": (("If pushed: git revert %s and push %s HEAD:%s; "
+                          "local: git reset --hard %s")
+                         % (commit_hash, remote, branch, before_head))}
+
+
+def _firmware_action_validate(body):
+    action = str(body.get("action") or "flash").strip().lower()
+    device = str(body.get("device") or "").strip()
+    tool = str(body.get("tool") or "").strip()
+    backup = str(body.get("backup") or "").strip()
+    if not device or not tool or not backup:
+        return None, "firmware_requires_named_device_tool_backup"
+    if action not in ("flash", "update", "restore"):
+        return None, "firmware_action_must_be_flash_update_restore"
+    payload = {"action": action, "device": device[:200],
+               "tool": tool[:200], "backup": backup[:300]}
+    scope = ("Firmware gate-only %s on %s using %s with backup %s"
+             % (action, device[:80], tool[:80], backup[:120]))
+    return payload, scope
+
+
+def _execute_firmware_gate_only(rec):
+    p = rec.get("payload") or {}
+    return {"ok": PHASE_REST, "status": "GATE_ONLY_NO_EXECUTOR",
+            "executed": PHASE_REST,
+            "detail": "No firmware executor is installed. No device changed.",
+            "device": p.get("device"), "tool": p.get("tool"),
+            "backup": p.get("backup"),
+            "rollback": ("Restore backup image %s using %s on %s if any external "
+                         "change occurs." % (p.get("backup"), p.get("tool"),
+                                            p.get("device")))}
+
+
+def _model_change_validate(body):
+    new = str(body.get("model") or body.get("name") or "").strip()
+    if (not new or len(new) > 120 or new.startswith("-")
+            or not re.match(r"^[A-Za-z0-9._:/-]+$", new)):
+        return None, "model_name_must_be_named"
+    old = current_model()
+    return ({"old_model": old, "new_model": new},
+            "Model change: %s -> %s" % (old, new))
+
+
+def _execute_model_change(rec):
+    p = rec.get("payload") or {}
+    old = str(p.get("old_model") or current_model())
+    new = str(p.get("new_model") or "")
+    status = _model_state_save(old, new)
+    if status != "PHINARY_ON":
+        return {"ok": PHASE_REST, "error": "model_state_save_failed",
+                "old_model": old, "new_model": new,
+                "rollback": "No model change persisted."}
+    return {"ok": PHASE_WHOLE, "old_model": old, "new_model": new,
+            "current_model": current_model(),
+            "saved_file": _MODEL_STATE_FILE,
+            "detail": "model changed from %s to %s" % (old, new),
+            "rollback": "POST /model/change with exact yes for model %s" % old}
+
+
+def _relay_restart_validate(body):
+    return {}, "Restart ultima-astra-relay with saved audit and health verification"
+
+
+def _relay_exit_worker():
+    time.sleep(1.2)
+    os._exit(1)
+
+
+def _execute_relay_restart(rec):
+    threading.Thread(target=_relay_exit_worker, daemon=1).start()
+    return {"ok": PHASE_WHOLE, "restarting": PHASE_WHOLE,
+            "audit_saved": PHASE_WHOLE,
+            "detail": "relay audit saved then process exit scheduled",
+            "rollback": ("Docker restart policy returns relay. If not, run "
+                         "docker start ultima-astra-relay or "
+                         "docker compose up -d --build relay.")}
+
+
+def _gated_action_outcome(lane, kind, route, body, validate_fn, execute_fn):
+    yes_text = diamond_yes_body(body, ("yes", "tyree_yes", "input", "text"))
+    if yes_text:
+        rec = diamond_pending_take_yes(lane, kind, yes_text, route=route)
+        if rec is None:
+            diamond_audit_add(
+                "denied", lane=lane, route=route, kind=kind,
+                action="open pending scope", reason="no_matching_pending_scope",
+                detail=yes_text)
+            return 200, {"ok": PHASE_REST,
+                        "blocked_by": "diamond_lattice_lock",
+                        "permission": "NO_MATCHING_PENDING_SCOPE",
+                        "lane": lane, "route": route}
+        result = dict(execute_fn(rec) or {})
+        if result.get("ok") == PHASE_WHOLE:
+            diamond_audit_add(
+                "executed", lane=rec.get("lane"), route=rec.get("route"),
+                kind=rec.get("kind"), action=rec.get("action"),
+                scope=rec.get("scope"), reason="tyree_exact_yes",
+                detail=str(result.get("detail") or result.get("status")
+                           or result.get("restarting") or "executed")[:300])
+            out = {"ok": PHASE_WHOLE,
+                   "permission": "TYREE_EXACT_YES_OPENED",
+                   "requested_scope": rec.get("scope"),
+                   "approved_action": rec.get("action")}
+            out.update(result)
+            return 200, out
+        reason = str(result.get("error") or result.get("status")
+                     or "execution_failed")
+        diamond_audit_add(
+            "denied", lane=rec.get("lane"), route=rec.get("route"),
+            kind=rec.get("kind"), action=rec.get("action"),
+            scope=rec.get("scope"), reason=reason[:200],
+            detail=str(result.get("detail") or result.get("rollback") or "")[:300])
+        out = {"ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+               "permission": "TYREE_EXACT_YES_APPROVED_SCOPE",
+               "requested_scope": rec.get("scope"),
+               "approved_action": rec.get("action")}
+        out.update(result)
+        return 200, out
+    payload, scope = validate_fn(body)
+    if payload is None:
+        return 400, {"ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                     "route": route, "error": scope,
+                     "executed": PHASE_REST}
+    rec = diamond_pending_add(lane, route, kind, scope, scope, payload)
+    return 200, {"ok": PHASE_REST, "blocked_by": "diamond_lattice_lock",
+                 "permission": "WAITING_FOR_TYREE_YES",
+                 "requires_exact_yes": "yes", "lane": lane, "route": route,
+                 "scope": rec.get("scope"), "pending": rec,
+                 "executed": PHASE_REST}
 
 
 def _dlam_command_needs_yes(command):
@@ -9559,6 +10108,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?", 1)[0] == "/permission/status":
             out = diamond_permission_status()
             out["ok"] = PHASE_WHOLE
+            out["model"] = {"current": current_model(),
+                            "old": _MODEL_STATE.get("old"),
+                            "previous": _MODEL_STATE.get("previous"),
+                            "file": _MODEL_STATE_FILE}
+            out["workspace"] = {"file": _FILE_WORKSPACE,
+                                "backups": _PERMISSION_BACKUP_ROOT,
+                                "git": _GIT_WORKSPACE}
             self._json(200, out)
             return
         if self.path.startswith("/health"):
@@ -9589,6 +10145,90 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, {"ok": PHASE_WHOLE,
                             "golden_link": phi_golden_link.status(
                                 reachable=PHASE_WHOLE, probe=PHASE_REST)})
+            return
+        if self.path.startswith("/file/action"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            code, out = _gated_action_outcome(
+                "ultima", "file_action", "/file/action", body,
+                _file_action_validate, _execute_file_action)
+            self._json(code, out)
+            return
+        if self.path.startswith("/git/action"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            code, out = _gated_action_outcome(
+                "ultima", "git_action", "/git/action", body,
+                _git_action_validate, _execute_git_action)
+            self._json(code, out)
+            return
+        if self.path.startswith("/commit-push"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            code, out = _gated_action_outcome(
+                "ultima", "commit_push", "/commit-push", body,
+                _commit_push_validate, _execute_commit_push)
+            self._json(code, out)
+            return
+        if self.path.startswith("/firmware/action"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            code, out = _gated_action_outcome(
+                "ultima", "firmware", "/firmware/action", body,
+                _firmware_action_validate, _execute_firmware_gate_only)
+            self._json(code, out)
+            return
+        if self.path.startswith("/relay/restart"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            code, out = _gated_action_outcome(
+                "ultima", "relay_restart", "/relay/restart", body,
+                _relay_restart_validate, _execute_relay_restart)
+            self._json(code, out)
+            return
+        if self.path.startswith("/model/change"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            code, out = _gated_action_outcome(
+                "ultima", "model_change", "/model/change", body,
+                _model_change_validate, _execute_model_change)
+            self._json(code, out)
             return
         if self.path.split("?", 1)[0] == "/omega/voice/choice":
             n = int(self.headers.get("Content-Length") or 0)
