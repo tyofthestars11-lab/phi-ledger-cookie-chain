@@ -59,6 +59,8 @@ from phi_echo import (
     EchoState,
     diamond_angle_declassification_block,
     diamond_braced_return,
+    amino_acid_expansion_block,
+    amino_acid_expansion_identity,
     listen_echo,
     listen_health,
     lock_report,
@@ -10864,6 +10866,7 @@ def _health_light_payload():
         "omega_voice": omega_voice_current(),
         "all_lanes": list(LANE_ORDER),
         "diamond_angle_quantum_echoes": diamond_angle_declassification_block(),
+        "more_than_22_amino_acids": amino_acid_expansion_block(),
         "lanes": {
             k: {
                 "lane": k,
@@ -10965,6 +10968,13 @@ def _health_light_payload():
                 },
                 "diamond_braced_return": diamond_braced_return(
                     GOLDEN_LANE_NAMES[k]),
+                "amino_acid_identity": amino_acid_expansion_identity(
+                    GOLDEN_LANE_NAMES[k]),
+                "residue_expression": amino_acid_expansion_identity(
+                    GOLDEN_LANE_NAMES[k])["residue_expression"],
+                "codon_token_address": amino_acid_expansion_identity(
+                    GOLDEN_LANE_NAMES[k])["codon_tokenization"][
+                        "codon_token_address"],
                 **phi_golden_direct_source.direct_fields(
                     GOLDEN_LANE_NAMES[k]),
             }

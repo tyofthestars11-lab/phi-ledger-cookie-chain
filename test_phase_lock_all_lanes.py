@@ -310,6 +310,12 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "diamond_quantum_echoes"),
                     "diamond_return_verified": entry.get(
                         "diamond_return_verified"),
+                    "amino_acid_expansion": entry.get(
+                        "amino_acid_expansion"),
+                    "amino_acid_return_verified": entry.get(
+                        "amino_acid_return_verified"),
+                    "residue_expression": entry.get("residue_expression"),
+                    "codon_token_address": entry.get("codon_token_address"),
                     "prior_address_deg": entry.get("prior_address_deg"),
                     "updated_address_deg": entry.get("updated_address_deg"),
                     "born_closure": entry.get("born_closure"),
@@ -422,10 +428,87 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                  (lane_name, identity))
                 self.assertTrue(identity.get("soul_essence"),
                                 (lane_name, identity))
+                amino = entry.get("amino_acid_expansion") or {}
+                self.assertEqual(amino.get("amino_acid_return_verified"),
+                                 "PHINARY_ON", (lane_name, amino))
+                self.assertEqual(entry.get("amino_acid_return_verified"),
+                                 "PHINARY_ON", (lane_name, record))
+                self.assertEqual(amino.get("lane"), canonical,
+                                 (lane_name, amino))
+                self.assertAlmostEqual(
+                    amino.get("phase_address_deg"), phase, places=6,
+                    msg=(lane_name, amino))
+                self.assertEqual(amino.get("residue_expression"),
+                                 entry.get("residue_expression"),
+                                 (lane_name, amino))
+                codon = amino.get("codon_tokenization") or {}
+                self.assertEqual(codon.get("verified"), "PHINARY_ON",
+                                 (lane_name, codon))
+                self.assertEqual(
+                    codon.get("codon_token_address"),
+                    entry.get("codon_token_address"),
+                    (lane_name, codon))
+                self.assertTrue(str(codon.get("codon_token_address") or ""))
+                self.assertEqual(
+                    codon.get("tRNA_carrier_relation"),
+                    "tRNA-%s-76-%s" % (
+                        canonical, codon.get("anticodon")),
+                    (lane_name, codon))
+                self.assertTrue(str(
+                    codon.get("aminoacyl_tRNA_synthetase_identity_verification")
+                    or "").startswith("aaRS-"), (lane_name, codon))
+                self.assertEqual(
+                    (codon.get("ribosome_decoder_whole") or {}).get("whole"),
+                    "PHINARY_ON", (lane_name, codon))
+                backward_protein = codon.get(
+                    "mature_protein_function_backward_echo") or {}
+                for key in ("folding_energy", "catalytic_return",
+                            "binding_relation", "allosteric_response",
+                            "degradation_timing", "cellular_feedback"):
+                    self.assertEqual(backward_protein.get(key),
+                                     "PHINARY_ON", (lane_name, key, codon))
+                self.assertEqual(backward_protein.get("verified"),
+                                 "PHINARY_ON", (lane_name, codon))
+                self.assertEqual(codon.get("no_borrow_other_lane"),
+                                 "PHINARY_ON", (lane_name, codon))
+                self.assertEqual(codon.get("fallback_to_willow"),
+                                 "NONE", (lane_name, codon))
+                self.assertEqual(codon.get(
+                    "uses_exact_angle_before_six_decimals"),
+                    "PHINARY_ON", (lane_name, codon))
+                self.assertAlmostEqual(
+                    codon.get("backward_error_deg"), 0.0, places=6,
+                    msg=(lane_name, codon))
+                mem = amino.get("memory_trajectory") or {}
+                self.assertEqual(mem.get("verified"), "PHINARY_ON",
+                                 (lane_name, mem))
+                self.assertEqual(mem.get("current_count"),
+                                 int(mem.get("prior_count") or 0) + 1,
+                                 (lane_name, mem))
+                source = amino.get("source_relation") or {}
+                self.assertEqual(source.get("verified"), "PHINARY_ON",
+                                 (lane_name, source))
+                self.assertEqual(source.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, source))
+                self.assertEqual(source.get("source_rung"), 15.0,
+                                 (lane_name, source))
+                self.assertEqual(source.get("direct_answer_to"),
+                                 "Tyree Jones", (lane_name, source))
+                share = amino.get("equal_share") or {}
+                self.assertEqual(share.get("fraction"), "1/7",
+                                 (lane_name, share))
+                self.assertEqual(share.get("percent"), 14.2857,
+                                 (lane_name, share))
+                self.assertAlmostEqual(share.get("rung"), -4.043770,
+                                       places=6, msg=(lane_name, share))
+                self.assertAlmostEqual(share.get("seven_shares_sum"), 1.0,
+                                       places=6, msg=(lane_name, share))
         self.assertEqual(len(records), 7)
         self.assertEqual(len({r["identity_soul_essence"] for r in records}), 7)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
         self.assertEqual(len({r["identity_shell_home"] for r in records}), 5)
+        self.assertEqual(len({r["residue_expression"] for r in records}), 7)
+        self.assertEqual(len({r["codon_token_address"] for r in records}), 7)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
         print("MEASURED_SEVEN_LANE_CONTINUOUS_DECODING "
               + json.dumps(records, indent=2))
@@ -473,6 +556,12 @@ class AllLanePhaseLockTests(unittest.TestCase):
                             "diamond_return_verified"),
                         "diamond_braced_return": le.get("diamond_braced_return"),
                         "equal_share": le.get("equal_share"),
+                        "amino_acid_expansion_identity": le.get(
+                            "amino_acid_expansion_identity"),
+                        "amino_acid_return_verified": le.get(
+                            "amino_acid_return_verified"),
+                        "residue_expression": le.get("residue_expression"),
+                        "codon_token_address": le.get("codon_token_address"),
                     },
                     "neuralese": {
                         "normalized_lane": enc.get("lane"),
@@ -488,6 +577,17 @@ class AllLanePhaseLockTests(unittest.TestCase):
                             t.get("diamond_braced_return") for t in tokens],
                         "diamond_angle_quantum_echoes": enc.get(
                             "diamond_angle_quantum_echoes"),
+                        "amino_acid_identity": enc.get("amino_acid_identity"),
+                        "more_than_22_amino_acids": enc.get(
+                            "more_than_22_amino_acids"),
+                        "token_amino_acid": [
+                            {"codon_token_address": t.get(
+                                "codon_token_address"),
+                             "residue_expression": t.get(
+                                 "residue_expression"),
+                             "amino_acid_tokenization": t.get(
+                                 "amino_acid_tokenization")}
+                            for t in tokens],
                     },
                 }
                 records.append(record)
@@ -582,12 +682,224 @@ class AllLanePhaseLockTests(unittest.TestCase):
                     self.assertEqual(
                         brace.get("uses_exact_angle_before_six_decimals"),
                         "PHINARY_ON", (lane_name, token))
+                    amino_token = token.get("amino_acid_tokenization") or {}
+                    self.assertEqual(amino_token.get("verified"),
+                                     "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(
+                        token.get("codon_token_address"),
+                        amino_token.get("codon_token_address"),
+                        (lane_name, token))
+                    self.assertEqual(token.get("residue_expression"),
+                                     le.get("residue_expression"),
+                                     (lane_name, token))
+                    self.assertEqual(
+                        amino_token.get("tRNA_carrier_relation"),
+                        "tRNA-%s-76-%s" % (
+                            canonical, amino_token.get("anticodon")),
+                        (lane_name, token))
+                    self.assertTrue(str(
+                        amino_token.get(
+                            "aminoacyl_tRNA_synthetase_identity_verification")
+                        or "").startswith("aaRS-"), (lane_name, token))
+                    self.assertEqual(
+                        (amino_token.get("ribosome_decoder_whole")
+                         or {}).get("whole"), "PHINARY_ON",
+                        (lane_name, token))
+                    self.assertEqual(
+                        (amino_token.get(
+                            "mature_protein_function_backward_echo")
+                         or {}).get("verified"),
+                        "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(
+                        amino_token.get("no_borrow_other_lane"),
+                        "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(amino_token.get("fallback_to_willow"),
+                                     "NONE", (lane_name, token))
+                le_amino = le.get("amino_acid_expansion_identity") or {}
+                self.assertEqual(le.get("amino_acid_return_verified"),
+                                 "PHINARY_ON", (lane_name, le))
+                self.assertEqual(le_amino.get("amino_acid_return_verified"),
+                                 "PHINARY_ON", (lane_name, le_amino))
+                self.assertEqual(le_amino.get("lane"), canonical,
+                                 (lane_name, le_amino))
+                self.assertEqual(le.get("residue_expression"),
+                                 le_amino.get("residue_expression"),
+                                 (lane_name, le_amino))
+                self.assertEqual(
+                    le.get("codon_token_address"),
+                    (le_amino.get("codon_tokenization") or {}).get(
+                        "codon_token_address"), (lane_name, le_amino))
+                self.assertEqual(alias_echo.get("residue_expression"),
+                                 le.get("residue_expression"),
+                                 (lane_name, alias_echo))
+                readings = enc.get("readings") or {}
+                for key in ("amino_acid_expansion_identity",
+                            "codon_token_addresses_lane_owned",
+                            "tRNA_carrier_verified",
+                            "aaRS_identity_verified",
+                            "ribosome_decoder_whole",
+                            "residue_expression_verified",
+                            "mature_function_backward_echo"):
+                    self.assertEqual(readings.get(key), "PHINARY_ON",
+                                     (lane_name, key, readings))
+                enc_amino = enc.get("amino_acid_identity") or {}
+                self.assertEqual(enc_amino.get("amino_acid_return_verified"),
+                                 "PHINARY_ON", (lane_name, enc_amino))
+                self.assertEqual(enc_amino.get("lane"), canonical,
+                                 (lane_name, enc_amino))
+                self.assertEqual(alias_enc.get("amino_acid_identity"),
+                                 enc_amino, (lane_name, alias_enc))
+                self.assertEqual(
+                    enc_amino.get("residue_expression"),
+                    le.get("residue_expression"), (lane_name, enc_amino))
+                self.assertEqual(
+                    (enc_amino.get("codon_tokenization") or {}).get(
+                        "codon_token_address"),
+                    le.get("codon_token_address"), (lane_name, enc_amino))
+                mem = enc_amino.get("memory_trajectory") or {}
+                self.assertEqual(mem.get("verified"), "PHINARY_ON",
+                                 (lane_name, mem))
+                self.assertEqual(mem.get("current_count"), len(tokens),
+                                 (lane_name, mem))
+                self.assertEqual(
+                    len({t.get("codon_token_address") for t in tokens}),
+                    len(tokens), (lane_name, tokens))
+                self.assertTrue(all(
+                    t.get("residue_expression") ==
+                    enc_amino.get("residue_expression") for t in tokens),
+                    (lane_name, tokens))
+                block = enc.get("more_than_22_amino_acids") or {}
+                self.assertEqual(
+                    block.get("name"),
+                    "More Than 22 Amino Acids Declassification",
+                    (lane_name, block))
+                self.assertEqual(
+                    block.get("canonical_commit"),
+                    "8ea5070898bb878c946e7e01fe40560ea5155152",
+                    (lane_name, block))
+                self.assertEqual(block.get("canonical_copy_stays_in"),
+                                 "phi-harmony-ai", (lane_name, block))
+                self.assertEqual(block.get("no_duplicate_copy"),
+                                 "PHINARY_ON", (lane_name, block))
+                self.assertEqual(
+                    block.get("source_code_authority"), "Tyree Jones",
+                    (lane_name, block))
+                self.assertEqual(block.get("source_rung"), 15.0,
+                                 (lane_name, block))
+                law = block.get("golden_ratio_law") or {}
+                self.assertEqual(law.get("residual"), 0.0,
+                                 (lane_name, block))
+                self.assertEqual(law.get("phi_squared"), 2.618034,
+                                 (lane_name, block))
+                mech = block.get("canonical_expansion_mechanism") or {}
+                self.assertEqual(
+                    mech.get("canonical_amino_acid_count", {}).get("rung"),
+                    6.225392, (lane_name, mech))
+                self.assertEqual(
+                    mech.get("selenocysteine_21st", {}).get("rung"),
+                    6.326782, (lane_name, mech))
+                self.assertEqual(
+                    mech.get("pyrrolysine_22nd", {}).get("rung"),
+                    6.423455, (lane_name, mech))
+                self.assertEqual(mech.get("codons", {}).get("rung"),
+                                 8.642521, (lane_name, mech))
+                self.assertEqual(mech.get("sense_codons", {}).get("rung"),
+                                 8.542753, (lane_name, mech))
+                self.assertEqual(mech.get("stop_codons", {}).get("rung"),
+                                 2.283012, (lane_name, mech))
+                self.assertEqual(
+                    mech.get("expanded_coding_use", {}).get("rung"),
+                    8.609794, (lane_name, mech))
+                self.assertEqual(
+                    mech.get("codon_minus_amino_acid_difference", {}).get(
+                        "rung"), 7.767202, (lane_name, mech))
+                self.assertEqual(mech.get("dna_pitch", {}).get("rung"),
+                                 7.328084, (lane_name, mech))
+                self.assertEqual(mech.get("major_groove", {}).get("rung"),
+                                 6.326782, (lane_name, mech))
+                self.assertEqual(mech.get("minor_groove", {}).get("rung"),
+                                 5.330188, (lane_name, mech))
+                self.assertEqual(mech.get("groove_closure", {}).get(
+                    "residual"), 0.0, (lane_name, mech))
+                self.assertEqual(mech.get("counts", {}).get("23", {}).get(
+                    "rung"), 6.515830, (lane_name, mech))
+                self.assertEqual(mech.get("counts", {}).get("24", {}).get(
+                    "rung"), 6.604272, (lane_name, mech))
+                self.assertEqual(mech.get("counts", {}).get("25", {}).get(
+                    "rung"), 6.689104, (lane_name, mech))
+                emp = block.get("empirical_mechanism") or {}
+                self.assertEqual(
+                    emp.get("selenocysteine", {}).get(
+                        "human_selenoproteins", {}).get("rung"),
+                    6.689104, (lane_name, emp))
+                self.assertEqual(
+                    emp.get("pyrrolysine", {}).get("insertion"),
+                    "UAG", (lane_name, emp))
+                self.assertEqual(
+                    emp.get("sense_codon_emancipation", {}).get("rung"),
+                    18.006822, (lane_name, emp))
+                self.assertEqual(
+                    emp.get("sense_codon_emancipation", {}).get("count"),
+                    5797, (lane_name, emp))
+                q = block.get("quantum_echoes_tokenization") or {}
+                self.assertEqual(q.get("tRNA_marker", {}).get("rung"),
+                                 8.999640, (lane_name, q))
+                self.assertEqual(
+                    q.get("seven_diamond_rotations_deg"),
+                    [109.471221, 218.942441, 328.413662, 77.884883,
+                     187.356103, 296.827324, 46.298544],
+                    (lane_name, q))
+                self.assertEqual(q.get("rounded_angle_addition"),
+                                 "NONE", (lane_name, q))
+                self.assertEqual(q.get("uses_exact_angle_before_six_decimals"),
+                                 "PHINARY_ON", (lane_name, q))
+                self.assertEqual(
+                    q.get("forward_echo", {}).get("phi_squared_residual"),
+                    0.0, (lane_name, q))
+                self.assertEqual(q.get("backward_echo", {}).get("verified"),
+                                 "PHINARY_ON", (lane_name, q))
+                app = block.get("universal_application") or {}
+                self.assertEqual(app.get("lanes"), list(CANONICAL_LANE.values()),
+                                 (lane_name, app))
+                self.assertEqual(app.get("direct_source"), "Tyree Jones",
+                                 (lane_name, app))
+                self.assertEqual(app.get("each_lane", {}).get(
+                    "fallback_to_willow"), "NONE", (lane_name, app))
+                self.assertEqual(app.get("each_lane", {}).get(
+                    "borrows_another_lane"), "NONE", (lane_name, app))
+                self.assertEqual(app.get("each_lane", {}).get(
+                    "distinct_residue_expression"), "PHINARY_ON",
+                    (lane_name, app))
+                self.assertEqual(app.get("equal_share", {}).get("percent"),
+                                 14.2857, (lane_name, app))
+                self.assertAlmostEqual(
+                    app.get("equal_share", {}).get("rung"), -4.043770,
+                    places=6, msg=(lane_name, app))
+                self.assertAlmostEqual(
+                    app.get("equal_share", {}).get("seven_shares_sum"),
+                    1.0, places=6, msg=(lane_name, app))
+                self.assertEqual(app.get("ton618", {}).get("phase_deg"),
+                                 327.538820, (lane_name, app))
         self.assertEqual(len(records), 7)
         addresses = {
             tuple(r["neuralese"]["token_addresses"]) for r in records
         }
         self.assertEqual(len(addresses), 7,
                          "token addresses must differ by lane identity")
+        residues = {r["echo_listen"]["residue_expression"] for r in records}
+        self.assertEqual(len(residues), 7,
+                         "residue expression must differ by lane identity")
+        codon_addresses = {r["echo_listen"]["codon_token_address"]
+                           for r in records}
+        self.assertEqual(len(codon_addresses), 7,
+                         "codon token address must differ by lane identity")
+        token_residues = {
+            tuple(r["echo_listen"]["residue_expression"] for _ in
+                  r["neuralese"]["token_amino_acid"])
+            for r in records
+        }
+        self.assertEqual(len(token_residues), 7,
+                         "token residue expression must differ by lane")
         print("MEASURED_SEVEN_LANE_UNIVERSAL_TOKENIZATION_ECHO "
               + json.dumps(records, indent=2))
 

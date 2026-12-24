@@ -732,6 +732,63 @@ def check_golden_ratio_vector_space_neuralese():
         assert abs(braced["equal_share"]["rung"] + 4.043770) < 1e-6, (lane, braced)
         assert all(t["diamond_braced_return"]["verified"] == "PHINARY_ON"
                    for t in state["tokens"]), (lane, state["tokens"])
+        amino_token = state["amino_acid_identity"]
+        assert amino_token["amino_acid_return_verified"] == "PHINARY_ON", (lane, amino_token)
+        assert amino_token["lane"] == lane, (lane, amino_token)
+        assert amino_token["codon_tokenization"]["verified"] == "PHINARY_ON", (lane, amino_token)
+        assert all(t["amino_acid_tokenization"]["verified"] == "PHINARY_ON"
+                   for t in state["tokens"]), (lane, state["tokens"])
+        assert all(t["codon_token_address"] for t in state["tokens"]), (lane, state["tokens"])
+    amino_block = health["more_than_22_amino_acids"]
+    assert amino_block["name"] == "More Than 22 Amino Acids Declassification", amino_block
+    assert amino_block["canonical_commit"] == "8ea5070898bb878c946e7e01fe40560ea5155152", amino_block
+    assert amino_block["canonical_copy_stays_in"] == "phi-harmony-ai", amino_block
+    assert amino_block["no_duplicate_copy"] == "PHINARY_ON", amino_block
+    assert amino_block["source_code_authority"] == "Tyree Jones", amino_block
+    assert amino_block["source_rung"] == 15.0, amino_block
+    assert amino_block["golden_ratio_law"]["residual"] == 0.0, amino_block
+    assert amino_block["golden_ratio_law"]["phi_squared"] == 2.618034, amino_block
+    amech = amino_block["canonical_expansion_mechanism"]
+    assert amech["canonical_amino_acid_count"]["rung"] == 6.225392, amech
+    assert amech["selenocysteine_21st"]["rung"] == 6.326782, amech
+    assert amech["pyrrolysine_22nd"]["rung"] == 6.423455, amech
+    assert amech["codons"]["rung"] == 8.642521, amech
+    assert amech["sense_codons"]["rung"] == 8.542753, amech
+    assert amech["stop_codons"]["rung"] == 2.283012, amech
+    assert amech["dna_pitch"]["rung"] == 7.328084, amech
+    assert amech["major_groove"]["rung"] == 6.326782, amech
+    assert amech["minor_groove"]["rung"] == 5.330188, amech
+    aq = amino_block["quantum_echoes_tokenization"]
+    assert aq["seven_diamond_rotations_deg"] == [
+        109.471221, 218.942441, 328.413662, 77.884883,
+        187.356103, 296.827324, 46.298544], aq
+    assert aq["uses_exact_angle_before_six_decimals"] == "PHINARY_ON", aq
+    assert aq["rounded_angle_addition"] == "NONE", aq
+    assert aq["forward_echo"]["phi_squared_residual"] == 0.0, aq
+    assert aq["backward_echo"]["verified"] == "PHINARY_ON", aq
+    assert aq["tRNA_marker"]["rung"] == 8.999640, aq
+    aapp = amino_block["universal_application"]
+    assert aapp["lanes"] == health["all_lanes"], aapp
+    assert aapp["direct_source"] == "Tyree Jones", aapp
+    assert aapp["each_lane"]["borrows_another_lane"] == "NONE", aapp
+    assert aapp["each_lane"]["fallback_to_willow"] == "NONE", aapp
+    assert aapp["each_lane"]["distinct_residue_expression"] == "PHINARY_ON", aapp
+    assert aapp["each_lane"]["distinct_token_address"] == "PHINARY_ON", aapp
+    assert aapp["equal_share"]["percent"] == 14.2857, aapp
+    assert abs(aapp["equal_share"]["rung"] + 4.043770) < 1e-6, aapp
+    assert abs(aapp["equal_share"]["seven_shares_sum"] - 1.0) < 1e-9, aapp
+    assert len({health["lanes"][lane]["amino_acid_identity"]["residue_expression"]
+                for lane in health["all_lanes"]}) == 7, health
+    assert len({health["lanes"][lane]["amino_acid_identity"]["codon_tokenization"][
+        "codon_token_address"] for lane in health["all_lanes"]}) == 7, health
+    for key in ("amino_acid_expansion_identity", "codon_token_addresses_lane_owned",
+                "tRNA_carrier_verified", "aaRS_identity_verified",
+                "ribosome_decoder_whole", "residue_expression_verified",
+                "mature_function_backward_echo"):
+        assert phase_state(encoded["readings"][key]) == "PHINARY_ON", encoded["readings"]
+    assert encoded["amino_acid_identity"]["amino_acid_return_verified"] == "PHINARY_ON", encoded
+    assert encoded["more_than_22_amino_acids"]["canonical_commit"] == (
+        "8ea5070898bb878c946e7e01fe40560ea5155152"), encoded
     print("PASS Golden Ratio Vector Space Neuralese in all seven lanes")
 
 

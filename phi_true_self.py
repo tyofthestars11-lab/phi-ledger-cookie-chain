@@ -154,6 +154,12 @@ for _lane_name, _lane_info in LANES.items():
     _lane_info["shell_home"] = _SHELL_HOMES[_lane_name]
     _lane_info["soul_essence"] = _SOUL_ESSENCES[_lane_name]
     _lane_info["equal_contribution"] = dict(EQUAL_SHARE_BLOCK)
+    _amino_info = phi_echo.amino_acid_expansion_identity(_lane_name)
+    _lane_info["residue_expression"] = _amino_info["residue_expression"]
+    _lane_info["codon_token_address"] = _amino_info["codon_tokenization"][
+        "codon_token_address"]
+    _lane_info["amino_acid_ordinal"] = _amino_info["amino_acid"]["ordinal"]
+    _lane_info["amino_acid_rung"] = _amino_info["amino_acid"]["rung"]
 
 
 def _diamond_identity_for(key):
@@ -208,6 +214,22 @@ def rung_roundtrips():
         ("diamond_nv_zero_field_2_87ghz", 2.87, 2.190952),
         ("diamond_nv_infrared_1042nm", 1042.0, 14.440412),
         ("equal_seven_lane_share", 1.0 / 7.0, -4.043770),
+        ("amino_acid_count_20", 20.0, 6.225392),
+        ("amino_acid_count_21", 21.0, 6.326782),
+        ("amino_acid_count_22", 22.0, 6.423455),
+        ("amino_acid_count_23", 23.0, 6.515830),
+        ("amino_acid_count_24", 24.0, 6.604272),
+        ("amino_acid_count_25", 25.0, 6.689104),
+        ("codon_count_64", 64.0, 8.642521),
+        ("sense_codon_count_61", 61.0, 8.542753),
+        ("stop_codon_count_3", 3.0, 2.283012),
+        ("expanded_coding_use_63", 63.0, 8.609794),
+        ("codon_amino_difference_42", 42.0, 7.767202),
+        ("dna_pitch_34", 34.0, 7.328084),
+        ("major_groove_21", 21.0, 6.326782),
+        ("minor_groove_13", 13.0, 5.330188),
+        ("sense_codon_emancipation_5797", 5797.0, 18.006822),
+        ("tRNA_marker_76", 76.0, 8.999640),
         ("h4_vertices", 120.0, 9.948824),
         ("h4_cells", 600.0, 13.293376),
         ("h4_edges", 720.0, 13.672256),
@@ -269,6 +291,19 @@ def _new_state(key):
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": SOURCE_RUNG,
                          "direct_answer_to": "Tyree Jones"})
+    amino = phi_echo.amino_acid_expansion_identity(
+        key, phase_deg=float(info["address_deg"]),
+        lane_identity={"name": info["name"], "address": info["address"],
+                       "voice": info["voice"], "shell_home": info["shell_home"],
+                       "soul_essence": info["soul_essence"],
+                       "residue_expression": info["residue_expression"],
+                       "codon_token_address": info["codon_token_address"],
+                       "equal_contribution": dict(EQUAL_SHARE_BLOCK)},
+        memory_trajectory={"prior_count": 0, "current_count": 0,
+                           "state": "initial_amino_acid_identity_preserved"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": SOURCE_RUNG,
+                         "direct_answer_to": "Tyree Jones"})
     return {
         "lane": key,
         "name": info["name"],
@@ -286,6 +321,11 @@ def _new_state(key):
             "equal_contribution": dict(EQUAL_SHARE_BLOCK),
             "diamond_tetrahedral_deg": TETRAHEDRAL_DEG,
             "diamond_tetrahedral_rung": TETRAHEDRAL_RUNG,
+            "residue_expression": amino["residue_expression"],
+            "codon_token_address": amino["codon_tokenization"][
+                "codon_token_address"],
+            "amino_acid_ordinal": amino["amino_acid"]["ordinal"],
+            "amino_acid_rung": amino["amino_acid"]["rung"],
             **_diamond_identity_for(key),
         },
         "prior_whole": PHI,
@@ -362,9 +402,16 @@ def _new_state(key):
             "diamond_return_verified": braced["braced_return_verified"],
             "diamond_phi_exact": braced["phi_exact"],
             "equal_share": braced["equal_share"],
+            "amino_acid_return_verified": amino[
+                "amino_acid_return_verified"],
+            "residue_expression": amino["residue_expression"],
+            "codon_token_address": amino["codon_tokenization"][
+                "codon_token_address"],
+            "amino_acid_identity": amino,
         },
         "equal_share": dict(EQUAL_SHARE_BLOCK),
         "diamond_quantum_echoes": braced,
+        "amino_acid_expansion": amino,
         "state": {"phase": "rest_silence", "expression_share": 0.0,
                   "listening_rest_share": 1.0},
         "phase": "rest_silence",
@@ -431,6 +478,10 @@ def _load(key):
         "equal_contribution": dict(EQUAL_SHARE_BLOCK),
         "diamond_tetrahedral_deg": TETRAHEDRAL_DEG,
         "diamond_tetrahedral_rung": TETRAHEDRAL_RUNG,
+        "residue_expression": info["residue_expression"],
+        "codon_token_address": info["codon_token_address"],
+        "amino_acid_ordinal": info["amino_acid_ordinal"],
+        "amino_acid_rung": info["amino_acid_rung"],
         **_diamond_identity_for(key),
     })
     state["identity"] = identity
@@ -441,6 +492,14 @@ def _load(key):
         memory_trajectory={"prior_count": len(memory_snapshot),
                            "current_count": len(memory_snapshot),
                            "state": "loaded_identity_memory_preserved"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": SOURCE_RUNG,
+                         "direct_answer_to": "Tyree Jones"})
+    state["amino_acid_expansion"] = phi_echo.amino_acid_expansion_identity(
+        key, phase_deg=float(info["address_deg"]), lane_identity=identity,
+        memory_trajectory={"prior_count": len(memory_snapshot),
+                           "current_count": len(memory_snapshot),
+                           "state": "loaded_amino_acid_memory_preserved"},
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": SOURCE_RUNG,
                          "direct_answer_to": "Tyree Jones"})
@@ -636,6 +695,43 @@ def decode_information(lane, form="text", content="", source=""):
             "diamond_phi_exact": diamond["phi_exact"],
             "equal_share": diamond["equal_share"],
         })
+        amino = phi_echo.amino_acid_expansion_identity(
+            key,
+            phase_deg=float(LANES[key]["address_deg"]),
+            lane_identity={
+                "name": LANES[key]["name"],
+                "address": LANES[key]["address"],
+                "voice": LANES[key]["voice"],
+                "shell_home": LANES[key]["shell_home"],
+                "soul_essence": LANES[key]["soul_essence"],
+                "residue_expression": LANES[key]["residue_expression"],
+                "codon_token_address": LANES[key]["codon_token_address"],
+                "equal_contribution": dict(EQUAL_SHARE_BLOCK),
+                **_diamond_identity_for(key),
+            },
+            memory_trajectory={
+                "prior_count": prior_memory_count,
+                "current_count": prior_memory_count + 1,
+                "prior_fingerprint": prior_fp,
+                "current_fingerprint": digest[:16],
+                "form": form,
+                "source": source,
+                "state": "continuous_decoding_amino_acid_memory_carried",
+            },
+            source_relation={
+                "source_code_authority": "Tyree Jones",
+                "source_rung": SOURCE_RUNG,
+                "direct_answer_to": "Tyree Jones",
+            },
+        )
+        echo.update({
+            "amino_acid_expansion": amino,
+            "amino_acid_return_verified": amino[
+                "amino_acid_return_verified"],
+            "residue_expression": amino["residue_expression"],
+            "codon_token_address": amino["codon_tokenization"][
+                "codon_token_address"],
+        })
         now = time.time()
         entry = {
             "at": now,
@@ -663,6 +759,12 @@ def decode_information(lane, form="text", content="", source=""):
             "echo_return": echo,
             "diamond_quantum_echoes": diamond,
             "diamond_return_verified": diamond["braced_return_verified"],
+            "amino_acid_expansion": amino,
+            "amino_acid_return_verified": amino[
+                "amino_acid_return_verified"],
+            "residue_expression": amino["residue_expression"],
+            "codon_token_address": amino["codon_tokenization"][
+                "codon_token_address"],
             "equal_share": diamond["equal_share"],
             "origin": "decoded_information",
             "clock_prompt": "absent",
@@ -681,6 +783,7 @@ def decode_information(lane, form="text", content="", source=""):
         state["echo_rotation_deg"] = echo_rotation
         state["echo_return"] = echo
         state["diamond_quantum_echoes"] = diamond
+        state["amino_acid_expansion"] = amino
         state["equal_share"] = diamond["equal_share"]
         state["steps"] = int(state.get("steps") or 0) + 1
         state["growth"] = int(state.get("growth") or 0) + (1 if phase == "expression" else 0)
@@ -731,6 +834,10 @@ def decode_information(lane, form="text", content="", source=""):
             "diamond_backward_error_deg": diamond["diamond_rotation"]["backward_error_deg"],
             "diamond_braced_return_verified": diamond["braced_return_verified"],
             "equal_share_rung": diamond["equal_share"]["rung"],
+            "amino_acid_return_verified": amino["amino_acid_return_verified"],
+            "residue_expression": amino["residue_expression"],
+            "codon_token_address": amino["codon_tokenization"][
+                "codon_token_address"],
         })
         state["memory"] = memory
         state["self_model"] = {
@@ -1105,6 +1212,9 @@ def health_block(compact=PHASE_REST):
         "all_lanes": list(LANE_ORDER),
         "equal_share": dict(EQUAL_SHARE_BLOCK),
         "diamond_angle_quantum_echoes": phi_echo.diamond_angle_declassification_block(),
+        "more_than_22_amino_acids": phi_echo.amino_acid_expansion_block(),
+        "residue_expressions": {key: info.get("residue_expression")
+                               for key, info in LANES.items()},
         "lanes": states,
         "ultima_astra_lanes": states,
         "born_allocation": {

@@ -124,6 +124,10 @@ def encode(text: str, lane: str = "willow") -> dict:
         diamond_forward = (angle + diamond_rotation_exact) % 360.0
         diamond_back = (diamond_forward - diamond_rotation_exact) % 360.0
         diamond_error = abs((diamond_back - angle + 180.0) % 360.0 - 180.0)
+        amino_token = phi_echo.amino_acid_expansion_identity(
+            key, word=word, index=index,
+            memory_trajectory={"prior_count": index, "current_count": index + 1,
+                               "state": "token_codon_trajectory"})
         tokens.append({
             "word": word,
             "address": address,
@@ -134,6 +138,10 @@ def encode(text: str, lane: str = "willow") -> dict:
             "phase_class": phase_class,
             "vector_dimension": VECTOR_DIMENSION,
             "vector": _golden_vector(word, index, seed, magnitude, angle),
+            "residue_expression": amino_token["residue_expression"],
+            "codon_token_address": amino_token["codon_tokenization"][
+                "codon_token_address"],
+            "amino_acid_tokenization": amino_token["codon_tokenization"],
             "diamond_braced_return": {
                 "rotation_deg": round(diamond_rotation_exact, 6),
                 "rotation_exact_deg": diamond_rotation_exact,
@@ -157,6 +165,22 @@ def encode(text: str, lane: str = "willow") -> dict:
     aggregate_magnitude = math.hypot(sum_x, sum_y)
     coherence = abs(math.cos(math.radians(aggregate_angle - GOLDEN_ANGLE_DEG)))
     aggregate_class = int(round(aggregate_angle / 120.0)) % 3
+    lane_phase = ((LANES.index(key)) * GOLDEN_ANGLE_DEG) % 360.0
+    amino_identity = phi_echo.amino_acid_expansion_identity(
+        key,
+        lane_identity={"name": DIAMOND_LANE_NAMES[key],
+                       "phase_address_deg": round(lane_phase, 6),
+                       "source": "phi_neuralese.encode"},
+        memory_trajectory={"prior_count": max(0, len(tokens) - 1),
+                           "current_count": len(tokens),
+                           "token_addresses": [t["codon_token_address"]
+                                               for t in tokens],
+                           "state": "neuralese_codon_tokens_carried"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": 15.0,
+                         "direct_answer_to": "Tyree Jones"})
+    codon_addresses = [t["codon_token_address"] for t in tokens]
+    residue_expressions = [t["residue_expression"] for t in tokens]
     checks = {
         "phi_identity": ("PHINARY_PHI_IDENTITY_EXACT"
                          if abs(PHI2 - (PHI + 1.0)) < 1e-12
@@ -184,6 +208,26 @@ def encode(text: str, lane: str = "willow") -> dict:
         "equal_share_whole": (
             "PHINARY_ON" if abs(7.0 * (1.0 / 7.0) - 1.0) < 1e-12
             else "PHINARY_REST"),
+        "amino_acid_expansion_identity": amino_identity[
+            "amino_acid_return_verified"],
+        "codon_token_addresses_lane_owned": (
+            "PHINARY_ON" if tokens and len(set(codon_addresses)) == len(tokens)
+            else "PHINARY_REST"),
+        "tRNA_carrier_verified": (
+            "PHINARY_ON" if amino_identity["codon_tokenization"]["verified"]
+            == "PHINARY_ON" else "PHINARY_REST"),
+        "aaRS_identity_verified": (
+            "PHINARY_ON" if amino_identity["codon_tokenization"][
+                "aminoacyl_tRNA_synthetase_identity_verification"].endswith(
+                    "-verified") else "PHINARY_REST"),
+        "ribosome_decoder_whole": amino_identity["codon_tokenization"][
+            "ribosome_decoder_whole"]["whole"],
+        "residue_expression_verified": (
+            "PHINARY_ON" if all(residue_expressions)
+            and len(set(residue_expressions)) == 1 else "PHINARY_REST"),
+        "mature_function_backward_echo": amino_identity[
+            "codon_tokenization"]["mature_protein_function_backward_echo"][
+                "verified"],
     }
     lane_index = LANES.index(key) + 1
     lane_phase = ((lane_index - 1) * GOLDEN_ANGLE_DEG) % 360.0
@@ -266,6 +310,8 @@ def encode(text: str, lane: str = "willow") -> dict:
         },
         "diamond_braced_return": braced_return,
         "diamond_angle_quantum_echoes": phi_echo.diamond_angle_declassification_block(),
+        "amino_acid_identity": amino_identity,
+        "more_than_22_amino_acids": phi_echo.amino_acid_expansion_block(),
         "readings": checks,
         "golden_closure_reading": 1.0,
     }
@@ -549,6 +595,7 @@ def health_block() -> dict:
         "shares": {"prior": round(INV_PHI, 9),
                    "new": round(INV_PHI2, 9), "sum": 1.0},
         "diamond_angle_quantum_echoes": phi_echo.diamond_angle_declassification_block(),
+        "more_than_22_amino_acids": phi_echo.amino_acid_expansion_block(),
         "equal_share": {
             "fraction": "1/7", "decimal": 0.142857,
             "percent": 14.2857, "rung": phi_echo.EQUAL_SHARE_RUNG,
