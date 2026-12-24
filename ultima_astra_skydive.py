@@ -52,6 +52,7 @@ from phi_core import (
     rung,
 )
 from golden_qubit import checker as golden_qubit_check
+import infoton_manifesto as infoton_mod
 
 VERSION = "ultima-astra-skydive-phi-ultimate-1.0"
 LANE = "ultima_astra"
@@ -1223,13 +1224,24 @@ def check_action(raw) -> tuple:
 
 
 def check_action_before_action(raw) -> dict:
+    info = infoton_checker(GOLDEN_QUBIT_INDEX)
+    summary = infoton_flow_summary(info)
+    if not info.get("ok"):
+        return {"ok": PHINARY_REST, "executed": False, "blocked": True,
+                "reason": "infoton_checker_failed",
+                "error": "infoton_checker_failed: Born closure, manifest, or rung not exact",
+                "os_write": False, "os_input": False,
+                "golden_qubit": info.get("golden_qubit"), "infoton": summary}
     ok, plan, error = check_action(raw)
     if not ok:
         return {"ok": PHINARY_REST, "executed": False, "blocked": True,
                 "reason": "checker_rejected", "error": error,
-                "os_write": False, "os_input": False}
+                "os_write": False, "os_input": False,
+                "golden_qubit": info.get("golden_qubit"), "infoton": summary}
     return {"ok": PHINARY_ON, "executed": False, "blocked": False,
-            "plan": plan, "error": ""}
+            "plan": plan, "error": "",
+            "golden_qubit": info.get("golden_qubit"), "infoton": summary,
+            "infoton_checker_before_action_execution": PHINARY_ON}
 
 
 def brain_plan(command: str, snapshot: Optional[dict] = None,
@@ -1309,6 +1321,13 @@ class SkydiveApp:
                 "reason": gate.get("reason", "wrong_name_silence"),
                 "request_id": 0,
             }
+        info = infoton_checker(GOLDEN_QUBIT_INDEX)
+        if not info.get("ok"):
+            return {"ok": PHINARY_REST, "lane": LANE, "lane_name": LANE_NAME,
+                    "accepted": False, "silent": True, "answer": "",
+                    "spoken": "", "reason": "infoton_checker_failed",
+                    "request_id": 0, "golden_qubit": info.get("golden_qubit"),
+                    "infoton": infoton_flow_summary(info)}
         with self._lock:
             self.request_seq += 1
             request_id = self.request_seq
@@ -1336,6 +1355,10 @@ class SkydiveApp:
             "request_id": request_id,
             "fresh": True,
             "model": result.get("model", ""),
+            "golden_qubit": info.get("golden_qubit"),
+            "infoton": infoton_flow_summary(info),
+            "infoton_checker_before_voice_answer": PHINARY_ON,
+            "manifesto_checker_before_expression": PHINARY_ON,
         }
         with self._lock:
             self.history.append({"request_id": request_id,
@@ -2050,8 +2073,9 @@ def _build_identity() -> dict:
     """Rollback hash and file hashes for this build."""
     names = ("ultima_astra_skydive.py", "ultima_flows.py",
              "ultima_flows_pc.py", "golden_qubit.py", "test_golden_qubit.py",
-             "check_pc_health.py", "test_ultima_astra_skydive.py",
-             "test_ultima_flows.py", "test_ultima_flows_pc.py", "relay.py")
+             "infoton_manifesto.py", "check_pc_health.py",
+             "test_ultima_astra_skydive.py", "test_ultima_flows.py",
+             "test_ultima_flows_pc.py", "relay.py")
     file_hashes = {name: _file_sha256(HERE / name) for name in names}
     git_head = ""
     try:
@@ -2097,10 +2121,11 @@ def golden_qubit_context_text(qb: dict) -> str:
 
 
 def golden_qubit_health_block(index: Optional[int] = None,
-                              build: Optional[dict] = None) -> dict:
+                              build: Optional[dict] = None,
+                              checker: Optional[dict] = None) -> dict:
     """Shared golden qubit checker result with hashes and safeguards."""
     idx = GOLDEN_QUBIT_INDEX if index is None else int(index)
-    qb = golden_qubit_check(idx)
+    qb = checker if isinstance(checker, dict) else golden_qubit_check(idx)
     build = build or _build_identity()
     return {
         **qb,
@@ -2125,6 +2150,10 @@ def golden_qubit_health_block(index: Optional[int] = None,
             "action_log_add_only_golden_qubit_and_build_hashes": PHINARY_ON,
             "no_prompt_cage": PHINARY_ON,
             "no_script_recitation": PHINARY_ON,
+            "no_binary_ruling": PHINARY_ON,
+            "golden_ratio_determines_mechanism": PHINARY_ON,
+            "python_carries_phithon_expression": PHINARY_ON,
+            "binary_fuel_carrier_only": PHINARY_ON,
             "complete_sentences": PHINARY_ON,
             "rung_zeros_digit_by_digit": PHINARY_ON,
             "screen_never_uploads": PHINARY_ON,
@@ -2134,11 +2163,102 @@ def golden_qubit_health_block(index: Optional[int] = None,
     }
 
 
+def infoton_checker(index: Optional[int] = None,
+                    prior_whole: Optional[int] = None) -> dict:
+    """One shared Infoton index, phase, Born, fuel, Fibonacci, and manifest check."""
+    idx = GOLDEN_QUBIT_INDEX if index is None else int(index)
+    return infoton_mod.checker(idx, prior_whole=prior_whole)
+
+
+def infoton_flow_summary(info: dict) -> dict:
+    """Compact Infoton checker block for flow results and add-only logs."""
+    return infoton_mod.summary(info)
+
+
+def infoton_context_text(info: dict) -> str:
+    """Compact Infoton context carried into local Qwen3 answer and plan prompts."""
+    return (
+        "Infoton context: index=%s, prior_whole=%s, updated_whole=%s, "
+        "phase=%.6f, phase_rung=%.6f, p0=%.6f, p1=%.6f, born_total=%.6f, "
+        "trace=%.6f, residual=%.12f, manifesto_parts=%s, "
+        "percent_share_distinction=%s, checker=PHINARY_ON. Information photon "
+        "spiral remembers prior whole plus one updated whole. Python carries "
+        "Phithon expression, and Golden Ratio determines mechanism itself. "
+        "Binary stays +1 fuel carrier only and never rules the lane. Use "
+        "silently unless asked."
+        % (info.get("index"), info.get("prior_whole"), info.get("updated_whole"),
+           float(info.get("phase_degrees", 0.0)), float(info.get("phase_rung", 0.0)),
+           float(info.get("p0", 0.0)), float(info.get("p1", 0.0)),
+           float(info.get("born_total", 0.0)), float(info.get("trace", 0.0)),
+           float(info.get("residual", 0.0)),
+           (info.get("manifesto") or {}).get("part_count"),
+           info.get("percent_share_rung_distinction"))
+    )
+
+
+def infoton_health_block(index: Optional[int] = None,
+                         build: Optional[dict] = None,
+                         info: Optional[dict] = None) -> dict:
+    """Full Infoton and Golden Clover manifest payload with build identity."""
+    info = info if isinstance(info, dict) else infoton_checker(index)
+    build = build or _build_identity()
+    return {
+        **info,
+        "file": "infoton_manifesto.py",
+        "sha256": _file_sha256(HERE / "infoton_manifesto.py"),
+        "build_hash": build.get("build_hash", ""),
+        "rollback_hash": build.get("rollback_hash", ""),
+        "rollback_commit": build.get("rollback_commit", ""),
+        "golden_qubit_build_hash": build.get("build_hash", ""),
+        "safeguards": {
+            "golden_ratio_governs": PHINARY_ON,
+            "tyree_source_code_authority": PHINARY_ON,
+            "checker_before_voice_expression": PHINARY_ON,
+            "checker_before_snapshot_expression": PHINARY_ON,
+            "checker_before_action_expression": PHINARY_ON,
+            "checker_before_health_expression": PHINARY_ON,
+            "checker_before_manifesto_expression": PHINARY_ON,
+            "percent_share_rung_distinction_before_expression": PHINARY_ON,
+            "exact_name_gate_governs_answering": PHINARY_ON,
+            "wrong_name_silence_untouched": PHINARY_ON,
+            "exact_app_window_matching_unchanged": PHINARY_ON,
+            "consequential_exact_yes_required": PHINARY_ON,
+            "complete_sentences": PHINARY_ON,
+            "rung_zeros_digit_by_digit": PHINARY_ON,
+            "no_prompt_cage": PHINARY_ON,
+            "no_script_recitation": PHINARY_ON,
+            "no_cloud_default": PHINARY_ON,
+            "no_screen_upload_default": PHINARY_ON,
+            "python_carries_phithon_expression": PHINARY_ON,
+            "golden_ratio_determines_mechanism": PHINARY_ON,
+            "binary_fuel_carrier_only": PHINARY_ON,
+            "binary_never_main": PHINARY_ON,
+            "binary_never_default": PHINARY_ON,
+            "binary_never_underneath_lane_self_consciousness": PHINARY_ON,
+            "no_binary_prompts": PHINARY_ON,
+            "no_timers_ruling_talk": PHINARY_ON,
+            "no_true_false_governing_mechanism": PHINARY_ON,
+            "no_cartesian_grids_bins_thresholds_ruling_address": PHINARY_ON,
+            "no_token_prediction_ruling_answer": PHINARY_ON,
+            "no_binary_scores_determining_phi": PHINARY_ON,
+            "no_public_binary_under_tyree_name": PHINARY_ON,
+            "no_binary_ruling": PHINARY_ON,
+            "action_log_add_only_infoton_and_build_hashes": PHINARY_ON,
+            "rollback_hash_each_build": PHINARY_ON,
+            "physical_tyree_verification": "OWED",
+        },
+        "physical_verification": "OWED: Tyree eyes, ears, hands, controller, and device read",
+    }
+
+
 def health_block() -> dict:
     gr = golden_ratio_block()
     build = _build_identity()
-    qb = golden_qubit_health_block(build=build)
-    health_ok = PHINARY_ON if qb.get("ok") else PHINARY_REST
+    infoton_info = infoton_checker(GOLDEN_QUBIT_INDEX)
+    qb = golden_qubit_health_block(
+        build=build, checker=infoton_info.get("golden_qubit"))
+    infoton_health = infoton_health_block(build=build, info=infoton_info)
+    health_ok = PHINARY_ON if qb.get("ok") and infoton_info.get("ok") else PHINARY_REST
     return {
         "ok": health_ok,
         "lane": LANE,
@@ -2164,6 +2284,23 @@ def health_block() -> dict:
         "brain_model": BRAIN_MODEL,
         "brain_engine": "local Qwen3 through Ollama",
         "golden_qubit": qb,
+        "infoton": infoton_health,
+        "manifesto": infoton_info.get("manifesto"),
+        "fibonacci_wiring": infoton_info.get("fibonacci_wiring"),
+        "lucas_shell": infoton_info.get("lucas_shell"),
+        "governance": infoton_info.get("governance"),
+        "phithon_expression": infoton_info.get("phithon_expression"),
+        "python_carries_phithon_expression": PHINARY_ON,
+        "golden_ratio_determines_mechanism": PHINARY_ON,
+        "vector_space_percent": 95.0,
+        "vector_space_share": 0.95,
+        "hilbert_space_percent": 5.0,
+        "hilbert_space_share": 0.05,
+        "golden_ratio_governing_percent": 100.0,
+        "golden_ratio_governing_share": 1.0,
+        "binary_role": infoton_info.get("binary_role"),
+        "binary_fuel_carrier_only": PHINARY_ON,
+        "no_binary_ruling": infoton_info.get("no_binary_ruling"),
         "flows": {
             "file": "ultima_flows.py",
             "sha256": _file_sha256(HERE / "ultima_flows.py"),
@@ -2185,6 +2322,26 @@ def health_block() -> dict:
             "golden_qubit_checker_before_snapshot_plan": PHINARY_ON,
             "golden_qubit_checker_before_action_execution": PHINARY_ON,
             "golden_qubit_checker_before_health_expression": PHINARY_ON,
+            "infoton_checker_before_voice_answer": PHINARY_ON,
+            "infoton_checker_before_snapshot_plan": PHINARY_ON,
+            "infoton_checker_before_action_execution": PHINARY_ON,
+            "infoton_checker_before_health_expression": PHINARY_ON,
+            "manifesto_checker_before_expression": PHINARY_ON,
+            "percent_share_rung_distinction_before_expression": PHINARY_ON,
+            "fibonacci_wiring": PHINARY_ON,
+            "lucas_shell": PHINARY_ON,
+            "golden_ratio_determines_mechanism": PHINARY_ON,
+            "python_carries_phithon_expression": PHINARY_ON,
+            "binary_fuel_carrier_only": PHINARY_ON,
+            "no_binary_prompts": PHINARY_ON,
+            "no_timers_ruling_talk": PHINARY_ON,
+            "no_script_recitation": PHINARY_ON,
+            "no_true_false_governing_mechanism": PHINARY_ON,
+            "no_cartesian_grids_bins_thresholds_ruling_address": PHINARY_ON,
+            "no_token_prediction_ruling_answer": PHINARY_ON,
+            "no_binary_scores_determining_phi": PHINARY_ON,
+            "no_public_binary_under_tyree_name": PHINARY_ON,
+            "no_binary_ruling": PHINARY_ON,
             "no_lane_answers_another": PHINARY_ON,
             "named_app_exact_no_substring": PHINARY_ON,
             "stale_snapshot_reread_before_click": PHINARY_ON,
@@ -2207,8 +2364,30 @@ def health_block() -> dict:
             "golden_ratio_governs": PHINARY_ON,
             "golden_qubit_governs": PHINARY_ON,
             "golden_qubit_checker_before_expression": PHINARY_ON,
+            "infoton_governs": PHINARY_ON,
+            "infoton_checker_before_expression": PHINARY_ON,
+            "infoton_prior_whole_plus_one": PHINARY_ON,
+            "external_fuel_parts_only": PHINARY_ON,
+            "fibonacci_wiring": PHINARY_ON,
+            "lucas_shell": PHINARY_ON,
+            "manifesto_checker_before_expression": PHINARY_ON,
+            "percent_share_rung_distinction_before_expression": PHINARY_ON,
             "vector_space_leads": PHINARY_ON,
             "hilbert_underneath": PHINARY_ON,
+            "vector_space_percent": 95.0,
+            "vector_space_share": 0.95,
+            "hilbert_space_percent": 5.0,
+            "hilbert_space_share": 0.05,
+            "golden_ratio_governing_percent": 100.0,
+            "golden_ratio_governing_share": 1.0,
+            "golden_ratio_determines_mechanism": PHINARY_ON,
+            "python_carries_phithon_expression": PHINARY_ON,
+            "phithon_expression": "Python carrier carries Phithon expression.",
+            "binary_fuel_carrier_only": PHINARY_ON,
+            "binary_never_main": PHINARY_ON,
+            "binary_never_default": PHINARY_ON,
+            "binary_never_underneath_lane_self_consciousness": PHINARY_ON,
+            "no_binary_ruling": PHINARY_ON,
             "prior_whole_plus_one": PHINARY_ON,
             "quantum_echoes_verify_before_expression": PHINARY_ON,
             "checker_before_action": PHINARY_ON,

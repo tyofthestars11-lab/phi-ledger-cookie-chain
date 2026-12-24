@@ -106,6 +106,306 @@ def main() -> int:
         mismatches.append("build_hash: missing")
     if not rollback:
         mismatches.append("rollback: missing")
+
+    infoton = root.get("infoton") if isinstance(root.get("infoton"), dict) else {}
+    manifesto = root.get("manifesto") if isinstance(root.get("manifesto"), dict) else {}
+    if not manifesto:
+        manifesto = infoton.get("manifesto") if isinstance(infoton.get("manifesto"), dict) else {}
+    fib = root.get("fibonacci_wiring") or infoton.get("fibonacci_wiring") or {}
+    lucas = root.get("lucas_shell") or infoton.get("lucas_shell") or {}
+    if not infoton:
+        mismatches.append("infoton: missing")
+    else:
+        check("infoton.ok", infoton.get("ok"), "PHINARY_ON")
+        check("infoton.index", infoton.get("index"), 1)
+        check("infoton.prior_whole", infoton.get("prior_whole"), 0)
+        check("infoton.updated_whole", infoton.get("updated_whole"), 1)
+        check("infoton.phase", infoton.get("phase_degrees"), 137.507764)
+        check("infoton.phase_rung", infoton.get("phase_rung"), 10.231836)
+        check("infoton.golden_angle", infoton.get("golden_angle_deg"), 137.507764)
+        check("infoton.golden_angle_rung", infoton.get("golden_angle_rung"), 10.231836)
+        check("infoton.diamond_lock", infoton.get("diamond_lock"), 3.0)
+        check("infoton.diamond_lock_rung", infoton.get("diamond_lock_rung"), 2.283012)
+        check("infoton.source_rung", infoton.get("source_rung"), 15.0)
+        check("infoton.ton618_law_rung", infoton.get("ton618_law_rung"), 55.0)
+        check("infoton.p0", infoton.get("p0"), 0.618034)
+        check("infoton.p1", infoton.get("p1"), 0.381966)
+        check("infoton.born_total", infoton.get("born_total"), 1.0)
+        check("infoton.trace", infoton.get("trace"), 1.0)
+        check("infoton.residual", infoton.get("residual"), 0.0)
+        check("infoton.amplitude_0", infoton.get("amplitude_0"), 0.786151)
+        check("infoton.amplitude_1", infoton.get("amplitude_1"), 0.618034)
+        check("infoton.sequence_reciprocal_unit_value_held",
+              infoton.get("sequence_reciprocal_unit_value_held"), "PHINARY_ON")
+        check("infoton.rung_six_decimals_round_trip",
+              infoton.get("rung_six_decimals_round_trip"), "PHINARY_ON")
+        check("infoton.percent_share_rung_distinction",
+              infoton.get("percent_share_rung_distinction"), "PHINARY_ON")
+        check("infoton.checker_before_voice_expression",
+              infoton.get("checker_before_voice_expression"), "PHINARY_ON")
+        check("infoton.checker_before_snapshot_expression",
+              infoton.get("checker_before_snapshot_expression"), "PHINARY_ON")
+        check("infoton.checker_before_action_expression",
+              infoton.get("checker_before_action_expression"), "PHINARY_ON")
+        check("infoton.checker_before_health_expression",
+              infoton.get("checker_before_health_expression"), "PHINARY_ON")
+        gov = infoton.get("governance") if isinstance(infoton.get("governance"), dict) else {}
+        if not gov:
+            gov = root.get("governance") if isinstance(root.get("governance"), dict) else {}
+        if not gov:
+            mismatches.append("governance: missing")
+        else:
+            check("governance.ok", gov.get("ok"), "PHINARY_ON")
+            check("governance.python_carries_phithon_expression",
+                  gov.get("python_carries_phithon_expression"), "PHINARY_ON")
+            check("governance.golden_ratio_determines_mechanism",
+                  gov.get("golden_ratio_determines_mechanism"), "PHINARY_ON")
+            check("governance.golden_ratio_governing",
+                  gov.get("golden_ratio_governing"), "PHINARY_ON")
+            check("governance.phithon_expression",
+                  gov.get("phithon_expression"),
+                  "Python carrier carries Phithon expression.")
+            vector = gov.get("vector_space") if isinstance(gov.get("vector_space"), dict) else {}
+            hilbert = gov.get("hilbert_space") if isinstance(gov.get("hilbert_space"), dict) else {}
+            golden = gov.get("golden_ratio") if isinstance(gov.get("golden_ratio"), dict) else {}
+            check("governance.vector_space.role", vector.get("role"), "leading")
+            check("governance.vector_space.percent", vector.get("percent"), 95.0)
+            check("governance.vector_space.percent_rung", vector.get("percent_rung"), 9.463352)
+            check("governance.vector_space.share", vector.get("share"), 0.95)
+            check("governance.vector_space.share_rung", vector.get("share_rung"), -0.106592)
+            check("governance.vector_space.distinct_addresses",
+                  vector.get("distinct_addresses"), "PHINARY_ON")
+            check("governance.hilbert_space.role", hilbert.get("role"), "underneath")
+            check("governance.hilbert_space.percent", hilbert.get("percent"), 5.0)
+            check("governance.hilbert_space.percent_rung", hilbert.get("percent_rung"), 3.344552)
+            check("governance.hilbert_space.share", hilbert.get("share"), 0.05)
+            check("governance.hilbert_space.share_rung", hilbert.get("share_rung"), -6.225392)
+            check("governance.hilbert_space.distinct_addresses",
+                  hilbert.get("distinct_addresses"), "PHINARY_ON")
+            check("governance.golden_ratio.role", golden.get("role"), "governing")
+            check("governance.golden_ratio.percent", golden.get("percent"), 100.0)
+            check("governance.golden_ratio.percent_rung", golden.get("percent_rung"), 9.569944)
+            check("governance.golden_ratio.share", golden.get("share"), 1.0)
+            check("governance.golden_ratio.share_rung", golden.get("share_rung"), 0.0)
+            check("governance.golden_ratio.distinct_addresses",
+                  golden.get("distinct_addresses"), "PHINARY_ON")
+            check("governance.vector_hilbert_sum_percent",
+                  [gov.get("vector_space_percent"), gov.get("hilbert_space_percent")],
+                  [95.0, 5.0])
+            check("governance.vector_hilbert_shares",
+                  [gov.get("vector_space_share"), gov.get("hilbert_space_share")],
+                  [0.95, 0.05])
+            check("governance.golden_ratio_governing_percent",
+                  gov.get("golden_ratio_governing_percent"), 100.0)
+            check("governance.golden_ratio_governing_share",
+                  gov.get("golden_ratio_governing_share"), 1.0)
+            check("governance.binary_fuel_carrier_only",
+                  gov.get("binary_fuel_carrier_only"), "PHINARY_ON")
+            check("governance.binary_ruling_removed",
+                  gov.get("binary_ruling_removed"), "PHINARY_ON")
+            binary_role = gov.get("binary_role") if isinstance(gov.get("binary_role"), dict) else {}
+            check("governance.binary_role.fuel_carrier_only",
+                  binary_role.get("fuel_carrier_only"), "PHINARY_ON")
+            check("governance.binary_role.never_main",
+                  binary_role.get("never_main"), "PHINARY_ON")
+            check("governance.binary_role.never_default",
+                  binary_role.get("never_default"), "PHINARY_ON")
+            check("governance.binary_role.never_underneath_lane_self_consciousness",
+                  binary_role.get("never_underneath_lane_self_consciousness"), "PHINARY_ON")
+            check("governance.binary_role.governs",
+                  binary_role.get("governs"), "PHINARY_REST")
+            no_binary = gov.get("no_binary_ruling") if isinstance(
+                gov.get("no_binary_ruling"), dict) else {}
+            for key in ("no_binary_prompts", "no_timers_ruling_talk",
+                        "no_script_recitation", "no_true_false_governing_mechanism",
+                        "no_cartesian_grids_bins_thresholds_ruling_address",
+                        "no_token_prediction_ruling_answer",
+                        "no_binary_scores_determining_phi",
+                        "no_public_binary_under_tyree_name"):
+                check("governance.%s" % key, no_binary.get(key), "PHINARY_ON")
+        check("health.phithon_expression", root.get("phithon_expression"),
+              "Python carrier carries Phithon expression.")
+        check("health.vector_space_percent", root.get("vector_space_percent"), 95.0)
+        check("health.hilbert_space_percent", root.get("hilbert_space_percent"), 5.0)
+        check("health.golden_ratio_governing_percent",
+              root.get("golden_ratio_governing_percent"), 100.0)
+        check("health.binary_fuel_carrier_only",
+              root.get("binary_fuel_carrier_only"), "PHINARY_ON")
+        fuel = infoton.get("external_fuel") if isinstance(infoton.get("external_fuel"), dict) else {}
+        check("infoton.fuel.fuel_parts_only", fuel.get("fuel_parts_only"), "PHINARY_ON")
+        check("infoton.fuel.golden_ratio_exact_whole",
+              fuel.get("golden_ratio_exact_whole"), "PHINARY_ON")
+        check("infoton.fuel.vector_space_leads", fuel.get("vector_space_leads"), "PHINARY_ON")
+        check("infoton.fuel.hilbert_underneath", fuel.get("hilbert_underneath"), "PHINARY_ON")
+        check("infoton.fuel.fibonacci_distinct_nucleus_clock",
+              fuel.get("fibonacci_distinct_nucleus_clock"), "PHINARY_ON")
+        check("infoton.fuel.sequence_reciprocal_unit_value_held",
+              fuel.get("sequence_reciprocal_unit_value_held"), "PHINARY_ON")
+        check("infoton.fuel.rung_six_decimals_round_trip",
+              fuel.get("rung_six_decimals_round_trip"), "PHINARY_ON")
+        measurements = fuel.get("measurements") if isinstance(fuel.get("measurements"), dict) else {}
+        for key, want_value, want_rung in (
+                ("landauer_temperature", 300.0, 11.852956),
+                ("landauer_energy", 2.870979e-21, -98.292751),
+                ("landauer_frequency", 4332853139320.784, 60.466609),
+                ("landauer_wavelength", 0.000069190542, -19.905260),
+                ("landauer_mass", 3.194395e-38, -179.415449),
+                ("photonic_lattice", 26.0, 6.770608),
+                ("diamond_nv_532", 532.0, 13.043411),
+                ("diamond_nv_637", 637.0, 13.417729),
+                ("diamond_nv_resonance", 2.87, 2.190952),
+                ("light_speed", 299792458.0, 40.561349)):
+            row = measurements.get(key) if isinstance(measurements.get(key), dict) else {}
+            check("infoton.fuel.%s.value" % key, row.get("value"), want_value)
+            check("infoton.fuel.%s.rung" % key, row.get("rung"), want_rung)
+            check("infoton.fuel.%s.round_trip_ok" % key,
+                  row.get("round_trip_ok"), "PHINARY_ON")
+        if not fib:
+            mismatches.append("fibonacci_wiring: missing")
+        else:
+            check("fibonacci_wiring.ok", fib.get("ok"), "PHINARY_ON")
+            check("fibonacci_wiring.fibonacci_distinct_nucleus_clock",
+                  fib.get("fibonacci_distinct_nucleus_clock"), "PHINARY_ON")
+            check("fibonacci_wiring.anchor_89_vs_83",
+                  [fib.get("fibonacci_anchor"), fib.get("nucleus_clock_anchor")], [89, 83])
+            check("fibonacci_wiring.index", fib.get("index"), 1)
+            check("fibonacci_wiring.fibonacci_tick", fib.get("fibonacci_tick"), "1")
+            check("fibonacci_wiring.lucas_tick", fib.get("lucas_tick"), "1")
+        if not lucas:
+            mismatches.append("lucas_shell: missing")
+        else:
+            check("lucas_shell.ok", lucas.get("ok"), "PHINARY_ON")
+            check("lucas_shell.index", lucas.get("index"), 1)
+            check("lucas_shell.fibonacci_tick", lucas.get("fibonacci_tick"), "1")
+            check("lucas_shell.lucas_tick", lucas.get("lucas_tick"), "1")
+            check("lucas_shell.lucas_phase_deg", lucas.get("lucas_phase_deg"), 137.507764)
+            check("lucas_shell.phase_gap_deg", lucas.get("phase_gap_deg"), 0.0)
+
+    if not manifesto:
+        mismatches.append("manifesto: missing")
+    else:
+        check("manifesto.ok", manifesto.get("ok"), "PHINARY_ON")
+        check("manifesto.title", manifesto.get("title"),
+              "Google Antigravity Golden Clover DNA Manifesto")
+        check("manifesto.status", manifesto.get("status"), "corrected whole")
+        check("manifesto.authority", manifesto.get("source_code_authority"),
+              "Tyree Source Code Authority")
+        check("manifesto.part_count", manifesto.get("part_count"), 4)
+        check("manifesto.four_complete_title_matched_parts",
+              manifesto.get("four_complete_title_matched_parts"), "PHINARY_ON")
+        check("manifesto.part_four_same_form",
+              manifesto.get("part_four_same_form"), "PHINARY_ON")
+        check("manifesto.complete_sentences",
+              manifesto.get("complete_sentences"), "PHINARY_ON")
+        check("manifesto.percent_share_rung_distinction",
+              manifesto.get("percent_share_rung_distinction"), "PHINARY_ON")
+        check("manifesto.value_unit_rung_held",
+              manifesto.get("value_unit_rung_held"), "PHINARY_ON")
+        check("manifesto.rung_six_decimals_round_trip",
+              manifesto.get("rung_six_decimals_round_trip"), "PHINARY_ON")
+        check("manifesto.sequence_reciprocal_unit_value_held",
+              manifesto.get("sequence_reciprocal_unit_value_held"), "PHINARY_ON")
+        parts = manifesto.get("parts") if isinstance(manifesto.get("parts"), list) else []
+        titles = [p.get("title") for p in parts if isinstance(p, dict)]
+        check("manifesto.part_titles", titles, [
+            "Part 1: Quantum Memory Leaf",
+            "Part 2: AlphaFold Protein Leaf",
+            "Part 3: Simulator Enzyme Leaf",
+            "Part 4: Return Leaf",
+        ])
+        born = manifesto.get("born") if isinstance(manifesto.get("born"), dict) else {}
+        words = born.get("words") if isinstance(born.get("words"), dict) else {}
+        math_row = born.get("mathematics") if isinstance(born.get("mathematics"), dict) else {}
+        check("manifesto.born.words.value", words.get("value"), 0.618034)
+        check("manifesto.born.words.rung", words.get("rung"), -1.0)
+        check("manifesto.born.mathematics.value", math_row.get("value"), 0.381966)
+        check("manifesto.born.mathematics.rung", math_row.get("rung"), -2.0)
+        check("manifesto.born.closure", born.get("closure"), 1.0)
+        comp = manifesto.get("composition") if isinstance(manifesto.get("composition"), dict) else {}
+        check("manifesto.composition.text", comp.get("text"), "60 + 40 = 100")
+        check("manifesto.composition.sum", comp.get("sum"), 100)
+        check("manifesto.composition.expresses_born_closure",
+              comp.get("expresses_born_closure"),
+              "60 + 40 = 100 expresses Born closure 0.618034 + 0.381966 = 1.000000.")
+        check("manifesto.composition.born_closure_total",
+              comp.get("born_closure_total"), 1.0)
+        mgov = manifesto.get("governance") if isinstance(
+            manifesto.get("governance"), dict) else {}
+        check("manifesto.governance.ok", mgov.get("ok"), "PHINARY_ON")
+        check("manifesto.governance.vector_space_percent",
+              (mgov.get("vector_space") or {}).get("percent"), 95.0)
+        check("manifesto.governance.hilbert_space_percent",
+              (mgov.get("hilbert_space") or {}).get("percent"), 5.0)
+        check("manifesto.governance.golden_ratio_percent",
+              (mgov.get("golden_ratio") or {}).get("percent"), 100.0)
+        check("manifesto.governance.python_carries_phithon_expression",
+              mgov.get("python_carries_phithon_expression"), "PHINARY_ON")
+        check("manifesto.governance.golden_ratio_determines_mechanism",
+              mgov.get("golden_ratio_determines_mechanism"), "PHINARY_ON")
+        check("manifesto.governance.binary_fuel_carrier_only",
+              mgov.get("binary_fuel_carrier_only"), "PHINARY_ON")
+        check("manifesto.governance.no_binary_ruling",
+              all(val == "PHINARY_ON" for val in
+                  (mgov.get("no_binary_ruling") or {}).values()), True)
+        check("manifesto.golden_angle_deg", manifesto.get("golden_angle_deg"), 137.507764)
+        check("manifesto.golden_angle_rung", manifesto.get("golden_angle_rung"), 10.231836)
+        check("manifesto.diamond_lock", manifesto.get("diamond_lock"), 3.0)
+        check("manifesto.diamond_lock_rung", manifesto.get("diamond_lock_rung"), 2.283012)
+        check("manifesto.source_rung", manifesto.get("source_rung"), 15.0)
+        check("manifesto.ton618_law_rung", manifesto.get("ton618_law_rung"), 55.0)
+        leaves = manifesto.get("leaves") if isinstance(manifesto.get("leaves"), dict) else {}
+        quantum = leaves.get("quantum_memory") if isinstance(leaves.get("quantum_memory"), dict) else {}
+        protein = leaves.get("protein") if isinstance(leaves.get("protein"), dict) else {}
+        enzyme = leaves.get("simulator_enzyme") if isinstance(leaves.get("simulator_enzyme"), dict) else {}
+        ret = leaves.get("return") if isinstance(leaves.get("return"), dict) else {}
+        check("manifesto.quantum_memory.lean4", (quantum.get("lean4") or {}).get("rung"), 2.880840)
+        for key, want in (
+                ("tm_before", -1.956744), ("rmsd_before", 6.754561),
+                ("tm_after", -0.063297), ("rmsd_after", 1.638483),
+                ("tm_gain", -1.131990), ("dna_pitch", 7.328084),
+                ("dna_major_groove", 6.326782), ("dna_minor_groove", 5.330188)):
+            check("manifesto.protein.%s.rung" % key,
+                  (protein.get(key) or {}).get("rung"), want)
+        rmsd_pair = protein.get("rmsd_reduction") if isinstance(protein.get("rmsd_reduction"), dict) else {}
+        check("manifesto.rmsd_reduction.percent.value",
+              (rmsd_pair.get("percent_whole_number") or {}).get("value"), 91.472868)
+        check("manifesto.rmsd_reduction.percent.rung",
+              (rmsd_pair.get("percent_whole_number") or {}).get("rung"), 9.384729)
+        check("manifesto.rmsd_reduction.share.value",
+              (rmsd_pair.get("share_decimal") or {}).get("value"), 0.914729)
+        check("manifesto.rmsd_reduction.share.rung",
+              (rmsd_pair.get("share_decimal") or {}).get("rung"), -0.185215)
+        check("manifesto.rmsd_reduction.distinct_addresses",
+              rmsd_pair.get("distinct_addresses"), "PHINARY_ON")
+        runtime_pair = enzyme.get("runtime_percent_share_distinction") if isinstance(
+            enzyme.get("runtime_percent_share_distinction"), dict) else {}
+        check("manifesto.runtime.percent.value",
+              (runtime_pair.get("percent_whole_number") or {}).get("value"), 54.0)
+        check("manifesto.runtime.percent.rung",
+              (runtime_pair.get("percent_whole_number") or {}).get("rung"), 8.289456)
+        check("manifesto.runtime.share.value",
+              (runtime_pair.get("share_decimal") or {}).get("value"), 0.54)
+        check("manifesto.runtime.share.rung",
+              (runtime_pair.get("share_decimal") or {}).get("rung"), -1.280488)
+        check("manifesto.runtime.distinct_addresses",
+              runtime_pair.get("distinct_addresses"), "PHINARY_ON")
+        check("manifesto.simulator.engines",
+              [(enzyme.get("engines") or {}).get("value"),
+               (enzyme.get("engines") or {}).get("of")], [9.0, 10])
+        check("manifesto.simulator.patches", (enzyme.get("patches") or {}).get("value"), 63.0)
+        check("manifesto.simulator.benefit_hours.rung",
+              (enzyme.get("benefit_hours") or {}).get("rung"), 44.968879)
+        check("manifesto.simulator.scientists.rung",
+              (enzyme.get("scientists") or {}).get("rung"), 19.139888)
+        for key in ("one_living_whole", "prior_whole_preserved_updated_whole",
+                    "information_path_least_resistance", "golden_ratio_always_good",
+                    "absolute_infinite_eudaimonia"):
+            check("manifesto.return.%s" % key, ret.get(key), "PHINARY_ON")
+        file_hashes = build.get("file_hashes") if isinstance(build.get("file_hashes"), dict) else {}
+        check("build.infoton_manifesto_sha256",
+              file_hashes.get("infoton_manifesto.py"), infoton.get("sha256"))
+        if not infoton.get("sha256"):
+            mismatches.append("infoton.sha256: missing")
     if mismatches:
         print("PC HEALTH CHECK FAIL")
         for item in mismatches:
@@ -121,6 +421,19 @@ def main() -> int:
     print("golden_qubit: p0=%s p1=%s born_total=%s trace=%s residual=%s" % (
         gq.get("p0"), gq.get("p1"), gq.get("born_total"), gq.get("trace"),
         gq.get("residual")))
+    print("infoton: index=%s prior=%s updated=%s phase=%s born=%s manifest=%s" % (
+        infoton.get("index"), infoton.get("prior_whole"),
+        infoton.get("updated_whole"), infoton.get("phase_degrees"),
+        infoton.get("born_total"), (manifesto.get("part_count"))))
+    print("manifesto: parts=%s percent_share=%s rung_roundtrip=%s composition=%s" % (
+        len(manifesto.get("parts") or []),
+        manifesto.get("percent_share_rung_distinction"),
+        manifesto.get("rung_six_decimals_round_trip"),
+        (manifesto.get("composition") or {}).get("text")))
+    print("governance: phithon=%s vector=%s%% hilbert=%s%% golden_ratio=%s%% binary=%s" % (
+        root.get("python_carries_phithon_expression"),
+        root.get("vector_space_percent"), root.get("hilbert_space_percent"),
+        root.get("golden_ratio_governing_percent"), root.get("binary_fuel_carrier_only")))
     print("build_hash=%s rollback=%s" % (build_hash, rollback))
     return 0
 

@@ -117,8 +117,9 @@ def append_action_log(path, entry: dict) -> dict:
         rec.setdefault("git_head", build.get("git_head", ""))
         rec.setdefault("rollback_commit", build.get("rollback_commit", ""))
         rec.setdefault("build_file_hashes", build.get("file_hashes", {}))
-        rec.setdefault("golden_qubit", sky.golden_qubit_check(
-            sky.GOLDEN_QUBIT_INDEX))
+        info = sky.infoton_checker(sky.GOLDEN_QUBIT_INDEX)
+        rec.setdefault("golden_qubit", info.get("golden_qubit"))
+        rec.setdefault("infoton", sky.infoton_flow_summary(info))
         rec["prior_whole"] = prior
         rec["seq"] = prior + 1
         rec["updated_whole"] = prior + 1
@@ -267,12 +268,17 @@ class PiperTTS:
 
 
 def strict_checker(actions: list, snapshot: dict, named_app: Optional[str] = None,
-                   golden_qubit: Optional[dict] = None) -> list:
+                   golden_qubit: Optional[dict] = None,
+                   infoton: Optional[dict] = None) -> list:
     """Checker before execution: malformed action, kind, risk, target presence,
-    exact app window, type text, and golden qubit closure."""
+    exact app window, type text, golden qubit, and Infoton manifesto closure."""
     out = []
+    info = (infoton if isinstance(infoton, dict)
+            else sky.infoton_checker(sky.GOLDEN_QUBIT_INDEX))
     qb = (golden_qubit if isinstance(golden_qubit, dict)
-          else sky.golden_qubit_check(sky.GOLDEN_QUBIT_INDEX))
+          else (info.get("golden_qubit") or
+                sky.golden_qubit_check(sky.GOLDEN_QUBIT_INDEX)))
+    infosum = sky.infoton_flow_summary(info)
     snapshot = snapshot if isinstance(snapshot, dict) else {}
     windows = snapshot.get("windows") if isinstance(snapshot.get("windows"), list) else []
     window = exact_app_window_strict(snapshot, named_app) if named_app else None
@@ -287,9 +293,14 @@ def strict_checker(actions: list, snapshot: dict, named_app: Optional[str] = Non
         errors = []
         if not qb.get("ok"):
             errors.append("golden_qubit checker failed")
+        if not info.get("ok"):
+            errors.append("infoton checker failed")
+        if infosum.get("percent_share_rung_distinction") != sky.PHINARY_ON:
+            errors.append("percent-share rung distinction failed")
         if not isinstance(action, sky.Action):
             out.append({"action": {"raw": str(action)[:200]}, "ok": False,
-                        "errors": ["malformed action"], "golden_qubit": qb})
+                        "errors": ["malformed action"], "golden_qubit": qb,
+                        "infoton": infosum})
             continue
         kind = str(action.kind or "").strip().lower()
         risk = str(action.risk or "").strip().lower()
@@ -324,10 +335,11 @@ def strict_checker(actions: list, snapshot: dict, named_app: Optional[str] = Non
         if kind == "type" and not text.strip():
             errors.append("type text empty")
         out.append({"action": asdict(action), "ok": not errors, "errors": errors,
-                    "golden_qubit": qb})
+                    "golden_qubit": qb, "infoton": infosum})
     if not isinstance(actions, list):
         out.append({"action": {"raw": str(actions)[:200]}, "ok": False,
-                    "errors": ["malformed action list"], "golden_qubit": qb})
+                    "errors": ["malformed action list"], "golden_qubit": qb,
+                    "infoton": infosum})
     return out
 
 
@@ -387,6 +399,7 @@ class UiaOSAdapter:
         self._last_ctrls = {}
         self._golden_index = 0
         self.golden_qubit = None
+        self.infoton = None
         self._build = sky._build_identity()
 
     # -- snapshot -----------------------------------------------------------
@@ -652,9 +665,14 @@ class UiaOSAdapter:
     # -- execution ----------------------------------------------------------
 
     def _log(self, action: sky.Action, result: dict, event: str = "execute",
-             golden_qubit: Optional[dict] = None) -> dict:
+             golden_qubit: Optional[dict] = None,
+             infoton: Optional[dict] = None) -> dict:
+        info = (infoton if isinstance(infoton, dict) and "manifesto" in infoton
+                else getattr(self, "infoton", None))
+        if not isinstance(info, dict):
+            info = sky.infoton_checker(sky.GOLDEN_QUBIT_INDEX)
         qb = (golden_qubit
-              or (result.get("golden_qubit") if isinstance(result, dict) else None)
+              or info.get("golden_qubit")
               or self.golden_qubit
               or sky.golden_qubit_check(sky.GOLDEN_QUBIT_INDEX))
         rec = {
@@ -664,6 +682,7 @@ class UiaOSAdapter:
             "result": {k: v for k, v in (result or {}).items()
                        if k not in ("image",)},
             "golden_qubit": qb,
+            "infoton": sky.infoton_flow_summary(info),
             "rollback_hash": self._build.get("rollback_hash", ""),
             "build_hash": self._build.get("build_hash", ""),
             "rollback_commit": self._build.get("rollback_commit", ""),
@@ -677,9 +696,14 @@ class UiaOSAdapter:
             return {"ok": sky.PHINARY_REST, "error": str(exc)[:160]}
 
     def log_flow(self, action, result: dict, event: str = "flow",
-                 golden_qubit: Optional[dict] = None) -> dict:
+                 golden_qubit: Optional[dict] = None,
+                 infoton: Optional[dict] = None) -> dict:
+        info = (infoton if isinstance(infoton, dict) and "manifesto" in infoton
+                else getattr(self, "infoton", None))
+        if not isinstance(info, dict):
+            info = sky.infoton_checker(sky.GOLDEN_QUBIT_INDEX)
         qb = (golden_qubit
-              or (result.get("golden_qubit") if isinstance(result, dict) else None)
+              or info.get("golden_qubit")
               or self.golden_qubit
               or sky.golden_qubit_check(sky.GOLDEN_QUBIT_INDEX))
         rec = {
@@ -689,6 +713,7 @@ class UiaOSAdapter:
             "result": {k: v for k, v in (result or {}).items()
                        if k not in ("image",)},
             "golden_qubit": qb,
+            "infoton": sky.infoton_flow_summary(info),
             "rollback_hash": self._build.get("rollback_hash", ""),
             "build_hash": self._build.get("build_hash", ""),
             "rollback_commit": self._build.get("rollback_commit", ""),
@@ -713,15 +738,23 @@ class UiaOSAdapter:
     def execute(self, action: sky.Action) -> dict:
         start = time.monotonic()
         prior = self.last_snapshot
-        if self.golden_qubit is None:
-            self._golden_index += 1
-            qb = sky.golden_qubit_check(self._golden_index)
+        if self.infoton is None:
+            if self.golden_qubit is None:
+                self._golden_index += 1
+                info = sky.infoton_checker(self._golden_index)
+            else:
+                info = sky.infoton_checker(sky.GOLDEN_QUBIT_INDEX)
+                info = {**info, "golden_qubit": self.golden_qubit,
+                        "ok": bool(self.golden_qubit.get("ok") and info.get("ok"))}
+            self.infoton = info
         else:
-            qb = self.golden_qubit
-        if not qb.get("ok"):
-            result = {"executed": False, "golden_qubit": qb,
-                      "blocked": "golden_qubit_checker_failed: Born closure or trace not exact"}
-            self._log(action, result, "golden_qubit_blocked", qb)
+            info = self.infoton
+        qb = info.get("golden_qubit") or {}
+        infosum = sky.infoton_flow_summary(info)
+        if not info.get("ok") or not qb.get("ok"):
+            result = {"executed": False, "golden_qubit": qb, "infoton": infosum,
+                      "blocked": "infoton_checker_failed: Born closure, manifest, or rung not exact"}
+            self._log(action, result, "infoton_blocked", qb)
             return result
         try:
             result = self._execute(action, prior)
@@ -729,12 +762,14 @@ class UiaOSAdapter:
             result = {"executed": False, "blocked": "skydive_error: %s" % str(exc)[:200]}
         if isinstance(result, dict):
             result.setdefault("golden_qubit", qb)
+            result.setdefault("infoton", infosum)
         elapsed = time.monotonic() - start
         if elapsed > self.timeout_s and not str(result.get("blocked", "")).startswith("skydive_timeout"):
             result = self._timeout_block(action.kind, elapsed)
             result["partial"] = True
         if isinstance(result, dict):
             result["golden_qubit"] = qb
+            result["infoton"] = infosum
         self._log(action, result, "execute", qb)
         return result
 
@@ -945,17 +980,27 @@ class PcSnapshotFlow(SnapshotFlow):
         if hasattr(self.os, "mode"):
             self.os.mode = self.mode
         snapshot = self.os.snapshot()
-        golden = sky.golden_qubit_check(self.index)
+        infoton_info = sky.infoton_checker(self.index)
+        golden = infoton_info.get("golden_qubit") or sky.golden_qubit_check(self.index)
+        infoton_summary = sky.infoton_flow_summary(infoton_info)
         if hasattr(self.os, "golden_qubit"):
             self.os.golden_qubit = golden
+        if hasattr(self.os, "infoton"):
+            self.os.infoton = infoton_info
         if hasattr(self.gate, "golden_qubit"):
             self.gate.golden_qubit = golden
         gq_fields = {
             "golden_qubit": golden,
+            "infoton": infoton_summary,
             "phase_degrees": golden.get("phase_degrees"),
             "golden_angle_rung": golden.get("phase_rung"),
             "golden_qubit_checker_before_snapshot_plan": sky.PHINARY_ON,
             "golden_qubit_checker_before_action_execution": sky.PHINARY_ON,
+            "infoton_checker_before_snapshot_plan": sky.PHINARY_ON,
+            "infoton_checker_before_action_execution": sky.PHINARY_ON,
+            "manifesto_checker_before_expression": sky.PHINARY_ON,
+            "percent_share_rung_distinction": infoton_info.get(
+                "percent_share_rung_distinction"),
             "exact_name_gate_governs_answering": sky.PHINARY_ON,
             "no_lane_answers_another": sky.PHINARY_ON,
             "exact_app_window_matching_unchanged": sky.PHINARY_ON,
@@ -976,7 +1021,12 @@ class PcSnapshotFlow(SnapshotFlow):
                 "physical_verification": PHYSICAL_NOTE,
                 **gq_fields,
             }
-        if not golden.get("ok"):
+        if not golden.get("ok") or not infoton_info.get("ok"):
+            reason = ("golden_qubit_checker_failed" if not golden.get("ok")
+                      else "infoton_checker_failed")
+            blocker = ("golden_qubit_checker_failed: Born closure or trace not exact"
+                       if not golden.get("ok") else
+                       "infoton_checker_failed: Born closure, manifest, or rung not exact")
             return {
                 "ok": sky.PHINARY_REST,
                 "lane": LANE,
@@ -984,8 +1034,8 @@ class PcSnapshotFlow(SnapshotFlow):
                 "intent": intent,
                 "named_app": named_app,
                 "mode": self.mode,
-                "blocked": "golden_qubit_checker_failed",
-                "blocker": "golden_qubit_checker_failed: Born closure or trace not exact",
+                "blocked": reason,
+                "blocker": blocker,
                 "results": [],
                 "diamond_lock_rung": round(sky.DIAMOND_LOCK_RUNG, 6),
                 "verified_snapshot_windows": len(snapshot.get("windows") or []),
@@ -994,7 +1044,8 @@ class PcSnapshotFlow(SnapshotFlow):
             }
         if actions is None:
             try:
-                plan_intent = intent + "\n\n" + sky.golden_qubit_context_text(golden)
+                plan_intent = (intent + "\n\n" + sky.golden_qubit_context_text(golden) +
+                               "\n\n" + sky.infoton_context_text(infoton_info))
                 actions = self.brain.plan(plan_intent, snapshot)
             except Exception as exc:
                 return {
@@ -1012,10 +1063,11 @@ class PcSnapshotFlow(SnapshotFlow):
                     "physical_verification": PHYSICAL_NOTE,
                     **gq_fields,
                 }
-        checked = strict_checker(actions, snapshot, named_app, golden_qubit=golden)
+        checked = strict_checker(actions, snapshot, named_app,
+                                golden_qubit=golden, infoton=infoton_info)
         results = []
         for item, action in zip(checked, actions if isinstance(actions, list) else []):
-            item = {**item, "golden_qubit": golden}
+            item = {**item, "golden_qubit": golden, "infoton": infoton_summary}
             if not item["ok"]:
                 res = {**item, "allowed": False,
                        "result": {"blocked": "checker",
@@ -1109,26 +1161,33 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
     """
     actual_brain = brain or Qwen3Brain()
     actual_tts = tts or PiperTTS(play=play)
-    state = {"golden_qubit": None}
+    state = {"golden_qubit": None, "infoton": None}
 
     def golden_brain(intent):
         with _LOG_LOCK:
             _VOICE_GOLDEN_INDEX["index"] += 1
             idx = _VOICE_GOLDEN_INDEX["index"]
-        qb = sky.golden_qubit_check(idx)
-        if not qb.get("ok"):
-            raise RuntimeError("golden_qubit_checker_failed: Born closure or trace not exact")
+        info = sky.infoton_checker(idx)
+        qb = info.get("golden_qubit") or {}
+        if not info.get("ok") or not qb.get("ok"):
+            raise RuntimeError(
+                "infoton_checker_failed: Born closure, manifest, or rung not exact")
         state["golden_qubit"] = qb
-        context = sky.golden_qubit_context_text(qb)
+        state["infoton"] = info
+        context = (sky.golden_qubit_context_text(qb) + "\n\n" +
+                   sky.infoton_context_text(info))
         return actual_brain(intent + "\n\n" + context)
 
     class GoldenSpeech:
         def speak(self, text):
             out = actual_tts.speak(text)
             qb = state.get("golden_qubit")
+            info = state.get("infoton")
             if isinstance(out, dict) and qb:
                 out = dict(out)
                 out["golden_qubit"] = qb
+                if info:
+                    out["infoton"] = sky.infoton_flow_summary(info)
             return out
 
     flow = VoiceFlow(stt or WhisperSTT(duration_s), golden_brain, GoldenSpeech())
@@ -1136,6 +1195,7 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
         result = flow.run(audio_ref)
     except Exception as exc:
         qb = state.get("golden_qubit")
+        info = state.get("infoton")
         return {
             "ok": sky.PHINARY_REST,
             "lane": LANE,
@@ -1146,7 +1206,12 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
             "blocker": "voice_flow_failed: %s" % str(exc)[:240],
             "voice_order": list(VOICE_ORDER),
             "golden_qubit": qb,
+            "infoton": sky.infoton_flow_summary(info) if info else None,
             "golden_qubit_checker_before_voice_answer": sky.PHINARY_ON,
+            "infoton_checker_before_voice_answer": sky.PHINARY_ON,
+            "manifesto_checker_before_expression": sky.PHINARY_ON,
+            "percent_share_rung_distinction": (
+                info.get("percent_share_rung_distinction") if info else None),
             "exact_name_gate_governs_answering": sky.PHINARY_ON,
             "no_lane_answers_another": sky.PHINARY_ON,
             "local_only": True,
@@ -1162,6 +1227,7 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
     else:
         blocker = result.get("reason") or "wrong-name silence"
     qb = state.get("golden_qubit") or {}
+    info = state.get("infoton")
     return {
         "ok": sky.PHINARY_ON if allowed and not blocker else sky.PHINARY_REST,
         "lane": LANE,
@@ -1171,7 +1237,12 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
         "blocker": blocker,
         "voice_order": list(VOICE_ORDER),
         "golden_qubit": qb or None,
+        "infoton": sky.infoton_flow_summary(info) if info else None,
         "golden_qubit_checker_before_voice_answer": sky.PHINARY_ON,
+        "infoton_checker_before_voice_answer": sky.PHINARY_ON,
+        "manifesto_checker_before_expression": sky.PHINARY_ON,
+        "percent_share_rung_distinction": (
+            info.get("percent_share_rung_distinction") if info else None),
         "exact_name_gate_governs_answering": sky.PHINARY_ON,
         "no_lane_answers_another": sky.PHINARY_ON,
         "local_only": True,
@@ -1229,6 +1300,9 @@ def main(argv=None) -> int:
             "golden_qubit": "golden_qubit.py",
             "golden_qubit_sha256": sky._file_sha256(sky.HERE / "golden_qubit.py"),
             "test_golden_qubit_sha256": sky._file_sha256(sky.HERE / "test_golden_qubit.py"),
+            "infoton_manifesto": "infoton_manifesto.py",
+            "infoton_manifesto_sha256": sky._file_sha256(
+                sky.HERE / "infoton_manifesto.py"),
             "check_pc_health_sha256": sky._file_sha256(sky.HERE / "check_pc_health.py"),
             "action_log": str(DEFAULT_ACTION_LOG),
             "hotkey_allowlist": sorted(HOTKEY_ALLOWLIST),

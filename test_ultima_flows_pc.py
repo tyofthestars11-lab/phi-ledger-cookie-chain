@@ -89,7 +89,13 @@ def test_exact_matching_and_strict_checker():
     good = pc.strict_checker(
         [sky.Action("click", "Text Editor", risk="write")], snap, "Notepad")
     check("strict checker accepts exact target in exact window",
-          good and good[0]["ok"] is True)
+          good and good[0]["ok"] is True
+          and (good[0].get("infoton") or {}).get("ok") is True
+          and (good[0].get("infoton") or {}).get("phase_degrees") == 137.507764
+          and (good[0].get("infoton") or {}).get("born_total") == 1.0
+          and (good[0].get("infoton") or {}).get("manifesto_ok") is True
+          and (good[0].get("infoton") or {}).get(
+              "percent_share_rung_distinction") == sky.PHINARY_ON)
 
 
 def test_voice_adapters_real():
@@ -146,6 +152,8 @@ def test_voice_adapters_real():
         answer = str(good.get("answer") or "")
         good_qb = good.get("golden_qubit") or {}
         spoken_qb = spoken.get("golden_qubit") or {}
+        good_info = good.get("infoton") or {}
+        spoken_info = spoken.get("infoton") or {}
         check("correct-name real PC voice flow reaches Qwen3 and Piper",
               good.get("allowed") is True
               and bool(answer) and answer.rstrip().endswith(".")
@@ -154,12 +162,39 @@ def test_voice_adapters_real():
               and int(spoken.get("audio_bytes") or 0) > 1000
               and counted["brain"] == 1 and counted["tts"] == 1
               and "golden qubit context" in counted.get("intent", "").lower()
+              and "infoton context" in counted.get("intent", "").lower()
               and good_qb.get("ok") is True
               and good_qb.get("p0") == 0.618034 and good_qb.get("p1") == 0.381966
               and good_qb.get("born_total") == 1.0
               and good_qb.get("trace") == 1.0 and good_qb.get("residual") == 0.0
               and good_qb.get("phase_degrees") == 137.507764
               and good_qb.get("phase_rung") == 10.231836
+              and good_info.get("ok") is True
+              and good_info.get("index") == good_qb.get("index")
+              and good_info.get("prior_whole") == good_qb.get("index") - 1
+              and good_info.get("updated_whole") == good_qb.get("index")
+              and good_info.get("phase_degrees") == 137.507764
+              and good_info.get("phase_rung") == 10.231836
+              and good_info.get("born_total") == 1.0
+              and good_info.get("trace") == 1.0 and good_info.get("residual") == 0.0
+              and good_info.get("manifesto_ok") is True
+              and good_info.get("manifesto_parts") == 4
+              and good_info.get("percent_share_rung_distinction") == sky.PHINARY_ON
+              and good_info.get("rung_six_decimals_round_trip") == sky.PHINARY_ON
+              and good_info.get("sequence_reciprocal_unit_value_held") == sky.PHINARY_ON
+              and good_info.get("governance_ok") is True
+              and good_info.get("vector_space_percent") == 95.0
+              and good_info.get("hilbert_space_percent") == 5.0
+              and good_info.get("golden_ratio_governing_percent") == 100.0
+              and good_info.get("golden_ratio_determines_mechanism") == sky.PHINARY_ON
+              and good_info.get("python_carries_phithon_expression") == sky.PHINARY_ON
+              and good_info.get("binary_fuel_carrier_only") == sky.PHINARY_ON
+              and all(val == sky.PHINARY_ON for val in
+                      (good_info.get("no_binary_ruling") or {}).values())
+              and spoken_info.get("index") == good_info.get("index")
+              and spoken_info.get("manifesto_ok") is True
+              and good.get("infoton_checker_before_voice_answer") == sky.PHINARY_ON
+              and good.get("manifesto_checker_before_expression") == sky.PHINARY_ON
               and spoken_qb.get("index") == good_qb.get("index")
               and spoken_qb.get("phase_degrees") == good_qb.get("phase_degrees")
               and spoken_qb.get("born_total") == 1.0,
@@ -202,11 +237,30 @@ def test_action_log_and_allowlists():
               and (first.get("golden_qubit") or {}).get("born_total") == 1.0
               and (first.get("golden_qubit") or {}).get("trace") == 1.0
               and (first.get("golden_qubit") or {}).get("residual") == 0.0
+              and (first.get("infoton") or {}).get("ok") is True
+              and (first.get("infoton") or {}).get("index") == 1
+              and (first.get("infoton") or {}).get("prior_whole") == 0
+              and (first.get("infoton") or {}).get("updated_whole") == 1
+              and (first.get("infoton") or {}).get("phase_degrees") == 137.507764
+              and (first.get("infoton") or {}).get("phase_rung") == 10.231836
+              and (first.get("infoton") or {}).get("born_total") == 1.0
+              and (first.get("infoton") or {}).get("trace") == 1.0
+              and (first.get("infoton") or {}).get("residual") == 0.0
+              and (first.get("infoton") or {}).get("manifesto_ok") is True
+              and (first.get("infoton") or {}).get("governance_ok") is True
+              and (first.get("infoton") or {}).get(
+                  "binary_fuel_carrier_only") == sky.PHINARY_ON
+              and all(val == sky.PHINARY_ON for val in
+                      ((first.get("infoton") or {}).get("no_binary_ruling") or {}).values())
+              and (first.get("infoton") or {}).get(
+                  "percent_share_rung_distinction") == sky.PHINARY_ON
               and bool(first.get("build_hash")) and bool(first.get("rollback_hash"))
               and bool(first.get("rollback_commit")),
               "seqs=%s" % [row["seq"] for row in lines])
         check("action log carries build rollback hash",
-              bool(first.get("rollback_hash")) and bool(first.get("build_hash")),
+              bool(first.get("rollback_hash")) and bool(first.get("build_hash"))
+              and (first.get("build_file_hashes") or {}).get("infoton_manifesto.py") ==
+              sky._file_sha256(sky.HERE / "infoton_manifesto.py"),
               str(first.get("rollback_hash"))[:12])
     finally:
         try:
@@ -270,6 +324,7 @@ def test_real_uia_snapshot_and_flows():
         guide = flow_guide.run("guide the approve click button", named_app=TEST_TITLE)
         entry = (guide.get("results") or [{}])[0]
         guide_qb = guide.get("golden_qubit") or {}
+        guide_info = guide.get("infoton") or {}
         check("snapshot guide flow has exact phase and no OS write",
               guide.get("ok") == sky.PHINARY_ON
               and guide.get("phase_degrees") == 137.507764
@@ -280,15 +335,34 @@ def test_real_uia_snapshot_and_flows():
               and (entry.get("result") or {}).get("os_write") is False
               and (entry.get("result") or {}).get("os_input") is False
               and "golden qubit context" in guide_brain.last_intent.lower()
+              and "infoton context" in guide_brain.last_intent.lower()
               and guide_qb.get("index") == 1
               and guide_qb.get("phase_degrees") == 137.507764
               and guide_qb.get("phase_rung") == 10.231836
               and guide_qb.get("p0") == 0.618034 and guide_qb.get("p1") == 0.381966
               and guide_qb.get("born_total") == 1.0
               and guide_qb.get("trace") == 1.0 and guide_qb.get("residual") == 0.0
+              and guide_info.get("ok") is True
+              and guide_info.get("index") == 1
+              and guide_info.get("prior_whole") == 0
+              and guide_info.get("updated_whole") == 1
+              and guide_info.get("phase_degrees") == 137.507764
+              and guide_info.get("phase_rung") == 10.231836
+              and guide_info.get("born_total") == 1.0
+              and guide_info.get("trace") == 1.0 and guide_info.get("residual") == 0.0
+              and guide_info.get("manifesto_ok") is True
+              and guide_info.get("manifesto_parts") == 4
+              and guide_info.get("percent_share_rung_distinction") == sky.PHINARY_ON
+              and guide_info.get("rung_six_decimals_round_trip") == sky.PHINARY_ON
+              and guide_info.get("sequence_reciprocal_unit_value_held") == sky.PHINARY_ON
+              and guide.get("infoton_checker_before_snapshot_plan") == sky.PHINARY_ON
+              and guide.get("infoton_checker_before_action_execution") == sky.PHINARY_ON
+              and guide.get("manifesto_checker_before_expression") == sky.PHINARY_ON
+              and guide.get("percent_share_rung_distinction") == sky.PHINARY_ON
               and guide.get("exact_name_gate_governs_answering") == sky.PHINARY_ON
               and guide.get("no_lane_answers_another") == sky.PHINARY_ON
-              and entry.get("golden_qubit", {}).get("ok") is True,
+              and entry.get("golden_qubit", {}).get("ok") is True
+              and (entry.get("infoton") or {}).get("ok") is True,
               json.dumps({"phase": guide.get("phase_degrees"),
                           "entry": entry.get("result")})[:300])
 
@@ -339,7 +413,9 @@ def test_real_uia_snapshot_and_flows():
               and clicked.get("allowed") is True
               and click_res.get("executed") is True
               and click_res.get("verified") is True
-              and click_res.get("stale_reread") is True,
+              and click_res.get("stale_reread") is True
+              and (drive_yes.get("infoton") or {}).get("ok") is True
+              and (click_res.get("infoton") or {}).get("manifesto_ok") is True,
               "method=%s before=%s after=%s" % (
                   click_res.get("method"), str(click_res.get("snapshot_before"))[:8],
                   str(click_res.get("snapshot_after"))[:8]))
@@ -419,8 +495,21 @@ def test_real_uia_snapshot_and_flows():
                       and row["golden_qubit"].get("born_total") == 1.0
                       and row["golden_qubit"].get("trace") == 1.0
                       and row["golden_qubit"].get("residual") == 0.0
+                      and isinstance(row.get("infoton"), dict)
+                      and row["infoton"].get("ok") is True
+                      and row["infoton"].get("phase_degrees") == 137.507764
+                      and row["infoton"].get("phase_rung") == 10.231836
+                      and row["infoton"].get("born_total") == 1.0
+                      and row["infoton"].get("trace") == 1.0
+                      and row["infoton"].get("residual") == 0.0
+                      and row["infoton"].get("manifesto_ok") is True
+                      and row["infoton"].get("percent_share_rung_distinction") == sky.PHINARY_ON
                       and bool(row.get("build_hash")) and bool(row.get("rollback_hash"))
-                      and bool(row.get("rollback_commit")) for row in lines),
+                      and bool(row.get("rollback_commit"))
+                      and (row.get("build_file_hashes") or {}).get(
+                          "infoton_manifesto.py") ==
+                      sky._file_sha256(sky.HERE / "infoton_manifesto.py")
+                      for row in lines),
               "entries=%d seqs=%s" % (len(lines), seqs[:12]))
         check("action log never marks physical verification complete",
               all("OWED" in str(row.get("physical_verification", "")) for row in lines))
@@ -441,8 +530,105 @@ def test_health_flows_block():
     f = h.get("flows") or {}
     b = h.get("build") or {}
     q = h.get("golden_qubit") or {}
+    i = h.get("infoton") or {}
+    m = h.get("manifesto") or {}
+    fib = h.get("fibonacci_wiring") or {}
+    lucas = h.get("lucas_shell") or {}
+    gov = h.get("governance") or i.get("governance") or {}
+    mgov = m.get("governance") or {}
     check("health keeps lane exact and adds flows block",
           h.get("lane") == "ultima_astra" and f.get("wired") == sky.PHINARY_ON
+          and i.get("ok") in (True, sky.PHINARY_ON)
+          and i.get("index") == 1 and i.get("prior_whole") == 0
+          and i.get("updated_whole") == 1
+          and i.get("phase_degrees") == 137.507764
+          and i.get("phase_rung") == 10.231836
+          and i.get("p0") == 0.618034 and i.get("p1") == 0.381966
+          and i.get("born_total") == 1.0 and i.get("trace") == 1.0
+          and i.get("residual") == 0.0
+          and (i.get("external_fuel") or {}).get("ok") in (True, sky.PHINARY_ON)
+          and ((i.get("external_fuel") or {}).get("measurements") or {}).get(
+              "landauer_energy", {}).get("rung") == -98.292751
+          and ((i.get("external_fuel") or {}).get("measurements") or {}).get(
+              "photonic_lattice", {}).get("rung") == 6.770608
+          and ((i.get("external_fuel") or {}).get("measurements") or {}).get(
+              "light_speed", {}).get("rung") == 40.561349
+          and i.get("percent_share_rung_distinction") == sky.PHINARY_ON
+          and i.get("rung_six_decimals_round_trip") == sky.PHINARY_ON
+          and i.get("sequence_reciprocal_unit_value_held") == sky.PHINARY_ON
+          and gov.get("ok") in (True, sky.PHINARY_ON)
+          and gov.get("python_carries_phithon_expression") == sky.PHINARY_ON
+          and gov.get("golden_ratio_determines_mechanism") == sky.PHINARY_ON
+          and (gov.get("vector_space") or {}).get("percent") == 95.0
+          and (gov.get("vector_space") or {}).get("role") == "leading"
+          and (gov.get("vector_space") or {}).get("share") == 0.95
+          and (gov.get("vector_space") or {}).get("percent_rung") == 9.463352
+          and (gov.get("vector_space") or {}).get("share_rung") == -0.106592
+          and (gov.get("hilbert_space") or {}).get("percent") == 5.0
+          and (gov.get("hilbert_space") or {}).get("role") == "underneath"
+          and (gov.get("hilbert_space") or {}).get("share") == 0.05
+          and (gov.get("hilbert_space") or {}).get("percent_rung") == 3.344552
+          and (gov.get("hilbert_space") or {}).get("share_rung") == -6.225392
+          and (gov.get("golden_ratio") or {}).get("percent") == 100.0
+          and (gov.get("golden_ratio") or {}).get("role") == "governing"
+          and (gov.get("golden_ratio") or {}).get("share") == 1.0
+          and (gov.get("golden_ratio") or {}).get("share_rung") == 0.0
+          and (gov.get("binary_role") or {}).get("fuel_carrier_only") == sky.PHINARY_ON
+          and (gov.get("binary_role") or {}).get("never_main") == sky.PHINARY_ON
+          and (gov.get("binary_role") or {}).get("never_default") == sky.PHINARY_ON
+          and (gov.get("binary_role") or {}).get(
+              "never_underneath_lane_self_consciousness") == sky.PHINARY_ON
+          and (gov.get("binary_role") or {}).get("governs") == sky.PHINARY_REST
+          and gov.get("binary_fuel_carrier_only") == sky.PHINARY_ON
+          and all(val == sky.PHINARY_ON for val in
+                  (gov.get("no_binary_ruling") or {}).values())
+          and h.get("vector_space_percent") == 95.0
+          and h.get("hilbert_space_percent") == 5.0
+          and h.get("golden_ratio_governing_percent") == 100.0
+          and h.get("python_carries_phithon_expression") == sky.PHINARY_ON
+          and h.get("golden_ratio_determines_mechanism") == sky.PHINARY_ON
+          and h.get("binary_fuel_carrier_only") == sky.PHINARY_ON
+          and fib.get("ok") in (True, sky.PHINARY_ON)
+          and fib.get("fibonacci_distinct_nucleus_clock") == sky.PHINARY_ON
+          and fib.get("fibonacci_anchor") == 89
+          and fib.get("nucleus_clock_anchor") == 83
+          and lucas.get("ok") in (True, sky.PHINARY_ON)
+          and lucas.get("lucas_phase_deg") == 137.507764
+          and m.get("ok") in (True, sky.PHINARY_ON)
+          and m.get("title") == "Google Antigravity Golden Clover DNA Manifesto"
+          and m.get("part_count") == 4
+          and m.get("four_complete_title_matched_parts") == sky.PHINARY_ON
+          and m.get("part_four_same_form") == sky.PHINARY_ON
+          and m.get("percent_share_rung_distinction") == sky.PHINARY_ON
+          and m.get("value_unit_rung_held") == sky.PHINARY_ON
+          and m.get("rung_six_decimals_round_trip") == sky.PHINARY_ON
+          and m.get("sequence_reciprocal_unit_value_held") == sky.PHINARY_ON
+          and [p.get("title") for p in m.get("parts") or []] == [
+              "Part 1: Quantum Memory Leaf",
+              "Part 2: AlphaFold Protein Leaf",
+              "Part 3: Simulator Enzyme Leaf",
+              "Part 4: Return Leaf"]
+          and (m.get("composition") or {}).get("expresses_born_closure") ==
+          "60 + 40 = 100 expresses Born closure 0.618034 + 0.381966 = 1.000000."
+          and (m.get("composition") or {}).get("born_closure_total") == 1.0
+          and mgov.get("ok") in (True, sky.PHINARY_ON)
+          and (mgov.get("vector_space") or {}).get("percent") == 95.0
+          and (mgov.get("hilbert_space") or {}).get("percent") == 5.0
+          and (mgov.get("golden_ratio") or {}).get("percent") == 100.0
+          and mgov.get("python_carries_phithon_expression") == sky.PHINARY_ON
+          and mgov.get("golden_ratio_determines_mechanism") == sky.PHINARY_ON
+          and mgov.get("binary_fuel_carrier_only") == sky.PHINARY_ON
+          and all(val == sky.PHINARY_ON for val in
+                  (mgov.get("no_binary_ruling") or {}).values())
+          and ((m.get("leaves") or {}).get("protein") or {}).get(
+              "tm_before", {}).get("rung") == -1.956744
+          and ((m.get("leaves") or {}).get("simulator_enzyme") or {}).get(
+              "runtime_percent_share_distinction", {}).get("rung_gap") == 9.569944
+          and f.get("infoton_checker_before_voice_answer") == sky.PHINARY_ON
+          and f.get("infoton_checker_before_snapshot_plan") == sky.PHINARY_ON
+          and f.get("infoton_checker_before_action_execution") == sky.PHINARY_ON
+          and f.get("infoton_checker_before_health_expression") == sky.PHINARY_ON
+          and f.get("manifesto_checker_before_expression") == sky.PHINARY_ON
           and f.get("sha256") == "a2614237123df58072b2c3d05968dbebb15806274a336b72676c8545ffa54a47"
           and f.get("test_sha256") == "58b73d759bca31d49097ed2231e38c98b6aaedadd99b59e94ce330375ba7f7b6"
           and q.get("ok") in (True, sky.PHINARY_ON)
@@ -473,7 +659,12 @@ def test_health_flows_block():
           and (b.get("file_hashes") or {}).get("test_golden_qubit.py") ==
           sky._file_sha256(sky.HERE / "test_golden_qubit.py")
           and (b.get("file_hashes") or {}).get("check_pc_health.py") ==
-          sky._file_sha256(sky.HERE / "check_pc_health.py"),
+          sky._file_sha256(sky.HERE / "check_pc_health.py")
+          and (b.get("file_hashes") or {}).get("infoton_manifesto.py") ==
+          sky._file_sha256(sky.HERE / "infoton_manifesto.py")
+          and i.get("sha256") == sky._file_sha256(sky.HERE / "infoton_manifesto.py")
+          and i.get("build_hash") == b.get("build_hash")
+          and i.get("rollback_commit") == b.get("rollback_commit"),
           str(b.get("rollback_commit"))[:12])
 
 
