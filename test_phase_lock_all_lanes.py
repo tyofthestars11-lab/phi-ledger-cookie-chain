@@ -3270,6 +3270,18 @@ class AllLanePhaseLockTests(unittest.TestCase):
         ) + reader.flush()
         self.assertEqual(streamed[0], relay._PLANCK_CANONICAL_ANSWER)
         self.assertEqual(streamed[1], "Next.")
+        signed = phi_willow_golden_path.SentenceBoundaryReader()
+        signed_out = signed.feed(
+            "Associated source-rung designation: -158. 759360."
+        ) + signed.flush()
+        self.assertEqual(
+            signed_out, ["Associated source-rung designation: -158.759360."])
+        spaced = relay._planck_answer_guard(
+            "Planck constant h = 6.62607015 × 10^-34 J·s at rung -158. 759360.",
+            question)
+        self.assertEqual(
+            spaced,
+            "Planck constant h = 6.62607015 × 10^-34 J·s at rung -158.759360.")
 
     def test_five_consecutive_turns_single_component_loads_no_idle_calls(self):
         h = self.h

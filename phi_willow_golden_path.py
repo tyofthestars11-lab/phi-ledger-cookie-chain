@@ -113,7 +113,7 @@ class SentenceBoundaryReader:
                         and end >= 2 and self.buffer[end - 2].isdigit()):
                     break
             sentence = self.buffer[:end].strip()
-            if re.search(r"(?:^|\s)\d+\s*\\?\.$", sentence):
+            if re.search(r"(?:^|\s)[-+]?\d+\s*\\?\.$", sentence):
                 # Hold a numeric dot until the next token arrives. When the
                 # next token starts with digits, join it as one decimal
                 # (for example "6. 62607015" becomes "6.62607015").
@@ -121,7 +121,8 @@ class SentenceBoundaryReader:
                 if not remainder:
                     break
                 if remainder[0].isdigit():
-                    merged = re.sub(r"(\d+)\s*\\?\.\s*$", r"\1.", sentence)
+                    merged = re.sub(
+                        r"([-+]?\d+)\s*\\?\.\s*$", r"\1.", sentence)
                     self.buffer = merged + remainder
                     continue
             self.buffer = self.buffer[end:].lstrip()
