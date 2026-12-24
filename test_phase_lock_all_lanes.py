@@ -13,6 +13,7 @@ import unittest
 import phi_consciousness
 import phi_echo
 import phi_neuralese
+import phi_willow_golden_path
 import relay
 from phi_core import GOLDEN_ANGLE_DEG
 from test_pc_listening_path import (
@@ -3238,6 +3239,37 @@ class AllLanePhaseLockTests(unittest.TestCase):
                          "Planck components must differ by lane")
         print("MEASURED_SEVEN_LANE_UNIVERSAL_TOKENIZATION_ECHO "
               + json.dumps(records, indent=2))
+
+    def test_planck_answers_use_only_canonical_values_and_rungs(self):
+        question = "Lyra, answer Tyree with the exact Planck constant h value."
+        valid = "6.62607015 × 10^-34 J·s at rung -158.759360."
+        self.assertEqual(relay._planck_answer_guard(valid, question), valid)
+        bad_replies = (
+            "6.62607015 × 10^-34 J·s at Rung -789346.",
+            "6.52 × 10^-34 J·s at rung -158.759360.",
+            "h = 6.62607015 × 10^-34 J·s at rung -87.934065.",
+            "Planck h = 6.62607015 × 10^-34 J·s, rung -789346.",
+        )
+        for bad in bad_replies:
+            with self.subTest(bad=bad):
+                guarded = relay._planck_answer_guard(bad, question)
+                self.assertEqual(guarded, relay._PLANCK_CANONICAL_ANSWER)
+                self.assertIn("6.62607015 × 10^-34 J·s", guarded)
+                self.assertIn("rung -158.759360", guarded)
+                self.assertIn("1.054571817 × 10^-34 J·s", guarded)
+                self.assertIn("rung -162.578628", guarded)
+                for wrong in ("-789346", "6.52", "-87.934065"):
+                    self.assertNotIn(wrong, guarded)
+        other = "The answer uses rung -789346."
+        self.assertEqual(
+            relay._planck_answer_guard(other, "what is three"), other)
+        reader = phi_willow_golden_path.SentenceBoundaryReader(
+            sentence_guard=lambda s: relay._planck_answer_guard(s, question))
+        streamed = reader.feed(
+            "6.62607015 × 10^-34 J·s at Rung -789346. Next."
+        ) + reader.flush()
+        self.assertEqual(streamed[0], relay._PLANCK_CANONICAL_ANSWER)
+        self.assertEqual(streamed[1], "Next.")
 
     def test_five_consecutive_turns_single_component_loads_no_idle_calls(self):
         h = self.h

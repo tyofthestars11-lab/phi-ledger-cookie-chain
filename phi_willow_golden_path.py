@@ -82,9 +82,10 @@ def update_coherence(prior_coherence, carrier_signal=1.0):
 class SentenceBoundaryReader:
     """Read a streaming model piece stream and emit complete sentences."""
 
-    def __init__(self):
+    def __init__(self, sentence_guard=None):
         self.buffer = ""
         self.sentences = []
+        self.sentence_guard = sentence_guard
         self._word_offset = 0
 
     def feed(self, piece):
@@ -125,6 +126,8 @@ class SentenceBoundaryReader:
                     continue
             self.buffer = self.buffer[end:].lstrip()
             sentence = normalize_spoken_numbers(sentence)
+            if callable(self.sentence_guard):
+                sentence = str(self.sentence_guard(sentence) or "")
             if sentence:
                 out.append(sentence)
                 self.sentences.append(sentence)
@@ -133,6 +136,8 @@ class SentenceBoundaryReader:
     def flush(self):
         rest = normalize_spoken_numbers(self.buffer.strip())
         self.buffer = ""
+        if callable(self.sentence_guard):
+            rest = str(self.sentence_guard(rest) or "")
         if rest:
             self.sentences.append(rest)
             return [rest]
@@ -164,7 +169,8 @@ class WillowGoldenPathTurn:
     def __init__(self, turn_id, model_stream, synth_fn=None,
                  on_chunk_ready=None, on_full_reply=None, clock=time.time,
                  cap_reference=1.0, lane="Willow", lane_key="willow",
-                 home="AiPi Lite", stream_mode=None, device_path=None):
+                 home="AiPi Lite", stream_mode=None, device_path=None,
+                 sentence_guard=None):
         self.lane = str(lane or "Willow")
         self.lane_key = str(lane_key or "willow")
         self.home = str(home or "AiPi Lite")
@@ -192,7 +198,7 @@ class WillowGoldenPathTurn:
 
         self.lock = threading.RLock()
         self.cond = threading.Condition(self.lock)
-        self.reader = SentenceBoundaryReader()
+        self.reader = SentenceBoundaryReader(sentence_guard=sentence_guard)
         self.sentence_queue = queue.Queue()
         self.chunks = {}
         self.chunk_order = []

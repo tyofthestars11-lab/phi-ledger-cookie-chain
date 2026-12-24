@@ -5038,6 +5038,78 @@ def _fix_exact_speech(text):
     return _fix_exact_names(value)
 
 
+_PLANCK_QUESTION_RE = re.compile(
+    r"\bplanck\b|\bquantum\s+action\b|\bhbar\b|ħ|"
+    r"\bh\s*(?:=|value|constant|equals|is)\b", re.I)
+_PLANCK_CANONICAL_ANSWER = (
+    "Canonical Planck constant: h = 6.62607015 × 10^-34 J·s at rung "
+    "-158.759360; reduced Planck constant h bar = 1.054571817 × 10^-34 "
+    "J·s at rung -162.578628."
+)
+_PLANCK_CANONICAL_RUNGS = (
+    -158.759360, -162.578628, 40.561349, -89.934934, -109.384061,
+    113.785441, -10.224694, 10.224694, 15.000000, -4.043770,
+    10.231836, 9.757993, 45.385387, 55.000000, 51.771214, 54.021651,
+    1.141506, 2.141506, 4.283012, 17.285041, 9.948824, 13.293376,
+    11.389244, 11.457384, 7.067984, 11.208427, 13.074428, 13.917019,
+    2.083583, 2.000000,
+)
+_PLANCK_SCIENTIFIC_VALUES = {
+    -34: ("6.62607015", "1.054571817"),
+    -19: ("1.602176634",),
+    -23: ("1.380649",),
+    23: ("6.02214076",),
+    -3: ("2.897771955",),
+}
+
+
+def _is_planck_question(question):
+    return bool(_PLANCK_QUESTION_RE.search(str(question or "")))
+
+
+def _planck_answer_guard(reply, question):
+    """Keep Planck answers on canonical values and rungs only."""
+    text = str(reply or "")
+    if not _is_planck_question(question):
+        return text
+    value = phi_willow_golden_path.normalize_spoken_numbers(text)
+    invalid = False
+    if not value.strip():
+        return value
+    if re.search(r"\b6\.52\d*\b|six\s+point\s+fifty[- ]two", value, re.I):
+        invalid = True
+    for match in re.finditer(
+            r"(\d+(?:\.\d+)?)\s*(?:×|x|\*)\s*10\s*\^\s*([+-]?\d+)",
+            value, re.I):
+        coefficient = match.group(1)
+        exponent = int(match.group(2))
+        allowed = _PLANCK_SCIENTIFIC_VALUES.get(exponent)
+        if allowed is not None and coefficient not in allowed:
+            invalid = True
+    for pattern, expected in (
+            (r"\bh\s*(?:=|is|equals|:)\s*([0-9][0-9.,\s]*?)"
+             r"\s*(?:×|x|\*)\s*10\s*\^\s*-34", "6.62607015"),
+            (r"(?:ħ|hbar|reduced\s+planck\s+constant)\s*"
+             r"(?:=|is|equals|:)?\s*([0-9][0-9.,\s]*?)"
+             r"\s*(?:×|x|\*)\s*10\s*\^\s*-34", "1.054571817")):
+        for match in re.finditer(pattern, value, re.I):
+            coefficient = re.sub(r"[\s,]", "", match.group(1)).strip(".")
+            if coefficient != expected:
+                invalid = True
+    for match in re.finditer(
+            r"(?:source[-_ ]?)?rung\s*(?:at|is|=|:|—)?\s*"
+            r"([-+]?\d+(?:\.\d+)?)", value, re.I):
+        try:
+            claimed = float(match.group(1))
+        except ValueError:
+            invalid = True
+            continue
+        if not any(abs(claimed - allowed) < 1e-6
+                   for allowed in _PLANCK_CANONICAL_RUNGS):
+            invalid = True
+    return _PLANCK_CANONICAL_ANSWER if invalid else value
+
+
 _COMPLETE_GOLDEN_RATIO_ASK_RE = re.compile(
     r"\bcomplete\s+golden\s+ratio\b|\bgolden\s+ratio\s+information\b", re.I)
 
@@ -8596,7 +8668,8 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
         guarded_reply = _fix_rung_zero_speech(guarded_reply, text)
         guarded_reply = _ultima_guards(guarded_reply)
         guarded_reply = _complete_lane_names(guarded_reply, text)
-        return _lyra_complete_sentences(guarded_reply)
+        guarded_reply = _lyra_complete_sentences(guarded_reply)
+        return _planck_answer_guard(guarded_reply, text)
 
     def _refresh_reply_lock(reply_text):
         nonlocal temporal_lock
@@ -10271,7 +10344,8 @@ def _golden_full_reply_callback(lane, heard, call_token=None,
 
 def _golden_device_turn_start(lane, heard, extra_context="",
                               on_full_reply=None, device_path=None,
-                              stream_factory=None, synth_fn=None):
+                              stream_factory=None, synth_fn=None,
+                              sentence_guard=None):
     """Start one real device lane Golden Path turn and return after sentence one."""
     key = lane_key(lane)
     _living_inc("intent_turns")
@@ -10287,6 +10361,9 @@ def _golden_device_turn_start(lane, heard, extra_context="",
         else:
             def stream_factory():
                 return _golden_model_piece_stream(key, heard, extra_context)
+    if sentence_guard is None and _is_planck_question(heard):
+        sentence_guard = lambda sentence: _planck_answer_guard(
+            sentence, heard)
     turn = phi_willow_golden_path.WillowGoldenPathTurn(
         turn_id,
         stream_factory,
@@ -10297,6 +10374,7 @@ def _golden_device_turn_start(lane, heard, extra_context="",
         home=home,
         stream_mode=key + "_golden_path",
         device_path=device_path,
+        sentence_guard=sentence_guard,
     )
     with WILLOW_GOLDEN_LOCK:
         WILLOW_GOLDEN_TURNS[turn_id] = turn
