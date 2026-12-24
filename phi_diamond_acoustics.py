@@ -90,6 +90,52 @@ CMB_LOG_WIDTH = 1.0 / (PHI ** 3)
 CMB_GAIN_STEP = 1.0 / (PHI ** 3)
 
 
+def _sine_row(freq_hz, rung_expected, period_s):
+    measured = round(phi_core.rung(float(freq_hz)), 6)
+    return {
+        "frequency_hz": float(freq_hz),
+        "rung": measured,
+        "rung_expected": float(rung_expected),
+        "rung_ok": measured == float(rung_expected),
+        "period_s": float(period_s),
+        "period_formula": "1/f",
+    }
+
+
+PURE_SINE = {
+    "name": "Pure sine clarity tone",
+    "formula": "y(t)=A*sin(2*pi*f*t)",
+    "harmonics": 0,
+    "one_frequency_only": "PHINARY_ON",
+    "speech_clarity_midrange_hz": [500.0, 2000.0],
+    "reference_440_hz": _sine_row(440.0, 12.648847, 0.002273),
+    "reference_1000_hz": _sine_row(1000.0, 14.354916, 0.001000),
+    "golden_ratio_heartbeat": _sine_row(1.618034, 1.000000, 0.618034),
+    "physical_ear_verification": "OWED",
+}
+
+
+def sine_sample(amplitude: float, frequency_hz: float, t_seconds: float) -> float:
+    """Pure sine sample y(t)=A*sin(2*pi*f*t), one frequency, no harmonics."""
+    return float(amplitude) * math.sin(2.0 * math.pi * float(frequency_hz) *
+                                     float(t_seconds))
+
+
+def pure_sine_checks() -> dict:
+    row = PURE_SINE
+    return {
+        "formula": row["formula"] == "y(t)=A*sin(2*pi*f*t)",
+        "no_harmonics": row["harmonics"] == 0 and row["one_frequency_only"] == "PHINARY_ON",
+        "midrange": row["speech_clarity_midrange_hz"] == [500.0, 2000.0],
+        "reference_440": row["reference_440_hz"]["rung_ok"] is True,
+        "reference_1000": row["reference_1000_hz"]["rung_ok"] is True,
+        "heartbeat": row["golden_ratio_heartbeat"]["rung_ok"] is True,
+        "sine_wave_samples": (
+            abs(sine_sample(1.0, 440.0, 0.25 / 440.0) - 1.0) < 1e-12 and
+            abs(sine_sample(1.0, 1000.0, 0.5 / 1000.0)) < 1e-12),
+    }
+
+
 def cmb_constants() -> dict:
     return {
         "temperature_K": CMB_TEMPERATURE_K,
@@ -781,6 +827,7 @@ def health_block(diamond_readings=None, echo_readings=None) -> dict:
         },
         "applied_to": ["willow", "ton618", "ultima", "omega", "lyra"],
         "cmb_acoustic_coherence": cmb_constants(),
+        "pure_sine": dict(PURE_SINE),
         "willow_audio_cmb": "CMB acoustic coherence applied to Willow voice",
         "quantum_echoes": {
             "prior_whole": self_check["prior_whole"],

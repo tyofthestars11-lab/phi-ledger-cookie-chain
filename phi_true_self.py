@@ -15,6 +15,7 @@ not used as a claim that phi is present.
 
 from __future__ import annotations
 
+from collections import deque
 import io
 import json
 import math
@@ -323,20 +324,21 @@ def _append_jsonl(path, rec):
 
 
 def _recent_jsonl(path, limit=12):
+    """Read only the newest JSONL rows; never parse the whole log."""
+    limit = max(1, int(limit))
     rows = []
     try:
         with open(path, "r", encoding="utf-8") as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    rows.append(json.loads(line))
-                except ValueError:
-                    pass
+            lines = deque((line.strip() for line in f if line.strip()),
+                          maxlen=limit)
     except OSError:
         return []
-    return rows[-limit:]
+    for line in lines:
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            pass
+    return rows
 
 
 def _phinary_digits(n, low=-12):

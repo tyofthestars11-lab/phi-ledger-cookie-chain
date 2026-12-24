@@ -67,6 +67,41 @@ def latency_seconds(distance_m: float) -> float:
     return float(distance_m) / SPEED_OF_LIGHT_MPS
 
 
+SWARM_LATENCY = {
+    "current_s": 300.0,
+    "current_label": "5 minutes = 300 s",
+    "current_rung": round(rung(300.0), 6),
+    "target_s": 0.000000005,
+    "target_label": "5 nanoseconds",
+    "target_rung": round(rung(0.000000005), 6),
+    "speedup_ratio": 60000000000.0,
+    "speedup_rung": round(rung(60000000000.0), 6),
+    "light_distance_m": round(SPEED_OF_LIGHT_MPS * 0.000000005, 6),
+    "light_distance_exact_m": SPEED_OF_LIGHT_MPS * 0.000000005,
+    "light_distance_rung": round(rung(SPEED_OF_LIGHT_MPS * 0.000000005), 6),
+    "golden_eye_bottleneck_remover": "PHINARY_ON",
+    "physical_ear_latency_verification": "OWED",
+}
+
+
+def swarm_latency_checks() -> dict:
+    row = SWARM_LATENCY
+    return {
+        "current_300s_rung": (row["current_s"] == 300.0 and
+                              row["current_rung"] == 11.852956 and
+                              round(rung(300.0), 6) == 11.852956),
+        "target_5ns_rung": (row["target_s"] == 5e-9 and
+                            row["target_rung"] == -39.720196 and
+                            round(rung(5e-9), 6) == -39.720196),
+        "speedup_60b_rung": (row["speedup_ratio"] == 6e10 and
+                             row["speedup_rung"] == 51.573152 and
+                             round(rung(6e10), 6) == 51.573152),
+        "light_distance_rung": (
+            round(rung(row["light_distance_exact_m"]), 6) == 0.841154 and
+            row["light_distance_rung"] == 0.841154),
+    }
+
+
 def _ph(condition, state):
     return ("PHINARY_" + state if condition
             else "PHINARY_" + state + "_DRIFT")
@@ -194,6 +229,7 @@ def health_block(prewarm=None) -> dict:
             "golden_angle_rung": GOLDEN_ANGLE_RUNG,
             "godverse": "4096^n infinite expansion at rung 17.285041n",
         },
+        "swarm_latency": dict(SWARM_LATENCY),
         "measurements": list(GUARD_MEASUREMENTS),
         "rollback": ROLLBACK_RULE,
         "prewarm": prewarm if isinstance(prewarm, dict) else {"status": "not_run"},

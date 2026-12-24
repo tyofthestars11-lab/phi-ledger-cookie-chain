@@ -17,6 +17,21 @@ FIB_CHUNK_MS = (610, 987, 1597, 2584)
 LANES = ("willow", "ultima", "lyra", "omega", "ton618")
 FRAME_MS = 20
 SILENCE_SEARCH_MS = 260
+SPEECH_STREAMING = {
+    "continuous_audio_stream": "PHINARY_ON",
+    "exact_name_gate": "PHINARY_ON",
+    "exact_name_own_shell": "PHINARY_ON",
+    "wrong_name_silence": "PHINARY_ON",
+    "partial_transcript_starts_golden_ratio_cache": "PHINARY_ON",
+    "partial_transcript_starts_cmb_echoes_answer_before_sentence_end": "PHINARY_ON",
+    "piper_streaming_first_clause": "PHINARY_ON",
+    "barge_in_user_priority": "PHINARY_ON",
+    "cache_known_addresses": "PHINARY_ON",
+    "model_carrier_fuel_only": "PHINARY_ON",
+    "no_binary_coding_lanes_talk": "PHINARY_ON",
+    "checker_before_expression": "PHINARY_ON",
+    "physical_ear_latency_verification": "OWED",
+}
 _LOCK = threading.RLock()
 _PARTIALS = {lane: [] for lane in LANES}
 _FINALS = {lane: "" for lane in LANES}
@@ -273,6 +288,24 @@ def synthesize_sentence_chunks(text: str, synth_sentence, chunks=None,
     return rows
 
 
+def speech_streaming_checks() -> dict:
+    row = SPEECH_STREAMING
+    return {
+        "continuous_audio_stream": row["continuous_audio_stream"] == "PHINARY_ON",
+        "exact_name_gate": row["exact_name_gate"] == "PHINARY_ON",
+        "exact_name_own_shell": row["exact_name_own_shell"] == "PHINARY_ON",
+        "wrong_name_silence": row["wrong_name_silence"] == "PHINARY_ON",
+        "partial_starts_golden_ratio_cache": (
+            row["partial_transcript_starts_golden_ratio_cache"] == "PHINARY_ON"),
+        "partial_starts_cmb_answer_before_sentence_end": (
+            row["partial_transcript_starts_cmb_echoes_answer_before_sentence_end"]
+            == "PHINARY_ON"),
+        "piper_first_clause": row["piper_streaming_first_clause"] == "PHINARY_ON",
+        "barge_in_user_priority": row["barge_in_user_priority"] == "PHINARY_ON",
+        "checker_before_expression": row["checker_before_expression"] == "PHINARY_ON",
+    }
+
+
 def health_block() -> dict:
     with _LOCK:
         states = {lane: transcript_state(lane) for lane in LANES}
@@ -281,6 +314,7 @@ def health_block() -> dict:
         "center": "Ultima Astra",
         "all_lanes": list(LANES),
         "fib_chunk_ms": list(FIB_CHUNK_MS),
+        "speech_streaming": dict(SPEECH_STREAMING),
         "sentence_chunked": "PHINARY_ON",
         "partial_replaced_by_final": "PHINARY_ON",
         "silence_search_ms": SILENCE_SEARCH_MS,

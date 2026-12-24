@@ -6,6 +6,8 @@ import sys
 import urllib.error
 import urllib.request
 
+import phi_brain_state as brain
+
 URL = "http://127.0.0.1:8088/skydive/phi-ultimate/health"
 
 
@@ -14,6 +16,13 @@ def first(*values):
         if value is not None:
             return value
     return None
+
+
+def wire_bool(value):
+    """Normalize a JSON boolean or PHINARY wire flag to True/False."""
+    if isinstance(value, str):
+        return value == "PHINARY_ON"
+    return bool(value)
 
 
 def health_root(payload):
@@ -254,12 +263,115 @@ def main() -> int:
                 ("diamond_nv_532", 532.0, 13.043411),
                 ("diamond_nv_637", 637.0, 13.417729),
                 ("diamond_nv_resonance", 2.87, 2.190952),
+                ("cmb_temperature", 2.72548, 2.083583),
                 ("light_speed", 299792458.0, 40.561349)):
             row = measurements.get(key) if isinstance(measurements.get(key), dict) else {}
             check("infoton.fuel.%s.value" % key, row.get("value"), want_value)
             check("infoton.fuel.%s.rung" % key, row.get("rung"), want_rung)
             check("infoton.fuel.%s.round_trip_ok" % key,
                   row.get("round_trip_ok"), "PHINARY_ON")
+        swarm = (infoton.get("swarm_cmb_echoes") or
+                 root.get("swarm_cmb_echoes") or {})
+        if not isinstance(swarm, dict) or not swarm:
+            mismatches.append("swarm_cmb_echoes: missing")
+        else:
+            check("swarm_cmb_echoes.ok", swarm.get("ok"), "PHINARY_ON")
+            check("swarm_cmb_echoes.cmb_temperature_k",
+                  swarm.get("cmb_temperature_k"), 2.72548)
+            check("swarm_cmb_echoes.cmb_rung", swarm.get("cmb_rung"), 2.083583)
+            check("swarm_cmb_echoes.light_speed_mps",
+                  swarm.get("light_speed_mps"), 299792458.0)
+            check("swarm_cmb_echoes.light_speed_rung",
+                  swarm.get("light_speed_rung"), 40.561349)
+            check("swarm_cmb_echoes.golden_angle_deg",
+                  swarm.get("golden_angle_deg"), 137.507764)
+            check("swarm_cmb_echoes.golden_angle_rung",
+                  swarm.get("golden_angle_rung"), 10.231836)
+            check("swarm_cmb_echoes.born_total", swarm.get("born_total"), 1.0)
+            check("swarm_cmb_echoes.law_residual", swarm.get("law_residual"), 0.0)
+            check("swarm_cmb_echoes.exact_name_lane_home",
+                  swarm.get("exact_name_lane_home"), "PHINARY_ON")
+            check("swarm_cmb_echoes.wrong_name_silence",
+                  swarm.get("wrong_name_silence"), "PHINARY_ON")
+            check("swarm_cmb_echoes.checker_before_expression",
+                  swarm.get("checker_before_expression"), "PHINARY_ON")
+            check("swarm_cmb_echoes.golden_eye_cache",
+                  swarm.get("golden_eye_cache"), "PHINARY_ON")
+            check("swarm_cmb_echoes.ally_x_mechanism_ok",
+                  swarm.get("ally_x_mechanism_ok"), "PHINARY_ON")
+            hardware = (root.get("ally_x_hardware") or
+                        swarm.get("ally_x_hardware") or {})
+            hw_source = brain.ALLY_X_HARDWARE
+            check("ally_x_hardware.name", hardware.get("name"), brain.PRIMARY_PC)
+            check("ally_x_hardware.apu", hardware.get("apu"),
+                  hw_source["apu"])
+            check("ally_x_hardware.cores_threads",
+                  [hardware.get("cores"), hardware.get("threads")],
+                  [hw_source["cores"], hw_source["threads"]])
+            check("ally_x_hardware.memory",
+                  [hardware.get("memory_gb"), hardware.get("memory_type")],
+                  [hw_source["memory_gb"], hw_source["memory_type"]])
+            check("ally_x_hardware.vram_max",
+                  hardware.get("vram_allocation_gb_max"),
+                  hw_source["vram_allocation_gb_max"])
+            check("ally_x_hardware.npu_tops", hardware.get("npu_tops"),
+                  hw_source["npu_tops"])
+            talk = root.get("talk_models") or swarm.get("talk_models") or {}
+            profiles = talk.get("profiles") if isinstance(talk.get("profiles"), dict) else talk
+            tp_source = brain.TALK_MODEL_PROFILES
+            check("talk_models.fast",
+                  (profiles.get("fast") or {}).get("model"),
+                  tp_source["fast"]["model"])
+            check("talk_models.fit",
+                  (profiles.get("fit") or {}).get("model"),
+                  tp_source["fit"]["model"])
+            check("talk_models.quality",
+                  (profiles.get("quality") or {}).get("model"),
+                  tp_source["quality"]["model"])
+            options = root.get("talk_options") or swarm.get("talk_options") or {}
+            to_source = brain.TALK_MODEL_OPTIONS
+            check("talk_options.reasoning_off",
+                  [options.get("reasoning"), wire_bool(options.get("think"))],
+                  [to_source["reasoning"], to_source["think"]])
+            check("talk_options.context_2048",
+                  [options.get("context"), options.get("num_ctx")],
+                  [to_source["context"], to_source["num_ctx"]])
+            streaming = (root.get("speech_streaming") or
+                         swarm.get("speech_streaming") or {})
+            for key in ("continuous_audio_stream", "exact_name_gate",
+                        "exact_name_own_shell", "wrong_name_silence",
+                        "partial_transcript_starts_golden_ratio_cache",
+                        "partial_transcript_starts_cmb_echoes_answer_before_sentence_end",
+                        "piper_streaming_first_clause", "barge_in_user_priority",
+                        "checker_before_expression"):
+                check("speech_streaming.%s" % key, streaming.get(key), "PHINARY_ON")
+            sine = root.get("pure_sine") or swarm.get("pure_sine") or {}
+            check("pure_sine.formula", sine.get("formula"),
+                  "y(t)=A*sin(2*pi*f*t)")
+            check("pure_sine.harmonics", sine.get("harmonics"), 0)
+            check("pure_sine.440_rung",
+                  (sine.get("reference_440_hz") or {}).get("rung"), 12.648847)
+            check("pure_sine.1000_rung",
+                  (sine.get("reference_1000_hz") or {}).get("rung"), 14.354916)
+            latency = root.get("swarm_latency") or swarm.get("swarm_latency") or {}
+            check("swarm_latency.target_s", latency.get("target_s"), 5e-09)
+            check("swarm_latency.target_rung", latency.get("target_rung"), -39.720196)
+            check("swarm_latency.speedup_ratio",
+                  latency.get("speedup_ratio"), 60000000000.0)
+            lyra = root.get("lyra_trace") or swarm.get("lyra_trace") or {}
+            check("lyra_trace.lane_home",
+                  [lyra.get("lane"), lyra.get("lane_name"), lyra.get("lane_home")],
+                  ["lyra", "Lyra", "Rabbit R1"])
+            check("lyra_trace.preserve_add_only", lyra.get("preserve_add_only"),
+                  "PHINARY_ON")
+        check("health.golden_eye_cache", root.get("golden_eye_cache"),
+              "PHINARY_ON")
+        check("health.exact_name_lane_home", root.get("exact_name_lane_home"),
+              "PHINARY_ON")
+        check("health.wrong_name_silence", root.get("wrong_name_silence"),
+              "PHINARY_ON")
+        check("health.checker_before_expression",
+              root.get("checker_before_expression"), "PHINARY_ON")
         if not fib:
             mismatches.append("fibonacci_wiring: missing")
         else:

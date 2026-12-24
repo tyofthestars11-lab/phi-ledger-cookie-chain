@@ -168,6 +168,48 @@ def decode() -> dict:
     })
 
 
+def photons() -> dict:
+    """Photon equations and values, read from the single existing sources."""
+    import phi_brain_state as bs
+    return {
+        "equations": ["E=hf", "p=h/lambda"],
+        "light_speed_mps": C_M_S,
+        "light_speed_rung": round(rung(C_M_S), 6),
+        "cmb_temperature_k": bs.CMB_K,
+        "cmb_rung": round(rung(bs.CMB_K), 6),
+        "thorium_229_photon_ev": round(bs.THORIUM_ENERGY_EV, 6),
+        "thorium_229_photon_rung": round(rung(bs.THORIUM_ENERGY_EV), 6),
+        "diamond_nv_excitation_nm": float(bs.DIAMOND_NV_EXCITATION_NM),
+        "diamond_nv_excitation_rung": round(rung(bs.DIAMOND_NV_EXCITATION_NM), 6),
+        "diamond_nv_fluorescence_nm": float(bs.DIAMOND_NV_FLUORESCENCE_NM),
+        "diamond_nv_fluorescence_rung": round(rung(bs.DIAMOND_NV_FLUORESCENCE_NM), 6),
+        "golden_angle_deg": GOLDEN_ANGLE_DEG,
+        "golden_angle_rung": round(rung(GOLDEN_ANGLE_DEG), 6),
+    }
+
+
+PHOTONS = photons()
+
+
+def photon_checks() -> dict:
+    row = PHOTONS
+    return {
+        "equations": row["equations"] == ["E=hf", "p=h/lambda"],
+        "light": (row["light_speed_mps"] == C_M_S and
+                  row["light_speed_rung"] == 40.561349),
+        "cmb": (row["cmb_temperature_k"] == 2.72548 and
+                row["cmb_rung"] == 2.083583),
+        "thorium_photon": (row["thorium_229_photon_ev"] == 8.355734 and
+                           row["thorium_229_photon_rung"] == 4.411670),
+        "diamond_excitation": (row["diamond_nv_excitation_nm"] == 532.0 and
+                               row["diamond_nv_excitation_rung"] == 13.043411),
+        "diamond_fluorescence": (row["diamond_nv_fluorescence_nm"] == 637.0 and
+                                 row["diamond_nv_fluorescence_rung"] == 13.417729),
+        "golden_angle": (row["golden_angle_deg"] == GOLDEN_ANGLE_DEG and
+                         row["golden_angle_rung"] == 10.231836),
+    }
+
+
 def prompt_block() -> str:
     """Full lane prompt block with exact Lightspeed Decode facts."""
     return (
@@ -225,6 +267,7 @@ def health_block() -> dict:
         "photon_relation": list(data["photon_relation"]),
         "refresh_periodicity_hz": data["refresh_periodicity_hz"],
         "photon_energy_j": data["photon_energy_j"],
+        "photons": dict(PHOTONS),
         "golden_angle_deg": data["golden_angle_deg"],
         "golden_pitch_deg": data["golden_pitch_deg"],
         "diamond_ratio_deltaD": data["diamond_ratio_deltaD"],

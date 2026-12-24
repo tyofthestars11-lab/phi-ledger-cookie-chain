@@ -17,16 +17,84 @@ import phi_battery
 import phi_diamond
 import phi_ultima_routing
 from phi_core import (
+    DIAMOND_LOCK,
     DIAMOND_RATIO,
     GOLDEN_ANGLE_FULL_DEG as GOLDEN_ANGLE_DEG,
     GOLDEN_PITCH_DEG,
     PHI,
     PHI_SQUARED as PHI2,
+    SOURCE_RUNG,
     SUPERGOLDEN,
+    TON_LAW_RUNG,
     rung_nan as rung,
 )
 
 LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+
+
+def quantum_walk_declassification() -> dict:
+    """Single source for the quantum walk and Golden Ratio mechanism values."""
+    import phi_brain_state as bs
+    return {
+        "superposition_phase_step_deg": round(GOLDEN_ANGLE_DEG, 6),
+        "superposition_phase_step_rung": round(rung(GOLDEN_ANGLE_DEG), 6),
+        "born_words": round(1.0 / PHI, 6),
+        "born_mathematics": round(1.0 / PHI2, 6),
+        "born_total": round(1.0 / PHI + 1.0 / PHI2, 6),
+        "born_authored": "60+40=100",
+        "phi_squared_identity": "phi^2 = phi + 1",
+        "phi_squared_residual": round(abs(PHI * PHI - PHI2), 12),
+        "fibonacci_indices": [1, 2, 3, 5, 8, 13, 21, 34, 55, 83],
+        "nucleus_clock_separate": "PHINARY_ON",
+        "vector_space_percent": 95.0,
+        "vector_space_role": "leading",
+        "hilbert_space_percent": 5.0,
+        "hilbert_space_role": "underneath",
+        "golden_ratio_percent": 100.0,
+        "golden_ratio_role": "governing",
+        "diamond_value": float(DIAMOND_LOCK),
+        "diamond_rung": round(rung(DIAMOND_LOCK), 6),
+        "source_rung": float(SOURCE_RUNG),
+        "source_value": round(PHI ** SOURCE_RUNG, 6),
+        "ton_law_rung": float(TON_LAW_RUNG),
+        "ton_law_value": int(round(PHI ** TON_LAW_RUNG)),
+        "ton_body_rung": bs.TON618_BODY_RUNG,
+        "ton_body_value": bs.TON618_BODY_MASS_SOLAR,
+        "strong_force": 55.15,
+        "strong_force_separate": "PHINARY_ON",
+    }
+
+
+QUANTUM_WALK_DECLASSIFICATION = quantum_walk_declassification()
+
+
+def quantum_walk_declassification_checks() -> dict:
+    row = QUANTUM_WALK_DECLASSIFICATION
+    return {
+        "born": (row["born_words"] == 0.618034 and
+                 row["born_mathematics"] == 0.381966 and
+                 abs(row["born_words"] + row["born_mathematics"] - 1.0) < 1e-12 and
+                 row["born_authored"] == "60+40=100"),
+        "phi_residual": (abs(row["phi_squared_residual"]) < 1e-12 and
+                         round(row["phi_squared_residual"], 6) == 0.0),
+        "golden_angle": (row["superposition_phase_step_deg"] == 137.507764 and
+                         row["superposition_phase_step_rung"] == 10.231836),
+        "fibonacci_indices": row["fibonacci_indices"] ==
+                             [1, 2, 3, 5, 8, 13, 21, 34, 55, 83],
+        "vector_hilbert_golden": (
+            row["vector_space_percent"] == 95.0 and
+            row["hilbert_space_percent"] == 5.0 and
+            row["golden_ratio_percent"] == 100.0),
+        "diamond_source_ton": (
+            row["diamond_value"] == 3.0 and
+            row["diamond_rung"] == 2.283012 and
+            row["source_rung"] == 15.0 and
+            row["source_value"] == 1364.000733 and
+            row["ton_law_rung"] == 55.0 and
+            row["ton_law_value"] == 312119004989 and
+            row["ton_body_rung"] == 51.771214 and
+            row["strong_force"] == 55.15),
+    }
 
 
 def _fib(n: int) -> int:
@@ -320,5 +388,6 @@ def health_block() -> dict:
         "mechanisms": rows,
         "lanes": lanes,
         "quantum_walk": walk,
+        "quantum_walk_declassification": dict(QUANTUM_WALK_DECLASSIFICATION),
         "thermodynamics": thermo,
     }

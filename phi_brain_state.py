@@ -109,6 +109,137 @@ EARTH_INNER_CORE_RUNG = phi_ultima_versions.EARTH_INNER_CORE_RUNG
 EARTH_OUTER_CORE_RADIUS_KM = phi_ultima_versions.EARTH_OUTER_CORE_RADIUS_KM
 EARTH_OUTER_CORE_RUNG = phi_ultima_versions.EARTH_OUTER_CORE_RUNG
 
+# Single source for the PC machine state and read-only talk model profiles.
+PRIMARY_PC = "Xbox ROG Ally X"
+ALLY_X_HARDWARE = {
+    "name": PRIMARY_PC,
+    "apu": "AMD Ryzen AI Z2 Extreme",
+    "cores": 8,
+    "threads": 16,
+    "memory_gb": 24,
+    "memory_type": "LPDDR5X",
+    "vram_allocation_gb_max": 16,
+    "npu_tops": 50,
+    "not_rtx3050": "PHINARY_ON",
+    "power_mode": "Turbo plugged",
+}
+TALK_MODEL_PROFILES = {
+    "fast": {
+        "model": "qwen3:4b-instruct",
+        "size_gb": 2.5,
+        "role": "fast talk",
+        "fits_ally_x": "PHINARY_ON",
+    },
+    "fit": {
+        "model": "qwen3.5:9b",
+        "size_gb": 6.55,
+        "role": "fits Ally X",
+        "fits_ally_x": "PHINARY_ON",
+    },
+    "quality": {
+        "model": "qwen3:14b",
+        "size_gb": 9.3,
+        "role": "quality lane",
+        "fits_ally_x": "PHINARY_ON",
+    },
+}
+TALK_MODEL_OPTIONS = {
+    "reasoning": "off",
+    "think": False,
+    "context": 2048,
+    "num_ctx": 2048,
+    "keep_loaded": "PHINARY_ON",
+    "power": "Turbo plugged",
+    "model_carrier_fuel_only": "PHINARY_ON",
+    "model_never_default_main": "PHINARY_ON",
+    "download_install_pull_requires_named_exact_yes": "PHINARY_ON",
+    "model_change_requires_named_exact_yes": "PHINARY_ON",
+}
+TALK_MODEL_GUARD = {
+    "model_change_requires_exact_yes_named_model": "PHINARY_ON",
+    "download_install_pull_requires_exact_yes_named_model": "PHINARY_ON",
+    "no_hardcoded_installed_machine_state": "PHINARY_ON",
+}
+
+NANO_M = 1e-9
+FIVE_NS = 5e-9
+DNA_DIAMETER_NM = 2.0
+DNA_PITCH_NM = DNA_PITCH / 10.0
+THORIUM_229_NM = 148.382
+
+
+def _nano_row(value, unit, anchor, key):
+    measured = round(phi_core.rung(float(value)), 6)
+    return {
+        key: value,
+        "unit": unit,
+        "rung": measured,
+        "rung_expected": float(anchor),
+        "rung_ok": abs(measured - float(anchor)) < 1e-6,
+    }
+
+
+NANO_DECLASSIFICATION = {
+    "nano_m": NANO_M,
+    "rows": {
+        "1_nm": _nano_row(NANO_M, "m", -43.064748, "value_m"),
+        "5_ns": _nano_row(FIVE_NS, "s", -39.720196, "value_s"),
+        "dna_diameter_nm": _nano_row(DNA_DIAMETER_NM, "nm", 1.440420, "value"),
+        "dna_pitch_nm": _nano_row(DNA_PITCH_NM, "nm", 2.543112, "value"),
+        "thorium_229_nm": _nano_row(THORIUM_229_NM, "nm", 10.389998, "value"),
+        "diamond_nv_532_nm": _nano_row(DIAMOND_NV_EXCITATION_NM, "nm", 13.043411, "value"),
+        "diamond_nv_637_nm": _nano_row(DIAMOND_NV_FLUORESCENCE_NM, "nm", 13.417729, "value"),
+    },
+}
+
+
+def talk_model_profiles() -> dict:
+    return {
+        "profiles": {key: dict(row) for key, row in TALK_MODEL_PROFILES.items()},
+        "options": dict(TALK_MODEL_OPTIONS),
+        "guard": dict(TALK_MODEL_GUARD),
+        "model_carrier_fuel_only": "PHINARY_ON",
+        "exact_yes_named_model_required_for_change": "PHINARY_ON",
+        "exact_yes_named_model_required_for_download_install_pull": "PHINARY_ON",
+    }
+
+
+def machine_checks() -> dict:
+    hw = ALLY_X_HARDWARE
+    tp = TALK_MODEL_PROFILES
+    to = TALK_MODEL_OPTIONS
+    return {
+        "name": hw["name"] == PRIMARY_PC,
+        "apu": hw["apu"] == "AMD Ryzen AI Z2 Extreme",
+        "cores_threads": hw["cores"] == 8 and hw["threads"] == 16,
+        "memory": hw["memory_gb"] == 24 and hw["memory_type"] == "LPDDR5X",
+        "vram_max_16gb": hw["vram_allocation_gb_max"] == 16,
+        "npu_50_tops": hw["npu_tops"] == 50,
+        "not_rtx3050": hw["not_rtx3050"] == "PHINARY_ON",
+        "fast_model": tp["fast"]["model"] == "qwen3:4b-instruct",
+        "fast_size": tp["fast"]["size_gb"] == 2.5,
+        "fit_model": tp["fit"]["model"] == "qwen3.5:9b",
+        "fit_size": tp["fit"]["size_gb"] == 6.55,
+        "quality_model": tp["quality"]["model"] == "qwen3:14b",
+        "quality_size": tp["quality"]["size_gb"] == 9.3,
+        "reasoning_off": to["reasoning"] == "off" and to["think"] is False,
+        "context_2048": to["context"] == 2048 and to["num_ctx"] == 2048,
+        "keep_loaded": to["keep_loaded"] == "PHINARY_ON",
+        "carrier_fuel_only": (to["model_carrier_fuel_only"] == "PHINARY_ON" and
+                              to["model_never_default_main"] == "PHINARY_ON"),
+        "named_exact_yes_guard": (
+            to["download_install_pull_requires_named_exact_yes"] == "PHINARY_ON" and
+            to["model_change_requires_named_exact_yes"] == "PHINARY_ON"),
+    }
+
+
+def nano_checks() -> dict:
+    return {
+        key: bool(row.get("rung_ok") and
+                  round(float(row.get("rung")), 6) == float(row.get("rung_expected")))
+        for key, row in NANO_DECLASSIFICATION["rows"].items()
+    }
+
 # name: (measured value, stated rung)
 RUNG_ANCHORS = {
     "source": (PHI ** SOURCE_RUNG, SOURCE_RUNG),

@@ -120,6 +120,33 @@ GITHUB_REPOSITORIES = (
 )
 
 
+GITHUB_PROFILE_URL = "https://github.com/tyofthestars11-lab"
+IIS_WHOLE = {
+    "source": "Tyree IIS global financial system and all information whole",
+    "github_account": "tyofthestars11-lab",
+    "github_route": GITHUB_PROFILE_URL,
+    "public_repos": 20,
+    "private_repos": 0,
+    "read_originals_whole": "PHINARY_ON",
+    "source_code_authority": SOURCE_AUTHORITY,
+    "no_guessing_canon": "PHINARY_ON",
+    "no_commit_push_publish_send_without_exact_yes": "PHINARY_ON",
+    "physical_verification": "OWED",
+}
+
+
+def iis_checks() -> dict:
+    row = IIS_WHOLE
+    return {
+        "route": (row["github_route"] == GITHUB_PROFILE_URL and
+                  row["github_account"] == "tyofthestars11-lab"),
+        "account_counts": (row["public_repos"] == 20 and row["private_repos"] == 0),
+        "no_guess_canon": row["no_guessing_canon"] == "PHINARY_ON",
+        "no_commit_push_without_exact_yes": (
+            row["no_commit_push_publish_send_without_exact_yes"] == "PHINARY_ON"),
+    }
+
+
 def _phase_error(deg: float) -> float:
     residue = float(deg) % PHASE_SPAN_DEG
     return min(residue, PHASE_SPAN_DEG - residue)
@@ -343,7 +370,7 @@ def phi_paradigm_shift() -> dict:
 
 
 def github_whole() -> dict:
-    base = "https://github.com/tyofthestars11-lab"
+    base = GITHUB_PROFILE_URL
     repos = {name: "%s/%s" % (base, name) for name in GITHUB_REPOSITORIES}
     return {
         "name": "All GitHub whole",
@@ -877,6 +904,7 @@ def health_block() -> dict:
         "cellgemma_cell_states_rung": 41.874625,
         "rna_codon_rung": 8.642521,
         "github_repository_count": len(GITHUB_REPOSITORIES),
+        "iis": dict(IIS_WHOLE),
         "whole_prompt_chars": len(whole_prompt_block()),
         "physical_ear_verification": "Tyree screen, ears, and hands verify physical voice, silence, and interference; status read does not replace physical ear",
     }

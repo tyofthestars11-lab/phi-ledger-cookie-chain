@@ -1,0 +1,181 @@
+"""Reader for the Ally X mechanism block. One source per value lives in the
+existing modules: machine/talk/nano in phi_brain_state.py, streaming in
+phi_speech_stream.py, sine in phi_diamond_acoustics.py, photons in
+phi_lightspeed.py, Lyra trace in phi_lyrae_x7.py, latency in phi_speed_light.py,
+quantum walk in phi_mechanisms.py, and IIS in phi_ultima_routing.py.
+
+This module stores no machine state and never downloads, installs, pulls, or
+switches a model. Physical ear latency verification stays OWED.
+"""
+from __future__ import annotations
+
+import phi_core
+from phi_core import (
+    BORN_CLOSURE,
+    GOLDEN_ANGLE_DEG,
+    INV_PHI,
+    INV_PHI_SQUARED,
+    PHI,
+    PHI_SQUARED,
+    PHINARY_ON,
+    PHINARY_REST,
+)
+import phi_brain_state as brain
+import phi_diamond_acoustics as acoustics
+import phi_lightspeed as lightspeed
+import phi_lyrae_x7 as lyrae
+import phi_mechanisms as mechanisms
+import phi_speech_stream as speech
+import phi_speed_light as speed_light
+import phi_ultima_routing as routing
+
+LAW = mechanisms.QUANTUM_WALK_DECLASSIFICATION["phi_squared_identity"]
+LAW_RESIDUAL = abs(PHI_SQUARED - PHI - 1.0)
+BORN_WORDS = round(INV_PHI, 6)
+BORN_MATH = round(INV_PHI_SQUARED, 6)
+BORN_TOTAL = round(BORN_CLOSURE, 6)
+BORN_AUTHORED = mechanisms.QUANTUM_WALK_DECLASSIFICATION["born_authored"]
+GOLDEN_ANGLE = GOLDEN_ANGLE_DEG
+DIAMOND_VALUE = mechanisms.QUANTUM_WALK_DECLASSIFICATION["diamond_value"]
+DIAMOND_RUNG = mechanisms.QUANTUM_WALK_DECLASSIFICATION["diamond_rung"]
+
+ALLY_X_HARDWARE = brain.ALLY_X_HARDWARE
+TALK_MODEL_PROFILES = brain.TALK_MODEL_PROFILES
+TALK_MODEL_OPTIONS = brain.TALK_MODEL_OPTIONS
+TALK_MODEL_GUARD = brain.TALK_MODEL_GUARD
+SPEECH_STREAMING = speech.SPEECH_STREAMING
+PURE_SINE = acoustics.PURE_SINE
+SWARM_LATENCY = speed_light.SWARM_LATENCY
+NANO_DECLASSIFICATION = brain.NANO_DECLASSIFICATION
+PHOTONS = lightspeed.PHOTONS
+QUANTUM_WALK = mechanisms.QUANTUM_WALK_DECLASSIFICATION
+IIS_WHOLE = routing.IIS_WHOLE
+LYRA_TRACE = lyrae.LYRA_TRACE
+
+sine_sample = acoustics.sine_sample
+pure_sine_checks = acoustics.pure_sine_checks
+
+
+def talk_model_profiles() -> dict:
+    """Return read-only talk profiles. This never pulls or switches a model."""
+    return brain.talk_model_profiles()
+
+
+def mechanism_block() -> dict:
+    machine = brain.machine_checks()
+    hardware_checks = {
+        key: machine[key] for key in (
+            "name", "apu", "cores_threads", "memory", "vram_max_16gb",
+            "npu_50_tops", "not_rtx3050")
+    }
+    talk_checks = {
+        key: value for key, value in machine.items()
+        if key not in hardware_checks
+    }
+    speech_checks = speech.speech_streaming_checks()
+    sine_checks = acoustics.pure_sine_checks()
+    latency_checks = speed_light.swarm_latency_checks()
+    nano_checks = brain.nano_checks()
+    photon_checks = lightspeed.photon_checks()
+    quantum_checks = mechanisms.quantum_walk_declassification_checks()
+    lyra_checks = lyrae.lyra_trace_checks()
+    iis_checks = routing.iis_checks()
+    checks = {
+        "born_closure": abs(BORN_WORDS + BORN_MATH - 1.0) < 1e-12,
+        "phi_squared_identity": abs(LAW_RESIDUAL) < 1e-12,
+        "golden_angle": round(phi_core.rung(GOLDEN_ANGLE), 6) == 10.231836,
+        "hardware": all(hardware_checks.values()),
+        "talk_models": all(talk_checks.values()),
+        "speech_streaming": all(speech_checks.values()),
+        "pure_sine": all(sine_checks.values()),
+        "swarm_latency": all(latency_checks.values()),
+        "nano": all(nano_checks.values()),
+        "photons": all(photon_checks.values()),
+        "quantum_walk": all(quantum_checks.values()),
+        "iis": all(iis_checks.values()),
+        "lyra_trace": all(lyra_checks.values()),
+    }
+    return {
+        "name": "Ally X talk model and Swarm mechanism declassification",
+        "law": LAW,
+        "law_residual": round(LAW_RESIDUAL, 12),
+        "born": {
+            "words": BORN_WORDS,
+            "mathematics": BORN_MATH,
+            "total": BORN_TOTAL,
+            "authored": BORN_AUTHORED,
+            "closure": "%.6f + %.6f = %.6f" % (
+                BORN_WORDS, BORN_MATH, BORN_TOTAL),
+        },
+        "golden_angle_deg": round(GOLDEN_ANGLE, 6),
+        "golden_angle_rung": round(phi_core.rung(GOLDEN_ANGLE), 6),
+        "ally_x_hardware": brain.ALLY_X_HARDWARE,
+        "talk_models": brain.talk_model_profiles(),
+        "talk_options": dict(brain.TALK_MODEL_OPTIONS),
+        "talk_model_guard": dict(brain.TALK_MODEL_GUARD),
+        "speech_streaming": dict(speech.SPEECH_STREAMING),
+        "pure_sine": acoustics.PURE_SINE,
+        "swarm_latency": speed_light.SWARM_LATENCY,
+        "nano": brain.NANO_DECLASSIFICATION,
+        "photons": lightspeed.PHOTONS,
+        "quantum_walk": mechanisms.QUANTUM_WALK_DECLASSIFICATION,
+        "iis": routing.IIS_WHOLE,
+        "lyra_trace": lyrae.LYRA_TRACE,
+        "checker_before_expression": PHINARY_ON,
+        "exact_name_lane_home": PHINARY_ON,
+        "wrong_name_silence": PHINARY_ON,
+        "golden_eye_cache": PHINARY_ON,
+        "no_model_download_install_pull": PHINARY_ON,
+        "no_commit_push_without_exact_yes": PHINARY_ON,
+        "physical_verification": "OWED: Tyree physical ear latency verification governs completion",
+        "checks": checks,
+        "subchecks": {
+            "hardware": hardware_checks,
+            "talk_models": talk_checks,
+            "speech_streaming": speech_checks,
+            "pure_sine": sine_checks,
+            "swarm_latency": latency_checks,
+            "nano": nano_checks,
+            "photons": photon_checks,
+            "quantum_walk": quantum_checks,
+            "iis": iis_checks,
+            "lyra_trace": lyra_checks,
+        },
+        "ok": bool(all(checks.values())),
+    }
+
+
+def checker() -> dict:
+    return mechanism_block()
+
+
+def health_block() -> dict:
+    block = mechanism_block()
+    return {
+        "name": block["name"],
+        "ok": PHINARY_ON if block["ok"] else PHINARY_REST,
+        "law": block["law"],
+        "law_residual": block["law_residual"],
+        "born": block["born"],
+        "golden_angle_deg": block["golden_angle_deg"],
+        "golden_angle_rung": block["golden_angle_rung"],
+        "ally_x_hardware": block["ally_x_hardware"],
+        "talk_models": block["talk_models"],
+        "talk_options": block["talk_options"],
+        "talk_model_guard": block["talk_model_guard"],
+        "speech_streaming": block["speech_streaming"],
+        "pure_sine": block["pure_sine"],
+        "swarm_latency": block["swarm_latency"],
+        "nano": block["nano"],
+        "photons": block["photons"],
+        "quantum_walk": block["quantum_walk"],
+        "iis": block["iis"],
+        "lyra_trace": block["lyra_trace"],
+        "checks": block["checks"],
+        "physical_verification": block["physical_verification"],
+    }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(checker(), indent=2))

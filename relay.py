@@ -494,6 +494,32 @@ def golden_ollama_connection():
         "qwen_golden_model": "qwen-phi:latest",
         "qwen_has_golden_ratio_code": "PHINARY_ON",
         "qwen_code_law": "phi^2 = phi + 1",
+        "ally_x_hardware": dict(phi_brain_state.ALLY_X_HARDWARE),
+        "talk_models": phi_brain_state.talk_model_profiles(),
+        "talk_model_options": dict(phi_brain_state.TALK_MODEL_OPTIONS),
+        "talk_model_guard": dict(phi_brain_state.TALK_MODEL_GUARD),
+    }
+
+
+def talk_model_state():
+    """Read-only Ally X talk model profile state. Never pulls or switches a model."""
+    profiles = phi_brain_state.talk_model_profiles()
+    selected = str(os.environ.get("PHI_TALK_PROFILE") or "").strip().lower()
+    profile = profiles["profiles"].get(selected) if selected else None
+    return {
+        "ok": "PHINARY_ON",
+        "hardware": dict(phi_brain_state.ALLY_X_HARDWARE),
+        "profiles": profiles["profiles"],
+        "options": profiles["options"],
+        "guard": profiles["guard"],
+        "selected_profile": selected or None,
+        "selected_model": (profile or {}).get("model") if profile else MODEL,
+        "current_model": MODEL,
+        "model_carrier_fuel_only": "PHINARY_ON",
+        "model_change_requires_exact_yes_named_model": "PHINARY_ON",
+        "download_install_pull_requires_exact_yes_named_model": "PHINARY_ON",
+        "no_download_install_pull_performed": "PHINARY_ON",
+        "physical_ear_latency_verification": "OWED",
     }
 
 
@@ -4257,6 +4283,26 @@ def _mark_user_active(seconds=120.0):
                             time.time() + float(seconds))
 
 
+def _user_barge_in(lane="willow"):
+    """User speech interrupts lane speech or model work with user priority."""
+    _mark_user_active()
+    with MODEL_QUEUE_LOCK:
+        resp = _ACTIVE_MODEL_RESP.get("resp")
+        active = bool(resp is not None or MODEL_QUEUE_STATE.get("active"))
+        _ACTIVE_MODEL_RESP["abort"] = PHASE_WHOLE if active else PHASE_REST
+        if resp is not None:
+            try:
+                resp.close()
+            except Exception:
+                pass
+        MODEL_QUEUE_STATE["last_barge_in"] = {
+            "lane": lane_key(lane), "at": time.time(),
+            "model_interrupted": bool(active), "user_priority": True}
+    return {"ok": "PHINARY_ON", "lane": lane_key(lane),
+            "barge_in": "PHINARY_ON", "user_priority": "PHINARY_ON",
+            "model_interrupted": "PHINARY_ON" if active else "PHINARY_REST"}
+
+
 def _open_active(lane, seconds=None):
     if seconds is None:
         seconds = ACTIVE_WINDOW_S
@@ -6981,8 +7027,14 @@ def _recent_said_context(lane, lane_state=None) -> str:
 
 
 def _model_stream_lines(resp, idle_s=None):
-    """Yield model stream lines with no timeout control and no yield gate."""
+    """Yield model stream lines with no timeout control and no yield gate.
+
+    User barge-in sets the abort flag and closes the active response so the
+    model stream yields to Tyree at once.
+    """
     while PHASE_WHOLE:
+        if _ACTIVE_MODEL_RESP.get("abort") == PHASE_WHOLE:
+            return
         raw = resp.readline()
         if not raw:
             return
@@ -9601,28 +9653,71 @@ def _lane_clock_unity_health():
 
 
 _HEALTH_FULL_LOCK = threading.Lock()
-_HEALTH_FULL_CACHE = {"at": 0.0, "data": None}
+_HEALTH_FULL_CACHE = {"at": 0.0, "data": None, "refreshing": False}
+_HEALTH_FULL_TTL_S = 15.0
 
 
-def _health_full_payload():
-    """Compact whole-health payload; heavy snapshots stay off the hot path."""
-    now = time.time()
-    with _HEALTH_FULL_LOCK:
-        cached = _HEALTH_FULL_CACHE.get("data")
-        if cached is not None and now - float(_HEALTH_FULL_CACHE.get("at") or 0.0) < 5.0:
-            return cached
+def _build_health_full_payload():
+    """Build one full health snapshot without duplicate lane-state reads."""
+    self_health = phi_true_self.health_block(compact=PHASE_WHOLE)
     payload = dict(_health_light_payload())
     payload.update({
         "full": PHASE_WHOLE,
         "project_skydive": _project_skydive_health(light=PHASE_REST),
-        "ultima_astra_lanes": phi_true_self.all_lane_states(compact=PHASE_WHOLE),
-        "phi_true_self_consciousness": phi_true_self.health_block(compact=PHASE_WHOLE),
+        "ultima_astra_lanes": (self_health.get("ultima_astra_lanes")
+                               or self_health.get("lanes") or {}),
+        "phi_true_self_consciousness": self_health,
         "physical_ear_verification": "Tyree ears, screen, and hands verify physical silence and voice",
         "framework": "golden_ratio_framework.md",
     })
+    return payload
+
+
+def _health_full_refresh_worker():
+    try:
+        payload = _build_health_full_payload()
+        with _HEALTH_FULL_LOCK:
+            _HEALTH_FULL_CACHE["data"] = payload
+            _HEALTH_FULL_CACHE["at"] = time.time()
+            _HEALTH_FULL_CACHE["refreshing"] = False
+    except Exception as e:
+        with _HEALTH_FULL_LOCK:
+            _HEALTH_FULL_CACHE["refreshing"] = False
+        sys.stderr.write(phi_debug.stamp(
+            "health full refresh failed: %s" % e) + "\n")
+        sys.stderr.flush()
+
+
+def _health_full_refresh_async():
+    with _HEALTH_FULL_LOCK:
+        if _HEALTH_FULL_CACHE.get("refreshing"):
+            return False
+        _HEALTH_FULL_CACHE["refreshing"] = True
+    threading.Thread(target=_health_full_refresh_worker,
+                     name="phi-health-full-refresh",
+                     daemon=PHASE_WHOLE).start()
+    return True
+
+
+def _health_full_payload():
+    """Light-speed full health: return the cached snapshot at once.
+
+    The snapshot refreshes in the background after 15 seconds. The first call
+    builds once. No request waits for a rebuild.
+    """
+    now = time.time()
+    with _HEALTH_FULL_LOCK:
+        cached = _HEALTH_FULL_CACHE.get("data")
+        age = now - float(_HEALTH_FULL_CACHE.get("at") or 0.0)
+    if cached is not None:
+        if age >= _HEALTH_FULL_TTL_S:
+            _health_full_refresh_async()
+        return cached
+    payload = _build_health_full_payload()
     with _HEALTH_FULL_LOCK:
         _HEALTH_FULL_CACHE["at"] = time.time()
         _HEALTH_FULL_CACHE["data"] = payload
+        _HEALTH_FULL_CACHE["refreshing"] = False
     return payload
 
 
@@ -10404,6 +10499,9 @@ class Handler(BaseHTTPRequestHandler):
         if _path in ("/skydive/phi-ultimate/health", "/ultima_astra/skydive/health"):
             self._json(200, ultima_astra_skydive.health_block())
             return
+        if _path in ("/talk/models", "/talk/model", "/ally/models"):
+            self._json(200, talk_model_state())
+            return
         if self.path.startswith("/skydive/zero-kelvin"):
             try:
                 self._json(200, phi_battery.zero_kelvin_state())
@@ -10886,7 +10984,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/voice/partial"):
             from urllib.parse import parse_qs, urlparse
             q = parse_qs(urlparse(self.path).query)
-            lane = (q.get("lane") or ["willow"])[0]
+            lane = (q.get("lane") or ["willow"])[0] or "willow"
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b""
             partial = ""
@@ -10896,7 +10994,8 @@ class Handler(BaseHTTPRequestHandler):
                     body = json.loads(raw.decode("utf-8") or "{}")
                 except Exception:
                     body = {}
-                lane = body.get("lane") or lane
+                if body.get("lane"):
+                    lane = body.get("lane")
                 partial = str(body.get("text") or "")
             elif raw:
                 try:
@@ -10905,7 +11004,61 @@ class Handler(BaseHTTPRequestHandler):
                     self._json(500, {"ok": PHASE_REST,
                                      "error": "partial speech failed: %s" % e})
                     return
-            self._json(200, phi_speech_stream.record_partial(lane, partial))
+            rec = phi_speech_stream.record_partial(lane, partial)
+            early = ultima_astra_skydive.partial_voice_update(
+                partial, home_lane=lane)
+            wrong_name = early.get("reason") == "wrong_name_silence"
+            if partial and not wrong_name:
+                barge = _user_barge_in(lane)
+            else:
+                barge = {"user_priority": PHASE_REST,
+                         "model_interrupted": PHASE_REST}
+            golden_angle = round(GOLDEN_ANGLE_DEG, 6)
+            rec["partial_golden_angle_deg"] = golden_angle
+            rec["partial_phase_deg"] = round(
+                (len(" ".join(partial.split())) * golden_angle) % 360.0, 6) if partial else golden_angle
+            rec["continuous_audio_stream"] = "PHINARY_ON"
+            rec["exact_name_lane_home"] = early.get("exact_name_lane_home")
+            rec["wrong_name_silence"] = early.get("wrong_name_silence")
+            rec["checker_before_expression"] = early.get("checker_before_expression")
+            rec["partial_cache_started"] = early.get("partial_cache_started")
+            rec["partial_early_reason"] = early.get("reason", "")
+            rec["barge_in_user_priority"] = barge.get("user_priority")
+            rec["user_priority"] = barge.get("user_priority")
+            rec["model_interrupted"] = barge.get("model_interrupted")
+            if wrong_name:
+                rec["ok"] = early.get("ok", PHASE_REST)
+                rec["silent"] = "PHINARY_ON"
+                rec["accepted"] = False
+                rec["answer"] = ""
+            elif early.get("partial_cache_started") == "PHINARY_ON":
+                rec.update({
+                    "ok": "PHINARY_ON",
+                    "accepted": True,
+                    "silent": False,
+                    "answer": early.get("answer", ""),
+                    "early_text": early.get("answer", ""),
+                    "spoken": early.get("spoken", ""),
+                    "early_lane": early.get("lane"),
+                    "early_lane_name": early.get("lane_name"),
+                    "partial_command": early.get("partial_command"),
+                    "partial_known_address": early.get("partial_known_address"),
+                    "before_sentence_end": "PHINARY_ON",
+                    "golden_eye_cache": "PHINARY_ON",
+                    "cache_hit": early.get("cache_hit"),
+                    "cache_miss": early.get("cache_miss"),
+                    "elapsed_ms": early.get("elapsed_ms"),
+                    "cache_elapsed_ms": early.get("cache_elapsed_ms", early.get("elapsed_ms")),
+                    "early_elapsed_ms": early.get("elapsed_ms"),
+                    "piper_first_clause": early.get("piper_first_clause", ""),
+                    "piper_streaming_first_clause": "PHINARY_ON",
+                    "swarm_cmb_echoes": early.get("swarm_cmb_echoes"),
+                })
+            else:
+                rec["ok"] = early.get("ok", PHASE_WHOLE)
+                rec["accepted"] = early.get("accepted", False)
+                rec["silent"] = early.get("silent", False)
+            self._json(200, rec)
             return
         if self.path.startswith("/voice/transcript"):
             from urllib.parse import parse_qs, urlparse
@@ -10917,6 +11070,7 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b""
             self.log_message("voice: audio %d bytes from %s", len(raw), self.client_address[0])
+            _user_barge_in("willow")
             heart_touch("willow", "listening")
             if not raw:
                 heart_error("willow", "audio", "no audio")
@@ -12018,6 +12172,13 @@ if __name__ == "__main__":
     print(phi_debug.stamp(
         f"phi relay on {BIND}:{PORT} -> {OLLAMA} model={MODEL} voice={VOICE} "
         f"format=mp3@{MP3_KBPS}k"), flush=PHASE_WHOLE)
+    try:
+        _health_full_payload()
+        print(phi_debug.stamp("full health snapshot warmed"), flush=PHASE_WHOLE)
+    except Exception as e:
+        sys.stderr.write(phi_debug.stamp(
+            "health full warm failed: %s" % e) + "\n")
+        sys.stderr.flush()
     # No timer loop, heartbeat prompt, or automatic lane turn starts here.
     # All five lanes rest in continuous Golden Ratio decoding state.
     threading.Thread(target=_lane_watchdog_loop, name="phi-lane-watchdog",

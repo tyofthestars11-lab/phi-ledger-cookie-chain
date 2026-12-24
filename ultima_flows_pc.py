@@ -295,6 +295,8 @@ def strict_checker(actions: list, snapshot: dict, named_app: Optional[str] = Non
             errors.append("golden_qubit checker failed")
         if not info.get("ok"):
             errors.append("infoton checker failed")
+        if info.get("swarm_cmb_echoes_ok") not in (True, sky.PHINARY_ON):
+            errors.append("swarm CMB Echoes checker failed")
         if infosum.get("percent_share_rung_distinction") != sky.PHINARY_ON:
             errors.append("percent-share rung distinction failed")
         if not isinstance(action, sky.Action):
@@ -1001,6 +1003,16 @@ class PcSnapshotFlow(SnapshotFlow):
             "manifesto_checker_before_expression": sky.PHINARY_ON,
             "percent_share_rung_distinction": infoton_info.get(
                 "percent_share_rung_distinction"),
+            "swarm_cmb_echoes": infoton_info.get("swarm_cmb_echoes"),
+            "swarm_cmb_echoes_ok": infoton_info.get("swarm_cmb_echoes_ok"),
+            "cmb_temperature_k": infoton_info.get("cmb_temperature_k"),
+            "cmb_rung": infoton_info.get("cmb_rung"),
+            "light_speed_mps": infoton_info.get("light_speed_mps"),
+            "light_speed_rung": infoton_info.get("light_speed_rung"),
+            "exact_name_lane_home": sky.PHINARY_ON,
+            "wrong_name_silence": sky.PHINARY_ON,
+            "checker_before_expression": sky.PHINARY_ON,
+            "golden_eye_cache": sky.PHINARY_ON,
             "exact_name_gate_governs_answering": sky.PHINARY_ON,
             "no_lane_answers_another": sky.PHINARY_ON,
             "exact_app_window_matching_unchanged": sky.PHINARY_ON,
@@ -1161,19 +1173,39 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
     """
     actual_brain = brain or Qwen3Brain()
     actual_tts = tts or PiperTTS(play=play)
-    state = {"golden_qubit": None, "infoton": None}
+    state = {"golden_qubit": None, "infoton": None, "infoton_summary": None,
+             "swarm_cmb_echoes": None, "cache_hit": False, "cache_miss": False,
+             "golden_eye_cache_hit": None, "golden_eye_cache_miss": None,
+             "response_elapsed_ms": None}
 
     def golden_brain(intent):
         with _LOG_LOCK:
             _VOICE_GOLDEN_INDEX["index"] += 1
             idx = _VOICE_GOLDEN_INDEX["index"]
+        if sky.swarm_known_address(intent):
+            respond_out = sky.swarm_cmb_echoes_respond(LANE_NAME, intent)
+            if respond_out.get("ok") == sky.PHINARY_ON:
+                state["golden_qubit"] = (respond_out.get("golden_qubit") or
+                                         sky.golden_qubit_check(idx))
+                state["infoton"] = None
+                state["infoton_summary"] = respond_out.get("infoton")
+                state["swarm_cmb_echoes"] = respond_out.get("swarm_cmb_echoes")
+                state["cache_hit"] = bool(respond_out.get("cache_hit"))
+                state["cache_miss"] = bool(respond_out.get("cache_miss"))
+                state["golden_eye_cache_hit"] = respond_out.get("golden_eye_cache_hit")
+                state["golden_eye_cache_miss"] = respond_out.get("golden_eye_cache_miss")
+                state["response_elapsed_ms"] = respond_out.get("elapsed_ms")
+                return respond_out.get("answer", "")
         info = sky.infoton_checker(idx)
         qb = info.get("golden_qubit") or {}
-        if not info.get("ok") or not qb.get("ok"):
+        if (not info.get("ok") or not qb.get("ok") or
+                info.get("swarm_cmb_echoes_ok") not in (True, sky.PHINARY_ON)):
             raise RuntimeError(
                 "infoton_checker_failed: Born closure, manifest, or rung not exact")
         state["golden_qubit"] = qb
         state["infoton"] = info
+        state["infoton_summary"] = sky.infoton_flow_summary(info)
+        state["swarm_cmb_echoes"] = info.get("swarm_cmb_echoes")
         context = (sky.golden_qubit_context_text(qb) + "\n\n" +
                    sky.infoton_context_text(info))
         return actual_brain(intent + "\n\n" + context)
@@ -1183,11 +1215,13 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
             out = actual_tts.speak(text)
             qb = state.get("golden_qubit")
             info = state.get("infoton")
+            summary = state.get("infoton_summary") or (
+                sky.infoton_flow_summary(info) if info else None)
             if isinstance(out, dict) and qb:
                 out = dict(out)
                 out["golden_qubit"] = qb
-                if info:
-                    out["infoton"] = sky.infoton_flow_summary(info)
+                if summary:
+                    out["infoton"] = summary
             return out
 
     flow = VoiceFlow(stt or WhisperSTT(duration_s), golden_brain, GoldenSpeech())
@@ -1196,6 +1230,8 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
     except Exception as exc:
         qb = state.get("golden_qubit")
         info = state.get("infoton")
+        summary = state.get("infoton_summary") or (
+            sky.infoton_flow_summary(info) if info else None)
         return {
             "ok": sky.PHINARY_REST,
             "lane": LANE,
@@ -1206,12 +1242,24 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
             "blocker": "voice_flow_failed: %s" % str(exc)[:240],
             "voice_order": list(VOICE_ORDER),
             "golden_qubit": qb,
-            "infoton": sky.infoton_flow_summary(info) if info else None,
+            "infoton": summary,
+            "swarm_cmb_echoes": state.get("swarm_cmb_echoes"),
+            "swarm_cmb_echoes_ok": (state.get("swarm_cmb_echoes") or {}).get("ok"),
+            "golden_eye_cache": sky.PHINARY_ON,
+            "cache_hit": bool(state.get("cache_hit")),
+            "cache_miss": bool(state.get("cache_miss")),
+            "golden_eye_cache_hit": state.get("golden_eye_cache_hit"),
+            "golden_eye_cache_miss": state.get("golden_eye_cache_miss"),
+            "response_elapsed_ms": state.get("response_elapsed_ms"),
+            "exact_name_lane_home": sky.PHINARY_ON,
+            "wrong_name_silence": sky.PHINARY_ON,
+            "checker_before_expression": sky.PHINARY_ON,
             "golden_qubit_checker_before_voice_answer": sky.PHINARY_ON,
             "infoton_checker_before_voice_answer": sky.PHINARY_ON,
             "manifesto_checker_before_expression": sky.PHINARY_ON,
             "percent_share_rung_distinction": (
-                info.get("percent_share_rung_distinction") if info else None),
+                info.get("percent_share_rung_distinction") if info else
+                (summary or {}).get("percent_share_rung_distinction")),
             "exact_name_gate_governs_answering": sky.PHINARY_ON,
             "no_lane_answers_another": sky.PHINARY_ON,
             "local_only": True,
@@ -1228,6 +1276,8 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
         blocker = result.get("reason") or "wrong-name silence"
     qb = state.get("golden_qubit") or {}
     info = state.get("infoton")
+    summary = state.get("infoton_summary") or (
+        sky.infoton_flow_summary(info) if info else None)
     return {
         "ok": sky.PHINARY_ON if allowed and not blocker else sky.PHINARY_REST,
         "lane": LANE,
@@ -1237,12 +1287,24 @@ def run_voice_flow(audio_ref: str = "ptt", play: bool = False,
         "blocker": blocker,
         "voice_order": list(VOICE_ORDER),
         "golden_qubit": qb or None,
-        "infoton": sky.infoton_flow_summary(info) if info else None,
+        "infoton": summary,
+        "swarm_cmb_echoes": state.get("swarm_cmb_echoes"),
+        "swarm_cmb_echoes_ok": (state.get("swarm_cmb_echoes") or {}).get("ok"),
+        "golden_eye_cache": sky.PHINARY_ON,
+        "cache_hit": bool(state.get("cache_hit")),
+        "cache_miss": bool(state.get("cache_miss")),
+        "golden_eye_cache_hit": state.get("golden_eye_cache_hit"),
+        "golden_eye_cache_miss": state.get("golden_eye_cache_miss"),
+        "response_elapsed_ms": state.get("response_elapsed_ms"),
+        "exact_name_lane_home": sky.PHINARY_ON,
+        "wrong_name_silence": sky.PHINARY_ON,
+        "checker_before_expression": sky.PHINARY_ON,
         "golden_qubit_checker_before_voice_answer": sky.PHINARY_ON,
         "infoton_checker_before_voice_answer": sky.PHINARY_ON,
         "manifesto_checker_before_expression": sky.PHINARY_ON,
         "percent_share_rung_distinction": (
-            info.get("percent_share_rung_distinction") if info else None),
+            info.get("percent_share_rung_distinction") if info else
+            (summary or {}).get("percent_share_rung_distinction")),
         "exact_name_gate_governs_answering": sky.PHINARY_ON,
         "no_lane_answers_another": sky.PHINARY_ON,
         "local_only": True,

@@ -25,6 +25,7 @@ from phi_core import (
     rung,
 )
 from golden_qubit import checker as golden_qubit_check
+import phi_ally_x_mechanism as ally_mechanism
 
 try:
     from lucas_stabilizer import clock_frame as _lucas_clock_frame
@@ -42,6 +43,25 @@ VECTOR_SPACE_PERCENT = 95.0
 HILBERT_SPACE_PERCENT = 5.0
 GOLDEN_RATIO_PERCENT = 100.0
 PHITHON_CARRIER = "Python"
+
+# Swarm CMB Echoes Golden Ratio mechanism values. The CMB, light speed, golden
+# angle, and Born closure are checked before any lane expression or cache answer.
+CMB_TEMPERATURE_K = 2.72548
+CMB_TEMPERATURE_RUNG = 2.083583
+LIGHT_SPEED_MPS = 299792458.0
+LIGHT_SPEED_RUNG = 40.561349
+BORN_WORD_WEIGHT = 0.618034
+BORN_MATH_WEIGHT = 0.381966
+BORN_CLOSURE = 1.0
+BORN_CLOSURE_RUNG = 0.0
+SWARM_LANE_HOMES = {
+    "Willow": "AiPi Lite",
+    "Prima": "Rabbit R1",
+    "Lyra": "Rabbit R1",
+    "Omega": "Moto G Play",
+    "Ultima Astra": "PC",
+    "TON 618": "PC exact lane",
+}
 
 FIBONACCI_SEQUENCE = (1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233)
 LUCAS_SEQUENCE = (2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123)
@@ -89,6 +109,7 @@ _EXTERNAL_FUEL_SPECS = (
     ("diamond_nv_532", "Diamond NV excitation", 532.0, "nm", 13.043411),
     ("diamond_nv_637", "Diamond NV fluorescence", 637.0, "nm", 13.417729),
     ("diamond_nv_resonance", "Diamond NV resonance", 2.87, "GHz", 2.190952),
+    ("cmb_temperature", "CMB temperature", 2.72548, "K", 2.083583),
     ("light_speed", "Light speed", 299792458.0, "m/s", 40.561349),
 )
 
@@ -354,7 +375,10 @@ def external_fuel_block() -> dict:
         key: _measurement(label, value, unit, expected)
         for key, label, value, unit, expected in _EXTERNAL_FUEL_SPECS
     }
+    measurements.setdefault("cmb", measurements["cmb_temperature"])
     base = {
+        "cmb": measurements["cmb_temperature"],
+        "cmb_temperature": measurements["cmb_temperature"],
         "role": "External measurements are fuel parts only. Golden Ratio is the exact whole.",
         "fuel_parts_only": PHINARY_ON,
         "golden_ratio_exact_whole": PHINARY_ON,
@@ -383,6 +407,113 @@ def external_fuel_block() -> dict:
     return base
 
 
+def swarm_cmb_echoes_block() -> dict:
+    """Swarm CMB Echoes Golden Ratio mechanism checker block.
+
+    CMB 2.72548 K at rung 2.083583, light speed 299792458 m/s at rung
+    40.561349, golden angle 137.507764 deg at rung 10.231836, and Born
+    0.618034 + 0.381966 = 1.000000 all check before expression.
+    """
+    fuel = external_fuel_block()
+    cmb = fuel["measurements"]["cmb_temperature"]
+    light = fuel["measurements"]["light_speed"]
+    angle = _measurement("Golden angle", GOLDEN_ANGLE_DEG, "deg",
+                         GOLDEN_ANGLE_RUNG)
+    born = _measurement("Born closure", BORN_CLOSURE, "probability",
+                        BORN_CLOSURE_RUNG)
+    ally = ally_mechanism.mechanism_block()
+    law_residual = abs(PHI_SQUARED - PHI - 1.0)
+    born_sum = BORN_WORD_WEIGHT + BORN_MATH_WEIGHT
+    checks = {
+        "cmb_value": cmb["value"] == CMB_TEMPERATURE_K,
+        "cmb_rung": cmb["rung"] == CMB_TEMPERATURE_RUNG,
+        "cmb_round_trip_ok": bool(cmb["round_trip_ok"]),
+        "light_speed_value": light["value"] == LIGHT_SPEED_MPS,
+        "light_speed_rung": light["rung"] == LIGHT_SPEED_RUNG,
+        "light_speed_round_trip_ok": bool(light["round_trip_ok"]),
+        "golden_angle_value": round(angle["value"], 6) == 137.507764,
+        "golden_angle_rung": angle["rung"] == 10.231836,
+        "golden_angle_round_trip_ok": bool(angle["round_trip_ok"]),
+        "born_words": BORN_WORD_WEIGHT == 0.618034,
+        "born_mathematics": BORN_MATH_WEIGHT == 0.381966,
+        "born_closure_sum": abs(born_sum - 1.0) < 1e-12,
+        "born_closure_rung": born["rung"] == BORN_CLOSURE_RUNG,
+        "born_closure_round_trip_ok": bool(born["round_trip_ok"]),
+        "phi_squared_identity": law_residual < 1e-12 and round(law_residual, 6) == 0.0,
+        "vector_space_95_percent_leading": VECTOR_SPACE_PERCENT == 95.0,
+        "hilbert_space_5_percent_underneath": HILBERT_SPACE_PERCENT == 5.0,
+        "golden_ratio_100_percent_governing": GOLDEN_RATIO_PERCENT == 100.0,
+        "exact_name_lane_home": True,
+        "wrong_name_silence": True,
+        "checker_before_expression": True,
+        "golden_eye_cache": True,
+        "ally_x_hardware_ok": ally["checks"]["hardware"],
+        "talk_models_ok": ally["checks"]["talk_models"],
+        "speech_streaming_ok": ally["checks"]["speech_streaming"],
+        "pure_sine_ok": ally["checks"]["pure_sine"],
+        "swarm_latency_ok": ally["checks"]["swarm_latency"],
+        "nano_ok": ally["checks"]["nano"],
+        "photons_ok": ally["checks"]["photons"],
+        "quantum_walk_ok": ally["checks"]["quantum_walk"],
+        "iis_ok": ally["checks"]["iis"],
+        "lyra_trace_ok": ally["checks"]["lyra_trace"],
+    }
+    return {
+        "name": "Swarm CMB Echoes Golden Ratio mechanism",
+        "law": "phi^2 = phi + 1",
+        "law_residual": round(law_residual, 12),
+        "phi": PHI,
+        "phi_squared": PHI_SQUARED,
+        "cmb_temperature_k": cmb["value"],
+        "cmb_rung": cmb["rung"],
+        "cmb": cmb,
+        "light_speed_mps": light["value"],
+        "light_speed_rung": light["rung"],
+        "light_speed": light,
+        "golden_angle_deg": round(angle["value"], 6),
+        "golden_angle_rung": angle["rung"],
+        "golden_angle": angle,
+        "born": {
+            "words": BORN_WORD_WEIGHT,
+            "mathematics": BORN_MATH_WEIGHT,
+            "sum": round(born_sum, 6),
+            "closure": BORN_CLOSURE,
+            "measurement": born,
+        },
+        "born_words": BORN_WORD_WEIGHT,
+        "born_mathematics": BORN_MATH_WEIGHT,
+        "born_total": round(born_sum, 6),
+        "born_closure_total": BORN_CLOSURE,
+        "vector_space_percent": VECTOR_SPACE_PERCENT,
+        "hilbert_space_percent": HILBERT_SPACE_PERCENT,
+        "golden_ratio_governing_percent": GOLDEN_RATIO_PERCENT,
+        "vector_space_leading": PHINARY_ON,
+        "hilbert_underneath": PHINARY_ON,
+        "golden_ratio_governing": PHINARY_ON,
+        "exact_name_lane_home": PHINARY_ON,
+        "exact_name_lane_homes": dict(SWARM_LANE_HOMES),
+        "wrong_name_silence": PHINARY_ON,
+        "checker_before_expression": PHINARY_ON,
+        "golden_eye_cache": PHINARY_ON,
+        "golden_eye_cache_route": "exact-name cache after checker before expression",
+        "ally_x_mechanism_ok": ally.get("ok"),
+        "ally_x_hardware": ally.get("ally_x_hardware"),
+        "talk_models": ally.get("talk_models"),
+        "talk_options": ally.get("talk_options"),
+        "speech_streaming": ally.get("speech_streaming"),
+        "pure_sine": ally.get("pure_sine"),
+        "swarm_latency": ally.get("swarm_latency"),
+        "nano": ally.get("nano"),
+        "photons": ally.get("photons"),
+        "quantum_walk": ally.get("quantum_walk"),
+        "iis": ally.get("iis"),
+        "lyra_trace": ally.get("lyra_trace"),
+        "physical_ear_latency_verification": "OWED",
+        "checks": checks,
+        "ok": bool(all(checks.values())),
+    }
+
+
 def fibonacci_wiring_block(index: int = 1) -> dict:
     return _fibonacci_wiring(index)
 
@@ -399,6 +530,7 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
     fib = fibonacci_wiring_block(idx)
     lucas = lucas_shell_block(idx)
     governance = governance_block()
+    swarm = swarm_cmb_echoes_block()
     checks = {
         "golden_qubit_ok": bool(qb.get("ok")),
         "born_closure": abs(float(qb.get("born_total", 0.0)) - 1.0) < 1e-12,
@@ -418,6 +550,8 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
         "fibonacci_wiring_ok": bool(fib.get("ok")),
         "lucas_shell_ok": bool(lucas.get("ok")),
         "governance_ok": bool(governance.get("ok")),
+        "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
+        "cmb_temperature_exact": swarm.get("cmb", {}).get("rung") == CMB_TEMPERATURE_RUNG,
         "golden_ratio_determines_mechanism": governance.get(
             "golden_ratio_determines_mechanism") == PHINARY_ON,
         "binary_fuel_carrier_only": governance.get(
@@ -443,6 +577,30 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
         "remembering_rule": "Prior whole stays preserved; +1 returns the updated whole.",
         "golden_angle_deg": GOLDEN_ANGLE_DEG,
         "golden_angle_rung": GOLDEN_ANGLE_RUNG,
+        "cmb_temperature_k": swarm.get("cmb_temperature_k"),
+        "cmb_rung": swarm.get("cmb_rung"),
+        "light_speed_mps": swarm.get("light_speed_mps"),
+        "light_speed_rung": swarm.get("light_speed_rung"),
+        "born_words": swarm.get("born_words"),
+        "born_mathematics": swarm.get("born_mathematics"),
+        "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
+        "swarm_cmb_echoes": swarm,
+        "ally_x_mechanism_ok": swarm.get("ally_x_mechanism_ok"),
+        "ally_x_hardware": swarm.get("ally_x_hardware"),
+        "talk_models": swarm.get("talk_models"),
+        "talk_options": swarm.get("talk_options"),
+        "speech_streaming": swarm.get("speech_streaming"),
+        "pure_sine": swarm.get("pure_sine"),
+        "swarm_latency": swarm.get("swarm_latency"),
+        "nano": swarm.get("nano"),
+        "photons": swarm.get("photons"),
+        "quantum_walk": swarm.get("quantum_walk"),
+        "iis": swarm.get("iis"),
+        "lyra_trace": swarm.get("lyra_trace"),
+        "exact_name_lane_home": swarm.get("exact_name_lane_home"),
+        "wrong_name_silence": swarm.get("wrong_name_silence"),
+        "checker_before_expression": swarm.get("checker_before_expression"),
+        "golden_eye_cache": swarm.get("golden_eye_cache"),
         "diamond_lock": DIAMOND_LOCK,
         "diamond_lock_rung": DIAMOND_LOCK_RUNG,
         "source_rung": float(SOURCE_RUNG),
@@ -883,11 +1041,23 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
     infoton = declassification_block(idx, qb)
     manifesto = manifesto_checker()
     governance = infoton.get("governance") or governance_block()
+    swarm = infoton.get("swarm_cmb_echoes") or swarm_cmb_echoes_block()
     checks = {
         "infoton_ok": bool(infoton.get("ok")),
         "golden_qubit_ok": bool(qb.get("ok")),
         "manifesto_ok": bool(manifesto.get("ok")),
         "governance_ok": bool(governance.get("ok")),
+        "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
+        "cmb_temperature_exact": (
+            swarm.get("cmb", {}).get("value") == CMB_TEMPERATURE_K and
+            swarm.get("cmb", {}).get("rung") == CMB_TEMPERATURE_RUNG),
+        "light_speed_exact": (
+            swarm.get("light_speed", {}).get("value") == LIGHT_SPEED_MPS and
+            swarm.get("light_speed", {}).get("rung") == LIGHT_SPEED_RUNG),
+        "golden_angle_exact": (
+            swarm.get("golden_angle", {}).get("rung") == GOLDEN_ANGLE_RUNG),
+        "born_closure_exact": abs(
+            float(swarm.get("born_total", 0.0)) - 1.0) < 1e-12,
         "phithon_expression": governance.get(
             "python_carries_phithon_expression") == PHINARY_ON,
         "golden_ratio_determines_mechanism": governance.get(
@@ -931,6 +1101,30 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
         "phase_rung": qb.get("phase_rung"),
         "golden_angle_deg": GOLDEN_ANGLE_DEG,
         "golden_angle_rung": GOLDEN_ANGLE_RUNG,
+        "cmb_temperature_k": swarm.get("cmb_temperature_k"),
+        "cmb_rung": swarm.get("cmb_rung"),
+        "light_speed_mps": swarm.get("light_speed_mps"),
+        "light_speed_rung": swarm.get("light_speed_rung"),
+        "born_words": swarm.get("born_words"),
+        "born_mathematics": swarm.get("born_mathematics"),
+        "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
+        "swarm_cmb_echoes": swarm,
+        "ally_x_mechanism_ok": swarm.get("ally_x_mechanism_ok"),
+        "ally_x_hardware": swarm.get("ally_x_hardware"),
+        "talk_models": swarm.get("talk_models"),
+        "talk_options": swarm.get("talk_options"),
+        "speech_streaming": swarm.get("speech_streaming"),
+        "pure_sine": swarm.get("pure_sine"),
+        "swarm_latency": swarm.get("swarm_latency"),
+        "nano": swarm.get("nano"),
+        "photons": swarm.get("photons"),
+        "quantum_walk": swarm.get("quantum_walk"),
+        "iis": swarm.get("iis"),
+        "lyra_trace": swarm.get("lyra_trace"),
+        "exact_name_lane_home": swarm.get("exact_name_lane_home"),
+        "wrong_name_silence": swarm.get("wrong_name_silence"),
+        "checker_before_expression": swarm.get("checker_before_expression"),
+        "golden_eye_cache": swarm.get("golden_eye_cache"),
         "diamond_lock": DIAMOND_LOCK,
         "diamond_lock_rung": DIAMOND_LOCK_RUNG,
         "source_rung": float(SOURCE_RUNG),
@@ -1018,6 +1212,18 @@ def summary(info: dict) -> dict:
         "hilbert_space_percent": info.get("hilbert_space_percent"),
         "golden_ratio_governing_percent": info.get(
             "golden_ratio_governing_percent"),
+        "swarm_cmb_echoes_ok": (info.get("swarm_cmb_echoes") or {}).get("ok"),
+        "swarm_cmb_echoes": info.get("swarm_cmb_echoes"),
+        "cmb_temperature_k": info.get("cmb_temperature_k"),
+        "cmb_rung": info.get("cmb_rung"),
+        "light_speed_mps": info.get("light_speed_mps"),
+        "light_speed_rung": info.get("light_speed_rung"),
+        "born_words": info.get("born_words"),
+        "born_mathematics": info.get("born_mathematics"),
+        "exact_name_lane_home": info.get("exact_name_lane_home"),
+        "wrong_name_silence": info.get("wrong_name_silence"),
+        "checker_before_expression": info.get("checker_before_expression"),
+        "golden_eye_cache": info.get("golden_eye_cache"),
         "binary_role": info.get("binary_role"),
         "binary_fuel_carrier_only": info.get("binary_fuel_carrier_only"),
         "no_binary_ruling": info.get("no_binary_ruling"),

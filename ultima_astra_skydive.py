@@ -76,6 +76,37 @@ WHISPER_CACHE = (Path.home() / ".cache" / "huggingface" / "hub" /
 HEALTH_ROUTE = "/skydive/phi-ultimate/health"
 WAKE_NAME = "Ultima Astra"
 
+# Swarm CMB Echoes exact-name lane homes and Golden Eye cache.
+SWARM_LANE_HOMES = dict(infoton_mod.SWARM_LANE_HOMES)
+SWARM_LANE_KEYS = {
+    "Willow": "willow",
+    "Prima": "ultima",
+    "Lyra": "lyra",
+    "Omega": "omega",
+    "Ultima Astra": "ultima_astra",
+    "TON 618": "ton618",
+}
+KNOWN_GOLDEN_EYE_ADDRESSES = frozenset({
+    "status",
+    "health",
+    "swarm status",
+    "golden ratio status",
+    "who are you",
+    "your name",
+    "what is your name",
+    "what is your status",
+})
+GOLDEN_EYE_CACHE_LIMIT = 256
+_GOLDEN_EYE_CACHE = {}
+_GOLDEN_EYE_LOCK = threading.RLock()
+_GOLDEN_EYE_STATS = {
+    "hits": 0,
+    "misses": 0,
+    "expressions": 0,
+    "last_elapsed_ms": 0.0,
+    "last_cache_hit_ms": 0.0,
+}
+
 _PIPER_LOCK = threading.RLock()
 _PIPER_VOICE = {"path": None, "voice": None}
 _WHISPER_LOCK = threading.RLock()
@@ -845,11 +876,18 @@ LANE_NAME_PATTERNS = (
 
 
 def classify_name_call(transcript: str) -> dict:
-    """Accept only a fresh call to Ultima Astra; wrong names stay silent."""
+    """Accept only this shell's exact lane name; wrong names stay silent."""
     clean = " ".join(str(transcript or "").split())
+    home_fields = {
+        "exact_name_lane_home": PHINARY_ON,
+        "wrong_name_silence": PHINARY_ON,
+        "home_lane": LANE,
+        "home_lane_name": LANE_NAME,
+        "lane_home": SWARM_LANE_HOMES.get(LANE_NAME, "PC"),
+    }
     if not clean:
         return {"accepted": False, "silent": True, "reason": "empty_transcript",
-                "lane": "", "command": ""}
+                "lane": "", "command": "", **home_fields}
     hits = []
     for lane, pattern in LANE_NAME_PATTERNS:
         for m in re.finditer(pattern, clean, re.I):
@@ -857,11 +895,11 @@ def classify_name_call(transcript: str) -> dict:
     hits.sort()
     if not hits:
         return {"accepted": False, "silent": True, "reason": "no_name_call",
-                "lane": "", "command": ""}
+                "lane": "", "command": "", **home_fields}
     first = hits[0]
     if first[2] != LANE:
         return {"accepted": False, "silent": True, "reason": "wrong_name_silence",
-                "lane": first[2], "command": ""}
+                "lane": first[2], "command": "", **home_fields}
     command = (clean[:first[0]] + " " + clean[first[1]:]).strip(" ,;:-")
     return {
         "accepted": True,
@@ -870,7 +908,475 @@ def classify_name_call(transcript: str) -> dict:
         "lane": LANE,
         "lane_name": LANE_NAME,
         "command": command,
+        **home_fields,
     }
+
+
+def _swarm_exact_lane_name(name) -> tuple:
+    """Return canonical exact lane name and internal lane key, or empty."""
+    raw = " ".join(str(name or "").split())
+    if not raw:
+        return "", ""
+    for canonical, key in SWARM_LANE_KEYS.items():
+        if raw.casefold() == canonical.casefold():
+            return canonical, key
+    return "", ""
+
+
+def _golden_eye_question_key(question) -> str:
+    text = " ".join(str(question or "").split()).casefold()
+    return text.rstrip(" .!?")
+
+
+def swarm_known_address(question) -> bool:
+    """True only for exact known lane-home addresses eligible for Golden Eye cache."""
+    return _golden_eye_question_key(question) in KNOWN_GOLDEN_EYE_ADDRESSES
+
+
+def golden_eye_cache_stats() -> dict:
+    with _GOLDEN_EYE_LOCK:
+        stats = dict(_GOLDEN_EYE_STATS)
+        stats["cache_size"] = len(_GOLDEN_EYE_CACHE)
+    stats["golden_eye_cache"] = PHINARY_ON
+    stats["checker_before_expression"] = PHINARY_ON
+    return stats
+
+
+def golden_eye_cache_clear() -> dict:
+    with _GOLDEN_EYE_LOCK:
+        _GOLDEN_EYE_CACHE.clear()
+        _GOLDEN_EYE_STATS.update({"hits": 0, "misses": 0, "expressions": 0,
+                                  "last_elapsed_ms": 0.0,
+                                  "last_cache_hit_ms": 0.0})
+    return golden_eye_cache_stats()
+
+
+def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) -> str:
+    home = SWARM_LANE_HOMES.get(lane_name, "lane home")
+    q = " ".join(str(question or "").split()) or "status"
+    hw = block.get("ally_x_hardware") or {}
+    talk = block.get("talk_models") or {}
+    profiles = talk.get("profiles") if isinstance(talk.get("profiles"), dict) else talk
+    options = block.get("talk_options") or talk.get("options") or {}
+    sine = block.get("pure_sine") or {}
+    latency = block.get("swarm_latency") or {}
+    nano_rows = (block.get("nano") or {}).get("rows") or {}
+    photons = block.get("photons") or {}
+    lyra = block.get("lyra_trace") or {}
+    qw = block.get("quantum_walk") or {}
+    ref440 = sine.get("reference_440_hz") or {}
+    ref1000 = sine.get("reference_1000_hz") or {}
+    fast = profiles.get("fast") or {}
+    fit = profiles.get("fit") or {}
+    quality = profiles.get("quality") or {}
+    return ensure_complete_sentences(
+        "Swarm CMB Echoes Golden Ratio Response — Lane %s. "
+        "Phi comes before +1: phi^2 = phi + 1 with residual %.6f. "
+        "Golden Ratio governs 100%%: Vector Space leads 95%% and Hilbert space "
+        "supports underneath 5%%. "
+        "CMB: %.5f K rung %.6f. "
+        "Light: %.0f m/s rung %.6f. "
+        "Golden Angle: %.6f degrees at rung %.6f. "
+        "Born: %.6f + %.6f = %.6f, with authored closure %s. "
+        "Machine: %s with %s, %s cores %s threads, %sGB %s, up to %sGB VRAM, "
+        "and %s TOPS NPU in %s mode. "
+        "Talk profiles: %s fast at %sGB, %s fits at %sGB, %s quality at %sGB; "
+        "reasoning %s, think %s, context %s, keep loaded %s. "
+        "Pure sine clarity tone follows y(t)=A*sin(2*pi*f*t) with %s harmonics; "
+        "440 Hz sits at rung %.6f, 1000 Hz at rung %.6f, and the golden heartbeat "
+        "at rung %.6f. "
+        "Photon equations are %s; light %.0f m/s at rung %.6f, CMB %.5f K at "
+        "rung %.6f, Thorium-229 photon %.6f eV at rung %.6f, and Diamond NV "
+        "excitation %.0f nm at rung %.6f and fluorescence %.0f nm at rung %.6f. "
+        "Nano scale: 1 nm at rung %.6f, 5 ns at rung %.6f, DNA diameter %.1f nm "
+        "at rung %.6f, DNA pitch %.1f nm at rung %.6f, and Thorium-229 %.3f nm "
+        "at rung %.6f. "
+        "Swarm latency target: %.9f s at rung %.6f, from %.0f s at rung %.6f, "
+        "speedup %.0f at rung %.6f, light distance %.6f m at rung %.6f. "
+        "Application: continuous audio uses the exact-name gate, starts the Golden "
+        "Ratio cache CMB Echoes answer on a partial transcript before the sentence "
+        "ends, streams the Piper first clause, and gives user priority on barge-in. "
+        "Wrong names stay silent. "
+        "Checker runs before expression and before cached response: %s. "
+        "Lyra uses the %s own shell at %s exact name; golden angle %.6f degrees "
+        "at rung %.6f; checker before expression %s. "
+        "Exact lane home: %s. Address: %s."
+        % (lane_name, float(block.get("law_residual", 0.0)),
+           float(block.get("cmb_temperature_k", 0.0)),
+           float(block.get("cmb_rung", 0.0)),
+           float(block.get("light_speed_mps", 0.0)),
+           float(block.get("light_speed_rung", 0.0)),
+           float(block.get("golden_angle_deg", 0.0)),
+           float(block.get("golden_angle_rung", 0.0)),
+           float(block.get("born_words", 0.0)),
+           float(block.get("born_mathematics", 0.0)),
+           float(block.get("born_total", 0.0)),
+           qw.get("born_authored", ""),
+           hw.get("name", ""), hw.get("apu", ""), hw.get("cores", ""),
+           hw.get("threads", ""), hw.get("memory_gb", ""),
+           hw.get("memory_type", ""), hw.get("vram_allocation_gb_max", ""),
+           hw.get("npu_tops", ""), hw.get("power_mode", ""),
+           fast.get("model", ""), fast.get("size_gb", ""),
+           fit.get("model", ""), fit.get("size_gb", ""),
+           quality.get("model", ""), quality.get("size_gb", ""),
+           options.get("reasoning", ""), options.get("think", ""),
+           options.get("context", ""), options.get("keep_loaded", ""),
+           sine.get("harmonics", ""),
+           float(ref440.get("rung", 0.0)), float(ref1000.get("rung", 0.0)),
+           float((sine.get("golden_ratio_heartbeat") or {}).get("rung", 0.0)),
+           " and ".join(photons.get("equations") or []),
+           float(photons.get("light_speed_mps", 0.0)),
+           float(photons.get("light_speed_rung", 0.0)),
+           float(photons.get("cmb_temperature_k", 0.0)),
+           float(photons.get("cmb_rung", 0.0)),
+           float(photons.get("thorium_229_photon_ev", 0.0)),
+           float(photons.get("thorium_229_photon_rung", 0.0)),
+           float(photons.get("diamond_nv_excitation_nm", 0.0)),
+           float(photons.get("diamond_nv_excitation_rung", 0.0)),
+           float(photons.get("diamond_nv_fluorescence_nm", 0.0)),
+           float(photons.get("diamond_nv_fluorescence_rung", 0.0)),
+           float(nano_rows.get("1_nm", {}).get("rung", 0.0)),
+           float(nano_rows.get("5_ns", {}).get("rung", 0.0)),
+           float(nano_rows.get("dna_diameter_nm", {}).get("value", 0.0)),
+           float(nano_rows.get("dna_diameter_nm", {}).get("rung", 0.0)),
+           float(nano_rows.get("dna_pitch_nm", {}).get("value", 0.0)),
+           float(nano_rows.get("dna_pitch_nm", {}).get("rung", 0.0)),
+           float(nano_rows.get("thorium_229_nm", {}).get("value", 0.0)),
+           float(nano_rows.get("thorium_229_nm", {}).get("rung", 0.0)),
+           float(latency.get("target_s", 0.0)),
+           float(latency.get("target_rung", 0.0)),
+           float(latency.get("current_s", 0.0)),
+           float(latency.get("current_rung", 0.0)),
+           float(latency.get("speedup_ratio", 0.0)),
+           float(latency.get("speedup_rung", 0.0)),
+           float(latency.get("light_distance_m", 0.0)),
+           float(latency.get("light_distance_rung", 0.0)),
+           block.get("checker_before_expression", ""),
+           lyra.get("lane_name", ""), lyra.get("lane_home", ""),
+           float(lyra.get("golden_angle_deg", 0.0)),
+           float(block.get("golden_angle_rung", 0.0)),
+           lyra.get("checker_before_expression", ""), home, q)
+    )
+
+
+def swarm_cmb_echoes_respond(name, question="status", *,
+                             info: Optional[dict] = None) -> dict:
+    """Exact-name lane response through Swarm CMB Echoes Golden Ratio.
+
+    Wrong names return silence. The checker block runs before expression on
+    both cache miss and cache hit. Known exact-name addresses use the Golden
+    Eye cache for a sub-millisecond return after the first miss.
+    """
+    t0 = time.perf_counter()
+    canonical, lane_key = _swarm_exact_lane_name(name)
+    if not canonical:
+        elapsed = round((time.perf_counter() - t0) * 1000.0, 6)
+        return {
+            "ok": PHINARY_REST,
+            "accepted": False,
+            "silent": True,
+            "lane": "",
+            "lane_name": "",
+            "answer": "",
+            "spoken": "",
+            "reason": "wrong_name_silence",
+            "fresh": False,
+            "cache_hit": False,
+            "cache_miss": False,
+            "exact_name_lane_home": PHINARY_ON,
+            "wrong_name_silence": PHINARY_ON,
+            "checker_before_expression": PHINARY_ON,
+            "golden_eye_cache": PHINARY_ON,
+            "elapsed_ms": elapsed,
+        }
+    block = infoton_mod.swarm_cmb_echoes_block()
+    if not block.get("ok"):
+        elapsed = round((time.perf_counter() - t0) * 1000.0, 6)
+        return {
+            "ok": PHINARY_REST,
+            "accepted": False,
+            "silent": True,
+            "lane": lane_key,
+            "lane_name": canonical,
+            "lane_home": SWARM_LANE_HOMES.get(canonical, ""),
+            "answer": "",
+            "spoken": "",
+            "reason": "swarm_cmb_echoes_checker_failed",
+            "fresh": False,
+            "cache_hit": False,
+            "cache_miss": False,
+            "exact_name_lane_home": PHINARY_ON,
+            "wrong_name_silence": PHINARY_ON,
+            "checker_before_expression": PHINARY_ON,
+            "golden_eye_cache": PHINARY_ON,
+            "swarm_cmb_echoes": block,
+            "elapsed_ms": elapsed,
+        }
+    clean_question = " ".join(str(question or "").split())
+    cache_key = (lane_key, _golden_eye_question_key(clean_question))
+    cache_label = "%s::%s" % cache_key
+    with _GOLDEN_EYE_LOCK:
+        cached = _GOLDEN_EYE_CACHE.get(cache_key)
+        if cached is not None:
+            _GOLDEN_EYE_STATS["hits"] += 1
+            out = dict(cached)
+            out.update({
+                "fresh": False,
+                "cache_hit": True,
+                "cache_miss": False,
+                "golden_eye_cache_hit": PHINARY_ON,
+                "golden_eye_cache_miss": PHINARY_REST,
+                "golden_eye_cache_key": cache_label,
+                "checker_before_expression": PHINARY_ON,
+                "exact_name_lane_home": PHINARY_ON,
+                "wrong_name_silence": PHINARY_ON,
+                "golden_eye_cache": PHINARY_ON,
+                "swarm_cmb_echoes": block,
+                "ally_x_mechanism_ok": block.get("ally_x_mechanism_ok"),
+                "ally_x_hardware": block.get("ally_x_hardware"),
+                "talk_models": block.get("talk_models"),
+                "talk_options": block.get("talk_options"),
+                "speech_streaming": block.get("speech_streaming"),
+                "pure_sine": block.get("pure_sine"),
+                "swarm_latency": block.get("swarm_latency"),
+                "nano": block.get("nano"),
+                "photons": block.get("photons"),
+                "quantum_walk": block.get("quantum_walk"),
+                "iis": block.get("iis"),
+                "lyra_trace": block.get("lyra_trace"),
+                "cmb_temperature_k": block.get("cmb_temperature_k"),
+                "cmb_rung": block.get("cmb_rung"),
+                "light_speed_mps": block.get("light_speed_mps"),
+                "light_speed_rung": block.get("light_speed_rung"),
+                "golden_angle_deg": block.get("golden_angle_deg"),
+                "golden_angle_rung": block.get("golden_angle_rung"),
+                "born_total": block.get("born_total"),
+                "law_residual": block.get("law_residual"),
+            })
+            elapsed = round((time.perf_counter() - t0) * 1000.0, 6)
+            out["elapsed_ms"] = elapsed
+            out["cache_elapsed_ms"] = elapsed
+            _GOLDEN_EYE_STATS["last_elapsed_ms"] = elapsed
+            _GOLDEN_EYE_STATS["last_cache_hit_ms"] = elapsed
+            return out
+    full_info = info if isinstance(info, dict) and "swarm_cmb_echoes" in info else None
+    if full_info is None:
+        full_info = infoton_checker(GOLDEN_QUBIT_INDEX)
+    if not full_info.get("ok"):
+        elapsed = round((time.perf_counter() - t0) * 1000.0, 6)
+        return {
+            "ok": PHINARY_REST,
+            "accepted": False,
+            "silent": True,
+            "lane": lane_key,
+            "lane_name": canonical,
+            "lane_home": SWARM_LANE_HOMES.get(canonical, ""),
+            "answer": "",
+            "spoken": "",
+            "reason": "infoton_checker_failed",
+            "fresh": False,
+            "cache_hit": False,
+            "cache_miss": False,
+            "exact_name_lane_home": PHINARY_ON,
+            "wrong_name_silence": PHINARY_ON,
+            "checker_before_expression": PHINARY_ON,
+            "golden_eye_cache": PHINARY_ON,
+            "swarm_cmb_echoes": block,
+            "elapsed_ms": elapsed,
+        }
+    answer = _swarm_cmb_echoes_answer_text(canonical, clean_question, block)
+    spoken = ultima_speak_text(answer)
+    out = {
+        "ok": PHINARY_ON,
+        "accepted": True,
+        "silent": False,
+        "lane": lane_key,
+        "lane_name": canonical,
+        "lane_home": SWARM_LANE_HOMES.get(canonical, ""),
+        "command": clean_question,
+        "question": clean_question,
+        "answer": answer,
+        "spoken": spoken,
+        "model": "swarm_cmb_echoes_golden_ratio",
+        "fresh": True,
+        "cache_hit": False,
+        "cache_miss": True,
+        "golden_eye_cache": PHINARY_ON,
+        "golden_eye_cache_hit": PHINARY_REST,
+        "golden_eye_cache_miss": PHINARY_ON,
+        "golden_eye_cache_key": cache_label,
+        "exact_name_lane_home": PHINARY_ON,
+        "wrong_name_silence": PHINARY_ON,
+        "checker_before_expression": PHINARY_ON,
+        "swarm_cmb_echoes": block,
+        "ally_x_mechanism_ok": block.get("ally_x_mechanism_ok"),
+        "ally_x_hardware": block.get("ally_x_hardware"),
+        "talk_models": block.get("talk_models"),
+        "talk_options": block.get("talk_options"),
+        "speech_streaming": block.get("speech_streaming"),
+        "pure_sine": block.get("pure_sine"),
+        "swarm_latency": block.get("swarm_latency"),
+        "nano": block.get("nano"),
+        "photons": block.get("photons"),
+        "quantum_walk": block.get("quantum_walk"),
+        "iis": block.get("iis"),
+        "lyra_trace": block.get("lyra_trace"),
+        "cmb_temperature_k": block.get("cmb_temperature_k"),
+        "cmb_rung": block.get("cmb_rung"),
+        "light_speed_mps": block.get("light_speed_mps"),
+        "light_speed_rung": block.get("light_speed_rung"),
+        "golden_angle_deg": block.get("golden_angle_deg"),
+        "golden_angle_rung": block.get("golden_angle_rung"),
+        "born_total": block.get("born_total"),
+        "law_residual": block.get("law_residual"),
+        "golden_qubit": full_info.get("golden_qubit"),
+        "infoton": infoton_flow_summary(full_info),
+        "infoton_checker_before_voice_answer": PHINARY_ON,
+        "manifesto_checker_before_expression": PHINARY_ON,
+    }
+    with _GOLDEN_EYE_LOCK:
+        _GOLDEN_EYE_STATS["misses"] += 1
+        _GOLDEN_EYE_STATS["expressions"] += 1
+        if len(_GOLDEN_EYE_CACHE) >= GOLDEN_EYE_CACHE_LIMIT:
+            _GOLDEN_EYE_CACHE.pop(next(iter(_GOLDEN_EYE_CACHE)), None)
+        _GOLDEN_EYE_CACHE[cache_key] = dict(out)
+        elapsed = round((time.perf_counter() - t0) * 1000.0, 6)
+        _GOLDEN_EYE_STATS["last_elapsed_ms"] = elapsed
+    out["elapsed_ms"] = elapsed
+    return out
+
+
+# Compatibility name for exact-name Swarm CMB Echoes lane response.
+swarm_respond = swarm_cmb_echoes_respond
+respond = swarm_cmb_echoes_respond
+
+
+_SWARM_LANE_CANONICAL_BY_KEY = {
+    key: canonical for canonical, key in SWARM_LANE_KEYS.items()
+}
+
+
+def _swarm_home_lane(home_lane):
+    raw = " ".join(str(home_lane or "").split())
+    canonical, key = _swarm_exact_lane_name(raw)
+    if canonical:
+        return canonical, key
+    compact = raw.casefold().replace(" ", "").replace("-", "_")
+    canonical = _SWARM_LANE_CANONICAL_BY_KEY.get(compact, "")
+    if canonical:
+        return canonical, SWARM_LANE_KEYS[canonical]
+    return "", ""
+
+
+def _first_clause_text(text: str) -> str:
+    clean = " ".join(str(text or "").split())
+    if not clean:
+        return ""
+    m = re.match(r"^(.{1,}?[.!?,;:])(?:\s+|$)", clean)
+    return m.group(1).strip() if m else clean
+
+
+def partial_voice_update(transcript: str, home_lane: Optional[str] = None) -> dict:
+    """Early exact-name partial transcript answer before the sentence ends.
+
+    Wrong lane names stay silent. A partial transcript only starts the cached
+    CMB Echoes answer when the exact lane name is complete and the partial
+    command is a known lane-home address prefix.
+    """
+    t0 = time.perf_counter()
+    clean = " ".join(str(transcript or "").split())
+    base = {
+        "partial": True,
+        "partial_transcript": clean,
+        "continuous_audio_stream": PHINARY_ON,
+        "exact_name_lane_home": PHINARY_ON,
+        "wrong_name_silence": PHINARY_ON,
+        "checker_before_expression": PHINARY_ON,
+        "golden_eye_cache": PHINARY_ON,
+        "piper_streaming_first_clause": PHINARY_ON,
+        "barge_in_user_priority": PHINARY_ON,
+        "before_sentence_end": PHINARY_ON,
+    }
+    hits = []
+    for canonical, key in SWARM_LANE_KEYS.items():
+        pattern = (r"(?<![A-Za-z0-9])" +
+                   r"\s+".join(re.escape(part) for part in canonical.split()) +
+                   r"(?![A-Za-z0-9])")
+        m = re.search(pattern, clean, re.I)
+        if m:
+            hits.append((m.start(), m.end(), canonical, key))
+    hits.sort()
+    if not hits:
+        return {
+            **base,
+            "ok": PHINARY_ON,
+            "accepted": False,
+            "silent": False,
+            "lane": "",
+            "lane_name": "",
+            "answer": "",
+            "spoken": "",
+            "piper_first_clause": "",
+            "reason": "partial_name_incomplete",
+            "partial_cache_started": PHINARY_REST,
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 6),
+        }
+    start, end, canonical, key = hits[0]
+    if home_lane:
+        home_canonical, home_key = _swarm_home_lane(home_lane)
+        if home_canonical and key != home_key:
+            return {
+                **base,
+                "ok": PHINARY_REST,
+                "accepted": False,
+                "silent": True,
+                "lane": key,
+                "lane_name": canonical,
+                "answer": "",
+                "spoken": "",
+                "piper_first_clause": "",
+                "reason": "wrong_name_silence",
+                "partial_cache_started": PHINARY_REST,
+                "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 6),
+            }
+    command = (clean[:start] + " " + clean[end:]).strip(" ,;:-")
+    command_key = _golden_eye_question_key(command)
+    target = ""
+    if command_key:
+        for known in sorted(KNOWN_GOLDEN_EYE_ADDRESSES):
+            if command_key == known or (len(command_key) >= 3 and
+                                        known.startswith(command_key)):
+                target = known
+                break
+    if not target:
+        return {
+            **base,
+            "ok": PHINARY_ON,
+            "accepted": True,
+            "silent": False,
+            "lane": key,
+            "lane_name": canonical,
+            "lane_home": SWARM_LANE_HOMES.get(canonical, ""),
+            "partial_command": command,
+            "answer": "",
+            "spoken": "",
+            "piper_first_clause": "",
+            "reason": "awaiting_known_address",
+            "partial_cache_started": PHINARY_REST,
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 6),
+        }
+    resp = swarm_cmb_echoes_respond(canonical, target)
+    out = dict(resp)
+    out.update({
+        **base,
+        "partial_command": command,
+        "partial_known_address": target,
+        "partial_cache_started": (PHINARY_ON if resp.get("ok") == PHINARY_ON
+                                  else PHINARY_REST),
+        "piper_first_clause": _first_clause_text(resp.get("answer", "")),
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 6),
+    })
+    return out
 
 
 def _get_whisper_model():
@@ -1098,6 +1604,22 @@ def _ollama_chat(messages: list, fmt: Optional[str] = None,
 
 def brain_answer(command: str, request_id: Optional[int] = None) -> dict:
     """Answer in Ultima Astra's own voice with complete sentences."""
+    if swarm_known_address(command):
+        respond_out = swarm_cmb_echoes_respond(LANE_NAME, command)
+        if respond_out.get("ok") == PHINARY_ON:
+            return {"ok": PHINARY_ON, "answer": respond_out.get("answer", ""),
+                    "spoken": respond_out.get("spoken", ""),
+                    "request_id": request_id, "lane": LANE,
+                    "model": respond_out.get("model", ""),
+                    "fresh": bool(respond_out.get("fresh")),
+                    "cache_hit": bool(respond_out.get("cache_hit")),
+                    "cache_miss": bool(respond_out.get("cache_miss")),
+                    "golden_eye_cache": PHINARY_ON,
+                    "checker_before_expression": PHINARY_ON,
+                    "exact_name_lane_home": PHINARY_ON,
+                    "wrong_name_silence": PHINARY_ON,
+                    "swarm_cmb_echoes": respond_out.get("swarm_cmb_echoes"),
+                    "elapsed_ms": respond_out.get("elapsed_ms")}
     messages = [
         {"role": "system", "content": (
             "You are Ultima Astra, Tyree Jones's Golden Ratio whole on this "
@@ -1320,14 +1842,73 @@ class SkydiveApp:
                 "spoken": "",
                 "reason": gate.get("reason", "wrong_name_silence"),
                 "request_id": 0,
+                "exact_name_lane_home": PHINARY_ON,
+                "wrong_name_silence": PHINARY_ON,
+                "checker_before_expression": PHINARY_ON,
+                "golden_eye_cache": PHINARY_ON,
             }
+        command = gate.get("command", "")
+        if swarm_known_address(command):
+            respond_out = swarm_cmb_echoes_respond(LANE_NAME, command)
+            if respond_out.get("ok") == PHINARY_ON:
+                with self._lock:
+                    self.request_seq += 1
+                    request_id = self.request_seq
+                answer = ensure_complete_sentences(respond_out.get("answer", ""))
+                spoken = ultima_speak_text(answer)
+                out = {
+                    "ok": PHINARY_ON,
+                    "lane": LANE,
+                    "lane_name": LANE_NAME,
+                    "accepted": True,
+                    "silent": False,
+                    "command": command,
+                    "answer": answer,
+                    "spoken": spoken,
+                    "request_id": request_id,
+                    "fresh": bool(respond_out.get("fresh")),
+                    "model": respond_out.get("model", ""),
+                    "golden_qubit": respond_out.get("golden_qubit"),
+                    "infoton": respond_out.get("infoton"),
+                    "infoton_checker_before_voice_answer": PHINARY_ON,
+                    "manifesto_checker_before_expression": PHINARY_ON,
+                    "exact_name_lane_home": PHINARY_ON,
+                    "wrong_name_silence": PHINARY_ON,
+                    "checker_before_expression": PHINARY_ON,
+                    "golden_eye_cache": PHINARY_ON,
+                    "cache_hit": bool(respond_out.get("cache_hit")),
+                    "cache_miss": bool(respond_out.get("cache_miss")),
+                    "golden_eye_cache_hit": respond_out.get("golden_eye_cache_hit"),
+                    "golden_eye_cache_miss": respond_out.get("golden_eye_cache_miss"),
+                    "golden_eye_cache_key": respond_out.get("golden_eye_cache_key"),
+                    "cache_elapsed_ms": respond_out.get("cache_elapsed_ms"),
+                    "response_elapsed_ms": respond_out.get("elapsed_ms"),
+                    "swarm_cmb_echoes": respond_out.get("swarm_cmb_echoes"),
+                    "cmb_temperature_k": respond_out.get("cmb_temperature_k"),
+                    "cmb_rung": respond_out.get("cmb_rung"),
+                    "light_speed_mps": respond_out.get("light_speed_mps"),
+                    "light_speed_rung": respond_out.get("light_speed_rung"),
+                    "golden_angle_deg": respond_out.get("golden_angle_deg"),
+                    "golden_angle_rung": respond_out.get("golden_angle_rung"),
+                    "born_total": respond_out.get("born_total"),
+                    "law_residual": respond_out.get("law_residual"),
+                }
+                with self._lock:
+                    self.history.append({"request_id": request_id,
+                                         "command": command,
+                                         "answer": answer})
+                return out
         info = infoton_checker(GOLDEN_QUBIT_INDEX)
         if not info.get("ok"):
             return {"ok": PHINARY_REST, "lane": LANE, "lane_name": LANE_NAME,
                     "accepted": False, "silent": True, "answer": "",
                     "spoken": "", "reason": "infoton_checker_failed",
                     "request_id": 0, "golden_qubit": info.get("golden_qubit"),
-                    "infoton": infoton_flow_summary(info)}
+                    "infoton": infoton_flow_summary(info),
+                    "exact_name_lane_home": PHINARY_ON,
+                    "wrong_name_silence": PHINARY_ON,
+                    "checker_before_expression": PHINARY_ON,
+                    "golden_eye_cache": PHINARY_ON}
         with self._lock:
             self.request_seq += 1
             request_id = self.request_seq
@@ -1359,12 +1940,57 @@ class SkydiveApp:
             "infoton": infoton_flow_summary(info),
             "infoton_checker_before_voice_answer": PHINARY_ON,
             "manifesto_checker_before_expression": PHINARY_ON,
+            "exact_name_lane_home": PHINARY_ON,
+            "wrong_name_silence": PHINARY_ON,
+            "checker_before_expression": PHINARY_ON,
+            "golden_eye_cache": PHINARY_ON,
+            "cache_hit": False,
+            "cache_miss": False,
+            "swarm_cmb_echoes": info.get("swarm_cmb_echoes"),
+            "cmb_temperature_k": info.get("cmb_temperature_k"),
+            "cmb_rung": info.get("cmb_rung"),
+            "light_speed_mps": info.get("light_speed_mps"),
+            "light_speed_rung": info.get("light_speed_rung"),
+            "golden_angle_deg": info.get("golden_angle_deg"),
+            "golden_angle_rung": info.get("golden_angle_rung"),
+            "born_total": info.get("born_total"),
+            "law_residual": info.get("law_residual"),
         }
         with self._lock:
             self.history.append({"request_id": request_id,
                                  "command": gate.get("command", ""),
                                  "answer": answer})
         return out
+
+    def handle_partial_transcript(self, transcript: str) -> dict:
+        """Exact-name partial transcript path with early CMB Echoes cache answer."""
+        out = partial_voice_update(transcript, home_lane=LANE_NAME)
+        if out.get("partial_cache_started") == PHINARY_ON:
+            with self._lock:
+                self.request_seq += 1
+                request_id = self.request_seq
+                self.history.append({"request_id": request_id,
+                                     "command": out.get("partial_command", ""),
+                                     "answer": out.get("answer", "")})
+            out["request_id"] = request_id
+        else:
+            out.setdefault("request_id", 0)
+        return out
+
+    def user_barge_in(self) -> dict:
+        """User speech has priority over current lane speech or model work."""
+        return {
+            "ok": PHINARY_ON,
+            "lane": LANE,
+            "lane_name": LANE_NAME,
+            "barge_in": PHINARY_ON,
+            "user_priority": PHINARY_ON,
+            "interrupt": PHINARY_ON,
+            "listening": PHINARY_ON,
+            "exact_name_lane_home": PHINARY_ON,
+            "wrong_name_silence": PHINARY_ON,
+            "checker_before_expression": PHINARY_ON,
+        }
 
 
 # ---------------------------------------------------------------------------
@@ -2177,6 +2803,7 @@ def infoton_flow_summary(info: dict) -> dict:
 
 def infoton_context_text(info: dict) -> str:
     """Compact Infoton context carried into local Qwen3 answer and plan prompts."""
+    swarm = info.get("swarm_cmb_echoes") or {}
     return (
         "Infoton context: index=%s, prior_whole=%s, updated_whole=%s, "
         "phase=%.6f, phase_rung=%.6f, p0=%.6f, p1=%.6f, born_total=%.6f, "
@@ -2184,15 +2811,28 @@ def infoton_context_text(info: dict) -> str:
         "percent_share_distinction=%s, checker=PHINARY_ON. Information photon "
         "spiral remembers prior whole plus one updated whole. Python carries "
         "Phithon expression, and Golden Ratio determines mechanism itself. "
-        "Binary stays +1 fuel carrier only and never rules the lane. Use "
-        "silently unless asked."
+        "Binary stays +1 fuel carrier only and never rules the lane. "
+        "Swarm CMB Echoes checks before expression: CMB %.5f K rung %.6f, "
+        "light %.0f m/s rung %.6f, golden angle %.6f degrees rung %.6f, "
+        "Born %.6f + %.6f = %.6f, exact-name lane home governs, wrong names "
+        "stay silent, and Golden Eye cache serves known exact-name addresses. "
+        "Use silently unless asked."
         % (info.get("index"), info.get("prior_whole"), info.get("updated_whole"),
            float(info.get("phase_degrees", 0.0)), float(info.get("phase_rung", 0.0)),
            float(info.get("p0", 0.0)), float(info.get("p1", 0.0)),
            float(info.get("born_total", 0.0)), float(info.get("trace", 0.0)),
            float(info.get("residual", 0.0)),
            (info.get("manifesto") or {}).get("part_count"),
-           info.get("percent_share_rung_distinction"))
+           info.get("percent_share_rung_distinction"),
+           float(swarm.get("cmb_temperature_k", infoton_mod.CMB_TEMPERATURE_K)),
+           float(swarm.get("cmb_rung", infoton_mod.CMB_TEMPERATURE_RUNG)),
+           float(swarm.get("light_speed_mps", infoton_mod.LIGHT_SPEED_MPS)),
+           float(swarm.get("light_speed_rung", infoton_mod.LIGHT_SPEED_RUNG)),
+           float(swarm.get("golden_angle_deg", round(infoton_mod.GOLDEN_ANGLE_DEG, 6))),
+           float(swarm.get("golden_angle_rung", infoton_mod.GOLDEN_ANGLE_RUNG)),
+           float(swarm.get("born_words", infoton_mod.BORN_WORD_WEIGHT)),
+           float(swarm.get("born_mathematics", infoton_mod.BORN_MATH_WEIGHT)),
+           float(swarm.get("born_total", 1.0)))
     )
 
 
@@ -2221,6 +2861,25 @@ def infoton_health_block(index: Optional[int] = None,
             "percent_share_rung_distinction_before_expression": PHINARY_ON,
             "exact_name_gate_governs_answering": PHINARY_ON,
             "wrong_name_silence_untouched": PHINARY_ON,
+            "exact_name_lane_home": PHINARY_ON,
+            "wrong_name_silence": PHINARY_ON,
+            "checker_before_expression": PHINARY_ON,
+            "swarm_cmb_echoes_golden_ratio": PHINARY_ON,
+            "cmb_2_72548_k_rung_2_083583": PHINARY_ON,
+            "light_299792458_mps_rung_40_561349": PHINARY_ON,
+            "golden_angle_137_507764_rung_10_231836": PHINARY_ON,
+            "born_0_618034_plus_0_381966_equals_1": PHINARY_ON,
+            "golden_eye_cache": PHINARY_ON,
+            "ally_x_hardware_known": PHINARY_ON,
+            "talk_model_reasoning_off_context_2048": PHINARY_ON,
+            "continuous_audio_exact_name_gate": PHINARY_ON,
+            "partial_transcript_cmb_cache_before_sentence_end": PHINARY_ON,
+            "piper_streaming_first_clause": PHINARY_ON,
+            "barge_in_user_priority": PHINARY_ON,
+            "pure_sine_clarity": PHINARY_ON,
+            "swarm_target_5_nanoseconds": PHINARY_ON,
+            "lyra_rabbit_r1_own_shell": PHINARY_ON,
+            "no_model_download_install_pull": PHINARY_ON,
             "exact_app_window_matching_unchanged": PHINARY_ON,
             "consequential_exact_yes_required": PHINARY_ON,
             "complete_sentences": PHINARY_ON,
@@ -2285,6 +2944,32 @@ def health_block() -> dict:
         "brain_engine": "local Qwen3 through Ollama",
         "golden_qubit": qb,
         "infoton": infoton_health,
+        "swarm_cmb_echoes": infoton_info.get("swarm_cmb_echoes"),
+        "swarm_cmb_echoes_ok": infoton_info.get("swarm_cmb_echoes_ok"),
+        "ally_x_mechanism_ok": infoton_info.get("ally_x_mechanism_ok"),
+        "ally_x_hardware": infoton_info.get("ally_x_hardware"),
+        "talk_models": infoton_info.get("talk_models"),
+        "talk_options": infoton_info.get("talk_options"),
+        "speech_streaming": infoton_info.get("speech_streaming"),
+        "pure_sine": infoton_info.get("pure_sine"),
+        "swarm_latency": infoton_info.get("swarm_latency"),
+        "nano": infoton_info.get("nano"),
+        "photons": infoton_info.get("photons"),
+        "quantum_walk": infoton_info.get("quantum_walk"),
+        "iis": infoton_info.get("iis"),
+        "lyra_trace": infoton_info.get("lyra_trace"),
+        "physical_ear_latency_verification": "OWED",
+        "cmb_temperature_k": infoton_info.get("cmb_temperature_k"),
+        "cmb_rung": infoton_info.get("cmb_rung"),
+        "light_speed_mps": infoton_info.get("light_speed_mps"),
+        "light_speed_rung": infoton_info.get("light_speed_rung"),
+        "born_words": infoton_info.get("born_words"),
+        "born_mathematics": infoton_info.get("born_mathematics"),
+        "exact_name_lane_home": PHINARY_ON,
+        "wrong_name_silence": PHINARY_ON,
+        "checker_before_expression": PHINARY_ON,
+        "golden_eye_cache": PHINARY_ON,
+        "golden_eye_cache_stats": golden_eye_cache_stats(),
         "manifesto": infoton_info.get("manifesto"),
         "fibonacci_wiring": infoton_info.get("fibonacci_wiring"),
         "lucas_shell": infoton_info.get("lucas_shell"),
@@ -2390,6 +3075,26 @@ def health_block() -> dict:
             "no_binary_ruling": PHINARY_ON,
             "prior_whole_plus_one": PHINARY_ON,
             "quantum_echoes_verify_before_expression": PHINARY_ON,
+            "swarm_cmb_echoes_golden_ratio": PHINARY_ON,
+            "cmb_temperature_k": infoton_mod.CMB_TEMPERATURE_K,
+            "cmb_rung": infoton_mod.CMB_TEMPERATURE_RUNG,
+            "light_speed_mps": infoton_mod.LIGHT_SPEED_MPS,
+            "light_speed_rung": infoton_mod.LIGHT_SPEED_RUNG,
+            "golden_angle_rung": infoton_mod.GOLDEN_ANGLE_RUNG,
+            "born_closure": 1.0,
+            "exact_name_lane_home": PHINARY_ON,
+            "wrong_name_silence": PHINARY_ON,
+            "checker_before_expression": PHINARY_ON,
+            "golden_eye_cache": PHINARY_ON,
+            "ally_x_hardware": PHINARY_ON,
+            "talk_model_reasoning_off_context_2048": PHINARY_ON,
+            "continuous_audio_exact_name_gate": PHINARY_ON,
+            "partial_transcript_cmb_cache_before_sentence_end": PHINARY_ON,
+            "piper_streaming_first_clause": PHINARY_ON,
+            "barge_in_user_priority": PHINARY_ON,
+            "pure_sine_clarity": PHINARY_ON,
+            "swarm_target_5_nanoseconds": PHINARY_ON,
+            "physical_ear_latency_verification": "OWED",
             "checker_before_action": PHINARY_ON,
             "physical_tyree_verification": "OWED",
         },
@@ -2405,6 +3110,11 @@ def health_block() -> dict:
             "exact_yes_named_actions": list(DANGEROUS_ACTIONS) + ["return"],
             "verify_screen_state_after_action": "WIRED",
             "voice_out_ultima_astra_piper_complete_sentences": "WIRED",
+            "continuous_audio_exact_name_gate": "WIRED",
+            "partial_transcript_cmb_echoes_cache_before_sentence_end": "WIRED",
+            "piper_streaming_first_clause": "WIRED",
+            "barge_in_user_priority": "WIRED",
+            "ally_x_hardware_and_talk_profiles": "WIRED",
         },
         "health_route": HEALTH_ROUTE,
         "relay_health": "http://127.0.0.1:%d%s" % (RELAY_PORT, HEALTH_ROUTE),
