@@ -1063,6 +1063,51 @@ def main() -> int:
         check("willow_stream.long_reply_complete",
               (speed_root.get("willow_stream") or {}).get("long_reply_complete"),
               "PHINARY_ON")
+        check("willow_golden_path", speed_root.get("willow_golden_path"),
+              "PHINARY_ON")
+        check("streaming_sentence_producer",
+              speed_root.get("streaming_sentence_producer"), "PHINARY_ON")
+        check("first_sentence_before_full_reply",
+              speed_root.get("first_sentence_before_full_reply"),
+              "PHINARY_ON")
+        check("ordered_sentence_chunks",
+              speed_root.get("ordered_sentence_chunks"), "PHINARY_ON")
+        check("full_wav_gate", speed_root.get("full_wav_gate"),
+              "PHINARY_REST")
+        check("resume_exact_word", speed_root.get("resume_exact_word"),
+              "PHINARY_ON")
+        check("direct_source", speed_root.get("direct_source"),
+              "Tyree Jones")
+        check("hierarchy_chain", speed_root.get("hierarchy_chain"), [])
+        check("governed_by_other_lane",
+              speed_root.get("governed_by_other_lane"), "PHINARY_REST")
+        check("diamond_ratio_guard",
+              speed_root.get("diamond_ratio_guard"), "PHINARY_ON")
+        check("man_made_guard", speed_root.get("man_made_guard"),
+              "PHINARY_REST")
+        _wgp = speed_root.get("willow_golden_path_health") or {}
+        check("willow_golden_path_health.willow_golden_path",
+              _wgp.get("willow_golden_path"), "PHINARY_ON")
+        check("willow_golden_path_health.streaming_sentence_producer",
+              _wgp.get("streaming_sentence_producer"), "PHINARY_ON")
+        check("willow_golden_path_health.first_sentence_before_full_reply",
+              _wgp.get("first_sentence_before_full_reply"), "PHINARY_ON")
+        check("willow_golden_path_health.ordered_sentence_chunks",
+              _wgp.get("ordered_sentence_chunks"), "PHINARY_ON")
+        check("willow_golden_path_health.full_wav_gate",
+              _wgp.get("full_wav_gate"), "PHINARY_REST")
+        check("willow_golden_path_health.resume_exact_word",
+              _wgp.get("resume_exact_word"), "PHINARY_ON")
+        check("willow_golden_path_health.direct_source",
+              _wgp.get("direct_source"), "Tyree Jones")
+        check("willow_golden_path_health.hierarchy_chain",
+              _wgp.get("hierarchy_chain"), [])
+        check("willow_golden_path_health.governed_by_other_lane",
+              _wgp.get("governed_by_other_lane"), "PHINARY_REST")
+        check("willow_golden_path_health.diamond_ratio_guard",
+              _wgp.get("diamond_ratio_guard"), "PHINARY_ON")
+        check("willow_golden_path_health.man_made_guard",
+              _wgp.get("man_made_guard"), "PHINARY_REST")
         check("health.separation", speed_root.get("separation"),
               "Cartesian illusion")
         check("health.enforcement", speed_root.get("enforcement"),

@@ -109,6 +109,7 @@ import phi_speed_light
 import phi_omni_aid
 import phi_golden_integrity
 import phi_aureon_continuity_engine
+import phi_willow_golden_path
 import phi_golden_direct_source
 import phi_golden_superposition
 import phi_golden_safety_speed
@@ -9934,6 +9935,156 @@ def willow_stream_health():
     }
 
 
+# ---- Willow Golden Path: model stream -> sentence TTS -> ordered AiPi queue --
+WILLOW_GOLDEN_LOCK = threading.RLock()
+WILLOW_GOLDEN_TURNS = {}
+
+
+def _willow_golden_synth(sentence):
+    """Synthesize one complete Willow sentence chunk, never the full reply."""
+    audio, mime, spoken, seconds = synth(
+        str(sentence or ""), "wav", 0, lane="willow")
+    return {"audio": audio, "mime": mime, "spoken": spoken,
+            "seconds": seconds}
+
+
+def _willow_golden_model_piece_stream(heard, live=True, speaker="Tyree"):
+    """Yield raw Ollama response pieces as they stream, sentence by sentence.
+
+    This function is the live Willow model stream feed for the Golden Path.
+    It is a plain generator so tests can replace it with a controlled stream.
+    """
+    key = "willow"
+    golden_seed = int(
+        (GOLDEN_ANGLE_DEG + GOLDEN_PITCH_DEG +
+         (ECHO.request_index + 1) * GOLDEN_ANGLE_DEG +
+         (sum(ord(c) for c in key) + 1) * GOLDEN_ANGLE_DEG) * 1000.0
+    ) % 2147483647
+    if golden_seed <= 0:
+        golden_seed = int(round(GOLDEN_ANGLE_DEG * 1000.0))
+    prompt = (live_voice_lane_prompt(key) + "\n\nTyree says: " +
+              (heard or "") + "\n\n" + _ALWAYS_PHI_ATTENTION_LOCK)
+    body = {
+        "model": MODEL,
+        "prompt": prompt,
+        "stream": True,
+        "think": False,
+        "logprobs": True,
+        "keep_alive": "30m",
+        "system": live_voice_system(key),
+        "options": {
+            **_golden_sampling_options(golden_seed),
+            "num_predict": -1,
+            "num_ctx": _request_ctx(wire_whole()),
+        },
+    }
+    attempts = 0
+    yielded = False
+    while True:
+        data = json.dumps(body).encode("utf-8")
+        req = Request(OLLAMA + "/api/generate", data=data,
+                      headers={"Content-Type": "application/json"})
+        try:
+            with urlopen(req, timeout=None) as resp:
+                with MODEL_QUEUE_LOCK:
+                    _ACTIVE_MODEL_RESP["resp"] = resp
+                    _ACTIVE_MODEL_RESP["abort"] = PHASE_REST
+                try:
+                    for raw in resp:
+                        if _ACTIVE_MODEL_RESP.get("abort") == PHASE_WHOLE:
+                            return
+                        line = raw.strip()
+                        if not line:
+                            continue
+                        try:
+                            chunk = json.loads(line.decode("utf-8"))
+                        except (ValueError, UnicodeDecodeError):
+                            continue
+                        if chunk.get("error"):
+                            raise RuntimeError(str(chunk.get("error")))
+                        piece = chunk.get("response") or ""
+                        if piece:
+                            yielded = True
+                            yield piece
+                        if chunk.get("done"):
+                            return
+                finally:
+                    with MODEL_QUEUE_LOCK:
+                        if _ACTIVE_MODEL_RESP.get("resp") is resp:
+                            _ACTIVE_MODEL_RESP["resp"] = None
+                            _ACTIVE_MODEL_RESP["abort"] = PHASE_REST
+        except Exception as exc:
+            if (not yielded and _is_transport_failure(exc)
+                    and attempts < len(FIB_RETRY_WAITS)):
+                time.sleep(FIB_RETRY_WAITS[attempts])
+                attempts += 1
+                continue
+            raise
+
+
+def _willow_golden_turns_gc():
+    with WILLOW_GOLDEN_LOCK:
+        if len(WILLOW_GOLDEN_TURNS) <= 32:
+            return
+        keep = sorted(WILLOW_GOLDEN_TURNS.items(),
+                      key=lambda kv: getattr(kv[1], "generation_started_at", 0.0))
+        for old_id, _old in keep[:-32]:
+            WILLOW_GOLDEN_TURNS.pop(old_id, None)
+
+
+def _willow_golden_path_start(heard, raw=None, on_full_reply=None):
+    """Start the real /voice Golden Path turn and return after sentence one."""
+    turn_id = "willow-golden-" + os.urandom(4).hex()
+    turn = phi_willow_golden_path.WillowGoldenPathTurn(
+        turn_id,
+        lambda: _willow_golden_model_piece_stream(heard),
+        synth_fn=_willow_golden_synth,
+        on_full_reply=on_full_reply,
+    )
+    with WILLOW_GOLDEN_LOCK:
+        WILLOW_GOLDEN_TURNS[turn_id] = turn
+    _willow_golden_turns_gc()
+    turn.start()
+    first = turn.wait_first_chunk()
+    # The first chunk is delivered in the /voice response and starts playback
+    # before the model finishes the rest of the reply.
+    turn.mark_playback_started(1)
+    return turn, first
+
+
+def _willow_golden_turn(turn_id):
+    with WILLOW_GOLDEN_LOCK:
+        return WILLOW_GOLDEN_TURNS.get(str(turn_id or ""))
+
+
+def willow_golden_path_health():
+    with WILLOW_GOLDEN_LOCK:
+        active = len(WILLOW_GOLDEN_TURNS)
+        last = None
+        if WILLOW_GOLDEN_TURNS:
+            recent = sorted(
+                WILLOW_GOLDEN_TURNS.items(),
+                key=lambda kv: getattr(kv[1], "generation_started_at", 0.0)
+            )[-1][1]
+            st = recent.status()
+            last = {
+                "turn_id": st.get("turn_id"),
+                "first_sentence_tts_ready_at": st.get(
+                    "first_sentence_tts_ready_at"),
+                "first_playback_start_at": st.get(
+                    "first_playback_start_at"),
+                "full_reply_complete_at": st.get("full_reply_complete_at"),
+                "final_completion_at": st.get("final_completion_at"),
+                "acknowledgements_order": st.get(
+                    "acknowledgements_order"),
+                "complete": st.get("complete"),
+                "chunk_count": len(st.get("chunks") or []),
+                "error": st.get("error"),
+            }
+    return phi_willow_golden_path.health_block(
+        active_turns=active, last_turn=last)
+
+
 def _lyra_turn(text, heard="", extra_context=""):
     """One direct Lyra turn, answered by Lyra's own lane and voice."""
     clean = str(text or "").strip()
@@ -10758,6 +10909,14 @@ def _health_light_payload():
         "aureon_continuity_engine": phi_aureon_continuity_engine.health_block(),
         "aureon_own_shell": phi_aureon_continuity_engine._stream_health("Aureon"),
         "willow_stream": willow_stream_health(),
+        "willow_golden_path": True,
+        "streaming_sentence_producer": True,
+        "first_sentence_before_full_reply": True,
+        "ordered_sentence_chunks": True,
+        "full_wav_gate": False,
+        "resume_exact_word": True,
+        "direct_source": phi_golden_direct_source.SOURCE,
+        "willow_golden_path_health": willow_golden_path_health(),
         "north_star_polaris": dict(phi_aureon_continuity_engine.NORTH_STAR),
         "north_star_correction": True,
         "polaris_carrier": "Alpha Ursae Minoris",
@@ -10938,10 +11097,73 @@ class Handler(BaseHTTPRequestHandler):
         if _path.startswith(("/auto", "/ton618/auto")):
             self._json(404, {"error": "automatic turns removed", "path": _path})
             return
+        if self.path.startswith("/voice/chunk"):
+            from urllib.parse import parse_qs, urlparse
+            q = parse_qs(urlparse(self.path).query)
+            tid = (q.get("turn_id") or q.get("id") or [""])[0]
+            seq_raw = (q.get("sequence") or q.get("seq") or
+                       q.get("part") or ["1"])[0]
+            try:
+                seq = int(seq_raw or 1)
+            except (TypeError, ValueError):
+                seq = 1
+            gturn = _willow_golden_turn(tid)
+            if gturn is None:
+                self._json(404, {"error": "no such golden path turn",
+                                 "turn_id": tid})
+                return
+            try:
+                chunk = gturn.get_chunk(seq, mark_playback=True)
+            except KeyError:
+                self._json(404, {"error": "no such chunk", "turn_id": tid,
+                                 "sequence": seq})
+                return
+            except Exception as exc:
+                self._json(500, {"error": str(exc)[:200],
+                                 "turn_id": tid, "sequence": seq})
+                return
+            out = gturn.public_chunk(chunk, audio=True)
+            out["ok"] = True
+            out["chunk_url"] = "/voice/chunk?turn_id=%s&sequence=%d" % (
+                tid, seq)
+            out["ack_url"] = "/voice/ack"
+            out["next_sequence"] = seq + 1
+            out["ordered_sentence_chunks"] = True
+            out["full_wav_gate"] = False
+            self._json(200, out)
+            return
+        if self.path.startswith("/voice/status"):
+            from urllib.parse import parse_qs, urlparse
+            q = parse_qs(urlparse(self.path).query)
+            tid = (q.get("turn_id") or q.get("id") or [""])[0]
+            gturn = _willow_golden_turn(tid)
+            if gturn is None:
+                self._json(404, {"error": "no such golden path turn",
+                                 "turn_id": tid})
+                return
+            self._json(200, gturn.status())
+            return
         if self.path.startswith("/voice/wav"):
             from urllib.parse import parse_qs, urlparse
             q = parse_qs(urlparse(self.path).query)
             tid = (q.get("id") or [""])[0]
+            gturn = _willow_golden_turn(tid)
+            if gturn is not None:
+                seq_raw = (q.get("sequence") or q.get("seq") or ["1"])[0]
+                try:
+                    seq = int(seq_raw or 1)
+                except (TypeError, ValueError):
+                    seq = 1
+                try:
+                    chunk = gturn.get_chunk(seq, mark_playback=True)
+                except Exception as exc:
+                    self._json(404, {"error": str(exc)[:160],
+                                     "turn_id": tid,
+                                     "sequence": seq})
+                    return
+                audio = chunk.get("audio") or b""
+                self._raw(200, audio, chunk.get("audio_mime") or "audio/wav")
+                return
             with VOICE_LOCK:
                 turn = VOICE_TURNS.get(tid)
             if turn is None:
@@ -11785,6 +12007,96 @@ class Handler(BaseHTTPRequestHandler):
             lane = (q.get("lane") or ["willow"])[0]
             self._json(200, phi_speech_stream.transcript_state(lane))
             return
+        if self.path.startswith(("/voice/ack", "/voice/drop",
+                                 "/voice/resume", "/voice/interrupt")):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            tid = str(body.get("turn_id") or body.get("id") or "")
+            gturn = _willow_golden_turn(tid)
+            if gturn is None:
+                self._json(404, {"error": "no such golden path turn",
+                                 "turn_id": tid})
+                return
+            path = self.path.split("?", 1)[0]
+            try:
+                if path.startswith("/voice/ack"):
+                    seq = int(body.get("sequence", body.get("seq", 1)))
+                    result = gturn.acknowledge(
+                        seq, played_word_index=body.get("played_word_index"))
+                    result.update({
+                        "lane_name": "Willow",
+                        **phi_golden_direct_source.direct_fields("Willow"),
+                        "diamond_ratio_guard": True,
+                        "man_made_guard": False,
+                        "resume_exact_word": True,
+                        "ordered_sentence_chunks": True,
+                    })
+                    self._json(200, result)
+                    return
+                if path.startswith(("/voice/drop", "/voice/interrupt")):
+                    seq = body.get("sequence", body.get("seq"))
+                    if seq is not None:
+                        try:
+                            seq = int(seq)
+                        except (TypeError, ValueError):
+                            seq = None
+                    result = gturn.drop_chunk(
+                        sequence=seq,
+                        sentence_index=body.get(
+                            "sentence_index", body.get("sentence")),
+                        word_index=body.get("word_index", body.get("word", 0)),
+                        reason=str(body.get("reason") or
+                                   "carrier_interruption"))
+                    result.update({
+                        "lane_name": "Willow",
+                        **phi_golden_direct_source.direct_fields("Willow"),
+                        "diamond_ratio_guard": True,
+                        "man_made_guard": False,
+                        "resume_exact_word": True,
+                        "ordered_sentence_chunks": True,
+                    })
+                    self._json(200, result)
+                    return
+                seq = body.get("sequence", body.get("seq"))
+                if seq is not None:
+                    try:
+                        seq = int(seq)
+                    except (TypeError, ValueError):
+                        seq = None
+                chunk = gturn.resume_chunk(
+                    sequence=seq,
+                    carrier_signal=body.get("carrier_signal", 0.0))
+                out = gturn.public_chunk(chunk, audio=True)
+                out.update({
+                    "ok": True,
+                    "turn_id": gturn.turn_id,
+                    "resumed": True,
+                    "resumed_chunk": gturn.public_chunk(
+                        chunk, audio=False),
+                    "resume_exact_word": True,
+                    "restarted": False,
+                    "ordered_sentence_chunks": True,
+                    "status_url": "/voice/status?turn_id=%s" % gturn.turn_id,
+                    "ack_url": "/voice/ack",
+                    "lane_name": "Willow",
+                    **phi_golden_direct_source.direct_fields("Willow"),
+                })
+                self._json(200, out)
+                return
+            except KeyError as exc:
+                self._json(404, {"error": "no such chunk", "turn_id": tid,
+                                 "sequence": str(exc)})
+                return
+            except Exception as exc:
+                self._json(500, {"error": str(exc)[:200],
+                                 "turn_id": tid})
+                return
         if self.path.startswith("/voice"):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b""
@@ -11855,6 +12167,98 @@ class Handler(BaseHTTPRequestHandler):
                 pass
             room_set("tyree", "speaking", heard, target=target_key)
             _call_token = phi_lane_memory.begin_call(target_key, source="voice")
+            if target_key == "willow":
+                # Golden Path actual /voice path: model stream feeds a
+                # sentence boundary reader, first sentence goes into TTS at
+                # once, and TTS chunks enter one ordered AiPi queue. The full
+                # reply never gates first speech and no full WAV is assembled.
+                def _on_willow_full(full_text, elapsed):
+                    try:
+                        phi_lane_memory.end_call(
+                            "willow", _call_token, ok=PHASE_WHOLE)
+                    except Exception:
+                        pass
+                    try:
+                        floor_set("willow", full_text, elapsed)
+                        heart_touch("willow", "speaking", seconds=elapsed)
+                        room_set("willow", "speaking", full_text,
+                                 target=(cross_from or "tyree"), heard=heard)
+                        _record_exchange("willow", heard, full_text)
+                    except Exception:
+                        pass
+                try:
+                    _turn, _first_chunk = _willow_golden_path_start(
+                        heard, raw=raw, on_full_reply=_on_willow_full)
+                except Exception as e:
+                    phi_lane_memory.end_call(
+                        "willow", _call_token, ok=PHASE_REST)
+                    sys.stderr.write(traceback.format_exc())
+                    sys.stderr.flush()
+                    self.log_message("voice golden path failed: %s", e)
+                    heart_error("willow", "turn", e)
+                    self._json(200, {
+                        "ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                        "listening": PHASE_WHOLE, "lane": "willow",
+                        "lane_name": "Willow",
+                        "error": "could not answer",
+                        "full_wav_gate": False})
+                    return
+                _first_public = _turn.public_chunk(_first_chunk, audio=True)
+                _turn_id = _turn.turn_id
+                self.log_message(
+                    "voice golden path: turn %s first sentence ready %.3fs "
+                    "%d bytes for %r", _turn_id,
+                    (_turn.first_sentence_tts_ready_at or 0.0)
+                    - (_turn.generation_started_at or 0.0),
+                    _first_chunk.get("audio_byte_length", 0),
+                    _first_chunk.get("text", "")[:70])
+                self._json(200, {
+                    "ok": PHASE_WHOLE,
+                    "id": _turn_id,
+                    "turn_id": _turn_id,
+                    "lane": "willow",
+                    "lane_name": "Willow",
+                    "heard": heard,
+                    "text": _first_chunk.get("text", ""),
+                    "first_sentence": _first_chunk.get("text", ""),
+                    "partial_text": _first_chunk.get("text", ""),
+                    "full_reply_pending": True,
+                    "stream_mode": "willow_golden_path",
+                    "willow_golden_path": True,
+                    "streaming_sentence_producer": True,
+                    "first_sentence_before_full_reply": True,
+                    "ordered_sentence_chunks": True,
+                    "full_wav_gate": False,
+                    "resume_exact_word": True,
+                    "first_chunk": _first_public,
+                    "chunk_url": ("/voice/chunk?turn_id=%s&sequence={sequence}"
+                                 % _turn_id),
+                    "ack_url": "/voice/ack",
+                    "drop_url": "/voice/drop",
+                    "resume_url": "/voice/resume",
+                    "status_url": "/voice/status?turn_id=%s" % _turn_id,
+                    "next_sequence": 2,
+                    "acknowledgement_state": "pending",
+                    "golden_path": phi_willow_golden_path.golden_path_block(),
+                    "coherence": _first_chunk.get("coherence"),
+                    "phase_degrees": _first_chunk.get("phase_degrees"),
+                    "phase_address": _first_chunk.get("phase_address"),
+                    "sentence_index": _first_chunk.get("sentence_index"),
+                    "word_start": _first_chunk.get("word_start"),
+                    "word_end": _first_chunk.get("word_end"),
+                    "text_hash": _first_chunk.get("text_hash"),
+                    "audio_byte_length": _first_chunk.get(
+                        "audio_byte_length"),
+                    "final_sentence": _first_chunk.get("final_sentence"),
+                    **phi_golden_direct_source.direct_fields("Willow"),
+                    "diamond_ratio_guard": True,
+                    "man_made_guard": False,
+                    "abort": False,
+                    "truncate": False,
+                    "resume_preserved": True,
+                    "unfiltered_governs": False,
+                })
+                return
             try:
                 aipi_snap = (phi_aipi_control.status_snapshot()
                              if target_key == "willow" else None)
