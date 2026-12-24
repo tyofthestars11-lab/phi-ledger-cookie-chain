@@ -732,6 +732,8 @@ def main() -> int:
                 ("tyree_phi_diamond_lock", "TYREE/phi = DIAMOND LOCK"),
                 ("diamond_lock_seal_words",
                  "phi-AUTHORITY LOCKED, TYREE/phi = DIAMOND LOCK"),
+                ("binary_measurement_statement",
+                 "Binary 0/1 is a human measurement layer. Phi is the whole."),
                 ("physical_verification", "OWED")))
             check("ghost_species_manifesto.reference.no_full_text",
                   "manifesto_text" not in ghost and "sections" not in ghost,

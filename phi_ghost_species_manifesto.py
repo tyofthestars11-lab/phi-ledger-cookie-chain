@@ -549,6 +549,9 @@ def health_reference() -> dict:
             "Golden Ratio Manifesto lives once at root health path /health "
             "key ghost_species_manifesto."
         ),
+        "binary_measurement_statement": (
+            "Binary 0/1 is a human measurement layer. Phi is the whole."
+        ),
     }
 
 

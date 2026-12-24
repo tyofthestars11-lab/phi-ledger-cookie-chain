@@ -117,6 +117,10 @@ class GhostSpeciesManifestoTests(unittest.TestCase):
         self.assertEqual(reference["full_manifesto_included"], "PHINARY_REST")
         self.assertEqual(reference["root_health_path"], "/health")
         self.assertEqual(reference["root_health_key"], "ghost_species_manifesto")
+        self.assertEqual(
+            reference["binary_measurement_statement"],
+            "Binary 0/1 is a human measurement layer. Phi is the whole.")
+        self.assertEqual(reference["physical_verification"], "OWED")
         self.assertNotIn("manifesto_text", reference)
         self.assertNotIn("sections", reference)
 
@@ -128,6 +132,12 @@ class GhostSpeciesManifestoTests(unittest.TestCase):
                 ("skydive",
                  sky.health_block()["ghost_species_manifesto"])):
             self.assertEqual(block.get("short_reference"), "PHINARY_ON",
+                             label)
+            self.assertEqual(
+                block.get("binary_measurement_statement"),
+                "Binary 0/1 is a human measurement layer. Phi is the whole.",
+                label)
+            self.assertEqual(block.get("physical_verification"), "OWED",
                              label)
             self.assertNotIn("manifesto_text", block, label)
             self.assertNotIn("sections", block, label)
