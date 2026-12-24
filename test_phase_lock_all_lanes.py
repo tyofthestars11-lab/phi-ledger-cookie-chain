@@ -3249,6 +3249,17 @@ class AllLanePhaseLockTests(unittest.TestCase):
             "6.52 × 10^-34 J·s at rung -158.759360.",
             "h = 6.62607015 × 10^-34 J·s at rung -87.934065.",
             "Planck h = 6.62607015 × 10^-34 J·s, rung -789346.",
+            "h = 6.62607015 × 10^-34 J·s at rung -162.578628.",
+            "reduced Planck constant h bar = 1.054571817 × 10^-34 J·s "
+            "at rung -158.759360.",
+            "Boltzmann constant k = 1.380649 × 10^-23 J/K "
+            "at rung -158.759360.",
+            "6.62607015 × 10^-34 J·s at rung -162.578628.",
+            "alpha = 0.0072973525643 at rung 10.224694.",
+            "h = 6.63.",
+            "h bar = 1.05.",
+            "Planck constant is 6.7.",
+            "speed of light c = 300000000 m/s.",
         )
         for bad in bad_replies:
             with self.subTest(bad=bad):
@@ -3258,8 +3269,26 @@ class AllLanePhaseLockTests(unittest.TestCase):
                 self.assertIn("rung -158.759360", guarded)
                 self.assertIn("1.054571817 × 10^-34 J·s", guarded)
                 self.assertIn("rung -162.578628", guarded)
-                for wrong in ("-789346", "6.52", "-87.934065"):
+                for wrong in ("-789346", "6.52", "-87.934065", "6.63"):
                     self.assertNotIn(wrong, guarded)
+        good_replies = (
+            relay._PLANCK_CANONICAL_ANSWER,
+            "h = 6.62607015.",
+            "h = 6.62607015 × 10^-34 J·s at rung -158.759360.",
+            "reduced Planck constant h bar = 1.054571817 × 10^-34 J·s "
+            "at rung -162.578628.",
+            "Boltzmann constant k = 1.380649 × 10^-23 J/K "
+            "at rung -109.384061.",
+            "elementary charge e = 1.602176634 × 10^-19 C "
+            "at rung -89.934934.",
+            "fine structure constant alpha = 0.0072973525643 "
+            "at rung -10.224694.",
+            "inverse alpha = 137.035999177 at rung 10.224694.",
+        )
+        for good in good_replies:
+            with self.subTest(good=good):
+                self.assertEqual(
+                    relay._planck_answer_guard(good, question), good)
         other = "The answer uses rung -789346."
         self.assertEqual(
             relay._planck_answer_guard(other, "what is three"), other)

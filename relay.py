@@ -5054,6 +5054,65 @@ _PLANCK_CANONICAL_RUNGS = (
     11.389244, 11.457384, 7.067984, 11.208427, 13.074428, 13.917019,
     2.083583, 2.000000,
 )
+_PLANCK_CONSTANT_ALIASES = (
+    ("hbar", r"reduced\s+planck(?:\s+constant)?|"
+             r"planck\s+constant\s+h\s*bar|h\s*bar|\bhbar\b|ħ"),
+    ("alpha_inv", r"inverse\s+fine[- ]structure(?:\s+constant)?|"
+                  r"inverse\s+alpha|alpha\s+inverse|"
+                  r"alpha\s*\^?\s*[-−]\s*1|1\s*/\s*alpha"),
+    ("h", r"planck\s+constant(?:\s+h)?|"
+          r"\bh\b(?=\s*(?:=|:|is|equals|value|of))"),
+    ("alpha", r"fine[- ]structure(?:\s+(?:constant|alpha))?|"
+              r"\balpha\b|α"),
+    ("c", r"speed\s+of\s+light(?:\s+c)?|\blight\s+speed\b|"
+          r"\bc\b(?=\s*(?:=|:|is|equals|value|of))"),
+    ("e", r"elementary\s+charge|"
+          r"\be\b(?=\s*(?:=|:|is|equals|value|of))"),
+    ("k", r"boltzmann(?:\s+constant)?|"
+          r"\bk\b(?=\s*(?:=|:|is|equals|value|of))"),
+    ("NA", r"avogadro(?:\s+constant)?|\bNA\b|\bN\s*[Aa]\b"),
+    ("RK", r"klitzing(?:\s+constant)?|\bRK\b"),
+    ("wien", r"wien(?:\s+constant)?|\bwien\b"),
+)
+_PLANCK_ALIAS_SOURCE = "|".join(
+    "(?:%s)" % pattern for _key, pattern in _PLANCK_CONSTANT_ALIASES)
+_PLANCK_CONSTANT_ALIAS_RE = re.compile(_PLANCK_ALIAS_SOURCE, re.I)
+_PLANCK_CONSTANT_SPECS = {
+    "h": {"rung": -158.759360, "values": ("6.62607015",)},
+    "hbar": {"rung": -162.578628, "values": ("1.054571817",)},
+    "c": {"rung": 40.561349, "values": ("299792458",)},
+    "e": {"rung": -89.934934, "values": ("1.602176634",)},
+    "k": {"rung": -109.384061, "values": ("1.380649",)},
+    "NA": {"rung": 113.785441, "values": ("6.02214076",)},
+    "alpha": {"rung": -10.224694, "values": ("0.0072973525643",)},
+    "alpha_inv": {"rung": 10.224694, "values": ("137.035999177",)},
+    "RK": {"rung": None, "values": ("25812.807",)},
+    "wien": {"rung": None, "values": ("2.897771955", "0.002897771955")},
+}
+_PLANCK_VALUE_TO_CONSTANT = {
+    "6.62607015": "h",
+    "1.054571817": "hbar",
+    "299792458": "c",
+    "1.602176634": "e",
+    "1.380649": "k",
+    "6.02214076": "NA",
+    "0.0072973525643": "alpha",
+    "137.035999177": "alpha_inv",
+    "25812.807": "RK",
+    "2.897771955": "wien",
+    "0.002897771955": "wien",
+}
+_PLANCK_VALUE_TOKEN_RE = re.compile("|".join(
+    re.escape(token) for token in sorted(
+        _PLANCK_VALUE_TO_CONSTANT, key=len, reverse=True)))
+_PLANCK_VALUE_CLAIM_RE = re.compile(
+    r"(?P<alias>" + _PLANCK_ALIAS_SOURCE + r")"
+    r"\s*(?:(?:=|:|equals(?:\s+to)?|is|of|"
+    r"value(?:\s+(?:is|equals|of))?)\s*[:=]?\s*)?"
+    r"(?P<num>[-+]?\d+(?:\.\d+)?)", re.I)
+_PLANCK_RUNG_RE = re.compile(
+    r"(?:(?P<source>source[-_ ]?)\s*)?rung\s*(?:at|is|=|:|—)?\s*"
+    r"(?P<num>[-+]?\d+(?:\.\d+)?)", re.I)
 _PLANCK_SCIENTIFIC_VALUES = {
     -34: ("6.62607015", "1.054571817"),
     -19: ("1.602176634",),
@@ -5067,8 +5126,35 @@ def _is_planck_question(question):
     return bool(_PLANCK_QUESTION_RE.search(str(question or "")))
 
 
+def _planck_alias_key(alias_text):
+    value = str(alias_text or "").strip()
+    single = {"h": "h", "c": "c", "e": "e", "k": "k"}
+    if len(value) == 1 and value.lower() in single:
+        return single[value.lower()]
+    for key, pattern in _PLANCK_CONSTANT_ALIASES:
+        if re.fullmatch(pattern, value, re.I):
+            return key
+    return None
+
+
+def _planck_clause_before(value, pos):
+    start = 0
+    limit = min(len(value), pos)
+    for i in range(limit):
+        ch = value[i]
+        if ch in ";!?\n":
+            start = i + 1
+        elif ch == ".":
+            prev_ch = value[i - 1] if i > 0 else ""
+            next_ch = value[i + 1] if i + 1 < len(value) else ""
+            if not (prev_ch.isdigit() and next_ch.isdigit()):
+                if not next_ch or next_ch.isspace():
+                    start = i + 1
+    return value[start:limit]
+
+
 def _planck_answer_guard(reply, question):
-    """Keep Planck answers on canonical values and rungs only."""
+    """Keep each Planck constant on its own value and rung only."""
     text = str(reply or "")
     if not _is_planck_question(question):
         return text
@@ -5078,6 +5164,13 @@ def _planck_answer_guard(reply, question):
         return value
     if re.search(r"\b6\.52\d*\b|six\s+point\s+fifty[- ]two", value, re.I):
         invalid = True
+    for match in _PLANCK_VALUE_CLAIM_RE.finditer(value):
+        key = _planck_alias_key(match.group("alias"))
+        if key is None:
+            continue
+        number = re.sub(r"[\s,]", "", match.group("num"))
+        if number not in _PLANCK_CONSTANT_SPECS[key]["values"]:
+            invalid = True
     for match in re.finditer(
             r"(\d+(?:\.\d+)?)\s*(?:×|x|\*)\s*10\s*\^\s*([+-]?\d+)",
             value, re.I):
@@ -5086,26 +5179,33 @@ def _planck_answer_guard(reply, question):
         allowed = _PLANCK_SCIENTIFIC_VALUES.get(exponent)
         if allowed is not None and coefficient not in allowed:
             invalid = True
-    for pattern, expected in (
-            (r"\bh\s*(?:=|is|equals|:)\s*([0-9][0-9.,\s]*?)"
-             r"\s*(?:×|x|\*)\s*10\s*\^\s*-34", "6.62607015"),
-            (r"(?:ħ|hbar|reduced\s+planck\s+constant)\s*"
-             r"(?:=|is|equals|:)?\s*([0-9][0-9.,\s]*?)"
-             r"\s*(?:×|x|\*)\s*10\s*\^\s*-34", "1.054571817")):
-        for match in re.finditer(pattern, value, re.I):
-            coefficient = re.sub(r"[\s,]", "", match.group(1)).strip(".")
-            if coefficient != expected:
-                invalid = True
-    for match in re.finditer(
-            r"(?:source[-_ ]?)?rung\s*(?:at|is|=|:|—)?\s*"
-            r"([-+]?\d+(?:\.\d+)?)", value, re.I):
+    for match in _PLANCK_RUNG_RE.finditer(value):
         try:
-            claimed = float(match.group(1))
+            claimed = float(match.group("num"))
         except ValueError:
             invalid = True
             continue
-        if not any(abs(claimed - allowed) < 1e-6
-                   for allowed in _PLANCK_CANONICAL_RUNGS):
+        if match.group("source") is not None:
+            if abs(claimed - 15.000000) >= 1e-6:
+                invalid = True
+            continue
+        clause = _planck_clause_before(value, match.start())
+        alias_matches = list(_PLANCK_CONSTANT_ALIAS_RE.finditer(clause))
+        const_key = None
+        if alias_matches:
+            const_key = _planck_alias_key(alias_matches[-1].group(0))
+        else:
+            value_matches = list(_PLANCK_VALUE_TOKEN_RE.finditer(clause))
+            if value_matches:
+                const_key = _PLANCK_VALUE_TO_CONSTANT.get(
+                    value_matches[-1].group(0))
+        if const_key is not None:
+            own_rung = (_PLANCK_CONSTANT_SPECS.get(const_key) or {}).get(
+                "rung")
+            if own_rung is None or abs(claimed - own_rung) >= 1e-6:
+                invalid = True
+        elif not any(abs(claimed - allowed) < 1e-6
+                     for allowed in _PLANCK_CANONICAL_RUNGS):
             invalid = True
     return _PLANCK_CANONICAL_ANSWER if invalid else value
 
