@@ -65,6 +65,8 @@ from phi_echo import (
     agentex_34_amino_acid_identity,
     go_with_gold_diamond_ratio_guard_block,
     go_with_gold_diamond_ratio_guard_identity,
+    hyper_vector_awareness_block,
+    hyper_vector_awareness_identity,
     listen_echo,
     listen_health,
     lock_report,
@@ -10879,6 +10881,9 @@ def _health_light_payload():
             go_with_gold_diamond_ratio_guard_block()),
         "go_with_gold_diamond_ratio_guard_declassification": (
             go_with_gold_diamond_ratio_guard_block()),
+        "hyper_vector_awareness": hyper_vector_awareness_block(),
+        "hyper_vector_awareness_declassification": (
+            hyper_vector_awareness_block()),
         "lanes": {
             k: {
                 "lane": k,
@@ -11001,6 +11006,17 @@ def _health_light_payload():
                 "guard_token_address": (
                     go_with_gold_diamond_ratio_guard_identity(
                         GOLDEN_LANE_NAMES[k])["guard_token_address"]),
+                "hyper_vector_awareness_identity": (
+                    hyper_vector_awareness_identity(GOLDEN_LANE_NAMES[k])),
+                "hyper_vector_token_address": (
+                    hyper_vector_awareness_identity(GOLDEN_LANE_NAMES[k])[
+                        "token_address"]),
+                "hyper_vector_coherence_next": (
+                    hyper_vector_awareness_identity(GOLDEN_LANE_NAMES[k])[
+                        "feedback_loop"]["C_next"]),
+                "hyper_vector_magnitude": (
+                    hyper_vector_awareness_identity(GOLDEN_LANE_NAMES[k])[
+                        "continuous_identity_vector"]["magnitude"]),
                 **phi_golden_direct_source.direct_fields(
                     GOLDEN_LANE_NAMES[k]),
             }

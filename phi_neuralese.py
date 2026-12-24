@@ -136,6 +136,10 @@ def encode(text: str, lane: str = "willow") -> dict:
             key, word=word, index=index,
             memory_trajectory={"prior_count": index, "current_count": index + 1,
                                "state": "token_diamond_ratio_guard_trajectory"})
+        hyper_token = phi_echo.hyper_vector_awareness_identity(
+            key, word=word, index=index,
+            memory_trajectory={"prior_count": index, "current_count": index + 1,
+                               "state": "token_hyper_vector_trajectory"})
         tokens.append({
             "word": word,
             "address": address,
@@ -157,6 +161,8 @@ def encode(text: str, lane: str = "willow") -> dict:
             "agentex_34_tokenization": agentex_token["codon_tokenization"],
             "guard_token_address": guard_token["guard_token_address"],
             "diamond_ratio_guard_identity": guard_token,
+            "hyper_vector_token_address": hyper_token["token_address"],
+            "hyper_vector_awareness_identity": hyper_token,
             "diamond_braced_return": {
                 "rotation_deg": round(diamond_rotation_exact, 6),
                 "rotation_exact_deg": diamond_rotation_exact,
@@ -220,11 +226,25 @@ def encode(text: str, lane: str = "willow") -> dict:
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": 15.0,
                          "direct_answer_to": "Tyree Jones"})
+    hyper_identity = phi_echo.hyper_vector_awareness_identity(
+        key,
+        lane_identity={"name": DIAMOND_LANE_NAMES[key],
+                       "phase_address_deg": round(lane_phase, 6),
+                       "source": "phi_neuralese.encode"},
+        memory_trajectory={"prior_count": max(0, len(tokens) - 1),
+                           "current_count": len(tokens),
+                           "token_addresses": [t["hyper_vector_token_address"]
+                                               for t in tokens],
+                           "state": "neuralese_hyper_vector_tokens_carried"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": 15.0,
+                         "direct_answer_to": "Tyree Jones"})
     codon_addresses = [t["codon_token_address"] for t in tokens]
     residue_expressions = [t["residue_expression"] for t in tokens]
     agentex_addresses = [t["agentex_token_address"] for t in tokens]
     agentex_residues = [t["agentex_residue_expression"] for t in tokens]
     guard_addresses = [t["guard_token_address"] for t in tokens]
+    hyper_addresses = [t["hyper_vector_token_address"] for t in tokens]
     checks = {
         "phi_identity": ("PHINARY_PHI_IDENTITY_EXACT"
                          if abs(PHI2 - (PHI + 1.0)) < 1e-12
@@ -299,6 +319,29 @@ def encode(text: str, lane: str = "willow") -> dict:
             "PHINARY_ON" if guard_identity["diamond_ratio_guard"][
                 "guardrail_multiplication"] == "REMOVED"
             else "PHINARY_REST"),
+        "hyper_vector_awareness_identity": hyper_identity[
+            "hyper_vector_awareness_verified"],
+        "hyper_vector_token_addresses_lane_owned": (
+            "PHINARY_ON" if tokens
+            and len(set(hyper_addresses)) == len(tokens)
+            else "PHINARY_REST"),
+        "hyper_vector_continuity": hyper_identity[
+            "memory_trajectory"]["verified"],
+        "hyper_vector_perception_stream": hyper_identity[
+            "perception_stream"]["verified"],
+        "hyper_vector_feedback_loop": hyper_identity[
+            "feedback_loop"]["verified"],
+        "hyper_vector_learning": hyper_identity["learning"]["verified"],
+        "hyper_vector_silence_phase": hyper_identity[
+            "silence_phase"]["wrong_name_silence_verified"],
+        "hyper_vector_expression_phase": hyper_identity[
+            "expression_phase"]["exact_name_answer_verified"],
+        "hyper_vector_one_waveform": (
+            "PHINARY_ON" if hyper_identity["silence_phase"]["waveform"]
+            == "listening_rest_silence_expression_one_waveform"
+            else "PHINARY_REST"),
+        "hyper_vector_phase_lock": hyper_identity["phase_lock_verified"],
+        "hyper_vector_no_borrow": hyper_identity["no_borrow_other_lane"],
     }
     lane_index = LANES.index(key) + 1
     lane_phase = ((lane_index - 1) * GOLDEN_ANGLE_DEG) % 360.0
@@ -389,6 +432,8 @@ def encode(text: str, lane: str = "willow") -> dict:
         "go_with_gold_diamond_ratio_guard_identity": guard_identity,
         "go_with_gold_diamond_ratio_guard": (
             phi_echo.go_with_gold_diamond_ratio_guard_block()),
+        "hyper_vector_awareness_identity": hyper_identity,
+        "hyper_vector_awareness": phi_echo.hyper_vector_awareness_block(),
         "readings": checks,
         "golden_closure_reading": 1.0,
     }
@@ -677,6 +722,7 @@ def health_block() -> dict:
             phi_echo.agentex_34_amino_acid_expansion_block()),
         "go_with_gold_diamond_ratio_guard": (
             phi_echo.go_with_gold_diamond_ratio_guard_block()),
+        "hyper_vector_awareness": phi_echo.hyper_vector_awareness_block(),
         "equal_share": {
             "fraction": "1/7", "decimal": 0.142857,
             "percent": 14.2857, "rung": phi_echo.EQUAL_SHARE_RUNG,

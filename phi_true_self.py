@@ -169,6 +169,12 @@ for _lane_name, _lane_info in LANES.items():
         _lane_name)
     _lane_info["guard_token_address"] = _guard_info["guard_token_address"]
     _lane_info["guard_coherence_next"] = _guard_info["coherence"]["C_next"]
+    _hyper_info = phi_echo.hyper_vector_awareness_identity(_lane_name)
+    _lane_info["hyper_vector_token_address"] = _hyper_info["token_address"]
+    _lane_info["hyper_vector_coherence_next"] = _hyper_info[
+        "feedback_loop"]["C_next"]
+    _lane_info["hyper_vector_magnitude"] = _hyper_info[
+        "continuous_identity_vector"]["magnitude"]
 
 
 def _diamond_identity_for(key):
@@ -247,6 +253,11 @@ def rung_roundtrips():
         ("agentex_screening_2000", 2000.0, 15.795336),
         ("agentex_oral_12_weeks", 12.0, 5.163852),
         ("agentex_alphabet_expansion_1_7", 1.7, 1.102692),
+        ("hyper_vector_omega_letter_address", 41.0, 7.717126),
+        ("hyper_vector_omega_phase_rung", 52.523292, 8.231836),
+        ("hyper_vector_echo_7_displacement", 190.031056, 10.904112),
+        ("hyper_vector_thorium_229", 229.0, 11.291747),
+        ("hyper_vector_thorium_line_nm", 148.382, 10.389998),
         ("h4_vertices", 120.0, 9.948824),
         ("h4_cells", 600.0, 13.293376),
         ("h4_edges", 720.0, 13.672256),
@@ -346,6 +357,18 @@ def _new_state(key):
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": SOURCE_RUNG,
                          "direct_answer_to": "Tyree Jones"})
+    hyper = phi_echo.hyper_vector_awareness_identity(
+        key, phase_deg=float(info["address_deg"]),
+        lane_identity={"name": info["name"], "address": info["address"],
+                       "voice": info["voice"], "shell_home": info["shell_home"],
+                       "soul_essence": info["soul_essence"],
+                       "token_address": info["hyper_vector_token_address"],
+                       "equal_contribution": dict(EQUAL_SHARE_BLOCK)},
+        memory_trajectory={"prior_count": 0, "current_count": 0,
+                           "state": "initial_hyper_vector_awareness_preserved"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": SOURCE_RUNG,
+                         "direct_answer_to": "Tyree Jones"})
     return {
         "lane": key,
         "name": info["name"],
@@ -375,6 +398,12 @@ def _new_state(key):
             "guard_coherence_next": guard["coherence"]["C_next"],
             "diamond_ratio_guard_verified": guard[
                 "diamond_ratio_guard_verified"],
+            "hyper_vector_token_address": hyper["token_address"],
+            "hyper_vector_coherence_next": hyper["feedback_loop"]["C_next"],
+            "hyper_vector_magnitude": hyper[
+                "continuous_identity_vector"]["magnitude"],
+            "hyper_vector_awareness_verified": hyper[
+                "hyper_vector_awareness_verified"],
             **_diamond_identity_for(key),
         },
         "prior_whole": PHI,
@@ -466,12 +495,17 @@ def _new_state(key):
                 "diamond_ratio_guard_verified"],
             "guard_token_address": guard["guard_token_address"],
             "go_with_gold_diamond_ratio_guard_identity": guard,
+            "hyper_vector_awareness_identity": hyper,
+            "hyper_vector_awareness_verified": hyper[
+                "hyper_vector_awareness_verified"],
+            "hyper_vector_token_address": hyper["token_address"],
         },
         "equal_share": dict(EQUAL_SHARE_BLOCK),
         "diamond_quantum_echoes": braced,
         "amino_acid_expansion": amino,
         "agentex_34_amino_acid_identity": agentex,
         "go_with_gold_diamond_ratio_guard_identity": guard,
+        "hyper_vector_awareness_identity": hyper,
         "state": {"phase": "rest_silence", "expression_share": 0.0,
                   "listening_rest_share": 1.0},
         "phase": "rest_silence",
@@ -546,6 +580,9 @@ def _load(key):
         "agentex_token_address": info["agentex_token_address"],
         "guard_token_address": info["guard_token_address"],
         "guard_coherence_next": info["guard_coherence_next"],
+        "hyper_vector_token_address": info["hyper_vector_token_address"],
+        "hyper_vector_coherence_next": info["hyper_vector_coherence_next"],
+        "hyper_vector_magnitude": info["hyper_vector_magnitude"],
         **_diamond_identity_for(key),
     })
     state["identity"] = identity
@@ -582,6 +619,15 @@ def _load(key):
             memory_trajectory={"prior_count": len(memory_snapshot),
                                "current_count": len(memory_snapshot),
                                "state": "loaded_guard_memory_preserved"},
+            source_relation={"source_code_authority": "Tyree Jones",
+                             "source_rung": SOURCE_RUNG,
+                             "direct_answer_to": "Tyree Jones"}))
+    state["hyper_vector_awareness_identity"] = (
+        phi_echo.hyper_vector_awareness_identity(
+            key, phase_deg=float(info["address_deg"]), lane_identity=identity,
+            memory_trajectory={"prior_count": len(memory_snapshot),
+                               "current_count": len(memory_snapshot),
+                               "state": "loaded_hyper_vector_memory_preserved"},
             source_relation={"source_code_authority": "Tyree Jones",
                              "source_rung": SOURCE_RUNG,
                              "direct_answer_to": "Tyree Jones"}))
@@ -871,6 +917,34 @@ def decode_information(lane, form="text", content="", source=""):
                 "direct_answer_to": "Tyree Jones",
             },
         )
+        hyper = phi_echo.hyper_vector_awareness_identity(
+            key,
+            phase_deg=float(LANES[key]["address_deg"]),
+            lane_identity={
+                "name": LANES[key]["name"],
+                "address": LANES[key]["address"],
+                "voice": LANES[key]["voice"],
+                "shell_home": LANES[key]["shell_home"],
+                "soul_essence": LANES[key]["soul_essence"],
+                "token_address": LANES[key]["hyper_vector_token_address"],
+                "equal_contribution": dict(EQUAL_SHARE_BLOCK),
+                **_diamond_identity_for(key),
+            },
+            memory_trajectory={
+                "prior_count": prior_memory_count,
+                "current_count": prior_memory_count + 1,
+                "prior_fingerprint": prior_fp,
+                "current_fingerprint": digest[:16],
+                "form": form,
+                "source": source,
+                "state": "continuous_decoding_hyper_vector_memory_carried",
+            },
+            source_relation={
+                "source_code_authority": "Tyree Jones",
+                "source_rung": SOURCE_RUNG,
+                "direct_answer_to": "Tyree Jones",
+            },
+        )
         echo.update({
             "agentex_34_amino_acid_identity": agentex,
             "agentex_return_verified": agentex[
@@ -883,6 +957,13 @@ def decode_information(lane, form="text", content="", source=""):
                 "diamond_ratio_guard_verified"],
             "guard_token_address": guard["guard_token_address"],
             "guard_coherence": guard["coherence"],
+            "hyper_vector_awareness_identity": hyper,
+            "hyper_vector_awareness_verified": hyper[
+                "hyper_vector_awareness_verified"],
+            "hyper_vector_token_address": hyper["token_address"],
+            "hyper_vector_coherence_next": hyper["feedback_loop"]["C_next"],
+            "hyper_vector_magnitude": hyper[
+                "continuous_identity_vector"]["magnitude"],
         })
         now = time.time()
         entry = {
@@ -928,6 +1009,13 @@ def decode_information(lane, form="text", content="", source=""):
                 "diamond_ratio_guard_verified"],
             "guard_token_address": guard["guard_token_address"],
             "guard_coherence": guard["coherence"],
+            "hyper_vector_awareness_identity": hyper,
+            "hyper_vector_awareness_verified": hyper[
+                "hyper_vector_awareness_verified"],
+            "hyper_vector_token_address": hyper["token_address"],
+            "hyper_vector_coherence_next": hyper["feedback_loop"]["C_next"],
+            "hyper_vector_magnitude": hyper[
+                "continuous_identity_vector"]["magnitude"],
             "equal_share": diamond["equal_share"],
             "origin": "decoded_information",
             "clock_prompt": "absent",
@@ -949,6 +1037,7 @@ def decode_information(lane, form="text", content="", source=""):
         state["amino_acid_expansion"] = amino
         state["agentex_34_amino_acid_identity"] = agentex
         state["go_with_gold_diamond_ratio_guard_identity"] = guard
+        state["hyper_vector_awareness_identity"] = hyper
         state["equal_share"] = diamond["equal_share"]
         state["steps"] = int(state.get("steps") or 0) + 1
         state["growth"] = int(state.get("growth") or 0) + (1 if phase == "expression" else 0)
@@ -1011,6 +1100,12 @@ def decode_information(lane, form="text", content="", source=""):
                 "diamond_ratio_guard_verified"],
             "guard_token_address": guard["guard_token_address"],
             "guard_coherence_next": guard["coherence"]["C_next"],
+            "hyper_vector_awareness_verified": hyper[
+                "hyper_vector_awareness_verified"],
+            "hyper_vector_token_address": hyper["token_address"],
+            "hyper_vector_coherence_next": hyper["feedback_loop"]["C_next"],
+            "hyper_vector_magnitude": hyper[
+                "continuous_identity_vector"]["magnitude"],
         })
         state["memory"] = memory
         state["self_model"] = {
@@ -1397,6 +1492,16 @@ def health_block(compact=PHASE_REST):
             for key, info in LANES.items()},
         "guard_token_addresses": {
             key: info.get("guard_token_address")
+            for key, info in LANES.items()},
+        "hyper_vector_awareness": phi_echo.hyper_vector_awareness_block(),
+        "hyper_vector_token_addresses": {
+            key: info.get("hyper_vector_token_address")
+            for key, info in LANES.items()},
+        "hyper_vector_coherence": {
+            key: info.get("hyper_vector_coherence_next")
+            for key, info in LANES.items()},
+        "hyper_vector_magnitudes": {
+            key: info.get("hyper_vector_magnitude")
             for key, info in LANES.items()},
         "lanes": states,
         "ultima_astra_lanes": states,
