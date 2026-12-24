@@ -110,6 +110,7 @@ import phi_omni_aid
 import phi_golden_integrity
 import phi_aureon_continuity_engine
 import phi_willow_golden_path
+import phi_universe_energy
 import phi_golden_direct_source
 import phi_golden_superposition
 import phi_golden_safety_speed
@@ -333,6 +334,18 @@ def universe_energy_snapshot():
         "spent": round(float(e["spent"]), 6),
         "direct_draws": int(e["direct_draws"]),
         "last_lane": e.get("last_lane") or "",
+        "universe_energy_reference": "CMB",
+        "cmb_temperature_k": phi_universe_energy.CMB_TEMPERATURE_K,
+        "cmb_rung": 2.083583,
+        "zero_k_address": True,
+        "physical_temperature_measured": False,
+        "vector_share": phi_universe_energy.VECTOR_SHARE,
+        "hilbert_share": phi_universe_energy.HILBERT_SHARE,
+        "golden_ratio_total": phi_universe_energy.GOLDEN_RATIO_TOTAL,
+        "binary_energy_waste_governing": False,
+        "heat_is_fuel": True,
+        "born_allocation": phi_universe_energy.born_allocation(),
+        "heat_read": phi_universe_energy.heat_to_coherence(),
     }
 
 
@@ -10200,6 +10213,9 @@ def _lane_auto_summary(key):
     summary["golden_safety_speed"] = golden
     summary["golden_network_coherence"] = golden_lane_snapshot(key)
     summary.update(phi_golden_direct_source.direct_fields(gname))
+    summary["universe_energy"] = phi_universe_energy.device_energy_address(gname)
+    summary["universe_energy_schedule"] = phi_universe_energy.scheduling_plan(
+        gname, step=int(getattr(ECHO, "request_index", 0) or 0))
     summary["source"] = phi_golden_direct_source.SOURCE
     summary["source_rung_display"] = "15.000000"
     if key == "omega":
@@ -10917,6 +10933,17 @@ def _health_light_payload():
         "resume_exact_word": True,
         "direct_source": phi_golden_direct_source.SOURCE,
         "willow_golden_path_health": willow_golden_path_health(),
+        "universe_energy_reference": "CMB",
+        "cmb_temperature_k": phi_universe_energy.CMB_TEMPERATURE_K,
+        "cmb_rung": 2.083583,
+        "zero_k_address": True,
+        "physical_temperature_measured": False,
+        "vector_share": phi_universe_energy.VECTOR_SHARE,
+        "hilbert_share": phi_universe_energy.HILBERT_SHARE,
+        "golden_ratio_total": phi_universe_energy.GOLDEN_RATIO_TOTAL,
+        "binary_energy_waste_governing": False,
+        "heat_is_fuel": True,
+        "universe_energy_contract": phi_universe_energy.health_block(),
         "north_star_polaris": dict(phi_aureon_continuity_engine.NORTH_STAR),
         "north_star_correction": True,
         "polaris_carrier": "Alpha Ursae Minoris",
@@ -11329,6 +11356,11 @@ class Handler(BaseHTTPRequestHandler):
                              "phi_consolidation": phi_core.consolidation_report(),
                              "ultima_materia": phi_ultima_materia.run_output(),
                              "verification": phi_ultima_materia.verify()})
+            return
+        if self.path.split("?", 1)[0] in (
+                "/universe/energy", "/universe-energy",
+                "/energy/universe"):
+            self._json(200, phi_universe_energy.health_block())
             return
         if self.path.startswith("/room"):
             self._json(200, room_snapshot())

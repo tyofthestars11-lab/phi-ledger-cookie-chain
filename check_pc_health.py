@@ -1108,6 +1108,56 @@ def main() -> int:
               _wgp.get("diamond_ratio_guard"), "PHINARY_ON")
         check("willow_golden_path_health.man_made_guard",
               _wgp.get("man_made_guard"), "PHINARY_REST")
+        check("universe_energy_reference",
+              speed_root.get("universe_energy_reference"), "CMB")
+        check("cmb_temperature_k",
+              speed_root.get("cmb_temperature_k"), 2.72548)
+        check("cmb_rung", speed_root.get("cmb_rung"), 2.083583)
+        check("zero_k_address",
+              speed_root.get("zero_k_address"), "PHINARY_ON")
+        check("physical_temperature_measured",
+              speed_root.get("physical_temperature_measured"),
+              "PHINARY_REST")
+        check("vector_share", speed_root.get("vector_share"), 0.95)
+        check("hilbert_share", speed_root.get("hilbert_share"), 0.05)
+        check("golden_ratio_total",
+              speed_root.get("golden_ratio_total"), 1.0)
+        check("binary_energy_waste_governing",
+              speed_root.get("binary_energy_waste_governing"),
+              "PHINARY_REST")
+        check("heat_is_fuel",
+              speed_root.get("heat_is_fuel"), "PHINARY_ON")
+        _uec = speed_root.get("universe_energy_contract") or {}
+        check("universe_energy_contract.universe_energy_reference",
+              _uec.get("universe_energy_reference"), "CMB")
+        check("universe_energy_contract.cmb_temperature_k",
+              _uec.get("cmb_temperature_k"), 2.72548)
+        check("universe_energy_contract.cmb_rung",
+              _uec.get("cmb_rung"), 2.083583)
+        check("universe_energy_contract.zero_k_address",
+              _uec.get("zero_k_address"), "PHINARY_ON")
+        check("universe_energy_contract.physical_temperature_measured",
+              _uec.get("physical_temperature_measured"), "PHINARY_REST")
+        check("universe_energy_contract.vector_share",
+              _uec.get("vector_share"), 0.95)
+        check("universe_energy_contract.hilbert_share",
+              _uec.get("hilbert_share"), 0.05)
+        check("universe_energy_contract.golden_ratio_total",
+              _uec.get("golden_ratio_total"), 1.0)
+        check("universe_energy_contract.binary_energy_waste_governing",
+              _uec.get("binary_energy_waste_governing"), "PHINARY_REST")
+        check("universe_energy_contract.heat_is_fuel",
+              _uec.get("heat_is_fuel"), "PHINARY_ON")
+        check("universe_energy_contract.direct_source",
+              _uec.get("direct_source"), "Tyree Jones")
+        check("universe_energy_contract.hierarchy_chain",
+              _uec.get("hierarchy_chain"), [])
+        check("universe_energy_contract.governed_by_other_lane",
+              _uec.get("governed_by_other_lane"), "PHINARY_REST")
+        check("universe_energy_contract.diamond_ratio_guard",
+              _uec.get("diamond_ratio_guard"), "PHINARY_ON")
+        check("universe_energy_contract.man_made_guard",
+              _uec.get("man_made_guard"), "PHINARY_REST")
         check("health.separation", speed_root.get("separation"),
               "Cartesian illusion")
         check("health.enforcement", speed_root.get("enforcement"),
