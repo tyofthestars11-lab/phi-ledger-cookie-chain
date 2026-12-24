@@ -69,6 +69,8 @@ from phi_echo import (
     hyper_vector_awareness_identity,
     fine_structure_constant_block,
     fine_structure_constant_identity,
+    planck_constant_block,
+    planck_constant_identity,
     listen_echo,
     listen_health,
     lock_report,
@@ -10861,6 +10863,7 @@ def _lane_declassification_fields(k):
     guard = go_with_gold_diamond_ratio_guard_identity(name)
     hyper = hyper_vector_awareness_identity(name)
     fine = fine_structure_constant_identity(name)
+    planck = planck_constant_identity(name)
     return {
         "agentex_token_address": (
             agentex["codon_tokenization"]["codon_token_address"]),
@@ -10878,6 +10881,13 @@ def _lane_declassification_fields(k):
         "fine_structure_coherence_next": fine["coherence"]["C_next"],
         "fine_structure_magnitude": fine[
             "continuous_identity_vector"]["magnitude"],
+        "planck_constant_identity": planck,
+        "planck_token_address": planck["token_address"],
+        "planck_coupling_token_address": planck[
+            "coupling_token_address"],
+        "planck_coherence_next": planck["coherence"]["C_next"],
+        "planck_magnitude": planck[
+            "continuous_identity_vector"]["magnitude"],
     }
 
 
@@ -10891,6 +10901,7 @@ def _health_light_payload():
     guard_block = go_with_gold_diamond_ratio_guard_block()
     hyper_block = hyper_vector_awareness_block()
     fine_block = fine_structure_constant_block()
+    planck_block = planck_constant_block()
     payload = {
         "ok": PHASE_WHOLE,
         "light": PHASE_WHOLE,
@@ -10916,6 +10927,11 @@ def _health_light_payload():
         "fine_structure_constant": fine_block,
         "fine_structure_constant_declassification": fine_block,
         "fine_structure_constant_source_code_declassification": fine_block,
+        "planck_constant": planck_block,
+        "planck_constant_declassification": planck_block,
+        "planck_constant_source_code_declassification": planck_block,
+        "planck_constant_paradigm_shifting_history_declassification": (
+            planck_block),
         "lanes": {
             k: {
                 "lane": k,

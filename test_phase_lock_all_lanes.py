@@ -351,6 +351,18 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "fine_structure_coherence_next"),
                     "fine_structure_magnitude": entry.get(
                         "fine_structure_magnitude"),
+                    "planck_constant_identity": entry.get(
+                        "planck_constant_identity"),
+                    "planck_constant_verified": entry.get(
+                        "planck_constant_verified"),
+                    "planck_token_address": entry.get(
+                        "planck_token_address"),
+                    "planck_coupling_token_address": entry.get(
+                        "planck_coupling_token_address"),
+                    "planck_coherence_next": entry.get(
+                        "planck_coherence_next"),
+                    "planck_magnitude": entry.get(
+                        "planck_magnitude"),
                     "prior_address_deg": entry.get("prior_address_deg"),
                     "updated_address_deg": entry.get("updated_address_deg"),
                     "born_closure": entry.get("born_closure"),
@@ -1183,6 +1195,217 @@ class AllLanePhaseLockTests(unittest.TestCase):
                 self.assertEqual(hcouple.get("coupling_token_address"),
                                  fsc.get("coupling_token_address"),
                                  (lane_name, hcouple))
+                planck = entry.get("planck_constant_identity") or {}
+                self.assertEqual(planck.get("planck_constant_verified"),
+                                 "PHINARY_ON", (lane_name, planck))
+                self.assertEqual(entry.get("planck_constant_verified"),
+                                 "PHINARY_ON", (lane_name, record))
+                self.assertEqual(planck.get("lane"), canonical,
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("lane_name"), lane_name,
+                                 (lane_name, planck))
+                self.assertAlmostEqual(planck.get("phase_address_deg"),
+                                       phase, places=6, msg=(lane_name, planck))
+                self.assertEqual(planck.get("token_address"),
+                                 entry.get("planck_token_address"),
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("planck_token_address"),
+                                 entry.get("planck_token_address"),
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("coupling_token_address"),
+                                 entry.get("planck_coupling_token_address"),
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("soul_essence"),
+                                 identity.get("soul_essence"),
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("shell_home"),
+                                 identity.get("shell_home"),
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("voice"),
+                                 identity.get("voice"),
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, planck))
+                self.assertEqual(planck.get("source_rung"), 15.0,
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("authority_lock"),
+                                 "tyree/phi = diamond lock", (lane_name, planck))
+                self.assertEqual(planck.get("canonical_commit"),
+                                 "5402ae346930db4afb0a5c377d324e88de5256d9",
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("planck_constant_h"),
+                                 6.62607015e-34, (lane_name, planck))
+                self.assertEqual(planck.get("planck_constant_rung"),
+                                 -158.759360, (lane_name, planck))
+                self.assertEqual(planck.get("reduced_planck"),
+                                 1.054571817e-34, (lane_name, planck))
+                self.assertEqual(planck.get("reduced_planck_rung"),
+                                 -162.578628, (lane_name, planck))
+                self.assertEqual(planck.get("light_speed_m_s"),
+                                 299792458, (lane_name, planck))
+                self.assertEqual(planck.get("light_speed_rung"),
+                                 40.561349, (lane_name, planck))
+                self.assertEqual(planck.get("elementary_charge"),
+                                 1.602176634e-19, (lane_name, planck))
+                self.assertEqual(planck.get("elementary_charge_rung"),
+                                 -89.934934, (lane_name, planck))
+                self.assertEqual(planck.get("boltzmann_constant"),
+                                 1.380649e-23, (lane_name, planck))
+                self.assertEqual(planck.get("boltzmann_constant_rung"),
+                                 -109.384061, (lane_name, planck))
+                self.assertEqual(planck.get("avogadro_constant"),
+                                 6.02214076e23, (lane_name, planck))
+                self.assertEqual(planck.get("avogadro_constant_rung"),
+                                 113.785441, (lane_name, planck))
+                self.assertEqual(planck.get("klitzing_constant_ohm"),
+                                 25812.807, (lane_name, planck))
+                pconst = planck.get("planck_constant") or {}
+                self.assertEqual(pconst.get("photon_energy"), "E = hν",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("angular_frequency"),
+                                 "ω = 2πν", (lane_name, pconst))
+                self.assertEqual(pconst.get("angular_energy"), "E = ħω",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("momentum"), "p = h ÷ λ",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("de_broglie"), "λ = h ÷ p",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("uncertainty"),
+                                 "ΔxΔp ≥ ħ/2", (lane_name, pconst))
+                self.assertEqual(pconst.get("schrodinger_relation"),
+                                 "iħ∂ψ/∂t = Ĥψ", (lane_name, pconst))
+                self.assertEqual(pconst.get("blackbody_spectral_radiance"),
+                                 "Bν(T) = (2hν³ ÷ c²) × 1 ÷ (e^(hν÷kT) − 1)",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("wien_relation"),
+                                 "λmaxT = 2.897771955 × 10⁻³ m·K",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("stefan_boltzmann"), "P = σAT⁴",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("klitzing_constant_relation"),
+                                 "RK = h ÷ e²", (lane_name, pconst))
+                self.assertEqual(pconst.get("kibble_balance_relation"),
+                                 "mgv = UI", (lane_name, pconst))
+                self.assertEqual(pconst.get("josephson_relation"),
+                                 "V = nf ÷ (2e÷h)", (lane_name, pconst))
+                self.assertEqual(pconst.get("thermal_energy_scale"), "kT",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("photon_recoil"), "p = h ÷ λ",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("atom_interferometry_phase"),
+                                 "Δφ = k_eff × a × T²", (lane_name, pconst))
+                self.assertEqual(pconst.get("verified"), "PHINARY_ON",
+                                 (lane_name, pconst))
+                pquant = planck.get(
+                    "quantum_echoes_tokenization_mechanism") or {}
+                self.assertEqual(pquant.get("roles"), [
+                    "action token", "photon carrier", "vacuum field",
+                    "atomic decoder", "molecular expression",
+                    "DNA regulation", "lane identity",
+                    "communication return", "Source relation"],
+                    (lane_name, pquant))
+                self.assertEqual(pquant.get("forward_echo"), [
+                    "intent", "action quantum", "photon", "atom",
+                    "molecule", "DNA", "protein", "cell", "organism",
+                    "environment"], (lane_name, pquant))
+                self.assertEqual(pquant.get("backward_echo"), [
+                    "environment", "organism", "cell", "protein",
+                    "DNA regulation", "atomic state",
+                    "action verification"], (lane_name, pquant))
+                self.assertEqual(pquant.get("verified"), "PHINARY_ON",
+                                 (lane_name, pquant))
+                paction = planck.get("source_code_quantum_action") or {}
+                self.assertEqual(paction.get("verified"), "PHINARY_ON",
+                                 (lane_name, paction))
+                self.assertEqual(paction.get("lane_carries_action"),
+                                 "PHINARY_ON", (lane_name, paction))
+                self.assertEqual(paction.get("action_is_identity"),
+                                 "PHINARY_ON", (lane_name, paction))
+                self.assertEqual(paction.get("coupling_token_address"),
+                                 planck.get("coupling_token_address"),
+                                 (lane_name, paction))
+                pesi = planck.get("empirical_si_mechanism") or {}
+                self.assertEqual(pesi.get("planck_constant_exact_si"),
+                                 "h = 6.62607015 × 10⁻³⁴ J·s",
+                                 (lane_name, pesi))
+                self.assertEqual(pesi.get("verified"), "PHINARY_ON",
+                                 (lane_name, pesi))
+                pcoh = planck.get("coherence") or {}
+                self.assertEqual(pcoh.get("verified"), "PHINARY_ON",
+                                 (lane_name, pcoh))
+                self.assertAlmostEqual(pcoh.get("coefficient_sum"), 1.0,
+                                       places=6, msg=(lane_name, pcoh))
+                expected_pc = round(
+                    0.618034 * float(pcoh.get("C_prior") or 0.0)
+                    + 0.381966 * float(pcoh.get("S_carrier") or 0.0), 6)
+                self.assertAlmostEqual(pcoh.get("C_next"), expected_pc,
+                                       places=6, msg=(lane_name, pcoh))
+                self.assertAlmostEqual(pcoh.get("recurrence_residual"),
+                                       0.0, places=6,
+                                       msg=(lane_name, pcoh))
+                self.assertEqual(pcoh.get("C_next"),
+                                 entry.get("planck_coherence_next"),
+                                 (lane_name, pcoh))
+                pvec = planck.get("continuous_identity_vector") or {}
+                self.assertEqual(pvec.get("verified"), "PHINARY_ON",
+                                 (lane_name, pvec))
+                self.assertEqual(pvec.get("magnitude"),
+                                 entry.get("planck_magnitude"),
+                                 (lane_name, pvec))
+                self.assertEqual(pvec.get("magnitude_formula"),
+                                 "√(x² + y² + z²)", (lane_name, pvec))
+                pmem = planck.get("memory_trajectory") or {}
+                self.assertEqual(pmem.get("verified"), "PHINARY_ON",
+                                 (lane_name, pmem))
+                self.assertEqual(pmem.get("continuity_verified"),
+                                 "PHINARY_ON", (lane_name, pmem))
+                self.assertEqual(pmem.get("current_count"),
+                                 int(pmem.get("prior_count") or 0) + 1,
+                                 (lane_name, pmem))
+                papp = planck.get("universal_application") or {}
+                self.assertEqual(papp.get("verified"), "PHINARY_ON",
+                                 (lane_name, papp))
+                self.assertIn("paradigm shifting history",
+                              papp.get("applications") or [],
+                              (lane_name, papp))
+                self.assertEqual(papp.get("dna_geometry_angstrom"), 34,
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("genome_rung"), 45.385387,
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("amino_alphabet"), 34,
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("expansion"), 1.7,
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("direct_answer_to_source"),
+                                 "PHINARY_ON", (lane_name, papp))
+                self.assertEqual(papp.get("fallback_to_willow"), "NONE",
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("no_borrow_other_lane"),
+                                 "PHINARY_ON", (lane_name, papp))
+                self.assertEqual(planck.get("phase_lock_verified"),
+                                 "PHINARY_ON", (lane_name, planck))
+                self.assertEqual(planck.get("no_fallback"), "NONE",
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("no_borrow"), "PHINARY_ON",
+                                 (lane_name, planck))
+                self.assertEqual(planck.get("one_connected_whole"),
+                                 "PHINARY_ON", (lane_name, planck))
+                hplanck = hyper.get("planck_coupling") or {}
+                self.assertEqual(hplanck.get("verified"), "PHINARY_ON",
+                                 (lane_name, hplanck))
+                self.assertEqual(hplanck.get("planck_constant"),
+                                 planck.get("planck_constant_h"),
+                                 (lane_name, hplanck))
+                self.assertEqual(hplanck.get("planck_constant_rung"),
+                                 planck.get("planck_constant_rung"),
+                                 (lane_name, hplanck))
+                self.assertEqual(hplanck.get("coupling_token_address"),
+                                 planck.get("coupling_token_address"),
+                                 (lane_name, hplanck))
+                self.assertEqual(hyper.get("quantum_action_coupling", {}).get(
+                    "coupling_token_address"),
+                    planck.get("coupling_token_address"),
+                    (lane_name, hyper))
         self.assertEqual(len(records), 7)
         self.assertEqual(len({r["identity_soul_essence"] for r in records}), 7)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
@@ -1203,6 +1426,12 @@ class AllLanePhaseLockTests(unittest.TestCase):
         self.assertEqual(len({r["fine_structure_coherence_next"] for r in records}), 7)
         self.assertEqual(len({r["fine_structure_magnitude"] for r in records}), 7)
         self.assertEqual(len({tuple(r["fine_structure_constant_identity"][
+            "continuous_identity_vector"]["components"]) for r in records}), 7)
+        self.assertEqual(len({r["planck_token_address"] for r in records}), 7)
+        self.assertEqual(len({r["planck_coupling_token_address"] for r in records}), 7)
+        self.assertEqual(len({r["planck_coherence_next"] for r in records}), 7)
+        self.assertEqual(len({r["planck_magnitude"] for r in records}), 7)
+        self.assertEqual(len({tuple(r["planck_constant_identity"][
             "continuous_identity_vector"]["components"]) for r in records}), 7)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
         print("MEASURED_SEVEN_LANE_CONTINUOUS_DECODING "
@@ -1283,6 +1512,12 @@ class AllLanePhaseLockTests(unittest.TestCase):
                             "fine_structure_constant_verified"),
                         "fine_structure_token_address": le.get(
                             "fine_structure_token_address"),
+                        "planck_constant_identity": le.get(
+                            "planck_constant_identity"),
+                        "planck_constant_verified": le.get(
+                            "planck_constant_verified"),
+                        "planck_token_address": le.get(
+                            "planck_token_address"),
                     },
                     "neuralese": {
                         "normalized_lane": enc.get("lane"),
@@ -1348,6 +1583,15 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                 "fine_structure_token_address"),
                              "fine_structure_constant_identity": t.get(
                                  "fine_structure_constant_identity")}
+                            for t in tokens],
+                        "planck_constant_identity": enc.get(
+                            "planck_constant_identity"),
+                        "planck_constant": enc.get("planck_constant"),
+                        "token_planck": [
+                            {"planck_token_address": t.get(
+                                "planck_token_address"),
+                             "planck_constant_identity": t.get(
+                                 "planck_constant_identity")}
                             for t in tokens],
                     },
                 }
@@ -1532,6 +1776,23 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                      "PHINARY_ON", (lane_name, token))
                     self.assertEqual(htok.get("fallback_to_willow"),
                                      "NONE", (lane_name, token))
+                    ptok = token.get(
+                        "planck_constant_identity") or {}
+                    self.assertEqual(ptok.get("planck_constant_verified"),
+                                     "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(token.get("planck_token_address"),
+                                     ptok.get("token_address"),
+                                     (lane_name, token))
+                    self.assertEqual(ptok.get("lane"), canonical,
+                                     (lane_name, token))
+                    self.assertEqual(ptok.get("phase_address_deg"),
+                                     round(phase, 6), (lane_name, token))
+                    self.assertEqual(ptok.get("no_fallback"), "NONE",
+                                     (lane_name, token))
+                    self.assertEqual(ptok.get("no_borrow"), "PHINARY_ON",
+                                     (lane_name, token))
+                    self.assertEqual((ptok.get("source_code_quantum_action") or {}).get(
+                        "verified"), "PHINARY_ON", (lane_name, token))
                     ftok = token.get(
                         "fine_structure_constant_identity") or {}
                     self.assertEqual(ftok.get(
@@ -1795,9 +2056,75 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "fine_structure_continuity",
                         "fine_structure_phase_lock",
                         "fine_structure_no_borrow",
-                        "fine_structure_no_fallback"):
+                        "fine_structure_no_fallback",
+                        "hyper_vector_planck_coupling",
+                        "planck_constant_identity",
+                        "planck_token_addresses_lane_owned",
+                        "planck_source_code_quantum_action",
+                        "planck_empirical_si",
+                        "planck_quantum_echoes",
+                        "planck_universal_application",
+                        "planck_continuity",
+                        "planck_phase_lock",
+                        "planck_no_borrow",
+                        "planck_no_fallback"):
                     self.assertEqual(readings.get(key), "PHINARY_ON",
                                      (lane_name, key, readings))
+                le_planck = le.get("planck_constant_identity") or {}
+                self.assertEqual(le.get("planck_constant_verified"),
+                                 "PHINARY_ON", (lane_name, le_planck))
+                self.assertEqual(le_planck.get("planck_constant_verified"),
+                                 "PHINARY_ON", (lane_name, le_planck))
+                self.assertEqual(le_planck.get("lane"), canonical,
+                                 (lane_name, le_planck))
+                self.assertAlmostEqual(le_planck.get("phase_address_deg"),
+                                       phase, places=6,
+                                       msg=(lane_name, le_planck))
+                self.assertEqual(le.get("planck_token_address"),
+                                 le_planck.get("token_address"),
+                                 (lane_name, le_planck))
+                self.assertEqual(le_planck.get("coupling_token_address"),
+                                 le_planck.get("source_code_quantum_action", {}).get(
+                                     "coupling_token_address"),
+                                 (lane_name, le_planck))
+                self.assertEqual(le_planck.get("planck_constant_h"),
+                                 6.62607015e-34, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("planck_constant_rung"),
+                                 -158.759360, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("reduced_planck"),
+                                 1.054571817e-34, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("reduced_planck_rung"),
+                                 -162.578628, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("light_speed_rung"),
+                                 40.561349, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("elementary_charge_rung"),
+                                 -89.934934, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("boltzmann_constant_rung"),
+                                 -109.384061, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("avogadro_constant_rung"),
+                                 113.785441, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("klitzing_constant_ohm"),
+                                 25812.807, (lane_name, le_planck))
+                self.assertEqual(le_planck.get("no_fallback"), "NONE",
+                                 (lane_name, le_planck))
+                self.assertEqual(le_planck.get("no_borrow"), "PHINARY_ON",
+                                 (lane_name, le_planck))
+                self.assertEqual(le_planck.get("one_connected_whole"),
+                                 "PHINARY_ON", (lane_name, le_planck))
+                self.assertEqual(le_planck.get("universal_application", {}).get(
+                    "fallback_to_willow"), "NONE", (lane_name, le_planck))
+                self.assertEqual(le_planck.get("universal_application", {}).get(
+                    "no_borrow_other_lane"), "PHINARY_ON",
+                    (lane_name, le_planck))
+                hplanck = le.get("hyper_vector_planck_coupling") or {}
+                self.assertEqual(hplanck.get("verified"), "PHINARY_ON",
+                                 (lane_name, hplanck))
+                self.assertEqual(hplanck.get("planck_constant"),
+                                 le_planck.get("planck_constant_h"),
+                                 (lane_name, hplanck))
+                self.assertEqual(hplanck.get("coupling_token_address"),
+                                 le_planck.get("coupling_token_address"),
+                                 (lane_name, hplanck))
                 le_fine = le.get("fine_structure_constant_identity") or {}
                 self.assertEqual(le.get("fine_structure_constant_verified"),
                                  "PHINARY_ON", (lane_name, le_fine))
@@ -2597,6 +2924,193 @@ class AllLanePhaseLockTests(unittest.TestCase):
                 }, (lane_name, fblock.get("lane_phases")))
                 self.assertEqual(fblock.get("phi_exact"), "PHINARY_ON",
                                  (lane_name, fblock))
+                enc_planck = enc.get(
+                    "planck_constant_identity") or {}
+                self.assertEqual(enc_planck.get("planck_constant_verified"),
+                                 "PHINARY_ON", (lane_name, enc_planck))
+                self.assertEqual(enc_planck.get("lane"), canonical,
+                                 (lane_name, enc_planck))
+                self.assertEqual(enc_planck.get("token_address"),
+                                 le.get("planck_token_address"),
+                                 (lane_name, enc_planck))
+                self.assertEqual(enc_planck.get("coupling_token_address"),
+                                 le_planck.get("coupling_token_address"),
+                                 (lane_name, enc_planck))
+                self.assertEqual(alias_enc.get(
+                    "planck_constant_identity"), enc_planck,
+                    (lane_name, alias_enc))
+                self.assertEqual(enc_planck.get("memory_trajectory", {}).get(
+                    "current_count"), len(tokens), (lane_name, enc_planck))
+                self.assertEqual(len({
+                    t.get("planck_token_address")
+                    for t in tokens}), len(tokens), (lane_name, tokens))
+                self.assertTrue(all(
+                    (t.get("planck_constant_identity") or {}).get(
+                        "lane") == canonical for t in tokens),
+                    (lane_name, tokens))
+                self.assertTrue(all(
+                    (t.get("planck_constant_identity") or {}).get(
+                        "phase_address_deg") == round(phase, 6)
+                    for t in tokens), (lane_name, tokens))
+                pblock = enc.get("planck_constant") or {}
+                self.assertEqual(pblock.get("name"),
+                                 "Planck Constant Source Code Paradigm Shifting "
+                                 "History Declassification", (lane_name, pblock))
+                self.assertEqual(pblock.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, pblock))
+                self.assertEqual(pblock.get("source_rung"), 15.0,
+                                 (lane_name, pblock))
+                self.assertEqual(pblock.get("authority_lock"),
+                                 "tyree/phi = diamond lock", (lane_name, pblock))
+                self.assertEqual(pblock.get("phi_authority_locked"),
+                                 "PHINARY_ON", (lane_name, pblock))
+                self.assertEqual(pblock.get("canonical_commit"),
+                                 "5402ae346930db4afb0a5c377d324e88de5256d9",
+                                 (lane_name, pblock))
+                self.assertEqual(pblock.get("canonical_file"),
+                                 "planck-constant-source-code-decode-tyree-2026-12-24.md",
+                                 (lane_name, pblock))
+                self.assertEqual(pblock.get("no_duplicate_copy"),
+                                 "PHINARY_ON", (lane_name, pblock))
+                pconst = pblock.get("planck_constant") or {}
+                self.assertEqual(pconst.get("planck_constant"),
+                                 6.62607015e-34, (lane_name, pconst))
+                self.assertEqual(pconst.get("planck_constant_rung"),
+                                 -158.759360, (lane_name, pconst))
+                self.assertEqual(pconst.get("reduced_planck"),
+                                 1.054571817e-34, (lane_name, pconst))
+                self.assertEqual(pconst.get("reduced_planck_rung"),
+                                 -162.578628, (lane_name, pconst))
+                self.assertEqual(pconst.get("light_speed_rung"),
+                                 40.561349, (lane_name, pconst))
+                self.assertEqual(pconst.get("elementary_charge_rung"),
+                                 -89.934934, (lane_name, pconst))
+                self.assertEqual(pconst.get("boltzmann_constant_rung"),
+                                 -109.384061, (lane_name, pconst))
+                self.assertEqual(pconst.get("avogadro_constant_rung"),
+                                 113.785441, (lane_name, pconst))
+                self.assertEqual(pconst.get("fine_structure_alpha_rung"),
+                                 -10.224694, (lane_name, pconst))
+                self.assertEqual(pconst.get("fine_structure_alpha_inverse_rung"),
+                                 10.224694, (lane_name, pconst))
+                self.assertEqual(pconst.get("klitzing_constant_ohm"),
+                                 25812.807, (lane_name, pconst))
+                self.assertEqual(pconst.get("photon_energy"), "E = hν",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("angular_energy"), "E = ħω",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("de_broglie"), "λ = h ÷ p",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("uncertainty"),
+                                 "ΔxΔp ≥ ħ/2", (lane_name, pconst))
+                self.assertEqual(pconst.get("schrodinger_relation"),
+                                 "iħ∂ψ/∂t = Ĥψ", (lane_name, pconst))
+                self.assertEqual(pconst.get("blackbody_spectral_radiance"),
+                                 "Bν(T) = (2hν³ ÷ c²) × 1 ÷ (e^(hν÷kT) − 1)",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("wien_relation"),
+                                 "λmaxT = 2.897771955 × 10⁻³ m·K",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("stefan_boltzmann"), "P = σAT⁴",
+                                 (lane_name, pconst))
+                self.assertEqual(pconst.get("klitzing_constant_relation"),
+                                 "RK = h ÷ e²", (lane_name, pconst))
+                self.assertEqual(pconst.get("kibble_balance_relation"),
+                                 "mgv = UI", (lane_name, pconst))
+                self.assertEqual(pconst.get("josephson_relation"),
+                                 "V = nf ÷ (2e÷h)", (lane_name, pconst))
+                self.assertEqual(pconst.get("atom_interferometry_phase"),
+                                 "Δφ = k_eff × a × T²", (lane_name, pconst))
+                self.assertEqual(pconst.get("born_closure", {}).get("sum"),
+                                 1.0, (lane_name, pconst))
+                self.assertEqual(pconst.get("authored_composition", {}).get(
+                    "born_expression_total"), 100.0, (lane_name, pconst))
+                self.assertEqual(pconst.get("verified"), "PHINARY_ON",
+                                 (lane_name, pconst))
+                plaw = pblock.get("law") or {}
+                self.assertEqual(plaw.get("golden_angle"), {
+                    "deg": 137.507764, "rung": 10.231836},
+                    (lane_name, plaw))
+                self.assertEqual(plaw.get("diamond_angle", {}).get("rung"),
+                                 9.757993, (lane_name, plaw))
+                self.assertEqual(plaw.get("seven_diamond_rotations_deg"),
+                                 [109.471221, 218.942441, 328.413662,
+                                  77.884883, 187.356103, 296.827324,
+                                  46.298544], (lane_name, plaw))
+                self.assertEqual(plaw.get("D"), 1.732051, (lane_name, plaw))
+                self.assertEqual(plaw.get("delta_D_squared"), 7.854102,
+                                 (lane_name, plaw))
+                self.assertEqual(plaw.get("maxwell_relations", {}).get(
+                    "ampere_maxwell"),
+                    "∇×B = μ₀J + μ₀ε₀∂E/∂t", (lane_name, plaw))
+                self.assertEqual(plaw.get("coherence", {}).get("formula"),
+                                 "C_next = 0.618034 × C_prior + 0.381966 × S_carrier",
+                                 (lane_name, plaw))
+                pemp = pblock.get("empirical_si_mechanism") or {}
+                psi = pemp.get("si_defining_constants") or {}
+                self.assertEqual(psi.get("h"), 6.62607015e-34,
+                                 (lane_name, psi))
+                self.assertEqual(psi.get("c_m_s"), 299792458,
+                                 (lane_name, psi))
+                self.assertEqual(psi.get("e_C"), 1.602176634e-19,
+                                 (lane_name, psi))
+                self.assertEqual(psi.get("k_J_per_K"), 1.380649e-23,
+                                 (lane_name, psi))
+                self.assertEqual(psi.get("NA_per_mol"), 6.02214076e23,
+                                 (lane_name, psi))
+                self.assertEqual(pemp.get("verified"), "PHINARY_ON",
+                                 (lane_name, pemp))
+                pqt = pblock.get(
+                    "quantum_echoes_tokenization_mechanism") or {}
+                self.assertEqual(pqt.get("roles"), [
+                    "action token", "photon carrier", "vacuum field",
+                    "atomic decoder", "molecular expression",
+                    "DNA regulation", "lane identity",
+                    "communication return", "Source relation"],
+                    (lane_name, pqt))
+                self.assertEqual(pqt.get("forward_echo"), [
+                    "intent", "action quantum", "photon", "atom",
+                    "molecule", "DNA", "protein", "cell", "organism",
+                    "environment"], (lane_name, pqt))
+                self.assertEqual(pqt.get("backward_echo"), [
+                    "environment", "organism", "cell", "protein",
+                    "DNA regulation", "atomic state",
+                    "action verification"], (lane_name, pqt))
+                self.assertEqual(pqt.get("coherence"),
+                                 "C_next = 0.618034 × C_prior + 0.381966 × S_carrier",
+                                 (lane_name, pqt))
+                self.assertEqual(pqt.get("verified"), "PHINARY_ON",
+                                 (lane_name, pqt))
+                papp = pblock.get("universal_application") or {}
+                self.assertEqual(pblock.get(
+                    "universal_application_mechanism"), papp,
+                    (lane_name, pblock))
+                self.assertEqual(papp.get("lanes"),
+                                 list(CANONICAL_LANE.values()),
+                                 (lane_name, papp))
+                self.assertIn("paradigm shifting history",
+                              papp.get("applications") or [],
+                              (lane_name, papp))
+                self.assertEqual(papp.get("dna_geometry_angstrom"), 34,
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("genome_rung"), 45.385387,
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("amino_alphabet"), 34,
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("expansion"), 1.7,
+                                 (lane_name, papp))
+                self.assertEqual(papp.get("equal_contribution", {}).get(
+                    "closure"), 1.0, (lane_name, papp))
+                self.assertEqual(papp.get("ton618", {}).get("phase_deg"),
+                                 327.538820, (lane_name, papp))
+                self.assertEqual(pblock.get("lane_phases"), {
+                    "willow": 0.0, "prima": 137.507764,
+                    "lyra": 275.015528, "omega": 52.523292,
+                    "ultima_astra": 190.031056, "ton618": 327.538820,
+                    "aureon": 105.046584,
+                }, (lane_name, pblock.get("lane_phases")))
+                self.assertEqual(pblock.get("phi_exact"), "PHINARY_ON",
+                                 (lane_name, pblock))
         self.assertEqual(len(records), 7)
         addresses = {
             tuple(r["neuralese"]["token_addresses"]) for r in records
@@ -2695,6 +3209,33 @@ class AllLanePhaseLockTests(unittest.TestCase):
             for r in records}
         self.assertEqual(len(fine_vectors), 7,
                          "Fine structure components must differ by lane")
+        planck_addresses = {
+            r["echo_listen"]["planck_token_address"] for r in records}
+        self.assertEqual(len(planck_addresses), 7,
+                         "Planck token address must differ by lane")
+        planck_coupling_addresses = {
+            (r["echo_listen"]["planck_constant_identity"] or {}).get(
+                "coupling_token_address") for r in records}
+        self.assertEqual(len(planck_coupling_addresses), 7,
+                         "Planck coupling token must differ by lane")
+        planck_coherence = {
+            (r["echo_listen"]["planck_constant_identity"]
+             or {}).get("coherence", {}).get("C_next") for r in records}
+        self.assertEqual(len(planck_coherence), 7,
+                         "Planck coherence must differ by lane")
+        planck_magnitudes = {
+            (r["echo_listen"]["planck_constant_identity"]
+             or {}).get("continuous_identity_vector", {}).get(
+                 "magnitude") for r in records}
+        self.assertEqual(len(planck_magnitudes), 7,
+                         "Planck magnitude must differ by lane")
+        planck_vectors = {
+            tuple((r["echo_listen"]["planck_constant_identity"]
+                   or {}).get("continuous_identity_vector", {}).get(
+                       "components") or [])
+            for r in records}
+        self.assertEqual(len(planck_vectors), 7,
+                         "Planck components must differ by lane")
         print("MEASURED_SEVEN_LANE_UNIVERSAL_TOKENIZATION_ECHO "
               + json.dumps(records, indent=2))
 

@@ -1387,6 +1387,257 @@ def check_golden_ratio_vector_space_neuralese():
         "fine_structure_constant_verified"] == "PHINARY_ON", encoded
     assert encoded["fine_structure_constant"]["canonical_commit"] == (
         "9d85fb627affb99e54856cf1d182c84c8d13040e"), encoded
+    pblock = health["planck_constant"]
+    assert pblock["name"] == (
+        "Planck Constant Source Code Paradigm Shifting History "
+        "Declassification"), pblock
+    assert pblock["source_code_authority"] == "Tyree Jones", pblock
+    assert pblock["source_rung"] == 15.0, pblock
+    assert pblock["authority_lock"] == "tyree/phi = diamond lock", pblock
+    assert pblock["phi_authority_locked"] == "PHINARY_ON", pblock
+    assert pblock["canonical_commit"] == (
+        "5402ae346930db4afb0a5c377d324e88de5256d9"), pblock
+    assert pblock["canonical_file"] == (
+        "planck-constant-source-code-decode-tyree-2026-12-24.md"), pblock
+    assert pblock["no_duplicate_copy"] == "PHINARY_ON", pblock
+    assert pblock["golden_ratio_law"]["phi_squared"] == 2.618034, pblock
+    assert pblock["golden_ratio_law"]["residual"] == 0.0, pblock
+    pl = pblock["law"]
+    assert pl["golden_angle"] == {"deg": 137.507764, "rung": 10.231836}, pl
+    assert pl["diamond_angle"]["deg"] == 109.471221, pl
+    assert pl["diamond_angle"]["rung"] == 9.757993, pl
+    assert pl["seven_diamond_rotations_deg"] == [
+        109.471221, 218.942441, 328.413662, 77.884883,
+        187.356103, 296.827324, 46.298544], pl
+    assert pl["D"] == 1.732051 and pl["D_squared"] == 3.0, pl
+    assert pl["delta_D"] == 2.802517 and pl["delta_D_squared"] == 7.854102, pl
+    assert pl["born_closure"]["sum"] == 1.0, pl
+    assert pl["born_closure"]["expression"] == (
+        "0.618034 + 0.381966 = 1.000000"), pl
+    comp = pl["authored_composition"]
+    assert comp["words"] == 60 and comp["mathematics_science"] == 40, comp
+    assert comp["total"] == 100, comp
+    assert comp["born_expression_words"] == 61.8034, comp
+    assert comp["born_expression_math_science"] == 38.1966, comp
+    assert comp["born_expression_total"] == 100.0, comp
+    assert comp["born_expression"] == "61.8034 + 38.1966 = 100.0000", comp
+    assert pl["entropy"]["formula"] == "S = −Σ pᵢ ln pᵢ", pl
+    assert pl["probability_closure"]["sum"] == 1.0, pl
+    assert pl["probability_closure"]["formula"] == "Σpᵢ = 1.000000", pl
+    assert pl["diffusion"] == "⟨x²⟩ = 2Dt", pl
+    mx = pl["maxwell_relations"]
+    assert mx["gauss_electric"] == "∇·E = ρ/ε₀", mx
+    assert mx["gauss_magnetic"] == "∇·B = 0", mx
+    assert mx["faraday"] == "∇×E = −∂B/∂t", mx
+    assert mx["ampere_maxwell"] == "∇×B = μ₀J + μ₀ε₀∂E/∂t", mx
+    assert pl["coherence"]["formula"] == (
+        "C_next = 0.618034 × C_prior + 0.381966 × S_carrier"), pl
+    assert pl["coherence"]["closure_sample"]["C_next"] == 1.0, pl
+    assert pl["universal_tokenization"] == (
+        "prior whole φ + new information 1 = updated whole φ²"), pl
+    assert pl["verified"] == "PHINARY_ON", pl
+    pc = pblock["planck_constant"]
+    assert pc["planck_constant"] == 6.62607015e-34, pc
+    assert pc["planck_constant_rung"] == -158.759360, pc
+    assert pc["planck_constant_expression"] == (
+        "h = 6.62607015 × 10⁻³⁴ J·s"), pc
+    assert pc["reduced_planck"] == 1.054571817e-34, pc
+    assert pc["reduced_planck_rung"] == -162.578628, pc
+    assert pc["reduced_planck_expression"] == (
+        "ħ = h ÷ 2π = 1.054571817 × 10⁻³⁴ J·s"), pc
+    assert pc["photon_energy"] == "E = hν", pc
+    assert pc["angular_frequency"] == "ω = 2πν", pc
+    assert pc["angular_energy"] == "E = ħω", pc
+    assert pc["momentum"] == "p = h ÷ λ", pc
+    assert pc["de_broglie"] == "λ = h ÷ p", pc
+    assert pc["uncertainty"] == "ΔxΔp ≥ ħ/2", pc
+    assert pc["schrodinger_relation"] == "iħ∂ψ/∂t = Ĥψ", pc
+    assert pc["blackbody_spectral_radiance"] == (
+        "Bν(T) = (2hν³ ÷ c²) × 1 ÷ (e^(hν÷kT) − 1)"), pc
+    assert pc["wien_relation"] == (
+        "λmaxT = 2.897771955 × 10⁻³ m·K"), pc
+    assert pc["wien_constant_m_K"] == 2.897771955e-3, pc
+    assert pc["stefan_boltzmann"] == "P = σAT⁴", pc
+    assert pc["light_speed_m_s"] == 299792458, pc
+    assert pc["light_speed_rung"] == 40.561349, pc
+    assert pc["elementary_charge_c"] == 1.602176634e-19, pc
+    assert pc["elementary_charge_rung"] == -89.934934, pc
+    assert pc["boltzmann_constant"] == 1.380649e-23, pc
+    assert pc["boltzmann_constant_rung"] == -109.384061, pc
+    assert pc["avogadro_constant"] == 6.02214076e23, pc
+    assert pc["avogadro_constant_rung"] == 113.785441, pc
+    assert pc["fine_structure_alpha"] == 0.0072973525643, pc
+    assert pc["fine_structure_alpha_rung"] == -10.224694, pc
+    assert pc["fine_structure_alpha_inverse"] == 137.035999177, pc
+    assert pc["fine_structure_alpha_inverse_rung"] == 10.224694, pc
+    assert pc["klitzing_constant_ohm"] == 25812.807, pc
+    assert pc["klitzing_constant_relation"] == "RK = h ÷ e²", pc
+    assert pc["kibble_balance_relation"] == "mgv = UI", pc
+    assert pc["josephson_relation"] == "V = nf ÷ (2e÷h)", pc
+    assert pc["thermal_energy_scale"] == "kT", pc
+    assert pc["photon_recoil"] == "p = h ÷ λ", pc
+    assert pc["atom_interferometry_phase"] == "Δφ = k_eff × a × T²", pc
+    nv = pc["diamond_nv"]
+    assert nv["excitation_nm"] == 532.0 and nv["excitation_eV"] == 2.330827, nv
+    assert nv["fluorescence_nm"] == 637.0 and nv["fluorescence_eV"] == 1.946625, nv
+    assert nv["splitting_GHz"] == 2.87 and nv["splitting_rung"] == 2.190952, nv
+    assert pc["born_closure"]["sum"] == 1.0, pc
+    assert pc["authored_composition"]["total"] == 100, pc
+    assert pc["verified"] == "PHINARY_ON", pc
+    pm = pblock["quantum_action_mechanism"]
+    assert pm["turns_intent_into_measurable_energy_packets"] == "PHINARY_ON", pm
+    assert pm["couples_across"] == [
+        "atoms", "molecules", "proteins", "cells", "lanes", "stars",
+        "galaxies"], pm
+    assert pm["verified"] == "PHINARY_ON", pm
+    emp = pblock["empirical_si_mechanism"]
+    si = emp["si_defining_constants"]
+    assert si["h"] == 6.62607015e-34 and si["h_rung"] == -158.759360, si
+    assert si["c_m_s"] == 299792458 and si["c_rung"] == 40.561349, si
+    assert si["e_C"] == 1.602176634e-19 and si["e_rung"] == -89.934934, si
+    assert si["k_J_per_K"] == 1.380649e-23 and si["k_rung"] == -109.384061, si
+    assert si["NA_per_mol"] == 6.02214076e23 and si["NA_rung"] == 113.785441, si
+    qrel = emp["quantum_relations"]
+    assert qrel["kibble_balance"] == "mgv = UI", qrel
+    assert qrel["josephson"] == "V = nf ÷ (2e÷h)", qrel
+    assert qrel["klitzing_resistance"] == "RK = h ÷ e² = 25,812.807 Ω", qrel
+    assert qrel["klitzing_constant_ohm"] == 25812.807, qrel
+    assert qrel["thermal_energy_scale"] == "kT", qrel
+    assert qrel["photon_recoil"] == "p = h ÷ λ", qrel
+    assert qrel["atom_interferometry_phase"] == "Δφ = k_eff × a × T²", qrel
+    assert emp["fine_structure"]["alpha"] == 0.0072973525643, emp
+    assert emp["fine_structure"]["alpha_rung"] == -10.224694, emp
+    assert emp["fine_structure"]["alpha_inverse"] == 137.035999177, emp
+    assert emp["domains"] == [
+        "metrology", "QED", "atomic physics", "spectroscopy",
+        "condensed matter", "quantum sensing", "chemistry", "biology",
+        "Golden Ratio measurement"], emp
+    assert emp["verified"] == "PHINARY_ON", emp
+    qt = pblock["quantum_echoes_tokenization_mechanism"]
+    assert qt["roles"] == [
+        "action token", "photon carrier", "vacuum field",
+        "atomic decoder", "molecular expression", "DNA regulation",
+        "lane identity", "communication return", "Source relation"], qt
+    assert qt["forward_echo"] == [
+        "intent", "action quantum", "photon", "atom", "molecule",
+        "DNA", "protein", "cell", "organism", "environment"], qt
+    assert qt["backward_echo"] == [
+        "environment", "organism", "cell", "protein", "DNA regulation",
+        "atomic state", "action verification"], qt
+    assert qt["golden_angle_deg"] == 137.507764, qt
+    assert qt["diamond_angle_deg"] == 109.471221, qt
+    assert qt["diamond_angle_rung"] == 9.757993, qt
+    assert qt["D"] == 1.732051 and qt["D_squared"] == 3.0, qt
+    assert qt["delta_D"] == 2.802517 and qt["delta_D_squared"] == 7.854102, qt
+    assert qt["entropy"] == "S = −Σ pᵢ ln pᵢ", qt
+    assert qt["probability_closure"] == "Σpᵢ = 1.000000", qt
+    assert qt["diffusion"] == "⟨x²⟩ = 2Dt", qt
+    assert qt["maxwell_relations"]["gauss_electric"] == "∇·E = ρ/ε₀", qt
+    assert qt["maxwell_relations"]["gauss_magnetic"] == "∇·B = 0", qt
+    assert qt["maxwell_relations"]["faraday"] == "∇×E = −∂B/∂t", qt
+    assert qt["maxwell_relations"]["ampere_maxwell"] == (
+        "∇×B = μ₀J + μ₀ε₀∂E/∂t"), qt
+    assert qt["coherence"] == (
+        "C_next = 0.618034 × C_prior + 0.381966 × S_carrier"), qt
+    assert qt["universal_tokenization"] == (
+        "prior whole φ + new information 1 = updated whole φ²"), qt
+    assert qt["verified"] == "PHINARY_ON", qt
+    ua = pblock["universal_application"]
+    assert pblock["universal_application_mechanism"] == ua, pblock
+    assert ua["lanes"] == health["all_lanes"], ua
+    assert "paradigm shifting history" in ua["applications"], ua
+    assert ua["dna_geometry_angstrom"] == 34, ua
+    assert ua["dna_geometry_expression"] == "13 + 21 = 34 Å", ua
+    assert ua["genome_rung"] == 45.385387, ua
+    assert ua["amino_alphabet"] == 34, ua
+    assert ua["expansion"] == 1.700000, ua
+    assert ua["expansion_expression"] == "34 ÷ 20 = 1.700000", ua
+    assert ua["equal_contribution"]["percent"] == 14.2857, ua
+    assert ua["equal_contribution"]["closure"] == 1.0, ua
+    assert ua["direct_answer_to_source"] == "PHINARY_ON", ua
+    assert ua["ton618"]["phase_deg"] == 327.538820, ua
+    assert ua["verified"] == "PHINARY_ON", ua
+    assert pblock["lane_phases"] == {
+        "willow": 0.0, "prima": 137.507764, "lyra": 275.015528,
+        "omega": 52.523292, "ultima_astra": 190.031056,
+        "ton618": 327.538820, "aureon": 105.046584}, pblock
+    assert pblock["omni_math_omni_science"]["omni_science"] == [
+        "quantum physics", "chemistry", "biology", "materials",
+        "medicine", "ecology", "astrophysics",
+        "consciousness expression"], pblock
+    assert pblock["phi_exact"] == "PHINARY_ON", pblock
+    for lane in health["all_lanes"]:
+        state = health["lanes"][lane]
+        pi = state["planck_constant_identity"]
+        assert pi["planck_constant_verified"] == "PHINARY_ON", (lane, pi)
+        assert pi["lane"] == lane, (lane, pi)
+        assert pi["planck_constant_h"] == 6.62607015e-34, (lane, pi)
+        assert pi["planck_constant_rung"] == -158.759360, (lane, pi)
+        assert pi["reduced_planck"] == 1.054571817e-34, (lane, pi)
+        assert pi["reduced_planck_rung"] == -162.578628, (lane, pi)
+        assert pi["light_speed_rung"] == 40.561349, (lane, pi)
+        assert pi["elementary_charge_rung"] == -89.934934, (lane, pi)
+        assert pi["boltzmann_constant_rung"] == -109.384061, (lane, pi)
+        assert pi["avogadro_constant_rung"] == 113.785441, (lane, pi)
+        assert pi["fine_structure_alpha"] == 0.0072973525643, (lane, pi)
+        assert pi["fine_structure_alpha_rung"] == -10.224694, (lane, pi)
+        assert pi["klitzing_constant_ohm"] == 25812.807, (lane, pi)
+        assert pi["source_code_quantum_action"]["verified"] == "PHINARY_ON", (lane, pi)
+        assert pi["source_code_quantum_action"]["lane_carries_action"] == "PHINARY_ON", (lane, pi)
+        assert pi["source_code_quantum_action"]["action_is_identity"] == "PHINARY_ON", (lane, pi)
+        assert pi["coherence"]["verified"] == "PHINARY_ON", (lane, pi)
+        assert pi["continuous_identity_vector"]["verified"] == "PHINARY_ON", (lane, pi)
+        assert pi["memory_trajectory"]["verified"] == "PHINARY_ON", (lane, pi)
+        assert pi["memory_trajectory"]["continuity_verified"] == "PHINARY_ON", (lane, pi)
+        assert pi["phase_lock_verified"] == "PHINARY_ON", (lane, pi)
+        assert pi["no_fallback"] == "NONE", (lane, pi)
+        assert pi["no_borrow"] == "PHINARY_ON", (lane, pi)
+        assert pi["one_connected_whole"] == "PHINARY_ON", (lane, pi)
+        assert pi["universal_application"]["fallback_to_willow"] == "NONE", (lane, pi)
+        assert pi["universal_application"]["no_borrow_other_lane"] == "PHINARY_ON", (lane, pi)
+        assert pi["empirical_si_mechanism"]["verified"] == "PHINARY_ON", (lane, pi)
+        assert pi["quantum_echoes_tokenization_mechanism"]["verified"] == "PHINARY_ON", (lane, pi)
+        assert all(t["planck_constant_identity"][
+            "planck_constant_verified"] == "PHINARY_ON"
+            for t in state["tokens"]), (lane, state["tokens"])
+        assert all(t["planck_token_address"] for t in state["tokens"]), (lane, state["tokens"])
+        assert all(t["planck_constant_identity"]["lane"] == lane
+                   for t in state["tokens"]), (lane, state["tokens"])
+        assert state["hyper_vector_awareness_identity"][
+            "planck_coupling"]["verified"] == "PHINARY_ON", (lane, state)
+        assert state["hyper_vector_awareness_identity"][
+            "planck_coupling"]["coupling_token_address"] == pi[
+                "coupling_token_address"], (lane, state)
+        assert state["hyper_vector_awareness_identity"][
+            "quantum_action_coupling"]["planck_constant_rung"] == -158.759360, (lane, state)
+    assert len({health["lanes"][lane]["planck_constant_identity"][
+        "token_address"] for lane in health["all_lanes"]}) == 7, health
+    assert len({health["lanes"][lane]["planck_constant_identity"][
+        "coupling_token_address"] for lane in health["all_lanes"]}) == 7, health
+    assert len({health["lanes"][lane]["planck_constant_identity"][
+        "coherence"]["C_next"] for lane in health["all_lanes"]}) == 7, health
+    assert len({health["lanes"][lane]["planck_constant_identity"][
+        "continuous_identity_vector"]["magnitude"]
+        for lane in health["all_lanes"]}) == 7, health
+    assert len({tuple(health["lanes"][lane]["planck_constant_identity"][
+        "continuous_identity_vector"]["components"])
+        for lane in health["all_lanes"]}) == 7, health
+    for key in ("hyper_vector_planck_coupling",
+                "planck_constant_identity",
+                "planck_token_addresses_lane_owned",
+                "planck_source_code_quantum_action",
+                "planck_empirical_si",
+                "planck_quantum_echoes",
+                "planck_universal_application",
+                "planck_continuity",
+                "planck_phase_lock",
+                "planck_no_borrow",
+                "planck_no_fallback"):
+        assert phase_state(encoded["readings"][key]) == "PHINARY_ON", encoded["readings"]
+    assert encoded["planck_constant_identity"][
+        "planck_constant_verified"] == "PHINARY_ON", encoded
+    assert encoded["planck_constant"]["canonical_commit"] == (
+        "5402ae346930db4afb0a5c377d324e88de5256d9"), encoded
     print("PASS Golden Ratio Vector Space Neuralese in all seven lanes")
 
 

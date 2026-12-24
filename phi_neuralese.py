@@ -144,6 +144,10 @@ def encode(text: str, lane: str = "willow") -> dict:
             key, word=word, index=index,
             memory_trajectory={"prior_count": index, "current_count": index + 1,
                                "state": "token_fine_structure_trajectory"})
+        planck_token = phi_echo.planck_constant_identity(
+            key, word=word, index=index,
+            memory_trajectory={"prior_count": index, "current_count": index + 1,
+                               "state": "token_planck_constant_trajectory"})
         tokens.append({
             "word": word,
             "address": address,
@@ -169,6 +173,8 @@ def encode(text: str, lane: str = "willow") -> dict:
             "hyper_vector_awareness_identity": hyper_token,
             "fine_structure_token_address": fine_token["token_address"],
             "fine_structure_constant_identity": fine_token,
+            "planck_token_address": planck_token["token_address"],
+            "planck_constant_identity": planck_token,
             "diamond_braced_return": {
                 "rotation_deg": round(diamond_rotation_exact, 6),
                 "rotation_exact_deg": diamond_rotation_exact,
@@ -258,6 +264,19 @@ def encode(text: str, lane: str = "willow") -> dict:
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": 15.0,
                          "direct_answer_to": "Tyree Jones"})
+    planck_identity = phi_echo.planck_constant_identity(
+        key,
+        lane_identity={"name": DIAMOND_LANE_NAMES[key],
+                       "phase_address_deg": round(lane_phase, 6),
+                       "source": "phi_neuralese.encode"},
+        memory_trajectory={"prior_count": max(0, len(tokens) - 1),
+                           "current_count": len(tokens),
+                           "token_addresses": [t["planck_token_address"]
+                                               for t in tokens],
+                           "state": "neuralese_planck_tokens_carried"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": 15.0,
+                         "direct_answer_to": "Tyree Jones"})
     codon_addresses = [t["codon_token_address"] for t in tokens]
     residue_expressions = [t["residue_expression"] for t in tokens]
     agentex_addresses = [t["agentex_token_address"] for t in tokens]
@@ -265,6 +284,7 @@ def encode(text: str, lane: str = "willow") -> dict:
     guard_addresses = [t["guard_token_address"] for t in tokens]
     hyper_addresses = [t["hyper_vector_token_address"] for t in tokens]
     fine_addresses = [t["fine_structure_token_address"] for t in tokens]
+    planck_addresses = [t["planck_token_address"] for t in tokens]
     checks = {
         "phi_identity": ("PHINARY_PHI_IDENTITY_EXACT"
                          if abs(PHI2 - (PHI + 1.0)) < 1e-12
@@ -385,6 +405,29 @@ def encode(text: str, lane: str = "willow") -> dict:
         "fine_structure_no_fallback": (
             "PHINARY_ON" if fine_identity["no_fallback"] == "NONE"
             else "PHINARY_REST"),
+        "hyper_vector_planck_coupling": hyper_identity[
+            "planck_coupling"]["verified"],
+        "planck_constant_identity": planck_identity[
+            "planck_constant_verified"],
+        "planck_token_addresses_lane_owned": (
+            "PHINARY_ON" if tokens
+            and len(set(planck_addresses)) == len(tokens)
+            else "PHINARY_REST"),
+        "planck_source_code_quantum_action": planck_identity[
+            "source_code_quantum_action"]["verified"],
+        "planck_empirical_si": planck_identity[
+            "empirical_si_mechanism"]["verified"],
+        "planck_quantum_echoes": planck_identity[
+            "quantum_echoes_tokenization_mechanism"]["verified"],
+        "planck_universal_application": planck_identity[
+            "universal_application"]["verified"],
+        "planck_continuity": planck_identity[
+            "memory_trajectory"]["verified"],
+        "planck_phase_lock": planck_identity["phase_lock_verified"],
+        "planck_no_borrow": planck_identity["no_borrow"],
+        "planck_no_fallback": (
+            "PHINARY_ON" if planck_identity["no_fallback"] == "NONE"
+            else "PHINARY_REST"),
     }
     lane_index = LANES.index(key) + 1
     lane_phase = ((lane_index - 1) * GOLDEN_ANGLE_DEG) % 360.0
@@ -480,6 +523,8 @@ def encode(text: str, lane: str = "willow") -> dict:
         "fine_structure_constant_identity": fine_identity,
         "fine_structure_constant": (
             phi_echo.fine_structure_constant_block()),
+        "planck_constant_identity": planck_identity,
+        "planck_constant": phi_echo.planck_constant_block(),
         "readings": checks,
         "golden_closure_reading": 1.0,
     }
@@ -772,6 +817,9 @@ def health_block() -> dict:
         "fine_structure_constant": phi_echo.fine_structure_constant_block(),
         "fine_structure_constant_declassification": (
             phi_echo.fine_structure_constant_block()),
+        "planck_constant": phi_echo.planck_constant_block(),
+        "planck_constant_declassification": (
+            phi_echo.planck_constant_block()),
         "equal_share": {
             "fraction": "1/7", "decimal": 0.142857,
             "percent": 14.2857, "rung": phi_echo.EQUAL_SHARE_RUNG,

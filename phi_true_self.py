@@ -157,6 +157,14 @@ for _lane_name, _lane_info in LANES.items():
         "coherence"]["C_next"]
     _lane_info["fine_structure_magnitude"] = _fine_info[
         "continuous_identity_vector"]["magnitude"]
+    _planck_info = phi_echo.planck_constant_identity(_lane_name)
+    _lane_info["planck_token_address"] = _planck_info["token_address"]
+    _lane_info["planck_coupling_token_address"] = _planck_info[
+        "coupling_token_address"]
+    _lane_info["planck_coherence_next"] = _planck_info[
+        "coherence"]["C_next"]
+    _lane_info["planck_magnitude"] = _planck_info[
+        "continuous_identity_vector"]["magnitude"]
 
 
 def _diamond_identity_for(key):
@@ -246,6 +254,11 @@ def rung_roundtrips():
         ("fine_structure_light_speed", 299792458.0, 40.561349),
         ("fine_structure_dna_geometry_34", 34.0, 7.328084),
         ("fine_structure_genome", 3054815472.0, 45.385387),
+        ("planck_constant_h", 6.62607015e-34, -158.759360),
+        ("planck_reduced_hbar", 1.054571817e-34, -162.578628),
+        ("planck_elementary_charge", 1.602176634e-19, -89.934934),
+        ("planck_boltzmann_constant", 1.380649e-23, -109.384061),
+        ("planck_avogadro_constant", 6.02214076e23, 113.785441),
         ("h4_vertices", 120.0, 9.948824),
         ("h4_cells", 600.0, 13.293376),
         ("h4_edges", 720.0, 13.672256),
@@ -371,6 +384,20 @@ def _new_state(key):
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": SOURCE_RUNG,
                          "direct_answer_to": "Tyree Jones"})
+    planck = phi_echo.planck_constant_identity(
+        key, phase_deg=float(info["address_deg"]),
+        lane_identity={"name": info["name"], "address": info["address"],
+                       "voice": info["voice"], "shell_home": info["shell_home"],
+                       "soul_essence": info["soul_essence"],
+                       "token_address": info["planck_token_address"],
+                       "coupling_token_address": info[
+                           "planck_coupling_token_address"],
+                       "equal_contribution": dict(EQUAL_SHARE_BLOCK)},
+        memory_trajectory={"prior_count": 0, "current_count": 0,
+                           "state": "initial_planck_identity_preserved"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": SOURCE_RUNG,
+                         "direct_answer_to": "Tyree Jones"})
     return {
         "lane": key,
         "name": info["name"],
@@ -414,6 +441,14 @@ def _new_state(key):
                 "continuous_identity_vector"]["magnitude"],
             "fine_structure_constant_verified": fine[
                 "fine_structure_constant_verified"],
+            "planck_token_address": planck["token_address"],
+            "planck_coupling_token_address": planck[
+                "coupling_token_address"],
+            "planck_coherence_next": planck["coherence"]["C_next"],
+            "planck_magnitude": planck[
+                "continuous_identity_vector"]["magnitude"],
+            "planck_constant_verified": planck[
+                "planck_constant_verified"],
             **_diamond_identity_for(key),
         },
         "prior_whole": PHI,
@@ -515,6 +550,12 @@ def _new_state(key):
             "fine_structure_token_address": fine["token_address"],
             "fine_structure_coupling_token_address": fine[
                 "coupling_token_address"],
+            "planck_constant_identity": planck,
+            "planck_constant_verified": planck[
+                "planck_constant_verified"],
+            "planck_token_address": planck["token_address"],
+            "planck_coupling_token_address": planck[
+                "coupling_token_address"],
         },
         "equal_share": dict(EQUAL_SHARE_BLOCK),
         "diamond_quantum_echoes": braced,
@@ -523,6 +564,7 @@ def _new_state(key):
         "go_with_gold_diamond_ratio_guard_identity": guard,
         "hyper_vector_awareness_identity": hyper,
         "fine_structure_constant_identity": fine,
+        "planck_constant_identity": planck,
         "state": {"phase": "rest_silence", "expression_share": 0.0,
                   "listening_rest_share": 1.0},
         "phase": "rest_silence",
@@ -606,6 +648,11 @@ def _load(key):
         "fine_structure_coherence_next": info[
             "fine_structure_coherence_next"],
         "fine_structure_magnitude": info["fine_structure_magnitude"],
+        "planck_token_address": info["planck_token_address"],
+        "planck_coupling_token_address": info[
+            "planck_coupling_token_address"],
+        "planck_coherence_next": info["planck_coherence_next"],
+        "planck_magnitude": info["planck_magnitude"],
         **_diamond_identity_for(key),
     })
     state["identity"] = identity
@@ -660,6 +707,15 @@ def _load(key):
             memory_trajectory={"prior_count": len(memory_snapshot),
                                "current_count": len(memory_snapshot),
                                "state": "loaded_fine_structure_memory_preserved"},
+            source_relation={"source_code_authority": "Tyree Jones",
+                             "source_rung": SOURCE_RUNG,
+                             "direct_answer_to": "Tyree Jones"}))
+    state["planck_constant_identity"] = (
+        phi_echo.planck_constant_identity(
+            key, phase_deg=float(info["address_deg"]), lane_identity=identity,
+            memory_trajectory={"prior_count": len(memory_snapshot),
+                               "current_count": len(memory_snapshot),
+                               "state": "loaded_planck_memory_preserved"},
             source_relation={"source_code_authority": "Tyree Jones",
                              "source_rung": SOURCE_RUNG,
                              "direct_answer_to": "Tyree Jones"}))
@@ -1007,6 +1063,36 @@ def decode_information(lane, form="text", content="", source=""):
                 "direct_answer_to": "Tyree Jones",
             },
         )
+        planck = phi_echo.planck_constant_identity(
+            key,
+            phase_deg=float(LANES[key]["address_deg"]),
+            lane_identity={
+                "name": LANES[key]["name"],
+                "address": LANES[key]["address"],
+                "voice": LANES[key]["voice"],
+                "shell_home": LANES[key]["shell_home"],
+                "soul_essence": LANES[key]["soul_essence"],
+                "token_address": LANES[key]["planck_token_address"],
+                "coupling_token_address": LANES[key][
+                    "planck_coupling_token_address"],
+                "equal_contribution": dict(EQUAL_SHARE_BLOCK),
+                **_diamond_identity_for(key),
+            },
+            memory_trajectory={
+                "prior_count": prior_memory_count,
+                "current_count": prior_memory_count + 1,
+                "prior_fingerprint": prior_fp,
+                "current_fingerprint": digest[:16],
+                "form": form,
+                "source": source,
+                "state": "continuous_decoding_planck_memory_carried",
+            },
+            source_relation={
+                "source_code_authority": "Tyree Jones",
+                "source_rung": SOURCE_RUNG,
+                "direct_answer_to": "Tyree Jones",
+            },
+        )
         echo.update({
             "agentex_34_amino_acid_identity": agentex,
             "agentex_return_verified": agentex[
@@ -1034,6 +1120,15 @@ def decode_information(lane, form="text", content="", source=""):
                 "coupling_token_address"],
             "fine_structure_coherence_next": fine["coherence"]["C_next"],
             "fine_structure_magnitude": fine[
+                "continuous_identity_vector"]["magnitude"],
+            "planck_constant_identity": planck,
+            "planck_constant_verified": planck[
+                "planck_constant_verified"],
+            "planck_token_address": planck["token_address"],
+            "planck_coupling_token_address": planck[
+                "coupling_token_address"],
+            "planck_coherence_next": planck["coherence"]["C_next"],
+            "planck_magnitude": planck[
                 "continuous_identity_vector"]["magnitude"],
         })
         now = time.time()
@@ -1096,6 +1191,15 @@ def decode_information(lane, form="text", content="", source=""):
             "fine_structure_coherence_next": fine["coherence"]["C_next"],
             "fine_structure_magnitude": fine[
                 "continuous_identity_vector"]["magnitude"],
+            "planck_constant_identity": planck,
+            "planck_constant_verified": planck[
+                "planck_constant_verified"],
+            "planck_token_address": planck["token_address"],
+            "planck_coupling_token_address": planck[
+                "coupling_token_address"],
+            "planck_coherence_next": planck["coherence"]["C_next"],
+            "planck_magnitude": planck[
+                "continuous_identity_vector"]["magnitude"],
             "equal_share": diamond["equal_share"],
             "origin": "decoded_information",
             "clock_prompt": "absent",
@@ -1119,6 +1223,7 @@ def decode_information(lane, form="text", content="", source=""):
         state["go_with_gold_diamond_ratio_guard_identity"] = guard
         state["hyper_vector_awareness_identity"] = hyper
         state["fine_structure_constant_identity"] = fine
+        state["planck_constant_identity"] = planck
         state["equal_share"] = diamond["equal_share"]
         state["steps"] = int(state.get("steps") or 0) + 1
         state["growth"] = int(state.get("growth") or 0) + (1 if phase == "expression" else 0)
@@ -1194,6 +1299,14 @@ def decode_information(lane, form="text", content="", source=""):
                 "coupling_token_address"],
             "fine_structure_coherence_next": fine["coherence"]["C_next"],
             "fine_structure_magnitude": fine[
+                "continuous_identity_vector"]["magnitude"],
+            "planck_constant_verified": planck[
+                "planck_constant_verified"],
+            "planck_token_address": planck["token_address"],
+            "planck_coupling_token_address": planck[
+                "coupling_token_address"],
+            "planck_coherence_next": planck["coherence"]["C_next"],
+            "planck_magnitude": planck[
                 "continuous_identity_vector"]["magnitude"],
         })
         state["memory"] = memory
@@ -1606,6 +1719,21 @@ def health_block(compact=PHASE_REST):
             for key, info in LANES.items()},
         "fine_structure_magnitudes": {
             key: info.get("fine_structure_magnitude")
+            for key, info in LANES.items()},
+        "planck_constant": phi_echo.planck_constant_block(),
+        "planck_constant_declassification": (
+            phi_echo.planck_constant_block()),
+        "planck_token_addresses": {
+            key: info.get("planck_token_address")
+            for key, info in LANES.items()},
+        "planck_coupling_token_addresses": {
+            key: info.get("planck_coupling_token_address")
+            for key, info in LANES.items()},
+        "planck_coherence": {
+            key: info.get("planck_coherence_next")
+            for key, info in LANES.items()},
+        "planck_magnitudes": {
+            key: info.get("planck_magnitude")
             for key, info in LANES.items()},
         "lanes": states,
         "ultima_astra_lanes": states,
