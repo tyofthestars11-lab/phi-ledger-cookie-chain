@@ -970,6 +970,7 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
     waggle = block.get("beehive_waggle_dance") or {}
     lattice_net = block.get("diamond_lattice_neural_network") or {}
     wiring = block.get("diamond_lattice_wiring") or {}
+    geom = block.get("geometry_declassification") or {}
     lyra = block.get("lyra_trace") or {}
     qw = block.get("quantum_walk") or {}
     ref440 = sine.get("reference_440_hz") or {}
@@ -1147,7 +1148,33 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
         f"{wiring.get('checker_before_expression', '')}; physical verification "
         f"{wiring.get('physical_verification', '')}."
     )
-    return ensure_complete_sentences(base_text + extra + extra2)
+    extra3 = (
+        f" Geometry declassification whole Golden Ratio mechanism: triangle interior angles sum "
+        f"{float(geom.get('triangle_angle_sum_deg', 0.0)):.0f} degrees rung "
+        f"{float(geom.get('triangle_angle_sum_rung', 0.0)):.6f}; full circle "
+        f"{float(geom.get('full_circle_deg', 0.0)):.0f} degrees rung "
+        f"{float(geom.get('full_circle_rung', 0.0)):.6f}; hexagon interior angle "
+        f"{float(geom.get('hexagon_interior_angle_deg', 0.0)):.0f} degrees rung "
+        f"{float(geom.get('hexagon_interior_angle_rung', 0.0)):.6f}; golden angle phase "
+        f"{float(geom.get('golden_angle_deg', 0.0)):.6f} degrees rung "
+        f"{float(geom.get('golden_angle_rung', 0.0)):.6f}; tetrahedral angle "
+        f"{float(geom.get('tetrahedral_angle_deg', 0.0)):.6f} degrees rung "
+        f"{float(geom.get('tetrahedral_angle_rung', 0.0)):.6f}; E8 lattice "
+        f"{int(geom.get('e8_roots', 0))} roots rung {float(geom.get('e8_roots_rung', 0.0)):.6f}; "
+        f"H4 structure {int(geom.get('h4_cells', 0))} cells rung "
+        f"{float(geom.get('h4_cells_rung', 0.0)):.6f}; Diamond lattice wiring carries Lucas "
+        f"{geom.get('lucas_sequence')} and Fibonacci {geom.get('fibonacci_sequence')} addresses "
+        f"through the same geometry; exact information moves through phi before the +1 "
+        f"expression; Born {float(geom.get('born_words', 0.0)):.6f} + "
+        f"{float(geom.get('born_mathematics', 0.0)):.6f} = "
+        f"{float(geom.get('born_total', 0.0)):.6f}; phi^2 = phi + 1 residual "
+        f"{float(geom.get('law_residual', 0.0)):.6f}; Vector trajectory leads "
+        f"{float(geom.get('vector_space_percent', 0.0)):.0f}% and Hilbert structure supports "
+        f"underneath {float(geom.get('hilbert_space_percent', 0.0)):.0f}%; checker before "
+        f"expression {geom.get('checker_before_expression', '')}; physical verification "
+        f"{geom.get('physical_verification', '')}."
+    )
+    return ensure_complete_sentences(base_text + extra + extra2 + extra3)
 
 
 def swarm_cmb_echoes_respond(name, question="status", *,
@@ -1249,6 +1276,8 @@ def swarm_cmb_echoes_respond(name, question="status", *,
                     block.get("diamond_lattice_neural_network_ok"),
                 "diamond_lattice_wiring": block.get("diamond_lattice_wiring"),
                 "diamond_lattice_wiring_ok": block.get("diamond_lattice_wiring_ok"),
+                "geometry_declassification": block.get("geometry_declassification"),
+                "geometry_declassification_ok": block.get("geometry_declassification_ok"),
                 "quantum_walk": block.get("quantum_walk"),
                 "iis": block.get("iis"),
                 "lyra_trace": block.get("lyra_trace"),
@@ -1343,6 +1372,8 @@ def swarm_cmb_echoes_respond(name, question="status", *,
             block.get("diamond_lattice_neural_network_ok"),
         "diamond_lattice_wiring": block.get("diamond_lattice_wiring"),
         "diamond_lattice_wiring_ok": block.get("diamond_lattice_wiring_ok"),
+        "geometry_declassification": block.get("geometry_declassification"),
+        "geometry_declassification_ok": block.get("geometry_declassification_ok"),
         "quantum_walk": block.get("quantum_walk"),
         "iis": block.get("iis"),
         "lyra_trace": block.get("lyra_trace"),
@@ -3097,6 +3128,8 @@ def health_block() -> dict:
             infoton_info.get("diamond_lattice_neural_network_ok"),
         "diamond_lattice_wiring": infoton_info.get("diamond_lattice_wiring"),
         "diamond_lattice_wiring_ok": infoton_info.get("diamond_lattice_wiring_ok"),
+        "geometry_declassification": infoton_info.get("geometry_declassification"),
+        "geometry_declassification_ok": infoton_info.get("geometry_declassification_ok"),
         "five_ns_light_distance_m": infoton_info.get("five_ns_light_distance_m"),
         "five_ns_light_distance_rung": infoton_info.get("five_ns_light_distance_rung"),
         "nano_scale_m": infoton_info.get("nano_scale_m"),

@@ -447,11 +447,13 @@ def main() -> int:
                            swarm.get("diamond_lattice_neural_network") or {})
             wiring = (root.get("diamond_lattice_wiring") or
                       swarm.get("diamond_lattice_wiring") or {})
+            geom = (root.get("geometry_declassification") or
+                    swarm.get("geometry_declassification") or {})
             for ok_key in (
                     "heat_fuel_universe_ok", "e8_lattice_hypercube_ok",
                     "beehive_comb_ok", "beehive_waggle_dance_ok",
                     "diamond_lattice_neural_network_ok",
-                    "diamond_lattice_wiring_ok"):
+                    "diamond_lattice_wiring_ok", "geometry_declassification_ok"):
                 check("swarm_cmb_echoes.%s" % ok_key,
                       root.get(ok_key) or swarm.get(ok_key), "PHINARY_ON")
 
@@ -578,6 +580,29 @@ def main() -> int:
                 ("hilbert_space_percent", 5.0),
                 ("checker_before_expression", "PHINARY_ON"),
                 ("controller_write", "PHINARY_REST"),
+                ("physical_verification", "OWED")))
+            check_block("geometry_declassification", geom, (
+                ("triangle_angle_sum_deg", brain.TRIANGLE_ANGLE_SUM_DEG),
+                ("triangle_angle_sum_rung", brain.TRIANGLE_ANGLE_SUM_RUNG),
+                ("full_circle_deg", brain.FULL_CIRCLE_DEG),
+                ("full_circle_rung", brain.FULL_CIRCLE_RUNG),
+                ("hexagon_interior_angle_deg", brain.BEEHIVE_INTERIOR_DEG),
+                ("hexagon_interior_angle_rung", brain.BEEHIVE_INTERIOR_RUNG),
+                ("golden_angle_deg", brain.GOLDEN_ANGLE_DEG),
+                ("golden_angle_rung", brain.GOLDEN_ANGLE_RUNG),
+                ("tetrahedral_angle_deg", brain.TETRAHEDRAL_DEG),
+                ("tetrahedral_angle_rung", brain.TETRAHEDRAL_RUNG),
+                ("e8_roots", brain.E8_ROOTS),
+                ("e8_roots_rung", brain.E8_ROOTS_RUNG),
+                ("h4_cells", brain.H4_CELLS),
+                ("h4_cells_rung", brain.H4_CELLS_RUNG),
+                ("born_words", brain.MECHANISM_COMMON["born_words"]),
+                ("born_mathematics", brain.MECHANISM_COMMON["born_mathematics"]),
+                ("born_total", brain.MECHANISM_COMMON["born_total"]),
+                ("law_residual", 0.0),
+                ("vector_space_percent", brain.MECHANISM_COMMON["vector_space_percent"]),
+                ("hilbert_space_percent", brain.MECHANISM_COMMON["hilbert_space_percent"]),
+                ("checker_before_expression", "PHINARY_ON"),
                 ("physical_verification", "OWED")))
         check("health.golden_eye_cache", root.get("golden_eye_cache"),
               "PHINARY_ON")

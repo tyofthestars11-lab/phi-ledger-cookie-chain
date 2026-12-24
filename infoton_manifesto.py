@@ -430,6 +430,7 @@ def swarm_cmb_echoes_block() -> dict:
     waggle = ally.get("beehive_waggle_dance") or {}
     lattice_net = ally.get("diamond_lattice_neural_network") or {}
     wiring = ally.get("diamond_lattice_wiring") or {}
+    geom = ally.get("geometry_declassification") or {}
     law_residual = abs(PHI_SQUARED - PHI - 1.0)
     born_sum = BORN_WORD_WEIGHT + BORN_MATH_WEIGHT
     checks = {
@@ -474,6 +475,7 @@ def swarm_cmb_echoes_block() -> dict:
         "diamond_lattice_neural_network_ok":
             ally["checks"]["diamond_lattice_neural_network"],
         "diamond_lattice_wiring_ok": ally["checks"]["diamond_lattice_wiring"],
+        "geometry_declassification_ok": ally["checks"]["geometry_declassification"],
     }
     return {
         "name": "Swarm CMB Echoes Golden Ratio mechanism",
@@ -539,6 +541,16 @@ def swarm_cmb_echoes_block() -> dict:
             ally["checks"]["diamond_lattice_neural_network"],
         "diamond_lattice_wiring": wiring,
         "diamond_lattice_wiring_ok": ally["checks"]["diamond_lattice_wiring"],
+        "geometry_declassification": geom,
+        "geometry_declassification_ok": ally["checks"]["geometry_declassification"],
+        "triangle_angle_sum_deg": geom.get("triangle_angle_sum_deg"),
+        "triangle_angle_sum_rung": geom.get("triangle_angle_sum_rung"),
+        "full_circle_deg": geom.get("full_circle_deg"),
+        "full_circle_rung": geom.get("full_circle_rung"),
+        "hexagon_interior_angle_deg": geom.get("hexagon_interior_angle_deg"),
+        "hexagon_interior_angle_rung": geom.get("hexagon_interior_angle_rung"),
+        "tetrahedral_angle_deg": geom.get("tetrahedral_angle_deg"),
+        "tetrahedral_angle_rung": geom.get("tetrahedral_angle_rung"),
         "e8_roots": e8.get("e8_roots"),
         "e8_roots_rung": e8.get("e8_roots_rung"),
         "e8_dimension": e8.get("e8_dimension"),
@@ -676,6 +688,16 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
             swarm.get("diamond_lattice_neural_network_ok"),
         "diamond_lattice_wiring": swarm.get("diamond_lattice_wiring"),
         "diamond_lattice_wiring_ok": swarm.get("diamond_lattice_wiring_ok"),
+        "geometry_declassification": swarm.get("geometry_declassification"),
+        "geometry_declassification_ok": swarm.get("geometry_declassification_ok"),
+        "triangle_angle_sum_deg": swarm.get("triangle_angle_sum_deg"),
+        "triangle_angle_sum_rung": swarm.get("triangle_angle_sum_rung"),
+        "full_circle_deg": swarm.get("full_circle_deg"),
+        "full_circle_rung": swarm.get("full_circle_rung"),
+        "hexagon_interior_angle_deg": swarm.get("hexagon_interior_angle_deg"),
+        "hexagon_interior_angle_rung": swarm.get("hexagon_interior_angle_rung"),
+        "tetrahedral_angle_deg": swarm.get("tetrahedral_angle_deg"),
+        "tetrahedral_angle_rung": swarm.get("tetrahedral_angle_rung"),
         "e8_roots": swarm.get("e8_roots"),
         "e8_roots_rung": swarm.get("e8_roots_rung"),
         "e8_dimension": swarm.get("e8_dimension"),
@@ -1239,6 +1261,16 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
             swarm.get("diamond_lattice_neural_network_ok"),
         "diamond_lattice_wiring": swarm.get("diamond_lattice_wiring"),
         "diamond_lattice_wiring_ok": swarm.get("diamond_lattice_wiring_ok"),
+        "geometry_declassification": swarm.get("geometry_declassification"),
+        "geometry_declassification_ok": swarm.get("geometry_declassification_ok"),
+        "triangle_angle_sum_deg": swarm.get("triangle_angle_sum_deg"),
+        "triangle_angle_sum_rung": swarm.get("triangle_angle_sum_rung"),
+        "full_circle_deg": swarm.get("full_circle_deg"),
+        "full_circle_rung": swarm.get("full_circle_rung"),
+        "hexagon_interior_angle_deg": swarm.get("hexagon_interior_angle_deg"),
+        "hexagon_interior_angle_rung": swarm.get("hexagon_interior_angle_rung"),
+        "tetrahedral_angle_deg": swarm.get("tetrahedral_angle_deg"),
+        "tetrahedral_angle_rung": swarm.get("tetrahedral_angle_rung"),
         "e8_roots": swarm.get("e8_roots"),
         "e8_roots_rung": swarm.get("e8_roots_rung"),
         "e8_dimension": swarm.get("e8_dimension"),

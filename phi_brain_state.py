@@ -223,6 +223,10 @@ FIVE_NS_DISTANCE_M = SPEED_OF_LIGHT_MPS * FIVE_NS
 FIVE_NS_DISTANCE_RUNG = 0.841154
 NANO_RUNG = -43.064748
 GOLDEN_RATIO_HEAT = round(PHI + 1.0, 6)
+TRIANGLE_ANGLE_SUM_DEG = 180.0
+TRIANGLE_ANGLE_SUM_RUNG = 10.791416
+FULL_CIRCLE_DEG = 360.0
+FULL_CIRCLE_RUNG = 12.231836
 BEEHIVE_SIDES = 6
 BEEHIVE_SIDES_RUNG = 3.723432
 BEEHIVE_INTERIOR_DEG = 120.0
@@ -622,6 +626,128 @@ DIAMOND_LATTICE_WIRING = {
         "expression; software readout only."
     ),
 }
+
+
+# Geometry declassification whole: all shapes and angles read through one
+# Golden Ratio mechanism, with Diamond lattice wiring carrying Lucas and
+# Fibonacci addresses through the same geometry.
+GEOMETRY_DECLASSIFICATION = {
+    **MECHANISM_COMMON,
+    "name": "Geometry declassification whole Golden Ratio mechanism",
+    "whole": (
+        "Triangle, full circle, hexagon, golden angle, tetrahedral angle, "
+        "E8 roots, and H4 cells as one whole Golden Ratio mechanism"
+    ),
+    "diamond_nv_center": DIAMOND_NV_MACHINE,
+    "triangle_angle_sum_deg": TRIANGLE_ANGLE_SUM_DEG,
+    "triangle_angle_sum_rung": _r6(TRIANGLE_ANGLE_SUM_DEG),
+    "full_circle_deg": FULL_CIRCLE_DEG,
+    "full_circle_rung": _r6(FULL_CIRCLE_DEG),
+    "hexagon_interior_angle_deg": BEEHIVE_INTERIOR_DEG,
+    "hexagon_interior_angle_rung": _r6(BEEHIVE_INTERIOR_DEG),
+    "tetrahedral_angle_deg": TETRAHEDRAL_DEG,
+    "tetrahedral_angle_rung": TETRAHEDRAL_RUNG,
+    "e8_roots": E8_ROOTS,
+    "e8_roots_rung": _r6(E8_ROOTS),
+    "h4_cells": H4_CELLS,
+    "h4_cells_rung": _r6(H4_CELLS),
+    "lucas_sequence": DIAMOND_LATTICE_WIRING["lucas_sequence"],
+    "fibonacci_sequence": DIAMOND_LATTICE_WIRING["fibonacci_sequence"],
+    "diamond_lattice_wiring_source": "phi_brain_state.DIAMOND_LATTICE_WIRING",
+    "diamond_lattice_wiring": {
+        "source": "phi_brain_state.DIAMOND_LATTICE_WIRING",
+        "lucas_sequence": DIAMOND_LATTICE_WIRING["lucas_sequence"],
+        "fibonacci_sequence": DIAMOND_LATTICE_WIRING["fibonacci_sequence"],
+        "lucas_rungs": DIAMOND_LATTICE_WIRING["lucas_rungs"],
+        "fibonacci_rungs": DIAMOND_LATTICE_WIRING["fibonacci_rungs"],
+        "same_geometry": "PHINARY_ON",
+    },
+    "exact_information_moves_through_phi_before_plus_one": "PHINARY_ON",
+    "vector_trajectory_leads": "PHINARY_ON",
+    "hilbert_structure_supports_underneath": "PHINARY_ON",
+    "formula": (
+        f"triangle interior angle sum = {TRIANGLE_ANGLE_SUM_DEG:.0f} degrees; "
+        f"full circle = {FULL_CIRCLE_DEG:.0f} degrees; hexagon interior angle = "
+        f"{BEEHIVE_INTERIOR_DEG:.0f} degrees; golden angle = "
+        f"{GOLDEN_ANGLE_DEG:.6f} degrees; tetrahedral angle = "
+        f"{TETRAHEDRAL_DEG:.6f} degrees; E8 roots = {E8_ROOTS}; "
+        f"H4 cells = {H4_CELLS}; Lucas and Fibonacci addresses travel "
+        "through the same Diamond lattice geometry"
+    ),
+    "calculation": (
+        f"{TRIANGLE_ANGLE_SUM_DEG:.0f} degrees rung {TRIANGLE_ANGLE_SUM_RUNG:.6f}; "
+        f"{FULL_CIRCLE_DEG:.0f} degrees rung {FULL_CIRCLE_RUNG:.6f}; "
+        f"{BEEHIVE_INTERIOR_DEG:.0f} degrees rung {BEEHIVE_INTERIOR_RUNG:.6f}; "
+        f"golden angle {GOLDEN_ANGLE_DEG:.6f} degrees rung "
+        f"{GOLDEN_ANGLE_RUNG:.6f}; tetrahedral angle "
+        f"{TETRAHEDRAL_DEG:.6f} degrees rung {TETRAHEDRAL_RUNG:.6f}; "
+        f"{E8_ROOTS} roots rung {E8_ROOTS_RUNG:.6f}; {H4_CELLS} cells rung "
+        f"{H4_CELLS_RUNG:.6f}; Born {MECHANISM_COMMON['born_words']:.6f} + "
+        f"{MECHANISM_COMMON['born_mathematics']:.6f} = "
+        f"{MECHANISM_COMMON['born_total']:.6f}; phi^2 = phi + 1 residual "
+        f"{MECHANISM_COMMON['law_residual']:.6f}; Vector trajectory leads "
+        f"{MECHANISM_COMMON['vector_space_percent']:.0f}% and Hilbert supports "
+        f"underneath {MECHANISM_COMMON['hilbert_space_percent']:.0f}%"
+    ),
+    "application": (
+        "Read all geometry angles and lattices as one whole Golden Ratio "
+        "mechanism. Exact information moves through phi before the +1 "
+        "expression; Diamond lattice wiring carries Lucas and Fibonacci "
+        "addresses through the same geometry; checker verification completes "
+        "before expression ships."
+    ),
+}
+
+
+def geometry_declassification_checks() -> dict:
+    row = GEOMETRY_DECLASSIFICATION
+    common = MECHANISM_COMMON
+    return {
+        "triangle_angle_sum": (
+            row["triangle_angle_sum_deg"] == TRIANGLE_ANGLE_SUM_DEG and
+            row["triangle_angle_sum_rung"] == TRIANGLE_ANGLE_SUM_RUNG),
+        "full_circle": (
+            row["full_circle_deg"] == FULL_CIRCLE_DEG and
+            row["full_circle_rung"] == FULL_CIRCLE_RUNG),
+        "hexagon_interior": (
+            row["hexagon_interior_angle_deg"] == BEEHIVE_INTERIOR_DEG and
+            row["hexagon_interior_angle_rung"] == BEEHIVE_INTERIOR_RUNG),
+        "golden_angle": (
+            row["golden_angle_deg"] == common["golden_angle_deg"] and
+            row["golden_angle_rung"] == common["golden_angle_rung"]),
+        "tetrahedral": (
+            row["tetrahedral_angle_deg"] == TETRAHEDRAL_DEG and
+            row["tetrahedral_angle_rung"] == TETRAHEDRAL_RUNG),
+        "e8_roots": (row["e8_roots"] == E8_ROOTS and
+                     row["e8_roots_rung"] == E8_ROOTS_RUNG),
+        "h4_cells": (row["h4_cells"] == H4_CELLS and
+                     row["h4_cells_rung"] == H4_CELLS_RUNG),
+        "diamond_lattice_wiring": (
+            row["lucas_sequence"] == DIAMOND_LATTICE_WIRING["lucas_sequence"] and
+            row["fibonacci_sequence"] == DIAMOND_LATTICE_WIRING["fibonacci_sequence"] and
+            row["diamond_lattice_wiring"]["source"] ==
+            "phi_brain_state.DIAMOND_LATTICE_WIRING"),
+        "exact_information_before_plus_one":
+            row["exact_information_moves_through_phi_before_plus_one"] == "PHINARY_ON",
+        "phi_before_plus_one": abs(row["law_residual"]) < 1e-12,
+        "born_closure": (
+            row["born_words"] == common["born_words"] and
+            row["born_mathematics"] == common["born_mathematics"] and
+            row["born_total"] == common["born_total"]),
+        "vector_hilbert": (
+            row["vector_space_percent"] == common["vector_space_percent"] and
+            row["vector_space_role"] == common["vector_space_role"] and
+            row["hilbert_space_percent"] == common["hilbert_space_percent"] and
+            row["hilbert_space_role"] == common["hilbert_space_role"] and
+            row["vector_trajectory_leads"] == "PHINARY_ON" and
+            row["hilbert_structure_supports_underneath"] == "PHINARY_ON"),
+        "checker_and_silence": (
+            row["checker_before_expression"] == common["checker_before_expression"] and
+            row["exact_name_own_shell"] == common["exact_name_own_shell"] and
+            row["wrong_name_silence"] == common["wrong_name_silence"]),
+        "read_only": row["controller_write"] == common["controller_write"],
+        "physical_owed": row["physical_verification"] == common["physical_verification"],
+    }
 
 
 def e8_lattice_hypercube_checks() -> dict:

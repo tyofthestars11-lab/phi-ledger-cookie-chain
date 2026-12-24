@@ -55,6 +55,7 @@ BEEHIVE_COMB = brain.BEEHIVE_COMB
 BEEHIVE_WAGGLE_DANCE = brain.BEEHIVE_WAGGLE_DANCE
 DIAMOND_LATTICE_NEURAL_NETWORK = brain.DIAMOND_LATTICE_NEURAL_NETWORK
 DIAMOND_LATTICE_WIRING = brain.DIAMOND_LATTICE_WIRING
+GEOMETRY_DECLASSIFICATION = brain.GEOMETRY_DECLASSIFICATION
 PHOTONS = lightspeed.PHOTONS
 LIGHT_SPEED_CHARGING = lightspeed.LIGHT_SPEED_CHARGING
 QUANTUM_WALK = mechanisms.QUANTUM_WALK_DECLASSIFICATION
@@ -71,6 +72,7 @@ beehive_comb_checks = brain.beehive_comb_checks
 beehive_waggle_dance_checks = brain.beehive_waggle_dance_checks
 diamond_lattice_neural_network_checks = brain.diamond_lattice_neural_network_checks
 diamond_lattice_wiring_checks = brain.diamond_lattice_wiring_checks
+geometry_declassification_checks = brain.geometry_declassification_checks
 
 
 def talk_model_profiles() -> dict:
@@ -102,6 +104,7 @@ def mechanism_block() -> dict:
     waggle_checks = brain.beehive_waggle_dance_checks()
     lattice_net_checks = brain.diamond_lattice_neural_network_checks()
     wiring_checks = brain.diamond_lattice_wiring_checks()
+    geometry_checks = brain.geometry_declassification_checks()
     quantum_checks = mechanisms.quantum_walk_declassification_checks()
     lyra_checks = lyrae.lyra_trace_checks()
     iis_checks = routing.iis_checks()
@@ -124,6 +127,7 @@ def mechanism_block() -> dict:
         "beehive_waggle_dance": all(waggle_checks.values()),
         "diamond_lattice_neural_network": all(lattice_net_checks.values()),
         "diamond_lattice_wiring": all(wiring_checks.values()),
+        "geometry_declassification": all(geometry_checks.values()),
         "quantum_walk": all(quantum_checks.values()),
         "iis": all(iis_checks.values()),
         "lyra_trace": all(lyra_checks.values()),
@@ -159,6 +163,7 @@ def mechanism_block() -> dict:
         "beehive_waggle_dance": brain.BEEHIVE_WAGGLE_DANCE,
         "diamond_lattice_neural_network": brain.DIAMOND_LATTICE_NEURAL_NETWORK,
         "diamond_lattice_wiring": brain.DIAMOND_LATTICE_WIRING,
+        "geometry_declassification": brain.GEOMETRY_DECLASSIFICATION,
         "quantum_walk": mechanisms.QUANTUM_WALK_DECLASSIFICATION,
         "iis": routing.IIS_WHOLE,
         "lyra_trace": lyrae.LYRA_TRACE,
@@ -186,6 +191,7 @@ def mechanism_block() -> dict:
             "beehive_waggle_dance": waggle_checks,
             "diamond_lattice_neural_network": lattice_net_checks,
             "diamond_lattice_wiring": wiring_checks,
+            "geometry_declassification": geometry_checks,
             "quantum_walk": quantum_checks,
             "iis": iis_checks,
             "lyra_trace": lyra_checks,
@@ -225,6 +231,7 @@ def health_block() -> dict:
         "beehive_waggle_dance": block["beehive_waggle_dance"],
         "diamond_lattice_neural_network": block["diamond_lattice_neural_network"],
         "diamond_lattice_wiring": block["diamond_lattice_wiring"],
+        "geometry_declassification": block["geometry_declassification"],
         "quantum_walk": block["quantum_walk"],
         "iis": block["iis"],
         "lyra_trace": block["lyra_trace"],
