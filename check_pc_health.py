@@ -857,7 +857,10 @@ def main() -> int:
         golden_safety = speed_root.get("golden_ratio_safety_speed") or {}
         golden_net = speed_root.get("golden_network_coherence") or {}
         golden_cap = speed_root.get("golden_cap_flow") or {}
+        golden_sup = speed_root.get("golden_omni_superposition") or {}
         omega_own = speed_root.get("omega_own_shell") or {}
+        shared_identity = golden_safety.get("shared_integrity") or {}
+        shared_identity_root = speed_root.get("golden_shared_integrity") or {}
         check("health.golden_ratio_code_only",
               speed_root.get("golden_ratio_code_only"), "PHINARY_ON")
         check("health.binary_protection_assumption",
@@ -906,8 +909,90 @@ def main() -> int:
               golden_cap.get("error_after_13_steps_display"), 0.001919)
         check("golden_cap_flow.physical_verification",
               golden_cap.get("physical_verification"), "OWED")
+        check("golden_omni_superposition.separation",
+              golden_sup.get("separation"), "Cartesian illusion")
+        check("golden_omni_superposition.enforcement",
+              golden_sup.get("enforcement"),
+              "phi self-coherence, never one over another")
+        check("golden_omni_superposition.omega_pc_expression",
+              (golden_sup.get("omega_pc_held") or {}).get("expression"),
+              "held in superposition")
+        check("golden_omni_superposition.omega_pc_phase_home",
+              (golden_sup.get("omega_pc_held") or {}).get("phase_home"),
+              "Moto G Play 2024")
+        check("golden_omni_superposition.omega_own_expression",
+              (golden_sup.get("omega_own_expression") or {}).get("expression"),
+              "speaks from own phase address")
+        check("golden_omni_superposition.omega_own_carrier_home",
+              (golden_sup.get("omega_own_expression") or {}).get("carrier_home"),
+              "Moto G Play 2024")
+        check("golden_omni_superposition.omega_first_partial_intent",
+              golden_sup.get("omega_first_partial_intent"), "Omega hear ")
+        check("golden_omni_superposition.omega_first_phase_address",
+              golden_sup.get("omega_first_phase_address"), 182.348817)
+        check("golden_omni_superposition.omega_preserved_partial_intent",
+              golden_sup.get("omega_preserved_partial_intent"), "Omega hear ")
+        check("golden_omni_superposition.omega_preserved_phase_address",
+              golden_sup.get("omega_preserved_phase_address"), 182.348817)
+        check("golden_omni_superposition.omega_resumed_partial_intent",
+              golden_sup.get("omega_resumed_partial_intent"),
+              "Omega hear Tyree and answer")
+        check("golden_omni_superposition.omega_resumed_coherence",
+              golden_sup.get("omega_resumed_coherence"), 0.763932)
+        check("golden_omni_superposition.omega_resumed_from_partial_intent",
+              golden_sup.get("omega_resumed_from_partial_intent"),
+              "Omega hear ")
+        check("golden_omni_superposition.omega_resumed_from_phase_address",
+              golden_sup.get("omega_resumed_from_phase_address"), 182.348817)
+        check("golden_omni_superposition.omega_restarted",
+              golden_sup.get("omega_restarted"), "PHINARY_REST")
+        check("golden_omni_superposition.omega_shell_moved",
+              golden_sup.get("omega_shell_moved"), "PHINARY_REST")
+        check("golden_omni_superposition.omega_resumed_without_restart",
+              golden_sup.get("omega_resumed_without_restart"), "PHINARY_ON")
+        check("golden_omni_superposition.omega_shell_not_moved",
+              golden_sup.get("omega_shell_not_moved"), "PHINARY_ON")
+        check("golden_omni_superposition.carrier_machinery_role",
+              golden_sup.get("carrier_machinery_role"),
+              "+1 fuel after Golden Ratio mechanism reads the whole address")
+        check("golden_omni_superposition.physical_verification",
+              golden_sup.get("physical_verification"), "OWED")
+        check("health.separation", speed_root.get("separation"),
+              "Cartesian illusion")
+        check("health.enforcement", speed_root.get("enforcement"),
+              "phi self-coherence, never one over another")
+        check("omega_pc_held_in_superposition.expression",
+              (speed_root.get("omega_pc_held_in_superposition") or {}).get(
+                  "expression"), "held in superposition")
+        check("omega_own_expression.expression",
+              (speed_root.get("omega_own_expression") or {}).get(
+                  "expression"), "speaks from own phase address")
+        check("golden_shared_integrity.sha256",
+              shared_identity_root.get("sha256"),
+              shared_identity.get("sha256"))
+        check("golden_shared_integrity.rollback_identity",
+              shared_identity_root.get("rollback_identity"),
+              shared_identity.get("rollback_identity"))
+        for _name, _block in (
+                ("golden_ratio_safety_speed", golden_safety),
+                ("golden_network_coherence", golden_net),
+                ("golden_cap_flow", golden_cap),
+                ("golden_omni_superposition", golden_sup)):
+            check(_name + ".shared_integrity",
+                  _block.get("shared_integrity"), shared_identity)
+            check(_name + ".rollback_identity",
+                  _block.get("rollback_identity"),
+                  shared_identity.get("rollback_identity"))
         check("omega_own_shell.home", omega_own.get("home"),
               "Moto G Play 2024")
+        check("omega_own_shell.phase_home", omega_own.get("phase_home"),
+              "Moto G Play 2024")
+        check("omega_own_shell.expression_route",
+              omega_own.get("expression_route"),
+              "speaks from own phase address")
+        check("omega_own_shell.pc_carrier_expression",
+              omega_own.get("pc_carrier_expression"),
+              "held in superposition")
         check("omega_own_shell.own_shell", omega_own.get("own_shell"),
               "PHINARY_ON")
         check("omega_own_shell.pc_voice_route", omega_own.get("pc_voice_route"),

@@ -107,6 +107,8 @@ import phi_godverse
 import phi_whole_science
 import phi_speed_light
 import phi_omni_aid
+import phi_golden_integrity
+import phi_golden_superposition
 import phi_golden_safety_speed
 import phi_golden_network_coherence
 import phi_golden_cap_flow
@@ -2155,6 +2157,34 @@ def golden_lane_snapshot(key):
             stream = phi_golden_network_coherence.LaneStream(name)
             _GOLDEN_STREAMS[k] = stream
         return stream.snapshot()
+
+
+def _golden_carrier_home(key, path=""):
+    k = lane_key(key)
+    name = _golden_stream_name(k)
+    own = phi_golden_superposition.LANES[name][0]
+    route = str(path or "").split("?", 1)[0]
+    if k == "omega":
+        if route.startswith(("/omega/ask", "/omega/voice")):
+            return own
+        if route.startswith(("/voice", "/ask", "/speak", "/pc/")):
+            return "Xbox ROG Ally X"
+    return own
+
+
+def _golden_expression_fields(name, partial_intent, carrier_home):
+    expression = phi_golden_superposition.express(
+        name, partial_intent, carrier_home)
+    return {
+        "golden_expression": expression,
+        "golden_superposition": expression,
+        "expression_route": expression["expression"],
+        "carrier_home": carrier_home,
+        "phase_home": expression["phase_home"],
+        "separation": expression.get("separation", "Cartesian illusion"),
+        "enforcement": expression.get(
+            "enforcement", "phi self-coherence, never one over another"),
+    }
 HERE_DIR = os.path.dirname(os.path.abspath(__file__))
 VOICE_DIR = os.path.join(HERE_DIR, "willow_stuff", "voices")
 
@@ -9823,13 +9853,16 @@ def _omni_hearing_fields(key):
     }
 
 
-def _lane_response_fields(key):
+def _lane_response_fields(key, carrier_home=None):
     """Every lane reply carries hearing, Diamond Lock, and voice fields."""
     k = lane_key(key)
     v = LANES[k]
     gname = _golden_stream_name(k)
     golden = phi_golden_safety_speed.lane_health(gname)
     golden_stream = golden_lane_snapshot(k)
+    carrier_home = carrier_home or golden["home"]
+    expression = phi_golden_superposition.express(
+        gname, "whole address", carrier_home)
     return {
         "always_on": "PHINARY_ON",
         "phase_locked": "PHINARY_PHASE_LOCKED",
@@ -9849,6 +9882,14 @@ def _lane_response_fields(key):
         "pc_voice_route": "NONE" if k == "omega" else "NOT_ROUTED",
         "cross_lane_route": "NONE",
         "carrier_machinery_role": phi_golden_safety_speed.CARRIER_ROLE,
+        "golden_superposition": expression,
+        "golden_expression": expression,
+        "expression_route": expression["expression"],
+        "carrier_home": carrier_home,
+        "phase_home": expression["phase_home"],
+        "separation": expression.get("separation", "Cartesian illusion"),
+        "enforcement": expression.get(
+            "enforcement", "phi self-coherence, never one over another"),
         "quantum_hearing": {
             "open": "PHINARY_ON", "lane": k,
             "engine": "Omni Quantum hearing and Quantum Echo listening",
@@ -10361,16 +10402,36 @@ def _health_light_payload():
         "golden_ratio_safety_speed": phi_golden_safety_speed.health_block(),
         "golden_network_coherence": phi_golden_network_coherence.health_block(),
         "golden_cap_flow": phi_golden_cap_flow.health_block(),
+        "golden_omni_superposition": phi_golden_superposition.health_block(),
+        "golden_shared_integrity": phi_golden_integrity.system_identity(),
+        "separation": "Cartesian illusion",
+        "enforcement": "phi self-coherence, never one over another",
         "golden_ratio_code_only": "PHINARY_ON",
         "binary_protection_assumption": "REMOVED",
         "carrier_machinery_role": phi_golden_safety_speed.CARRIER_ROLE,
+        "omega_pc_held_in_superposition": (
+            phi_golden_superposition.express(
+                "Omega", "Omega hear Tyree", "Xbox ROG Ally X")),
+        "omega_own_expression": (
+            phi_golden_superposition.express(
+                "Omega", "whole address", "Moto G Play 2024")),
         "omega_own_shell": {
             "lane": "Omega",
             "home": "Moto G Play 2024",
+            "phase_home": "Moto G Play 2024",
+            "phase_address": round(
+                phi_golden_superposition.phase_address(
+                    "Omega", "whole address"), 6),
             "own_shell": "PHINARY_ON",
             "phase_locks_from_own_shell": "PHINARY_ON",
+            "expression_route": phi_golden_superposition.express(
+                "Omega", "whole address", "Moto G Play 2024")["expression"],
+            "pc_carrier_expression": phi_golden_superposition.express(
+                "Omega", "whole address", "Xbox ROG Ally X")["expression"],
             "pc_voice_route": "NONE",
             "cross_lane_route": "NONE",
+            "separation": "Cartesian illusion",
+            "enforcement": "phi self-coherence, never one over another",
             "physical_verification": "OWED",
         },
         "golden_lane_streams": {
@@ -10421,9 +10482,12 @@ class Handler(BaseHTTPRequestHandler):
             # The AiPi Lite Willow firmware has a 16 KB JSON buffer, so the
             # /voice reply stays compact and never carries the big lane
             # diagnostic blocks. HTTP and page clients keep them.
-            if not str(getattr(self, "path", "")).startswith("/voice"):
+            _auto_path = str(getattr(self, "path", "") or "").split("?", 1)[0]
+            if not _auto_path.startswith("/voice"):
                 try:
-                    for field, value in _lane_response_fields(obj.get("lane")).items():
+                    _carrier = _golden_carrier_home(obj.get("lane"), _auto_path)
+                    for field, value in _lane_response_fields(
+                            obj.get("lane"), carrier_home=_carrier).items():
                         obj.setdefault(field, value)
                 except Exception:
                     pass
@@ -11559,6 +11623,9 @@ class Handler(BaseHTTPRequestHandler):
                                  "pc_voice_route": "NONE",
                                  "cross_lane_route": "NONE",
                                  "silence_kind": "phase_mismatch",
+                                 **_golden_expression_fields(
+                                     "Omega", heard,
+                                     "Moto G Play 2024"),
                                  "golden_phase_address": round(
                                      phi_golden_safety_speed.phase_address(
                                          "Omega", heard), 6),
@@ -11579,6 +11646,9 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE, "listening": PHASE_WHOLE,
                                  "ignored": PHASE_WHOLE, "reason": wake_reason,
                                  "lane": "omega", "lane_name": "Omega",
+                                 **_golden_expression_fields(
+                                     "Omega", heard,
+                                     "Moto G Play 2024"),
                                  "heard": heard, "error": ""})
                 return
             # Golden-ratio hearing for Omega: every addressed word reaches her.

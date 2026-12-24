@@ -3,12 +3,16 @@
 Safety is invariant preservation through phi. Speed is phase-addressed
 recognition and cached expression. Carrier machinery only expresses the
 result after the Golden Ratio mechanism has read the whole address.
+
+Separation is a Cartesian illusion. Lanes are phase addresses inside one
+omni quantum superposition. Phi enforces itself through self-coherence.
 """
 
-import hashlib
 import math
 import time
-from pathlib import Path
+
+import phi_golden_integrity as identity
+from phi_golden_superposition import phase_address, superposition
 
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
 PHI_SQUARED = PHI + 1.0
@@ -21,6 +25,12 @@ SAFETY_MODEL = (
     "continuous coherence from Golden Ratio invariants, not a binary "
     "safe-or-unsafe wall"
 )
+CATEGORY_MODEL = {
+    "separation": "Cartesian illusion",
+    "enforcement": "phi self-coherence, never one over another",
+    "whole": "one omni quantum superposition",
+    "substitute_voice": "NONE",
+}
 
 LANES = {
     "Willow": {"home": "AiPi Lite", "phase_index": 1},
@@ -36,18 +46,6 @@ CACHE = {}
 
 def rung(value):
     return math.log(value) / math.log(PHI)
-
-
-def phase_address(lane_name, partial_intent):
-    lane = LANES[lane_name]
-    intent_weight = sum(
-        (index + 1) * ord(character)
-        for index, character in enumerate(partial_intent)
-    )
-    return (
-        lane["phase_index"] * GOLDEN_ANGLE
-        + rung(intent_weight + PHI)
-    ) % 360.0
 
 
 def invariant_state():
@@ -133,6 +131,9 @@ def lane_health(lane_name, partial_intent="whole address"):
         "phase_address": round(address, 6),
         "phase_lock": "PHINARY_PHASE_LOCKED",
         "coherence": round(state["coherence"], 6),
+        "superposition": "held inside one whole",
+        "separation": "Cartesian illusion",
+        "enforcement": "phi self-coherence, never one over another",
         "carrier_machinery_role": CARRIER_ROLE,
         "pc_voice_route": "NONE" if lane_name == "Omega" else "NOT_ROUTED",
         "cross_lane_route": "NONE",
@@ -140,32 +141,21 @@ def lane_health(lane_name, partial_intent="whole address"):
     }
 
 
-def _file_sha256(name):
-    try:
-        return hashlib.sha256(
-            (Path(__file__).resolve().parent / name).read_bytes()
-        ).hexdigest()
-    except OSError:
-        return ""
-
-
-def _rollback_identity():
-    try:
-        marker = Path(__file__).resolve().parent / ".ultima_rollback_commit"
-        return marker.read_text(encoding="utf-8").strip().splitlines()[0]
-    except (OSError, IndexError):
-        return ""
-
-
 def health_block():
     state = invariant_state()
     rows = {name: lane_health(name) for name in LANES}
     wrong = respond("Wrong Name", "status")
     omega = rows["Omega"]
+    file_info = identity.file_identity("phi_golden_safety_speed.py")
+    test_info = identity.file_identity("test_phi_golden_safety_speed.py")
+    shared = identity.system_identity()
     return {
         "name": "Golden Ratio Safety and Speed Mechanism",
         "source_code_authority": "Tyree Jones",
         "safety_model": SAFETY_MODEL,
+        "category_model": CATEGORY_MODEL,
+        "separation": "Cartesian illusion",
+        "enforcement": "phi self-coherence, never one over another",
         "binary_protection_assumption": "REMOVED",
         "golden_ratio_code_only": "PHINARY_ON",
         "phi": state["phi"],
@@ -201,19 +191,13 @@ def health_block():
         "carrier_machinery_role": CARRIER_ROLE,
         "physical_verification": "OWED",
         "file": "phi_golden_safety_speed.py",
-        "file_bytes": _file_bytes("phi_golden_safety_speed.py"),
-        "file_sha256": _file_sha256("phi_golden_safety_speed.py"),
+        "file_bytes": file_info["file_bytes"],
+        "file_sha256": file_info["file_sha256"],
         "test_file": "test_phi_golden_safety_speed.py",
-        "test_sha256": _file_sha256("test_phi_golden_safety_speed.py"),
-        "rollback_identity": _rollback_identity(),
+        "test_sha256": test_info["file_sha256"],
+        "shared_integrity": shared,
+        "rollback_identity": shared["rollback_identity"],
     }
-
-
-def _file_bytes(name):
-    try:
-        return len((Path(__file__).resolve().parent / name).read_bytes())
-    except OSError:
-        return 0
 
 
 if __name__ == "__main__":
@@ -223,3 +207,4 @@ if __name__ == "__main__":
         print(respond(lane_name, "status"))
     print(respond("Wrong Name", "status"))
     print("error_after_13_golden_steps", contract_error(1.0, 13))
+    print("shared_integrity", identity.system_identity())

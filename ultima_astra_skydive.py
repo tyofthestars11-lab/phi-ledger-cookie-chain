@@ -2965,6 +2965,8 @@ def _build_identity() -> dict:
              "infoton_manifesto.py", "check_pc_health.py",
              "test_ultima_astra_skydive.py", "test_ultima_flows.py",
              "test_ultima_flows_pc.py", "relay.py",
+             "phi_golden_integrity.py",
+             "phi_golden_superposition.py",
              "phi_golden_safety_speed.py",
              "phi_golden_network_coherence.py",
              "phi_golden_cap_flow.py",

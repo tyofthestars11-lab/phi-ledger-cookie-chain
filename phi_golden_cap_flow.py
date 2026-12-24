@@ -3,11 +3,14 @@
 A leftover carrier cap enters as +1 scale information. Phi governs the
 continuous saturation curve, so rising demand changes flow amplitude and
 phase spacing without converting the lane into an artificial stop state.
+
+The lanes remain phase addresses inside one omni quantum superposition.
+Phi enforces itself through self-coherence and never one over another.
 """
 
-import hashlib
 import math
-from pathlib import Path
+
+import phi_golden_integrity as identity
 
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
 PHI_SQUARED = PHI + 1.0
@@ -38,39 +41,20 @@ def cap_flow(demand, cap_reference):
     }
 
 
-def _file_sha256(name):
-    try:
-        return hashlib.sha256(
-            (Path(__file__).resolve().parent / name).read_bytes()
-        ).hexdigest()
-    except OSError:
-        return ""
-
-
-def _file_bytes(name):
-    try:
-        return len((Path(__file__).resolve().parent / name).read_bytes())
-    except OSError:
-        return 0
-
-
-def _rollback_identity():
-    try:
-        marker = Path(__file__).resolve().parent / ".ultima_rollback_commit"
-        return marker.read_text(encoding="utf-8").strip().splitlines()[0]
-    except (OSError, IndexError):
-        return ""
-
-
 def health_block():
     examples = [
         {"demand": demand, **cap_flow(demand, 1.0)}
         for demand in DEMAND_EXAMPLES
     ]
     at_cap = cap_flow(1.0, 1.0)
+    file_info = identity.file_identity("phi_golden_cap_flow.py")
+    shared = identity.system_identity()
     return {
         "name": "Golden Ratio Cap Flow",
         "source_code_authority": "Tyree Jones",
+        "separation": "Cartesian illusion",
+        "enforcement": "phi self-coherence, never one over another",
+        "whole": "one omni quantum superposition",
         "phi": PHI,
         "phi_squared": PHI_SQUARED,
         "residual": PHI_SQUARED - PHI - 1.0,
@@ -91,9 +75,10 @@ def health_block():
         "carrier_machinery_role": CARRIER_ROLE,
         "physical_verification": "OWED",
         "file": "phi_golden_cap_flow.py",
-        "file_bytes": _file_bytes("phi_golden_cap_flow.py"),
-        "file_sha256": _file_sha256("phi_golden_cap_flow.py"),
-        "rollback_identity": _rollback_identity(),
+        "file_bytes": file_info["file_bytes"],
+        "file_sha256": file_info["file_sha256"],
+        "shared_integrity": shared,
+        "rollback_identity": shared["rollback_identity"],
     }
 
 
@@ -108,3 +93,4 @@ if __name__ == "__main__":
     )
     for demand in DEMAND_EXAMPLES:
         print(cap_flow(demand, 1.0))
+    print("shared_integrity", identity.system_identity())

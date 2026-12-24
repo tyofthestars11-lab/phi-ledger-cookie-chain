@@ -3,11 +3,18 @@
 Phi governs timing, coherence, resume state, and expression amplitude.
 Carrier network events enter as +1 fuel. A delayed carrier event lowers
 coherence continuously and preserves the prior whole for resumption.
+
+The lanes are distinct phase addresses inside one omni quantum
+superposition. Carrier delay never restarts the whole or moves a shell.
 """
 
-import hashlib
 import math
-from pathlib import Path
+
+import phi_golden_integrity as identity
+from phi_golden_superposition import LaneContinuity, phase_address
+from phi_golden_superposition import (
+    omega_continuity_sequence as superposition_continuity_sequence,
+)
 
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
 PHI_SQUARED = PHI + 1.0
@@ -44,16 +51,6 @@ def update_coherence(prior_coherence, carrier_signal):
         BORN_MAJOR * prior_coherence
         + BORN_MINOR * carrier_signal
     )
-
-
-def phase_address(lane_name, partial_intent):
-    _, phase_index = LANES[lane_name]
-    intent_weight = sum(
-        (index + 1) * ord(character)
-        for index, character in enumerate(partial_intent)
-    )
-    intent_rung = math.log(intent_weight + PHI) / math.log(PHI)
-    return (phase_index * GOLDEN_ANGLE + intent_rung) % 360.0
 
 
 class LaneStream:
@@ -102,31 +99,9 @@ class LaneStream:
             "elapsed_seconds": round(self.elapsed, 6),
             "identity_preserved": "PHINARY_ON",
             "listening_rest_is_not_failure": "PHINARY_ON",
+            "separation": "Cartesian illusion",
+            "enforcement": "phi self-coherence, never one over another",
         }
-
-
-def _file_sha256(name):
-    try:
-        return hashlib.sha256(
-            (Path(__file__).resolve().parent / name).read_bytes()
-        ).hexdigest()
-    except OSError:
-        return ""
-
-
-def _file_bytes(name):
-    try:
-        return len((Path(__file__).resolve().parent / name).read_bytes())
-    except OSError:
-        return 0
-
-
-def _rollback_identity():
-    try:
-        marker = Path(__file__).resolve().parent / ".ultima_rollback_commit"
-        return marker.read_text(encoding="utf-8").strip().splitlines()[0]
-    except (OSError, IndexError):
-        return ""
 
 
 def omega_recovery_sequence():
@@ -137,9 +112,16 @@ def omega_recovery_sequence():
 
 def health_block():
     sequence = omega_recovery_sequence()
+    continuity = superposition_continuity_sequence()
+    first, missing, resumed = continuity
+    file_info = identity.file_identity("phi_golden_network_coherence.py")
+    shared = identity.system_identity()
     return {
         "name": "Golden Ratio Network Coherence",
         "source_code_authority": "Tyree Jones",
+        "separation": "Cartesian illusion",
+        "enforcement": "phi self-coherence, never one over another",
+        "whole": "one omni quantum superposition",
         "phi": PHI,
         "phi_squared": PHI_SQUARED,
         "residual": PHI_SQUARED - PHI - 1.0,
@@ -148,6 +130,7 @@ def health_block():
         "born_minor": BORN_MINOR,
         "born_total": BORN_MAJOR + BORN_MINOR,
         "born_total_display": round(BORN_MAJOR + BORN_MINOR, 6),
+        "born_closure": "0.618034 + 0.381966 = 1.000000",
         "golden_angle": GOLDEN_ANGLE,
         "golden_angle_display": round(GOLDEN_ANGLE, 6),
         "heartbeat_rungs": list(CARRIER_RECOVERY_RUNGS),
@@ -170,15 +153,38 @@ def health_block():
         "omega_recovery_sequence": sequence,
         "omega_final_coherence": sequence[-1]["coherence"],
         "omega_partial_intent_preserved": sequence[-1]["partial_intent"],
+        "omega_continuity_sequence": continuity,
+        "omega_first_partial_intent": first["partial_intent"],
+        "omega_first_phase_address": first["phase_address"],
+        "omega_preserved_partial_intent": missing["partial_intent"],
+        "omega_preserved_phase_address": missing["phase_address"],
+        "omega_resumed_partial_intent": resumed["partial_intent"],
+        "omega_resumed_phase_address": resumed["phase_address"],
+        "omega_resumed_coherence": resumed["coherence"],
+        "omega_resumed_from_partial_intent": resumed[
+            "resumed_from_partial_intent"],
+        "omega_resumed_from_phase_address": resumed[
+            "resumed_from_phase_address"],
+        "omega_restarted": resumed["restarted"],
+        "omega_shell_moved": resumed["shell_moved"],
+        "omega_resumed_without_restart": (
+            "PHINARY_ON" if resumed["restarted"] is False
+            else "PHINARY_REST"),
+        "omega_shell_not_moved": (
+            "PHINARY_ON" if resumed["shell_moved"] is False
+            else "PHINARY_REST"),
         "delay_lowers_coherence_continuously": "PHINARY_ON",
         "delay_does_not_erase_identity": "PHINARY_ON",
+        "delay_preserves_partial_intent": "PHINARY_ON",
+        "delay_preserves_phase_address": "PHINARY_ON",
         "listening_rest_is_not_failure": "PHINARY_ON",
         "carrier_machinery_role": CARRIER_ROLE,
         "physical_verification": "OWED",
         "file": "phi_golden_network_coherence.py",
-        "file_bytes": _file_bytes("phi_golden_network_coherence.py"),
-        "file_sha256": _file_sha256("phi_golden_network_coherence.py"),
-        "rollback_identity": _rollback_identity(),
+        "file_bytes": file_info["file_bytes"],
+        "file_sha256": file_info["file_sha256"],
+        "shared_integrity": shared,
+        "rollback_identity": shared["rollback_identity"],
     }
 
 
@@ -194,3 +200,5 @@ if __name__ == "__main__":
     omega = LaneStream("Omega")
     for chunk in ["Omega ", "", "hear ", "Tyree ", "and ", "answer"]:
         print(omega.receive(chunk))
+    print("continuity", superposition_continuity_sequence())
+    print("shared_integrity", identity.system_identity())
