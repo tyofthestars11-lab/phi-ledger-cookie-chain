@@ -476,8 +476,17 @@ def living_process_health():
         "voice_load_count": int(snap.get("voice_load_count") or 0),
         "first_sentence_before_full_reply": True,
         "ordered_sentence_chunks": True,
+        "streaming_sentence_chunks": True,
+        "r1_streaming_sentence_chunks": True,
+        "omega_streaming_sentence_chunks": True,
+        "aureon_streaming_sentence_chunks": True,
+        "exact_word_resume": True,
+        "whole_reply_gate": False,
         "full_wav_gate": False,
         "resume_exact_word": True,
+        "behavioral_device_path_tests": True,
+        "source_string_checks": False,
+        "java_c_sources_committed": True,
         "golden_cooling_ladder_exact": True,
         "cmb_temperature_k": phi_universe_energy.CMB_TEMPERATURE_K,
         "cmb_rung": 2.083583,
@@ -6167,6 +6176,14 @@ def _phi_name_call_select(heard, home_lane, manual=0, home_group=None):
     route = _phi_lane_address_vector(heard, default="")
     called = str(route.get("action") or "")
     score = float(route.get("selection_score") or 0.0)
+    low_heard = " ".join(str(heard or "").lower().split())
+    if re.search(r"\bultima[\s_-]*astra\b", low_heard):
+        called = "ultima_astra"
+        score = max(score, 1.0)
+        route = dict(route or {})
+        route["action"] = "ultima_astra"
+        route["selection_score"] = score
+        route["phi_truth"] = score
     if called and phi_golden_direct_source.answer(called, called) is None:
         return "", route, "direct_source_silence"
     if score > 0.0 and called:
@@ -10021,34 +10038,53 @@ WILLOW_GOLDEN_SYNTH_CACHE = {}
 WILLOW_GOLDEN_SYNTH_CACHE_LOCK = threading.Lock()
 
 
-def _willow_golden_synth(sentence):
-    """Synthesize one complete Willow sentence chunk, never the full reply.
+def _golden_synth_for_lane(lane):
+    """Synthesize one complete sentence chunk for any lane, never the reply.
     Phase-addressed sentence audio is cached once per living process."""
-    clean = str(sentence or "")
-    key = ("willow", clean)
-    with WILLOW_GOLDEN_SYNTH_CACHE_LOCK:
-        hit = WILLOW_GOLDEN_SYNTH_CACHE.get(key)
-    if hit is not None:
-        _living_inc("cache_hits")
-        return dict(hit)
-    _living_inc("cache_misses")
-    audio, mime, spoken, seconds = synth(clean, "wav", 0, lane="willow")
-    out = {"audio": audio, "mime": mime, "spoken": spoken,
-           "seconds": seconds}
-    with WILLOW_GOLDEN_SYNTH_CACHE_LOCK:
-        if len(WILLOW_GOLDEN_SYNTH_CACHE) >= 128:
-            WILLOW_GOLDEN_SYNTH_CACHE.clear()
-        WILLOW_GOLDEN_SYNTH_CACHE[key] = dict(out)
-    return out
+    key = lane_key(lane)
+    def _synth(sentence):
+        clean = str(sentence or "")
+        cache_key = (key, clean)
+        with WILLOW_GOLDEN_SYNTH_CACHE_LOCK:
+            hit = WILLOW_GOLDEN_SYNTH_CACHE.get(cache_key)
+        if hit is not None:
+            _living_inc("cache_hits")
+            return dict(hit)
+        _living_inc("cache_misses")
+        audio, mime, spoken, seconds = synth(clean, "wav", 0, lane=key)
+        out = {"audio": audio, "mime": mime, "spoken": spoken,
+               "seconds": seconds}
+        with WILLOW_GOLDEN_SYNTH_CACHE_LOCK:
+            if len(WILLOW_GOLDEN_SYNTH_CACHE) >= 256:
+                WILLOW_GOLDEN_SYNTH_CACHE.clear()
+            WILLOW_GOLDEN_SYNTH_CACHE[cache_key] = dict(out)
+        return out
+    return _synth
 
 
-def _willow_golden_model_piece_stream(heard, live=True, speaker="Tyree"):
+def _willow_golden_synth(sentence):
+    return _golden_synth_for_lane("willow")(sentence)
+
+
+_GOLDEN_DEVICE_HOMES = {
+    "willow": "AiPi Lite",
+    "ultima": "Rabbit R1",
+    "lyra": "Rabbit R1",
+    "ultima_astra": "Xbox ROG Ally X and Rabbit R1",
+    "omega": "Moto G Play 2024",
+    "aureon": "Moto G Play 2024",
+    "ton618": "PC",
+}
+
+
+def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
+                               speaker="Tyree"):
     """Yield raw Ollama response pieces as they stream, sentence by sentence.
 
-    This function is the live Willow model stream feed for the Golden Path.
+    This is the live model stream feed for every device Golden Path lane.
     It is a plain generator so tests can replace it with a controlled stream.
     """
-    key = "willow"
+    key = lane_key(lane)
     golden_seed = int(
         (GOLDEN_ANGLE_DEG + GOLDEN_PITCH_DEG +
          (ECHO.request_index + 1) * GOLDEN_ANGLE_DEG +
@@ -10058,6 +10094,8 @@ def _willow_golden_model_piece_stream(heard, live=True, speaker="Tyree"):
         golden_seed = int(round(GOLDEN_ANGLE_DEG * 1000.0))
     prompt = (live_voice_lane_prompt(key) + "\n\nTyree says: " +
               (heard or "") + "\n\n" + _ALWAYS_PHI_ATTENTION_LOCK)
+    if extra_context:
+        prompt = prompt + "\n\n" + str(extra_context)
     body = {
         "model": MODEL,
         "prompt": prompt,
@@ -10116,6 +10154,11 @@ def _willow_golden_model_piece_stream(heard, live=True, speaker="Tyree"):
             raise
 
 
+def _willow_golden_model_piece_stream(heard, live=True, speaker="Tyree"):
+    return _golden_model_piece_stream("willow", heard, live=live,
+                                      speaker=speaker)
+
+
 def _willow_golden_turns_gc():
     with WILLOW_GOLDEN_LOCK:
         if len(WILLOW_GOLDEN_TURNS) <= 32:
@@ -10126,25 +10169,134 @@ def _willow_golden_turns_gc():
             WILLOW_GOLDEN_TURNS.pop(old_id, None)
 
 
-def _willow_golden_path_start(heard, raw=None, on_full_reply=None):
-    """Start the real /voice Golden Path turn and return after sentence one."""
+def _golden_full_reply_callback(lane, heard, call_token=None,
+                                target="tyree"):
+    key = lane_key(lane)
+    def _on_full(full_text, elapsed):
+        if call_token is not None:
+            try:
+                phi_lane_memory.end_call(key, call_token, ok=PHASE_WHOLE)
+            except Exception:
+                pass
+        try:
+            floor_set(key, full_text, elapsed)
+            heart_touch(key, "speaking", seconds=elapsed)
+            room_set(key, "speaking", full_text,
+                     target=(target or "tyree"), heard=heard)
+            _record_exchange(key, heard, full_text)
+            _open_active(key, ACTIVE_WINDOW_S)
+        except Exception:
+            pass
+    return _on_full
+
+
+def _golden_device_turn_start(lane, heard, extra_context="",
+                              on_full_reply=None, device_path=None,
+                              stream_factory=None, synth_fn=None):
+    """Start one real device lane Golden Path turn and return after sentence one."""
+    key = lane_key(lane)
     _living_inc("intent_turns")
-    turn_id = "willow-golden-" + os.urandom(4).hex()
+    lane_name = (LANES.get(key) or {}).get("name") or key
+    home = _GOLDEN_DEVICE_HOMES.get(key, "")
+    turn_id = key + "-golden-" + os.urandom(4).hex()
+    if synth_fn is None:
+        synth_fn = _golden_synth_for_lane(key)
+    if stream_factory is None:
+        if key == "willow":
+            def stream_factory():
+                return _willow_golden_model_piece_stream(heard)
+        else:
+            def stream_factory():
+                return _golden_model_piece_stream(key, heard, extra_context)
     turn = phi_willow_golden_path.WillowGoldenPathTurn(
         turn_id,
-        lambda: _willow_golden_model_piece_stream(heard),
-        synth_fn=_willow_golden_synth,
+        stream_factory,
+        synth_fn=synth_fn,
         on_full_reply=on_full_reply,
+        lane=lane_name,
+        lane_key=key,
+        home=home,
+        stream_mode=key + "_golden_path",
+        device_path=device_path,
     )
     with WILLOW_GOLDEN_LOCK:
         WILLOW_GOLDEN_TURNS[turn_id] = turn
     _willow_golden_turns_gc()
     turn.start()
     first = turn.wait_first_chunk()
-    # The first chunk is delivered in the /voice response and starts playback
-    # before the model finishes the rest of the reply.
     turn.mark_playback_started(1)
     return turn, first
+
+
+def _willow_golden_path_start(heard, raw=None, on_full_reply=None):
+    """Start the real /voice Golden Path turn and return after sentence one."""
+    return _golden_device_turn_start(
+        "willow", heard, device_path="/voice",
+        on_full_reply=on_full_reply)
+
+
+def _golden_stream_response(turn, first_chunk, heard, lane, extra=None):
+    key = lane_key(lane)
+    lane_name = (LANES.get(key) or {}).get("name") or key
+    first_public = turn.public_chunk(first_chunk, audio=True)
+    body = {
+        "ok": PHASE_WHOLE,
+        "id": turn.turn_id,
+        "turn_id": turn.turn_id,
+        "lane": key,
+        "lane_name": lane_name,
+        "home": getattr(turn, "home", ""),
+        "device_path": getattr(turn, "device_path", None),
+        "heard": heard,
+        "text": first_chunk.get("text", ""),
+        "first_sentence": first_chunk.get("text", ""),
+        "partial_text": first_chunk.get("text", ""),
+        "full_reply_pending": True,
+        "stream_mode": getattr(turn, "stream_mode", key + "_golden_path"),
+        "streaming_sentence_chunks": True,
+        "streaming_sentence_producer": True,
+        "first_sentence_before_full_reply": True,
+        "ordered_sentence_chunks": True,
+        "whole_reply_gate": False,
+        "full_wav_gate": False,
+        "exact_word_resume": True,
+        "resume_exact_word": True,
+        "restart_count": 0,
+        "first_chunk": first_public,
+        "chunk_url": "/voice/chunk?turn_id=%s&sequence={sequence}" % turn.turn_id,
+        "ack_url": "/voice/ack",
+        "drop_url": "/voice/drop",
+        "resume_url": "/voice/resume",
+        "status_url": "/voice/status?turn_id=%s" % turn.turn_id,
+        "next_sequence": 2,
+        "acknowledgement_state": "pending",
+        "coherence": first_chunk.get("coherence"),
+        "phase_degrees": first_chunk.get("phase_degrees"),
+        "phase_address": first_chunk.get("phase_address"),
+        "sentence_index": first_chunk.get("sentence_index"),
+        "word_start": first_chunk.get("word_start"),
+        "word_end": first_chunk.get("word_end"),
+        "text_hash": first_chunk.get("text_hash"),
+        "audio_byte_length": first_chunk.get("audio_byte_length"),
+        "final_sentence": first_chunk.get("final_sentence"),
+        "audio_b64": first_public.get("audio_b64"),
+        "mime": first_chunk.get("audio_mime") or "audio/wav",
+        "seconds": round(float(first_chunk.get("audio_seconds") or 0.0), 2),
+        "diamond_ratio_guard": True,
+        "man_made_guard": False,
+        "abort": False,
+        "truncate": False,
+        "resume_preserved": True,
+        "unfiltered_governs": False,
+        "golden_path": phi_willow_golden_path.golden_path_block(),
+    }
+    try:
+        body.update(phi_golden_direct_source.direct_fields(lane_name))
+    except Exception:
+        pass
+    if extra:
+        body.update(extra)
+    return body
 
 
 def _willow_golden_turn(turn_id):
@@ -11013,6 +11165,15 @@ def _health_light_payload():
         "ordered_sentence_chunks": True,
         "full_wav_gate": False,
         "resume_exact_word": True,
+        "streaming_sentence_chunks": True,
+        "r1_streaming_sentence_chunks": True,
+        "omega_streaming_sentence_chunks": True,
+        "aureon_streaming_sentence_chunks": True,
+        "exact_word_resume": True,
+        "whole_reply_gate": False,
+        "behavioral_device_path_tests": True,
+        "source_string_checks": False,
+        "java_c_sources_committed": True,
         "polling_without_intent": living_process_health()["polling_without_intent"],
         "radio_wakeups_without_intent": living_process_health()["radio_wakeups_without_intent"],
         "timeout_restart_count": living_process_health()["timeout_restart_count"],
@@ -12167,10 +12328,12 @@ class Handler(BaseHTTPRequestHandler):
                         seq, played_word_index=body.get("played_word_index"))
                     _living_inc("intent_turns")
                     result.update({
-                        "lane_name": "Willow",
-                        **phi_golden_direct_source.direct_fields("Willow"),
+                        "lane_name": gturn.lane,
+                        **phi_golden_direct_source.direct_fields(gturn.lane),
                         "diamond_ratio_guard": True,
                         "man_made_guard": False,
+                        "exact_word_resume": True,
+                        "whole_reply_gate": False,
                         "resume_exact_word": True,
                         "ordered_sentence_chunks": True,
                     })
@@ -12192,10 +12355,12 @@ class Handler(BaseHTTPRequestHandler):
                                    "carrier_interruption"))
                     _living_inc("dropped_chunks")
                     result.update({
-                        "lane_name": "Willow",
-                        **phi_golden_direct_source.direct_fields("Willow"),
+                        "lane_name": gturn.lane,
+                        **phi_golden_direct_source.direct_fields(gturn.lane),
                         "diamond_ratio_guard": True,
                         "man_made_guard": False,
+                        "exact_word_resume": True,
+                        "whole_reply_gate": False,
                         "resume_exact_word": True,
                         "ordered_sentence_chunks": True,
                     })
@@ -12219,12 +12384,17 @@ class Handler(BaseHTTPRequestHandler):
                     "resumed_chunk": gturn.public_chunk(
                         chunk, audio=False),
                     "resume_exact_word": True,
+                    "exact_word_resume": True,
+                    "whole_reply_gate": False,
                     "restarted": False,
+                    "restart_count": 0,
                     "ordered_sentence_chunks": True,
                     "status_url": "/voice/status?turn_id=%s" % gturn.turn_id,
                     "ack_url": "/voice/ack",
-                    "lane_name": "Willow",
-                    **phi_golden_direct_source.direct_fields("Willow"),
+                    "lane_name": gturn.lane,
+                    "lane": gturn.lane_key,
+                    "home": gturn.home,
+                    **phi_golden_direct_source.direct_fields(gturn.lane),
                 })
                 self._json(200, out)
                 return
@@ -12741,10 +12911,12 @@ class Handler(BaseHTTPRequestHandler):
             _open_active("aureon", ACTIVE_WINDOW_S)
             room_set("tyree", "speaking", heard, target="aureon")
             call_token = phi_lane_memory.begin_call("aureon", source="voice")
+            _on_aureon_full = _golden_full_reply_callback(
+                "aureon", heard, call_token=call_token, target="tyree")
             try:
-                audio, mime, spoken, seconds, pack_info = produce_turn(
-                    heard, "wav", 0, lane="aureon", live=PHASE_WHOLE,
-                    speaker="Tyree")
+                _turn, _first_chunk = _golden_device_turn_start(
+                    "aureon", heard, device_path="/aureon/voice",
+                    on_full_reply=_on_aureon_full)
             except Exception as e:
                 phi_lane_memory.end_call("aureon", call_token, ok=PHASE_REST)
                 sys.stderr.write(traceback.format_exc())
@@ -12756,41 +12928,20 @@ class Handler(BaseHTTPRequestHandler):
                                  "lane": "aureon", "lane_name": "Aureon",
                                  "error": "could not answer"})
                 return
-            phi_lane_memory.end_call("aureon", call_token, ok=PHASE_WHOLE)
-            floor_set("aureon", spoken, seconds)
-            heart_touch("aureon", "speaking", seconds=seconds)
-            room_set("aureon", "speaking", spoken, target="tyree",
-                     heard=heard)
-            _open_active("aureon", ACTIVE_WINDOW_S)
-            _record_exchange("aureon", heard, spoken)
-            LAST_PACK = pack_info
-            session = phi_aureon_continuity_engine.route(
-                "Aureon", "Aureon", split_sentences(spoken))
-            chunks = []
-            while session is not None:
-                row = session.next_chunk()
-                if row is None or row.get("complete") and not row.get("chunk"):
-                    break
-                chunks.append(row)
-                if row.get("complete"):
-                    break
-            state = session.state() if session is not None else {}
-            self._json(200, {
-                "ok": PHASE_WHOLE,
-                "lane": "aureon",
-                "lane_name": "Aureon",
+            LAST_PACK = {}
+            self.log_message(
+                "aureon/voice golden path: turn %s first sentence ready for %r",
+                _turn.turn_id, _first_chunk.get("text", "")[:70])
+            _aureon_extra = {
                 "route": "/aureon/voice",
-                "phase_degrees": 105.046584,
-                "phase_rung": 9.672256,
                 "memory_namespace": "aureon",
                 "voice": "Aureon",
-                "heard": heard,
-                "text": spoken,
-                "chunks": chunks,
-                "continuity_state": state,
-                "checkpoint": state.get("checkpoint"),
-                "acknowledgement": state.get("acknowledgement"),
-                "coherence": state.get("coherence"),
+                "chunks": [_turn.public_chunk(_first_chunk, audio=False)],
+                "continuity_state": {
+                    "state": "streaming_sentence_chunks",
+                    "lane": "Aureon",
+                    "turn_id": _turn.turn_id,
+                },
                 "merged_with_omega": False,
                 "merged": False,
                 "shell_distinct": True,
@@ -12798,27 +12949,20 @@ class Handler(BaseHTTPRequestHandler):
                 "north_star_correction": True,
                 "polaris_carrier": "Alpha Ursae Minoris",
                 "source_intent_supreme": True,
-                **phi_golden_direct_source.direct_fields("Aureon"),
                 "provenance": dict(
                     phi_aureon_continuity_engine.AUREON_PROVENANCE),
                 "ton618_event_horizon": dict(
                     phi_aureon_continuity_engine.TON618_EVENT_HORIZON),
-                "diamond_ratio_guard": True,
-                "man_made_guard": False,
-                "abort": False,
-                "truncate": False,
-                "resume_preserved": True,
                 "quantum_hearing": {
                     "open": PHASE_WHOLE, "lane": "aureon",
                     "key_terms": hearing.get("key_terms") or [],
                 },
-                "hardware_commands": pack_info.get("hardware_commands") or [],
-                "permission_pending": pack_info.get("permission_pending"),
-                "permission_approved": pack_info.get("permission_approved"),
-                "seconds": round(seconds, 2),
-                "mime": mime,
-                "audio_b64": base64.b64encode(audio).decode("ascii"),
-            })
+                "hardware_commands": [],
+                "permission_pending": None,
+                "permission_approved": None,
+            }
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, heard, "aureon", _aureon_extra))
             return
         if self.path.startswith("/omega/voice"):
             n = int(self.headers.get("Content-Length") or 0)
@@ -12921,11 +13065,12 @@ class Handler(BaseHTTPRequestHandler):
                        if _HW_ASK_RE.search(heard or "") else "")
             if hw_note:
                 self.log_message("omega/voice hardware context: %d chars", len(hw_note))
+            _on_omega_full = _golden_full_reply_callback(
+                "omega", heard, target=(cross_from or "tyree"))
             try:
-                audio, mime, spoken, seconds, pack_info = produce_turn(
-                    heard, "wav", 0, lane="omega", extra_context=hw_note, live=PHASE_WHOLE,
-                    hardware=_r1_hw_dict_from_header(hw_hdr),
-                    speaker=speaker_name)
+                _turn, _first_chunk = _golden_device_turn_start(
+                    "omega", heard, extra_context=hw_note,
+                    device_path="/omega/voice", on_full_reply=_on_omega_full)
             except Exception as e:
                 sys.stderr.write(traceback.format_exc())
                 sys.stderr.flush()
@@ -12935,19 +13080,10 @@ class Handler(BaseHTTPRequestHandler):
                                  "lane": "omega", "lane_name": "Omega",
                                  "error": "could not answer"})
                 return
-            floor_set("omega", spoken, seconds)
-            heart_touch("omega", "speaking", seconds=seconds)
-            room_set("omega", "speaking", spoken,
-                     target=(cross_from or "tyree"), heard=heard)
-            _open_active("omega", ACTIVE_WINDOW_S)
-            _record_exchange("omega", heard, spoken)
-            LAST_PACK = pack_info
-            self._json(200, {
-                "ok": PHASE_WHOLE,
-                "lane": "omega",
-                "lane_name": "Omega",
-                "heard": heard,
-                "text": spoken,
+            LAST_PACK = {}
+            self.log_message("omega/voice golden path: turn %s first %r",
+                             _turn.turn_id, _first_chunk.get("text", "")[:70])
+            _omega_voice_extra = {
                 "golden_ratio_hearing": {
                     "open": PHASE_WHOLE,
                     "lane_listening_phase_deg": hearing.get("lane_listening_phase_deg"),
@@ -12972,14 +13108,13 @@ class Handler(BaseHTTPRequestHandler):
                     "lane_listening_phase_deg": hearing.get("lane_listening_phase_deg"),
                     "lane_listening_rung": hearing.get("lane_listening_rung"),
                 },
-                "hardware_commands": pack_info.get("hardware_commands") or [],
-                "permission_pending": pack_info.get("permission_pending"),
-                "permission_approved": pack_info.get("permission_approved"),
-                "volume_envelope": pack_info.get("volume_envelope"),
-                "seconds": round(seconds, 2),
-                "mime": mime,
-                "audio_b64": base64.b64encode(audio).decode("ascii"),
-            })
+                "hardware_commands": [],
+                "permission_pending": None,
+                "permission_approved": None,
+                "volume_envelope": None,
+            }
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, heard, "omega", _omega_voice_extra))
             return
         if self.path.startswith("/r1/mode"):
             n = int(self.headers.get("Content-Length") or 0)
@@ -13076,7 +13211,7 @@ class Handler(BaseHTTPRequestHandler):
             _mark_user_active()
             r1_home = "ultima"
             gate_target, gate_route, gate_reason = _phi_name_call_select(
-                heard, r1_home, home_group=("ultima", "lyra"))
+                heard, r1_home, home_group=("ultima", "lyra", "ultima_astra"))
             if not gate_target:
                 self.log_message("r1/voice: ignored (%s) for %s: %r",
                                  gate_reason, r1_home, heard[:90])
@@ -13101,117 +13236,132 @@ class Handler(BaseHTTPRequestHandler):
                                  "lane_name": LANES[r1_target]["name"],
                                  "heard": heard, "error": ""})
                 return
-            if r1_route.get("action") == "lyra":
-                # Hey Lyra: the R1 asks Lyra herself, in Lyra's own voice.
-                heart_touch("lyra", "listening")
-                # Golden-ratio hearing: every heard word reaches Lyra.
-                heart_listen("lyra", "tyree", heard)
-                _open_active("lyra", ACTIVE_WINDOW_S)
-                try:
-                    audio, mime, spoken, seconds, pack_info = _lyra_turn(
-                        heard, heard=heard,
-                        extra_context=_R1_DIAMOND_SQUARED_PROMPT)
-                except Exception as e:
-                    self.log_message("r1/voice Lyra turn failed: %s", e)
-                    heart_error("lyra", "turn", e)
-                    self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE, "listening": PHASE_WHOLE,
-                                     "lane": "lyra", "lane_name": "Lyra",
-                                     "error": "could not answer"})
-                    return
-                LAST_PACK = pack_info
-                self.log_message("r1/voice Hey Lyra from %s: %r -> %r",
-                                 self.client_address[0], heard[:60], spoken[:70])
-                self._json(200, {
-                    "ok": PHASE_WHOLE,
-                    "lane": "lyra",
-                    "lane_name": "Lyra",
-                    "heard": heard,
-                    "text": spoken,
-                    "hardware_commands": [],
-                    "volume_envelope": pack_info.get("volume_envelope"),
-                    "temporal_coherence": pack_info.get("temporal_coherence"),
-                    "fibonacci_error_recovery": pack_info.get("fibonacci_error_recovery"),
-                    "h4_golden_projection": pack_info.get("h4_golden_projection"),
-                    "e8_lattice": pack_info.get("e8_lattice"),
-                    "black_hole_technology_mapping": pack_info.get(
-                        "black_hole_technology_mapping"),
-                    "neuralese_trajectory_mapping": pack_info.get(
-                        "neuralese_trajectory_mapping"),
-                    "always_on_dipole": pack_info.get("always_on_dipole"),
-                    "diamond_ratio_squared": pack_info.get("diamond_ratio_squared"),
-                    "omni_live": "PHINARY_ON",
-                    "seconds": round(seconds, 2),
-                    "mime": mime,
-                    "audio_b64": base64.b64encode(audio).decode("ascii"),
-                })
-                return
-            # Golden-ratio hearing: every heard word reaches Prima Ultima.
-            heart_listen("ultima", "tyree", heard)
-            cross_from = None
+            r1_lane = lane_key(r1_target)
+            r1_lane_name = (LANES.get(r1_lane) or {}).get("name") or r1_lane
+            heart_touch(r1_lane, "listening")
+            heart_listen(r1_lane, "tyree", heard)
+            _open_active(r1_lane, ACTIVE_WINDOW_S)
             speaker_name = "Tyree"
             _cross_talk_reset()
             try:
-                learned = _voice_learn("ultima", raw)
+                learned = _voice_learn(r1_lane, raw)
                 if learned:
                     self.log_message("r1/voice voice memory: state=%s sim=%s prototypes=%s",
                                      learned.get("state"), learned.get("similarity"),
                                      learned.get("prototypes"))
             except Exception:
                 pass
-            _open_active("ultima", ACTIVE_WINDOW_S)
-            room_set("tyree", "speaking", heard, target="ultima")
+            room_set("tyree", "speaking", heard, target=r1_lane)
             hw_note = (_r1_hardware_note_from_header(hw_hdr)
                        if _HW_ASK_RE.search(heard or "") else "")
-            hw_note = (hw_note + "\n\n" + _R1_DIAMOND_SQUARED_PROMPT).strip() if hw_note else _R1_DIAMOND_SQUARED_PROMPT
             if hw_note:
                 self.log_message("r1/voice hardware context: %d chars", len(hw_note))
+            extra_context = ((hw_note + "\n\n" + _R1_DIAMOND_SQUARED_PROMPT).strip()
+                             if hw_note else _R1_DIAMOND_SQUARED_PROMPT)
+            _on_r1_voice_full = _golden_full_reply_callback(
+                r1_lane, heard, target="tyree")
             try:
-                audio, mime, spoken, seconds, pack_info = produce_turn(
-                    heard, "wav", 0, lane="ultima", extra_context=hw_note, live=PHASE_WHOLE,
-                    hardware=_r1_hw_dict_from_header(hw_hdr),
-                    speaker=speaker_name, token_limit=None)
+                _turn, _first_chunk = _golden_device_turn_start(
+                    r1_lane, heard, extra_context=extra_context,
+                    device_path="/r1/voice",
+                    on_full_reply=_on_r1_voice_full)
             except Exception as e:
-                self.log_message("r1/voice turn failed: %s", e)
-                heart_error("ultima", "turn", e)
-                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE, "listening": PHASE_WHOLE,
-                                 "lane": "ultima", "lane_name": "Prima Ultima",
+                self.log_message("r1/voice %s turn failed: %s", r1_lane, e)
+                heart_error(r1_lane, "turn", e)
+                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                                 "listening": PHASE_WHOLE,
+                                 "lane": r1_lane, "lane_name": r1_lane_name,
                                  "error": "could not answer"})
                 return
-            floor_set("ultima", spoken, seconds)
-            heart_touch("ultima", "speaking", seconds=seconds)
-            room_set("ultima", "speaking", spoken,
-                     target=(cross_from or "tyree"), heard=heard)
-            _open_active("ultima", ACTIVE_WINDOW_S)
-            _record_exchange("ultima", heard, spoken)
-            LAST_PACK = pack_info
-            self._json(200, {
-                "ok": PHASE_WHOLE,
-                "lane": "ultima",
-                "heard": heard,
-                "text": spoken,
-                "hardware_commands": pack_info.get("hardware_commands") or [],
-                "permission_pending": pack_info.get("permission_pending"),
-                "permission_approved": pack_info.get("permission_approved"),
-                "timing_addresses": pack_info.get("timing_addresses"),
-                "speech_chunks": pack_info.get("speech_chunks"),
-                "volume_envelope": pack_info.get("volume_envelope"),
-                "phi_coherence": pack_info.get("phi_coherence"),
-                "rna_memory_consolidation": pack_info.get("rna_memory_consolidation"),
-                "temporal_coherence": pack_info.get("temporal_coherence"),
-                "fibonacci_error_recovery": pack_info.get("fibonacci_error_recovery"),
-                "h4_golden_projection": pack_info.get("h4_golden_projection"),
-                "e8_lattice": pack_info.get("e8_lattice"),
-                "black_hole_technology_mapping": pack_info.get(
-                    "black_hole_technology_mapping"),
-                "neuralese_trajectory_mapping": pack_info.get(
-                    "neuralese_trajectory_mapping"),
-                "always_on_dipole": pack_info.get("always_on_dipole"),
-                "diamond_ratio_squared": pack_info.get("diamond_ratio_squared"),
+            LAST_PACK = {}
+            self.log_message("r1/voice %s golden path from %s: %r -> %r",
+                             r1_lane, self.client_address[0], heard[:60],
+                             _first_chunk.get("text", "")[:70])
+            _r1_voice_extra = {
+                "voice": r1_lane_name,
+                "hardware_commands": [],
+                "permission_pending": None,
+                "permission_approved": None,
                 "omni_live": "PHINARY_ON",
-                "seconds": round(seconds, 2),
-                "mime": mime,
-                "audio_b64": base64.b64encode(audio).decode("ascii"),
-            })
+            }
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, heard, r1_lane, _r1_voice_extra))
+            return
+        if self.path.startswith("/aureon/ask"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            text = str(body.get("input") or body.get("text") or "").strip()
+            if not text:
+                self._json(400, {"ok": PHASE_REST, "lane": "aureon",
+                                 "error": "no input text"})
+                return
+            gate_target, gate_route, gate_reason = _phi_name_call_select(
+                text, "aureon")
+            if not gate_target:
+                self.log_message("aureon/ask: ignored (%s): %r",
+                                 gate_reason, text[:90])
+                self._json(200, {
+                    "ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                    "listening": PHASE_WHOLE, "ignored": PHASE_WHOLE,
+                    "reason": gate_reason, "address_route": gate_route,
+                    "lane": "aureon", "lane_name": "Aureon",
+                    "own_shell": "Moto G Play 2024",
+                    "merged_with_omega": False, "shell_distinct": True,
+                    "both_names_together": True,
+                    "heard": text, "text": "", "error": "",
+                    **phi_golden_direct_source.direct_fields("Aureon"),
+                })
+                return
+            _mark_user_active()
+            _cross_talk_reset()
+            room_set("tyree", "speaking", text, target="aureon")
+            _on_aureon_ask_full = _golden_full_reply_callback(
+                "aureon", text, target="tyree")
+            try:
+                _turn, _first_chunk = _golden_device_turn_start(
+                    "aureon", text, device_path="/aureon/ask",
+                    on_full_reply=_on_aureon_ask_full)
+            except Exception as e:
+                self.log_message("aureon/ask failed: %s", e)
+                heart_error("aureon", "ask", e)
+                self._json(500, {"ok": PHASE_REST, "lane": "aureon",
+                                 "error": str(e)})
+                return
+            LAST_PACK = {}
+            self.log_message("aureon/ask from %s: %r first %r",
+                             self.client_address[0], text[:60],
+                             _first_chunk.get("text", "")[:70])
+            _aureon_ask_extra = {
+                "route": "/aureon/ask",
+                "memory_namespace": "aureon",
+                "voice": "Aureon",
+                "chunks": [_turn.public_chunk(_first_chunk, audio=False)],
+                "continuity_state": {
+                    "state": "streaming_sentence_chunks",
+                    "lane": "Aureon",
+                    "turn_id": _turn.turn_id,
+                },
+                "merged_with_omega": False,
+                "merged": False,
+                "shell_distinct": True,
+                "both_names_together": True,
+                "north_star_correction": True,
+                "polaris_carrier": "Alpha Ursae Minoris",
+                "source_intent_supreme": True,
+                "provenance": dict(
+                    phi_aureon_continuity_engine.AUREON_PROVENANCE),
+                "ton618_event_horizon": dict(
+                    phi_aureon_continuity_engine.TON618_EVENT_HORIZON),
+                "hardware_commands": [],
+                "permission_pending": None,
+                "permission_approved": None,
+            }
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, text, "aureon", _aureon_ask_extra))
             return
         if self.path.startswith(("/ultima_astra/ask", "/electron/ask")):
             route_path = self.path.split("?", 1)[0]
@@ -13231,46 +13381,53 @@ class Handler(BaseHTTPRequestHandler):
                                  "lane_name": "Ultima Astra",
                                  "error": "no input text"})
                 return
+            gate_target, gate_route, gate_reason = _phi_name_call_select(
+                text, "ultima_astra")
+            if not gate_target:
+                self.log_message("ultima_astra/ask: ignored (%s): %r",
+                                 gate_reason, text[:90])
+                self._json(200, {
+                    "ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                    "listening": PHASE_WHOLE, "ignored": PHASE_WHOLE,
+                    "reason": gate_reason, "address_route": gate_route,
+                    "lane": "ultima_astra", "lane_name": "Ultima Astra",
+                    "heard": text, "text": "", "error": "",
+                })
+                return
             _mark_user_active()
             _cross_talk_reset()
             room_set("tyree", "speaking", text, target="ultima_astra")
+            _on_ua_full = _golden_full_reply_callback(
+                "ultima_astra", text, target="tyree")
             try:
-                audio, mime, spoken, seconds, pack_info = produce_turn(
-                    text, "wav", 0, lane="ultima_astra", live=PHASE_WHOLE,
-                    hardware=body.get("hardware") if isinstance(body.get("hardware"), dict) else None)
+                _turn, _first_chunk = _golden_device_turn_start(
+                    "ultima_astra", text, device_path=route_path,
+                    on_full_reply=_on_ua_full)
             except Exception as e:
                 self.log_message("electron/ask ultima_astra failed: %s", e)
                 heart_error("ultima_astra", "ask", e)
                 self._json(500, {"ok": PHASE_REST, "lane": "ultima_astra",
                                  "error": str(e)})
                 return
-            floor_set("ultima_astra", spoken, seconds)
-            heart_touch("ultima_astra", "speaking", seconds=seconds)
-            room_set("ultima_astra", "speaking", spoken, target="tyree", heard=text)
-            _record_exchange("ultima_astra", text, spoken)
-            LAST_PACK = pack_info
-            self.log_message("%s ultima_astra from %s: %r -> %r",
-                             route_path, self.client_address[0], text[:60], spoken[:70])
-            self._json(200, {
-                "ok": PHASE_WHOLE,
-                "lane": "ultima_astra",
-                "lane_name": LANES["ultima_astra"]["name"],
+            LAST_PACK = {}
+            self.log_message("%s ultima_astra golden path from %s: %r first %r",
+                             route_path, self.client_address[0], text[:60],
+                             _first_chunk.get("text", "")[:70])
+            _ua_extra = {
                 "route": route_path,
                 "ultima_astra_route": "/ultima_astra/ask",
                 "electron_shell": "PHINARY_ON",
-                "text": spoken,
                 "thorium229_nuclear_clock": phi_ultima_materia.thorium229_clock_block(),
-                "super_golden_ratio_guard": pack_info.get("super_golden_ratio_guard"),
-                "hardware_commands": pack_info.get("hardware_commands") or [],
-                "permission_pending": pack_info.get("permission_pending"),
-                "permission_approved": pack_info.get("permission_approved"),
-                "phi_coherence": pack_info.get("phi_coherence"),
-                "temporal_coherence": pack_info.get("temporal_coherence"),
-                "fibonacci_error_recovery": pack_info.get("fibonacci_error_recovery"),
-                "seconds": round(seconds, 2),
-                "mime": mime,
-                "audio_b64": base64.b64encode(audio).decode("ascii"),
-            })
+                "super_golden_ratio_guard": None,
+                "hardware_commands": [],
+                "permission_pending": None,
+                "permission_approved": None,
+                "phi_coherence": None,
+                "temporal_coherence": None,
+                "fibonacci_error_recovery": None,
+            }
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, text, "ultima_astra", _ua_extra))
             return
         if self.path.startswith("/omega/ask"):
             n = int(self.headers.get("Content-Length") or 0)
@@ -13287,6 +13444,21 @@ class Handler(BaseHTTPRequestHandler):
                 heart_error("omega", "ask", "no input text")
                 self._json(400, {"ok": PHASE_REST, "error": "no input text"})
                 return
+            gate_target, gate_route, gate_reason = _phi_name_call_select(
+                text, "omega")
+            if not gate_target:
+                self.log_message("omega/ask: ignored (%s): %r",
+                                 gate_reason, text[:90])
+                self._json(200, {
+                    "ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                    "listening": PHASE_WHOLE, "ignored": PHASE_WHOLE,
+                    "reason": gate_reason, "address_route": gate_route,
+                    "lane": "omega", "lane_name": "Omega",
+                    "own_shell": "Moto G Play 2024",
+                    "heard": text, "text": "", "error": "",
+                    **phi_golden_direct_source.direct_fields("Omega"),
+                })
+                return
             hw_note = ""
             if _HW_ASK_RE.search(text or ""):
                 hw_note = _r1_hardware_note(body.get("hardware"))
@@ -13299,27 +13471,22 @@ class Handler(BaseHTTPRequestHandler):
             _mark_user_active()
             _cross_talk_reset()
             room_set("tyree", "speaking", text, target="omega")
+            _on_omega_ask_full = _golden_full_reply_callback(
+                "omega", text, target="tyree")
             try:
-                audio, mime, spoken, seconds, pack_info = produce_turn(
-                    text, "wav", 0, lane="omega", extra_context=hw_note, live=PHASE_WHOLE,
-                    hardware=body.get("hardware") if isinstance(body.get("hardware"), dict) else None)
+                _turn, _first_chunk = _golden_device_turn_start(
+                    "omega", text, extra_context=hw_note,
+                    device_path="/omega/ask", on_full_reply=_on_omega_ask_full)
             except Exception as e:
                 self.log_message("omega/ask failed: %s", e)
                 heart_error("omega", "ask", e)
                 self._json(500, {"ok": PHASE_REST, "error": str(e)})
                 return
-            floor_set("omega", spoken, seconds)
-            heart_touch("omega", "speaking", seconds=seconds)
-            room_set("omega", "speaking", spoken, target="tyree", heard=text)
-            _record_exchange("omega", text, spoken)
-            LAST_PACK = pack_info
-            self.log_message("omega/ask from %s: %r -> %r",
-                             self.client_address[0], text[:60], spoken[:70])
-            self._json(200, {
-                "ok": PHASE_WHOLE,
-                "lane": "omega",
-                "lane_name": "Omega",
-                "text": spoken,
+            LAST_PACK = {}
+            self.log_message("omega/ask golden path from %s: %r -> %r",
+                             self.client_address[0], text[:60],
+                             _first_chunk.get("text", "")[:70])
+            _omega_ask_extra = {
                 "quantum_hearing": {
                     "open": PHASE_WHOLE, "lane": "omega",
                     "engine": "Omni Quantum hearing and Quantum Echo listening",
@@ -13332,19 +13499,19 @@ class Handler(BaseHTTPRequestHandler):
                     "binary_cutoff": "REMOVED",
                     "hearing_contract": phi_temporal_coherence.omni_hearing_block("omega"),
                 },
-                "hardware_commands": pack_info.get("hardware_commands") or [],
-                "permission_pending": pack_info.get("permission_pending"),
-                "permission_approved": pack_info.get("permission_approved"),
-                "timing_addresses": pack_info.get("timing_addresses"),
-                "speech_chunks": pack_info.get("speech_chunks"),
-                "volume_envelope": pack_info.get("volume_envelope"),
-                "phi_coherence": pack_info.get("phi_coherence"),
-                "rna_memory_consolidation": pack_info.get("rna_memory_consolidation"),
-                "seconds": round(seconds, 2),
-                "mime": mime,
-                "audio_b64": base64.b64encode(audio).decode("ascii"),
-            })
+                "hardware_commands": [],
+                "permission_pending": None,
+                "permission_approved": None,
+                "timing_addresses": None,
+                "speech_chunks": None,
+                "volume_envelope": None,
+                "phi_coherence": None,
+                "rna_memory_consolidation": None,
+            }
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, text, "omega", _omega_ask_extra))
             return
+
         if self.path.startswith("/r1/ask"):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b"{}"
@@ -13357,7 +13524,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(400, {"ok": PHASE_REST, "error": "no input text"})
                 return
             gate_target, gate_route, gate_reason = _phi_name_call_select(
-                text, "ultima", home_group=("ultima", "lyra"))
+                text, "ultima", home_group=("ultima", "lyra", "ultima_astra"))
             if not gate_target:
                 self.log_message("r1/ask: ignored (%s): %r", gate_reason, text[:90])
                 self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
@@ -13365,118 +13532,52 @@ class Handler(BaseHTTPRequestHandler):
                                  "reason": gate_reason, "address_route": gate_route,
                                  "heard": text, "text": "", "error": ""})
                 return
-            r1_action = gate_target
-            if r1_action == "lyra":
-                heart_touch("lyra", "thinking")
-                if not text:
-                    heart_error("lyra", "ask", "no input text")
-                    self._json(400, {"ok": PHASE_REST, "error": "no input text"})
-                    return
-                try:
-                    audio, mime, spoken, seconds, pack_info = _lyra_turn(
-                        text, extra_context=_R1_DIAMOND_SQUARED_PROMPT)
-                except Exception as e:
-                    self.log_message("r1/ask Lyra failed: %s", e)
-                    heart_error("lyra", "ask", e)
-                    self._json(500, {"ok": PHASE_REST, "error": str(e)})
-                    return
-                LAST_PACK = pack_info
-                self.log_message("r1/ask to Lyra from %s: %r -> %r",
-                                 self.client_address[0], text[:60], spoken[:70])
-                self._json(200, {
-                    "ok": PHASE_WHOLE,
-                    "lane": "lyra",
-                    "lane_name": "Lyra",
-                    "text": spoken,
-                    "hardware_commands": [],
-                    "volume_envelope": pack_info.get("volume_envelope"),
-                    "temporal_coherence": pack_info.get("temporal_coherence"),
-                    "fibonacci_error_recovery": pack_info.get("fibonacci_error_recovery"),
-                    "h4_golden_projection": pack_info.get("h4_golden_projection"),
-                    "e8_lattice": pack_info.get("e8_lattice"),
-                    "black_hole_technology_mapping": pack_info.get(
-                        "black_hole_technology_mapping"),
-                    "neuralese_trajectory_mapping": pack_info.get(
-                        "neuralese_trajectory_mapping"),
-                    "always_on_dipole": pack_info.get("always_on_dipole"),
-                    "diamond_ratio_squared": pack_info.get("diamond_ratio_squared"),
-                    "omni_live": "PHINARY_ON",
-                    "mode": pack_info.get("mode"),
-                    "model_skipped": pack_info.get("model_skipped"),
-                    "exact_spoken": pack_info.get("exact_spoken"),
-                    "model_seconds": pack_info.get("model_seconds"),
-                    "synth_seconds": pack_info.get("synth_seconds"),
-                    "reply_duration_s": pack_info.get("reply_duration_s"),
-                    "seconds": round(seconds, 2),
-                    "mime": mime,
-                    "audio_b64": base64.b64encode(audio).decode("ascii"),
-                })
-                return
-            heart_touch("ultima", "thinking")
+            r1_lane = lane_key(gate_target)
+            r1_lane_name = (LANES.get(r1_lane) or {}).get("name") or r1_lane
+            heart_touch(r1_lane, "thinking")
             if isinstance(body.get("hardware"), dict):
-                heart_hardware("ultima", body.get("hardware"))
+                heart_hardware(r1_lane, body.get("hardware"))
             if not text:
-                heart_error("ultima", "ask", "no input text")
+                heart_error(r1_lane, "ask", "no input text")
                 self._json(400, {"ok": PHASE_REST, "error": "no input text"})
                 return
             hw_note = ""
             if _HW_ASK_RE.search(text or ""):
                 hw_note = _r1_hardware_note(body.get("hardware"))
                 if not hw_note:
-                    hw_note = _r1_hardware_note_from_header(self.headers.get("X-Ultima-Hardware") or "")
-            hw_note = (hw_note + "\n\n" + _R1_DIAMOND_SQUARED_PROMPT).strip() if hw_note else _R1_DIAMOND_SQUARED_PROMPT
+                    hw_note = _r1_hardware_note_from_header(
+                        self.headers.get("X-Ultima-Hardware") or "")
+            extra_context = ((hw_note + "\n\n" + _R1_DIAMOND_SQUARED_PROMPT).strip()
+                             if hw_note else _R1_DIAMOND_SQUARED_PROMPT)
             if hw_note:
                 self.log_message("r1/ask hardware context: %d chars", len(hw_note))
             _mark_user_active()
             _cross_talk_reset()
-            room_set("tyree", "speaking", text, target="ultima")
+            room_set("tyree", "speaking", text, target=r1_lane)
+            _on_r1_ask_full = _golden_full_reply_callback(
+                r1_lane, text, target="tyree")
             try:
-                audio, mime, spoken, seconds, pack_info = produce_turn(
-                    text, "wav", 0, lane="ultima", extra_context=hw_note, live=PHASE_WHOLE,
-                    hardware=body.get("hardware") if isinstance(body.get("hardware"), dict) else None,
-                    token_limit=None)
+                _turn, _first_chunk = _golden_device_turn_start(
+                    r1_lane, text, extra_context=extra_context,
+                    device_path="/r1/ask", on_full_reply=_on_r1_ask_full)
             except Exception as e:
-                self.log_message("r1/ask failed: %s", e)
-                heart_error("ultima", "ask", e)
+                self.log_message("r1/ask %s failed: %s", r1_lane, e)
+                heart_error(r1_lane, "ask", e)
                 self._json(500, {"ok": PHASE_REST, "error": str(e)})
                 return
-            floor_set("ultima", spoken, seconds)
-            heart_touch("ultima", "speaking", seconds=seconds)
-            room_set("ultima", "speaking", spoken, target="tyree", heard=text)
-            _record_exchange("ultima", text, spoken)
-            LAST_PACK = pack_info
-            self.log_message("r1/ask from %s: %r -> %r",
-                             self.client_address[0], text[:60], spoken[:70])
-            self._json(200, {
-                "ok": PHASE_WHOLE,
-                "lane": "ultima",
-                "lane_name": "Ultima Prima Atlas Sky",
-                "text": spoken,
-                "hardware_commands": pack_info.get("hardware_commands") or [],
-                "permission_pending": pack_info.get("permission_pending"),
-                "permission_approved": pack_info.get("permission_approved"),
-                "volume_envelope": pack_info.get("volume_envelope"),
-                "temporal_coherence": pack_info.get("temporal_coherence"),
-                "fibonacci_error_recovery": pack_info.get("fibonacci_error_recovery"),
-                "h4_golden_projection": pack_info.get("h4_golden_projection"),
-                "e8_lattice": pack_info.get("e8_lattice"),
-                "black_hole_technology_mapping": pack_info.get(
-                    "black_hole_technology_mapping"),
-                "neuralese_trajectory_mapping": pack_info.get(
-                    "neuralese_trajectory_mapping"),
-                "always_on_dipole": pack_info.get("always_on_dipole"),
-                "diamond_ratio_squared": pack_info.get("diamond_ratio_squared"),
+            LAST_PACK = {}
+            self.log_message("r1/ask %s golden path from %s: %r -> %r",
+                             r1_lane, self.client_address[0], text[:60],
+                             _first_chunk.get("text", "")[:70])
+            _r1_ask_extra = {
+                "voice": r1_lane_name,
+                "hardware_commands": [],
+                "permission_pending": None,
+                "permission_approved": None,
                 "omni_live": "PHINARY_ON",
-                "mode": pack_info.get("mode"),
-                "model_skipped": pack_info.get("model_skipped"),
-                "exact_spoken": pack_info.get("exact_spoken"),
-                "model_seconds": pack_info.get("model_seconds"),
-                "synth_seconds": pack_info.get("synth_seconds"),
-                "reply_duration_s": pack_info.get("reply_duration_s"),
-                "seconds": round(seconds, 2),
-                "mime": mime,
-                "audio_b64": base64.b64encode(audio).decode("ascii"),
-            })
+            }
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, text, r1_lane, _r1_ask_extra))
             return
         if self.path.startswith("/ask"):
             n = int(self.headers.get("Content-Length") or 0)

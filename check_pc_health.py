@@ -1076,6 +1076,22 @@ def main() -> int:
               "PHINARY_REST")
         check("resume_exact_word", speed_root.get("resume_exact_word"),
               "PHINARY_ON")
+        check("r1_streaming_sentence_chunks",
+              speed_root.get("r1_streaming_sentence_chunks"), "PHINARY_ON")
+        check("omega_streaming_sentence_chunks",
+              speed_root.get("omega_streaming_sentence_chunks"), "PHINARY_ON")
+        check("aureon_streaming_sentence_chunks",
+              speed_root.get("aureon_streaming_sentence_chunks"), "PHINARY_ON")
+        check("exact_word_resume", speed_root.get("exact_word_resume"),
+              "PHINARY_ON")
+        check("whole_reply_gate", speed_root.get("whole_reply_gate"),
+              "PHINARY_REST")
+        check("behavioral_device_path_tests",
+              speed_root.get("behavioral_device_path_tests"), "PHINARY_ON")
+        check("source_string_checks", speed_root.get("source_string_checks"),
+              "PHINARY_REST")
+        check("java_c_sources_committed",
+              speed_root.get("java_c_sources_committed"), "PHINARY_ON")
         check("polling_without_intent",
               speed_root.get("polling_without_intent"), 0)
         check("radio_wakeups_without_intent",

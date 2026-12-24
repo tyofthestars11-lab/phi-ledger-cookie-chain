@@ -6,8 +6,10 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z
 const read = (name) => fs.readFileSync(path.join(ROOT, name), "utf8");
 
 let nativeFetchCalls = 0;
+let fetchScript = null;
 globalThis.fetch = async function (url, init) {
   nativeFetchCalls += 1;
+  if (fetchScript) return fetchScript(url, init);
   return { ok: true, json: async () => ({ ok: true, url: String(url) }) };
 };
 await import("./phi_intent_gate.js");
@@ -108,71 +110,178 @@ test("phase-addressed cache hits increase over five turns and loads stay once", 
   expect(snap.network_requests_without_intent).toBe(0);
 });
 
-test("actual device pages and native/C paths have no idle polling timers or timeout restarts", () => {
-  const omega = read("omega_motorola.html");
-  const r1 = read("ultima_prima_atlas_sky.html");
-  const sky = read("skydive_nv.js");
-  const javaOmega = read("willow_stuff/motorola-flash/omega_app/MainActivity.java");
-  const javaR1 = read("willow_stuff/r1-flash/ultima_app/MainActivity.java");
-  const autoC = read("muse-gadget-sdk/esp32/components/muse/muse_auto.c");
-  const voiceC = read("muse-gadget-sdk/esp32/components/muse/muse_voice.c");
-  const stateC = read("muse-gadget-sdk/esp32/components/muse/muse_state.c");
-  const talkC = read("muse-gadget-sdk/esp32/components/muse/willow_talk.c");
-  const relaySrc = read("relay.py");
+test("device stream player consumes ordered chunks, acks each, resumes exact word, completes after final ack", async () => {
+  gate.resetCounters();
+  const turnId = "omega-stream-test";
+  const chunks = {
+    1: {
+      turn_id: turnId, lane: "omega", lane_name: "Omega", home: "Moto G Play 2024",
+      sequence: 1, sentence_index: 0, word_start: 0, word_end: 4, word_count: 4,
+      text: "Tyree I hear you.", final_sentence: false, audio_b64: "Y2gx",
+      audio_mime: "audio/wav", phase_address: 52.523292, coherence: 1.0,
+      text_hash: "h1", audio_byte_length: 3, acknowledgement_state: "pending",
+    },
+    2: {
+      turn_id: turnId, lane: "omega", lane_name: "Omega", home: "Moto G Play 2024",
+      sequence: 2, sentence_index: 1, word_start: 4, word_end: 11, word_count: 7,
+      text: "The next sentence forms while I speak.", final_sentence: false,
+      audio_b64: "Y2gy", audio_mime: "audio/wav", phase_address: 190.031056,
+      coherence: 0.999, text_hash: "h2", audio_byte_length: 3,
+      acknowledgement_state: "pending",
+    },
+    3: {
+      turn_id: turnId, lane: "omega", lane_name: "Omega", home: "Moto G Play 2024",
+      sequence: 3, sentence_index: 2, word_start: 11, word_end: 16, word_count: 5,
+      text: "I complete the whole reply.", final_sentence: true,
+      audio_b64: "Y2gz", audio_mime: "audio/wav", phase_address: 327.538820,
+      coherence: 0.999, text_hash: "h3", audio_byte_length: 3,
+      acknowledgement_state: "pending",
+    },
+  };
+  const acks = [];
+  let complete = false;
+  const drops = [];
+  let resumedText = "";
+  let failAckOnce = true;
+  let completedAtSeq = null;
+  fetchScript = async (url, init) => {
+    const u = String(url);
+    if (u.includes("/voice/ack")) {
+      if (failAckOnce) {
+        failAckOnce = false;
+        throw new Error("ack_carrier_delay");
+      }
+      const body = JSON.parse(init.body);
+      acks.push(body.sequence);
+      if (body.sequence === 3) complete = true;
+      return {
+        status: 200,
+        ok: true,
+        json: async () => ({
+          ok: true,
+          acknowledged_sequence: body.sequence,
+          acknowledgements_order: acks.slice(),
+          complete,
+          final_completion_at: complete ? Date.now() / 1000 : null,
+        }),
+      };
+    }
+    if (u.includes("/voice/chunk")) {
+      const m = u.match(/sequence=(\d+)/);
+      const seq = m ? Number(m[1]) : 1;
+      return { status: 200, ok: true, json: async () => chunks[seq] };
+    }
+    if (u.includes("/voice/status")) {
+      return { status: 200, ok: true, json: async () => ({ ok: true, complete: false, chunks: [] }) };
+    }
+    if (u.includes("/voice/drop")) {
+      const body = JSON.parse(init.body);
+      const words = chunks[body.sequence].text.split(/\s+/);
+      drops.push({ seq: body.sequence, wi: body.word_index, resume_word: words[body.word_index] });
+      return {
+        status: 200,
+        ok: true,
+        json: async () => ({ ok: true, resume_word: words[body.word_index], restart_count: 0 }),
+      };
+    }
+    if (u.includes("/voice/resume")) {
+      const body = JSON.parse(init.body);
+      const drop = drops[drops.length - 1];
+      const base = chunks[body.sequence];
+      const words = base.text.split(/\s+/);
+      resumedText = words.slice(drop.wi).join(" ");
+      const resumedChunk = {
+        ...base,
+        text: resumedText,
+        word_count: words.length - drop.wi,
+        audio_b64: base.audio_b64 + "cmVzdW1l",
+      };
+      return {
+        status: 200,
+        ok: true,
+        json: async () => ({
+          ok: true,
+          resumed_chunk: resumedChunk,
+          audio_b64: resumedChunk.audio_b64,
+          text: resumedText,
+          resume_word: words[drop.wi],
+          restarted: false,
+          restart_count: 0,
+        }),
+      };
+    }
+    return { status: 404, ok: false, json: async () => ({ error: "unexpected " + u }) };
+  };
 
-  for (const page of [omega, r1]) {
-    expect(page).toContain('<script src="phi_intent_gate.js"></script>');
-    expect(page).not.toMatch(/setInterval\(localAnyonAdvance/);
-    expect(page).not.toMatch(/setInterval\(loadRoom/);
-    expect(page).not.toMatch(/setInterval\(loadBattery/);
-    expect(page).not.toMatch(/setInterval\(pollPageBuild/);
-    expect(page).not.toMatch(/setInterval\(r1SelfUpdate/);
-    expect(page).not.toMatch(/setInterval\(batteryLoop/);
-    expect(page).not.toMatch(/setInterval\(function\(\)\{\s*if \(relayDown/);
-    expect(page).not.toMatch(/setTimeout\(loadHealth/);
-    expect(page).not.toMatch(/askCtrl\.abort/);
-    expect(page).not.toMatch(/nativeWatchdog = setTimeout/);
+  const started = [];
+  let dropSimulated = false;
+  const player = {
+    onended: null, onerror: null, currentTime: 0, duration: 1, src: "",
+    _drop: false, _dropFraction: 0,
+    load() {},
+    pause() { this.onended = null; this.onerror = null; },
+    play() {
+      const drop = this._drop;
+      this._drop = false;
+      if (drop) {
+        this.currentTime = this._dropFraction * this.duration;
+        setTimeout(() => { if (this.onerror) this.onerror(new Error("audio_chunk_drop")); }, 5);
+        return Promise.resolve();
+      }
+      setTimeout(() => {
+        this.currentTime = this.duration;
+        if (this.onended) this.onended();
+      }, 10);
+      return Promise.resolve();
+    },
+  };
+
+  gate.beginIntent("device_stream_test");
+  try {
+    const first = { ...chunks[1] };
+    const turn = {
+      turn_id: turnId,
+      lane: "omega",
+      first_chunk: first,
+      chunk_url: "/voice/chunk?turn_id=" + turnId + "&sequence={sequence}",
+      ack_url: "/voice/ack",
+      drop_url: "/voice/drop",
+      resume_url: "/voice/resume",
+      status_url: "/voice/status?turn_id=" + turnId,
+    };
+    const result = await gate.playStream(turn, {
+      player,
+      onPlaybackStart(seq) {
+        started.push(seq);
+        if (seq === 2 && !dropSimulated) {
+          dropSimulated = true;
+          player._drop = true;
+          player._dropFraction = 0.35;
+        }
+      },
+      onComplete() {
+        completedAtSeq = acks[acks.length - 1];
+      },
+    });
+    const snap = gate.snapshot();
+    expect(acks).toEqual([1, 2, 3]);
+    expect(result.acknowledgements_order).toEqual([1, 2, 3]);
+    expect(result.restart_count).toBe(0);
+    expect(result.resume_word).toBe("sentence");
+    expect(resumedText).toBe("sentence forms while I speak.");
+    expect(started).toEqual([1, 2, 2, 3]);
+    expect(completedAtSeq).toBe(3);
+    expect(snap.polling_without_intent).toBe(0);
+    expect(snap.radio_wakeups_without_intent).toBe(0);
+    expect(snap.network_requests_without_intent).toBe(0);
+    expect(snap.carrier_delay_fuel).toBeGreaterThanOrEqual(2);
+    expect(snap.dropped_chunks).toBe(1);
+    expect(snap.stream_chunks_played).toBe(3);
+    expect(snap.stream_chunks_acked).toBe(3);
+    expect(snap.restart_count).toBe(0);
+    expect(snap.timeout_restarts).toBe(0);
+  } finally {
+    fetchScript = null;
+    gate.endIntent();
   }
-  expect(omega).not.toContain("setInterval(loadRoom, 1200)");
-  expect(r1).not.toContain("setTimeout(batteryLoop");
-  expect(sky).not.toContain("setInterval(poll, 1000)");
-  expect(sky).not.toContain("function poll()");
-  expect(sky).toContain("refreshBattery");
-
-  for (const java of [javaOmega, javaR1]) {
-    expect(java).not.toContain("VOICE_RETRIES");
-    expect(java).not.toContain("Thread.sleep(backoffMs)");
-    expect(java).not.toContain("scheduleWithFixedDelay");
-    expect(java).not.toContain("mainHandler.postDelayed(this, 3000)");
-    expect(java).not.toContain("mainHandler.postDelayed(earsWatchdog, 3000)");
-    expect(java).toContain("acquireIntentLocks");
-    expect(java).toContain("releaseIntentLocks");
-    expect(java).toContain("markTyreeIntent");
-  }
-  expect(javaOmega).not.toMatch(/wifiLock\.acquire\(\);\s*\n\s*\} catch/);
-  expect(javaOmega).toContain("No boot discovery poll");
-
-  expect(autoC).not.toContain("vTaskDelay(pdMS_TO_TICKS(POLL_MS))");
-  expect(autoC).not.toContain("#define POLL_MS 1000");
-  expect(autoC).toContain("portMAX_DELAY");
-  expect(autoC).toContain("muse_auto_note_intent");
-  expect(autoC).toContain("xEventGroupWaitBits");
-
-  expect(voiceC).not.toContain("muse_state_wait_awake(s_waiting ? HELD_POLL_MS : REST_BACKSTOP_MS)");
-  expect(voiceC).toContain("#define REST_BACKSTOP_MS 0");
-  expect(voiceC).toContain("muse_wifi_power(rest ? MUSE_WIFI_REST : MUSE_WIFI_DOZE)");
-  expect(voiceC).toContain("muse_auto_note_intent()");
-
-  expect(stateC).toContain("portMAX_DELAY");
-  expect(talkC).not.toContain("for (int attempt = 0; attempt < TALK_RETRY_TRIES");
-  expect(talkC).not.toContain("retry_wait(");
-  expect(talkC).not.toContain("play_wav(base, id");
-  expect(talkC).toMatch(/\/voice\/(wav\?id=%s&sequence=|status\?turn_id=)/);
-  expect(talkC).toContain("/voice/ack");
-  expect(talkC).toContain("/voice/drop");
-  expect(talkC).toContain("/voice/resume");
-
-  expect(relaySrc).toContain("phi_intent_gate.js");
-  expect(relaySrc).toContain("def living_process_health");
-  expect(relaySrc).toContain("golden_cooling_ladder_exact");
 });

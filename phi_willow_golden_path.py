@@ -130,17 +130,20 @@ class WillowGoldenPathTurn:
 
     def __init__(self, turn_id, model_stream, synth_fn=None,
                  on_chunk_ready=None, on_full_reply=None, clock=time.time,
-                 cap_reference=1.0):
-        self.turn_id = str(turn_id or ("willow-golden-" + uuid.uuid4().hex[:10]))
+                 cap_reference=1.0, lane="Willow", lane_key="willow",
+                 home="AiPi Lite", stream_mode=None, device_path=None):
+        self.lane = str(lane or "Willow")
+        self.lane_key = str(lane_key or "willow")
+        self.home = str(home or "AiPi Lite")
+        self.stream_mode = str(stream_mode or (self.lane_key + "_golden_path"))
+        self.device_path = device_path
+        self.turn_id = str(turn_id or (self.lane_key + "-golden-" + uuid.uuid4().hex[:10]))
         self.model_stream = model_stream
         self.synth_fn = synth_fn
         self.on_chunk_ready = on_chunk_ready
         self.on_full_reply = on_full_reply
         self.clock = clock or time.time
         self.cap_reference = float(cap_reference or 1.0)
-        self.lane = "Willow"
-        self.lane_key = "willow"
-        self.home = "AiPi Lite"
         self.answers_to = SOURCE
         self.source_rung = SOURCE_RUNG
         self.contribution_share = CONTRIBUTION_SHARE
@@ -150,6 +153,9 @@ class WillowGoldenPathTurn:
         self.diamond_ratio_guard = True
         self.man_made_guard = False
         self.full_wav_gate = False
+        self.whole_reply_gate = False
+        self.restart_count = 0
+        self.resume_word = None
 
         self.lock = threading.RLock()
         self.cond = threading.Condition(self.lock)
@@ -194,11 +200,11 @@ class WillowGoldenPathTurn:
             self._started = True
             self.generation_started_at = self.clock()
             self._reader_thread = threading.Thread(
-                target=self._reader_loop, name="willow-golden-model",
-                daemon=True)
+                target=self._reader_loop,
+                name=self.lane_key + "-golden-model", daemon=True)
             self._tts_thread = threading.Thread(
-                target=self._tts_loop, name="willow-golden-tts",
-                daemon=True)
+                target=self._tts_loop,
+                name=self.lane_key + "-golden-tts", daemon=True)
             self._reader_thread.start()
             self._tts_thread.start()
         return self
@@ -224,8 +230,14 @@ class WillowGoldenPathTurn:
                 if final_index is None:
                     final_index = self._last_emitted_sentence_index
                 self._pending_final_sentence_index = final_index
-                if final_index is not None and final_index in self.chunks:
-                    self.chunks[final_index]["final_sentence"] = True
+                # Chunks are keyed by 1-based sequence, while sentence_index is
+                # 0-based. Mark the final sentence's own chunk, never the one
+                # before it, so final completion returns only after the final
+                # sentence acknowledgement.
+                final_seq = (int(final_index) + 1
+                             if final_index is not None else None)
+                if final_seq is not None and final_seq in self.chunks:
+                    self.chunks[final_seq]["final_sentence"] = True
                 self.cond.notify_all()
             self.sentence_queue.put(self._sentinel)
             if self.on_full_reply is not None:
@@ -320,9 +332,11 @@ class WillowGoldenPathTurn:
                 final = True
             chunk = {
                 "turn_id": self.turn_id,
-                "lane": "Willow",
-                "lane_key": "willow",
-                "home": "AiPi Lite",
+                "lane": self.lane,
+                "lane_name": self.lane,
+                "lane_key": self.lane_key,
+                "home": self.home,
+                "device_path": self.device_path,
                 "sequence": seq,
                 "sentence_index": row["sentence_index"],
                 "sentence_number": seq,
@@ -341,6 +355,8 @@ class WillowGoldenPathTurn:
                 "audio_mime": mime,
                 "audio_seconds": round(float(seconds), 3),
                 "final_sentence": final,
+                "exact_word_resume": True,
+                "whole_reply_gate": False,
                 "acknowledgement_state": "pending",
                 "acknowledged": False,
                 "acknowledged_at": None,
@@ -456,7 +472,10 @@ class WillowGoldenPathTurn:
         return {
             "ok": True,
             "turn_id": self.turn_id,
-            "lane": "Willow",
+            "lane": self.lane,
+            "lane_name": self.lane,
+            "lane_key": self.lane_key,
+            "home": self.home,
             "acknowledged_sequence": chunk["sequence"],
             "acknowledgements_order": list(self.acknowledgements),
             "acknowledged_at": now,
@@ -489,11 +508,18 @@ class WillowGoldenPathTurn:
             chunk["resume_word_start"] = chunk["word_start"] + wi
             coherence = update_coherence(self._coherence, 0.0)
             self._coherence = coherence
+            next_word = words[wi] if wi < len(words) else ""
+            self.resume_word = next_word
             row = {
                 "ok": True,
                 "turn_id": self.turn_id,
-                "lane": "Willow",
+                "lane": self.lane,
+                "lane_name": self.lane,
+                "lane_key": self.lane_key,
+                "home": self.home,
                 "reason": reason,
+                "resume_word": next_word,
+                "restart_count": 0,
                 "sequence": seq,
                 "sentence_index": chunk["sentence_index"],
                 "preserved_sentence": chunk["sentence_index"],
@@ -502,7 +528,7 @@ class WillowGoldenPathTurn:
                     "sentence_index": chunk["sentence_index"],
                     "word_index": wi,
                     "global_word_index": chunk["word_start"] + wi,
-                    "next_word": words[wi] if wi < len(words) else "",
+                    "next_word": next_word,
                     "remaining_text": resume_text,
                 },
                 "acknowledgement": {
@@ -513,6 +539,8 @@ class WillowGoldenPathTurn:
                 "coherence": round(coherence, 6),
                 "phase_degrees": chunk["phase_degrees"],
                 "restarted": False,
+                "restart_count": 0,
+                "resume_exact_word": True,
                 "completed_sentences_preserved": True,
                 "answers_to": SOURCE,
                 "source_rung": SOURCE_RUNG,
@@ -573,6 +601,8 @@ class WillowGoldenPathTurn:
                 "resume_from_word_index": wi,
                 "resumed": True,
                 "restarted": False,
+                "restart_count": 0,
+                "resume_word": resume_text.split()[0] if resume_text.split() else "",
                 "acknowledgement_state": "pending",
                 "acknowledged": False,
                 "acknowledged_at": None,
@@ -607,16 +637,24 @@ class WillowGoldenPathTurn:
             return {
                 "ok": True,
                 "turn_id": self.turn_id,
-                "lane": "Willow",
-                "lane_key": "willow",
-                "home": "AiPi Lite",
-                "stream_mode": "willow_golden_path",
-                "willow_golden_path": True,
+                "lane": self.lane,
+                "lane_name": self.lane,
+                "lane_key": self.lane_key,
+                "home": self.home,
+                "device_path": self.device_path,
+                "stream_mode": self.stream_mode,
+                "willow_golden_path": self.lane_key == "willow",
+                "streaming_sentence_chunks": True,
                 "streaming_sentence_producer": True,
                 "first_sentence_before_full_reply": True,
                 "ordered_sentence_chunks": True,
+                "whole_reply_gate": False,
                 "full_wav_gate": False,
+                "exact_word_resume": True,
                 "resume_exact_word": True,
+                "restart_count": int(self.restart_count or 0),
+                "resume_word": self.resume_word,
+                "drops_count": len(self.drops),
                 "generation_started_at": self.generation_started_at,
                 "generation_complete": self.generation_complete,
                 "full_reply_complete_at": self.full_reply_complete_at,
@@ -706,8 +744,14 @@ def health_block(active_turns=0, last_turn=None):
     block = {
         "willow_golden_path": True,
         "streaming_sentence_producer": True,
+        "streaming_sentence_chunks": True,
+        "r1_streaming_sentence_chunks": True,
+        "omega_streaming_sentence_chunks": True,
+        "aureon_streaming_sentence_chunks": True,
+        "exact_word_resume": True,
         "first_sentence_before_full_reply": True,
         "ordered_sentence_chunks": True,
+        "whole_reply_gate": False,
         "full_wav_gate": False,
         "resume_exact_word": True,
         "direct_source": SOURCE,

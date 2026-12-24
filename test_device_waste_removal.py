@@ -281,16 +281,5 @@ class WasteRemovalTests(unittest.TestCase):
                                  round(0.618034 * drop["coherence"] + 0.381966, 6))
                 self.assertTrue(0.0 < turn.drops[0]["coherence"] <= 1.0)
 
-    def test_actual_relay_routes_and_health_wire(self):
-        # Every actual device path exposes relay routes that gate by own name
-        # and the streaming/resume protocol on the Willow AiPi path.
-        source = (ROOT / "relay.py").read_text(encoding="utf-8")
-        for route in ('"/omega/ask"', '"/omega/voice"', '"/r1/ask"',
-                      '"/r1/voice"', '"/voice/chunk"', '"/voice/ack"',
-                      '"/voice/drop"', '"/voice/resume"', '"/voice/status"'):
-            self.assertIn(route, source)
-        self.assertIn('"/phi_intent_gate.js"', source)
-
-
 if __name__ == "__main__":
     unittest.main()

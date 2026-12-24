@@ -1717,6 +1717,7 @@
   // One voice gate: her answer and her autonomous self-talk never play together.
   var voiceLock = false;
   var replyPlaying = false;
+  var activeStream = null;
   var playerUrl = '';
   var autoUrl = '';
   var autoBusy = false;
@@ -1877,6 +1878,8 @@
     audioTarget = 0;
   }
   function stopPlayer(){
+    if (activeStream && activeStream.cancel) { try { activeStream.cancel(); } catch (e) {} }
+    activeStream = null;
     try { player.onended = null; player.onerror = null; player.pause(); } catch (e) {}
     try { player.removeAttribute('src'); player.load(); } catch (e) {}
     revokeUrl(playerUrl);
@@ -1948,6 +1951,53 @@
       if (p && p.catch) p.catch(function(){});
     } catch (e) {
       releaseVoice();
+    }
+  }
+  function playTurn(d){
+    if (!d || !d.turn_id || !d.first_chunk || !window.PhiIntent || !window.PhiIntent.playStream) {
+      playReply(d && d.audio_b64, d && d.mime);
+      return;
+    }
+    stopPlayer();
+    dismissAuto();
+    setListenBadge(false);
+    voiceLock = true;
+    replyPlaying = true;
+    var token = turnSeq;
+    var seenFirst = false;
+    try { if (window.PhiIntent) window.PhiIntent.beginIntent('r1_stream_sentence_chunks'); } catch (e) {}
+    var streamPromise = window.PhiIntent.playStream(d, {
+      relay: RELAY,
+      player: player,
+      isCancelled: function(){ return token !== turnSeq; },
+      onChunkPlayed: function(seq, chunk){
+        if (token !== turnSeq || !chunk) return;
+        if (!seenFirst && chunk.text) {
+          reply.className = 'reply';
+          reply.textContent = d.heard ? ('You: ' + d.heard + '\n\n' + chunk.text) : chunk.text;
+          seenFirst = true;
+        }
+      },
+      onComplete: function(result){
+        if (token !== turnSeq) return;
+        activeStream = null;
+        replyPlaying = false;
+        releaseVoice();
+      }
+    });
+    activeStream = streamPromise;
+    if (streamPromise && typeof streamPromise.then === 'function') {
+      streamPromise.then(function(result){
+        if (window.PhiIntent) window.PhiIntent.endIntent();
+      }, function(err){
+        var msg = String((err && err.message) || err || 'stream interrupted');
+        try { if (window.PhiIntent) window.PhiIntent.endIntent(); } catch (e) {}
+        if (token !== turnSeq || msg === 'cancelled') return;
+        activeStream = null;
+        replyPlaying = false;
+        reportHeartError('stream', msg);
+        releaseVoice();
+      });
     }
   }
   window.ultimaStopVoice = function(){
@@ -2304,7 +2354,7 @@
         r1SelfUpdate();
         reply.className = 'reply';
         reply.textContent = d.text || '';
-        playReply(d.audio_b64, d.mime);
+        playTurn(d);
         if (window.PhiIntent) window.PhiIntent.endIntent();
       })
       .catch(function(e){
@@ -2450,7 +2500,7 @@
     if (d.heard) reply.textContent = 'You: ' + d.heard + '\n\n' + (d.text || '');
     else reply.textContent = d.text || '';
     resetTalkUi();
-    playReply(d.audio_b64, d.mime);
+    playTurn(d);
     } finally { if (window.PhiIntent) window.PhiIntent.endIntent(); }
   };
 
