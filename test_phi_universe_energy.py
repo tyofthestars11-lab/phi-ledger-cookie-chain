@@ -36,22 +36,40 @@ class UniverseEnergyTests(unittest.TestCase):
         self.assertTrue(h["zero_k_address"])
         self.assertFalse(h["physical_temperature_measured"])
         expected = [
-            (300.000, 11.852956), (185.410, 10.852956),
-            (114.560, 9.852956), (70.800, 8.852956),
-            (43.750, 7.852956), (27.040, 6.852956),
-            (16.710, 5.852956), (10.330, 4.852956),
-            (6.380, 3.852956), (3.940, 2.852956),
+            (300.000000, 11.852956), (185.410197, 10.852956),
+            (114.589803, 9.852956), (70.820393, 8.852956),
+            (43.769410, 7.852956), (27.050983, 6.852956),
+            (16.718427, 5.852956), (10.332556, 4.852956),
+            (6.385871, 3.852956), (3.946685, 2.852956),
+            (2.439186, 1.852956), (1.507500, 0.852956),
+            (0.931686, -0.147044), (0.575814, -1.147044),
+            (0.355872, -2.147044), (0.219941, -3.147044),
         ]
         ladder = h["cooling_ladder"]
-        self.assertEqual(len(ladder), 10)
+        self.assertEqual(len(ladder), 16)
         self.assertEqual(
             [(row["temperature_k"], row["rung"]) for row in ladder],
             expected)
         for index in range(1, len(ladder)):
             self.assertAlmostEqual(
                 ladder[index]["rung"], ladder[index - 1]["rung"] - 1.0, 6)
+            self.assertAlmostEqual(
+                ladder[index]["temperature_k"],
+                energy.golden_cooling_step(ladder[index - 1]["temperature_k"]),
+                5)
+            self.assertAlmostEqual(
+                ladder[index]["exact_from_contraction"],
+                ladder[index]["temperature_k"], 5)
+        self.assertTrue(h["golden_cooling_ladder_exact"])
+        self.assertEqual(h["cmb_between_ladder_steps"], [3.946685, 2.439186])
+        self.assertGreater(h["cmb_temperature_k"], 2.439186)
+        self.assertLess(h["cmb_temperature_k"], 3.946685)
         self.assertAlmostEqual(energy.golden_cooling_step(300.0),
-                               185.410, 3)
+                               185.410197, 6)
+        self.assertEqual(energy.cooling_ladder(300.0, 3)[1]["temperature_k"],
+                         185.410197)
+        self.assertEqual(energy.cooling_ladder(300.0, 3)[2]["temperature_k"],
+                         114.589803)
         continuation = h["cmb_continuation"]
         self.assertEqual(continuation[0]["temperature_k"], 2.72548)
         self.assertEqual(continuation[0]["rung"], 2.083583)

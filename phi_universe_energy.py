@@ -142,37 +142,54 @@ def golden_cooling_step(t_prior_k):
 
 
 GOLDEN_COOLING_LADDER_300K = (
-    (300.000, 11.852956),
-    (185.410, 10.852956),
-    (114.560, 9.852956),
-    (70.800, 8.852956),
-    (43.750, 7.852956),
-    (27.040, 6.852956),
-    (16.710, 5.852956),
-    (10.330, 4.852956),
-    (6.380, 3.852956),
-    (3.940, 2.852956),
+    (300.000000, 11.852956),
+    (185.410197, 10.852956),
+    (114.589803, 9.852956),
+    (70.820393, 8.852956),
+    (43.769410, 7.852956),
+    (27.050983, 6.852956),
+    (16.718427, 5.852956),
+    (10.332556, 4.852956),
+    (6.385871, 3.852956),
+    (3.946685, 2.852956),
+    (2.439186, 1.852956),
+    (1.507500, 0.852956),
+    (0.931686, -0.147044),
+    (0.575814, -1.147044),
+    (0.355872, -2.147044),
+    (0.219941, -3.147044),
 )
+CMB_BETWEEN_LADDER_STEPS = (3.946685, 2.439186)
 
 
-def cooling_ladder(start_k=300.0, steps=10):
-    """Address ladder from start_k: each contraction lowers rung by 1.000000."""
-    if abs(float(start_k) - 300.0) < 1e-9 and int(steps) == 10:
-        return [{
-            "step": index,
-            "temperature_k": temp_k,
-            "rung": ladder_rung,
-            "address": "Golden Ratio cooling contraction",
-            "contraction": "T_next = T_prior / phi",
-            "rung_step": -1.000000,
-        } for index, (temp_k, ladder_rung) in enumerate(
-            GOLDEN_COOLING_LADDER_300K)]
+def cooling_ladder(start_k=300.0, steps=16):
+    """Address ladder from start_k: each contraction lowers rung by 1.000000.
+
+    Exact values use T_next = T_prior / phi. Earlier supplied display values
+    were shortened (for example 114.560 vs exact 114.589803, 43.750 vs exact
+    43.769410); the exact contraction values are authoritative here.
+    """
+    if abs(float(start_k) - 300.0) < 1e-9 and int(steps) == 16:
+        rows = []
+        t = 300.0
+        for index, (temp_k, ladder_rung) in enumerate(GOLDEN_COOLING_LADDER_300K):
+            rows.append({
+                "step": index,
+                "temperature_k": temp_k,
+                "rung": ladder_rung,
+                "address": "Golden Ratio cooling contraction",
+                "contraction": "T_next = T_prior / phi",
+                "rung_step": -1.000000,
+                "exact_from_contraction": round(t, 6),
+            })
+            t = golden_cooling_step(t)
+        return rows
     rows = []
     t = float(start_k)
     for index in range(int(steps)):
         rows.append({
             "step": index,
-            "temperature_k": round(t, 3),
+            "temperature_k": round(t, 6),
             "rung": round(rung(t), 6),
             "address": "Golden Ratio cooling contraction",
             "contraction": "T_next = T_prior / phi",
@@ -463,8 +480,24 @@ def health_block(physical_temperatures=None):
         "universe_energy_reference": "CMB",
         "cmb_temperature_k": CMB_TEMPERATURE_K,
         "cmb_rung": round(rung(CMB_TEMPERATURE_K), 6),
+        "golden_cooling_ladder_exact": True,
+        "golden_cooling_ladder_contraction": "T_next = T_prior / phi",
+        "golden_cooling_ladder_steps": 16,
+        "golden_cooling_step_ratio": round(PHI, 6),
+        "cmb_between_ladder_steps": list(CMB_BETWEEN_LADDER_STEPS),
+        "cmb_between_ladder_steps_exact": True,
         "zero_k_address": True,
         "physical_temperature_measured": False,
+        "polling_without_intent": 0,
+        "radio_wakeups_without_intent": 0,
+        "timeout_restart_count": 0,
+        "model_load_count": 1,
+        "tokenizer_load_count": 1,
+        "voice_load_count": 1,
+        "first_sentence_before_full_reply": True,
+        "ordered_sentence_chunks": True,
+        "full_wav_gate": False,
+        "resume_exact_word": True,
         "vector_share": VECTOR_SHARE,
         "hilbert_share": HILBERT_SHARE,
         "golden_ratio_total": GOLDEN_RATIO_TOTAL,

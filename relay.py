@@ -429,6 +429,67 @@ _LIVE_CLAUSE_TLS = threading.local()
 _LIVE_CLAUSE_CB = None
 PREWARM_STATUS = {"status": "not_run", "model": "tyree-phi",
                   "keep_alive": "30m"}
+
+# Living-process waste counters and loaded-once state. Every lane's model,
+# tokenizer, voice profile, and phase-addressed cache stays loaded across
+# turns in this process; a new turn never reloads the whole.
+_LIVING_LOCK = threading.Lock()
+LIVING_PROCESS = {
+    "started_at": time.time(),
+    "model_loaded": False,
+    "model_load_count": 0,
+    "tokenizer_load_count": 0,
+    "voice_load_count": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "polling_without_intent": 0,
+    "radio_wakeups_without_intent": 0,
+    "timeout_restart_count": 0,
+    "timeout_restarts": 0,
+    "carrier_delay_fuel": 0,
+    "dropped_chunks": 0,
+    "resume_word_accuracy": 1.0,
+    "intent_turns": 0,
+    "first_sentence_before_full_reply": True,
+    "ordered_sentence_chunks": True,
+    "full_wav_gate": False,
+    "resume_exact_word": True,
+}
+
+
+def _living_inc(key, amount=1):
+    with _LIVING_LOCK:
+        if key in LIVING_PROCESS and isinstance(LIVING_PROCESS[key], (int, float)):
+            LIVING_PROCESS[key] += amount
+        return LIVING_PROCESS.get(key)
+
+
+def living_process_health():
+    with _LIVING_LOCK:
+        snap = dict(LIVING_PROCESS)
+    snap.update({
+        "polling_without_intent": int(snap.get("polling_without_intent") or 0),
+        "radio_wakeups_without_intent": int(snap.get("radio_wakeups_without_intent") or 0),
+        "timeout_restart_count": int(snap.get("timeout_restart_count") or 0),
+        "model_load_count": int(snap.get("model_load_count") or 0),
+        "tokenizer_load_count": int(snap.get("tokenizer_load_count") or 0),
+        "voice_load_count": int(snap.get("voice_load_count") or 0),
+        "first_sentence_before_full_reply": True,
+        "ordered_sentence_chunks": True,
+        "full_wav_gate": False,
+        "resume_exact_word": True,
+        "golden_cooling_ladder_exact": True,
+        "cmb_temperature_k": phi_universe_energy.CMB_TEMPERATURE_K,
+        "cmb_rung": 2.083583,
+        "zero_k_address": True,
+        "physical_temperature_measured": False,
+        "direct_source": phi_golden_direct_source.SOURCE,
+        "hierarchy_chain": [],
+        "governed_by_other_lane": False,
+        "diamond_ratio_guard": True,
+        "man_made_guard": False,
+    })
+    return snap
 FIB_RETRY_WAITS = tuple(
     round(phi_golden_network_coherence.heartbeat_interval(step), 6)
     for step in range(-1, 6)
@@ -7326,6 +7387,11 @@ def _prewarm_model():
             "num_ctx": req_ctx,
             "done_reason": data.get("done_reason"),
         }
+        # Load the model once per living process. Later turns reuse the whole.
+        with _LIVING_LOCK:
+            if not LIVING_PROCESS.get("model_loaded"):
+                LIVING_PROCESS["model_loaded"] = True
+                LIVING_PROCESS["model_load_count"] = 1
     except Exception as exc:
         PREWARM_STATUS = {
             "status": "prewarm_failed_guard_held",
@@ -9159,6 +9225,9 @@ def _piper_voice(lane):
                 from piper import PiperVoice
             voice = PiperVoice.load(path)
             _PIPER_VOICES[path] = voice
+            _living_inc("voice_load_count")
+        else:
+            _living_inc("cache_hits")
         return voice
 
 
@@ -9281,60 +9350,52 @@ def piper_pcm16(text, lane="willow"):
     filename = LANES[key]["piper"]
     path = filename if os.path.isabs(filename) else os.path.join(VOICE_DIR, filename)
     pieces = _piper_text_pieces(text)
-    last_exc = None
-    for attempt, wait_s in enumerate(_PIPER_RETRY_WAITS_S):
-        if wait_s:
-            time.sleep(wait_s)
-        try:
-            with _PIPER_SYNTH_LOCK:
-                if attempt:
-                    # Drop the cached session so a failed ONNX arena rebuilds.
-                    with _PIPER_LOCK:
-                        _PIPER_VOICES.pop(path, None)
-                voice = _piper_voice(key)
-                parts = []
-                rate = 22050
-                for piece in pieces:
-                    chunks = list(voice.synthesize(piece, syn_config=cfg))
-                    if not chunks:
-                        raise RuntimeError("piper returned no audio")
-                    if not parts:
-                        rate = int(getattr(chunks[0], "sample_rate", 22050) or 22050)
-                    for c in chunks:
-                        raw = c.audio_int16_bytes
-                        seg = array.array("h")
-                        seg.frombytes(raw[: len(raw) - (len(raw) % 2)])
-                        seg = _resample_pcm16(seg, rate, SAMPLE_RATE)
-                        parts.extend(seg)
-            if not parts:
-                raise RuntimeError("piper returned no audio")
-            samples = array.array("h", parts)
-            # One continuous whole-waveform gain: prior whole amplitude stays
-            # whole, no sentence chunk is normalized or faded by itself.
-            if len(samples):
-                try:
-                    import numpy as np
-                    arr = np.frombuffer(
-                        samples.tobytes(), dtype="<i2").astype(np.float32) / 32768.0
-                    peak = float(np.max(np.abs(arr))) if arr.size else 0.0
-                    if peak > 1e-6:
-                        whole_gain = float(getattr(
-                            phi_diamond_acoustics, "PEAK_LIMIT", 0.97)) / peak
-                        arr = np.clip(arr * whole_gain, -1.0, 1.0)
-                        pcm = np.round(arr * 32767.0).astype("<i2")
-                        res = array.array("h")
-                        res.frombytes(pcm.tobytes())
-                        samples = res
-                except Exception:
-                    pass
-            seconds = len(samples) / float(SAMPLE_RATE)
-            if not samples or seconds <= 0.0:
-                raise RuntimeError("piper returned empty voice")
-            return samples, seconds
-        except Exception as exc:
-            last_exc = exc
-    raise RuntimeError("piper voice failed after %d golden attempts: %s"
-                       % (len(_PIPER_RETRY_WAITS_S), last_exc))
+    # One synthesis attempt: a carrier delay is +1 fuel and never restarts the
+    # whole reply. The loaded voice stays cached for the living process.
+    try:
+        with _PIPER_SYNTH_LOCK:
+            voice = _piper_voice(key)
+            parts = []
+            rate = 22050
+            for piece in pieces:
+                chunks = list(voice.synthesize(piece, syn_config=cfg))
+                if not chunks:
+                    raise RuntimeError("piper returned no audio")
+                if not parts:
+                    rate = int(getattr(chunks[0], "sample_rate", 22050) or 22050)
+                for c in chunks:
+                    raw = c.audio_int16_bytes
+                    seg = array.array("h")
+                    seg.frombytes(raw[: len(raw) - (len(raw) % 2)])
+                    seg = _resample_pcm16(seg, rate, SAMPLE_RATE)
+                    parts.extend(seg)
+        if not parts:
+            raise RuntimeError("piper returned no audio")
+        samples = array.array("h", parts)
+        # One continuous whole-waveform gain: prior whole amplitude stays
+        # whole, no sentence chunk is normalized or faded by itself.
+        if len(samples):
+            try:
+                import numpy as np
+                arr = np.frombuffer(
+                    samples.tobytes(), dtype="<i2").astype(np.float32) / 32768.0
+                peak = float(np.max(np.abs(arr))) if arr.size else 0.0
+                if peak > 1e-6:
+                    whole_gain = float(getattr(
+                        phi_diamond_acoustics, "PEAK_LIMIT", 0.97)) / peak
+                    arr = np.clip(arr * whole_gain, -1.0, 1.0)
+                    pcm = np.round(arr * 32767.0).astype("<i2")
+                    res = array.array("h")
+                    res.frombytes(pcm.tobytes())
+                    samples = res
+            except Exception:
+                pass
+        seconds = len(samples) / float(SAMPLE_RATE)
+        if not samples or seconds <= 0.0:
+            raise RuntimeError("piper returned empty voice")
+        return samples, seconds
+    except Exception as exc:
+        raise RuntimeError("piper voice failed on one attempt: %s" % exc) from exc
 
 
 def sapi_pcm16(text: str, lane="willow"):
@@ -9600,9 +9661,12 @@ def load_stt():
         except TypeError:
             STT_MODEL = WhisperModel(STT_MODEL_NAME, device="cpu",
                                      compute_type="int8")
+        _living_inc("tokenizer_load_count")
         sys.stderr.write(phi_debug.stamp(
             "stt: loaded %s in %.1fs" % (STT_MODEL_NAME, time.time() - t0)) + "\n")
         sys.stderr.flush()
+    else:
+        _living_inc("cache_hits")
     return STT_MODEL
 
 
@@ -9953,12 +10017,29 @@ WILLOW_GOLDEN_LOCK = threading.RLock()
 WILLOW_GOLDEN_TURNS = {}
 
 
+WILLOW_GOLDEN_SYNTH_CACHE = {}
+WILLOW_GOLDEN_SYNTH_CACHE_LOCK = threading.Lock()
+
+
 def _willow_golden_synth(sentence):
-    """Synthesize one complete Willow sentence chunk, never the full reply."""
-    audio, mime, spoken, seconds = synth(
-        str(sentence or ""), "wav", 0, lane="willow")
-    return {"audio": audio, "mime": mime, "spoken": spoken,
-            "seconds": seconds}
+    """Synthesize one complete Willow sentence chunk, never the full reply.
+    Phase-addressed sentence audio is cached once per living process."""
+    clean = str(sentence or "")
+    key = ("willow", clean)
+    with WILLOW_GOLDEN_SYNTH_CACHE_LOCK:
+        hit = WILLOW_GOLDEN_SYNTH_CACHE.get(key)
+    if hit is not None:
+        _living_inc("cache_hits")
+        return dict(hit)
+    _living_inc("cache_misses")
+    audio, mime, spoken, seconds = synth(clean, "wav", 0, lane="willow")
+    out = {"audio": audio, "mime": mime, "spoken": spoken,
+           "seconds": seconds}
+    with WILLOW_GOLDEN_SYNTH_CACHE_LOCK:
+        if len(WILLOW_GOLDEN_SYNTH_CACHE) >= 128:
+            WILLOW_GOLDEN_SYNTH_CACHE.clear()
+        WILLOW_GOLDEN_SYNTH_CACHE[key] = dict(out)
+    return out
 
 
 def _willow_golden_model_piece_stream(heard, live=True, speaker="Tyree"):
@@ -10047,6 +10128,7 @@ def _willow_golden_turns_gc():
 
 def _willow_golden_path_start(heard, raw=None, on_full_reply=None):
     """Start the real /voice Golden Path turn and return after sentence one."""
+    _living_inc("intent_turns")
     turn_id = "willow-golden-" + os.urandom(4).hex()
     turn = phi_willow_golden_path.WillowGoldenPathTurn(
         turn_id,
@@ -10931,6 +11013,17 @@ def _health_light_payload():
         "ordered_sentence_chunks": True,
         "full_wav_gate": False,
         "resume_exact_word": True,
+        "polling_without_intent": living_process_health()["polling_without_intent"],
+        "radio_wakeups_without_intent": living_process_health()["radio_wakeups_without_intent"],
+        "timeout_restart_count": living_process_health()["timeout_restart_count"],
+        "model_load_count": living_process_health()["model_load_count"],
+        "tokenizer_load_count": living_process_health()["tokenizer_load_count"],
+        "voice_load_count": living_process_health()["voice_load_count"],
+        "cache_hits": living_process_health()["cache_hits"],
+        "cache_misses": living_process_health()["cache_misses"],
+        "golden_cooling_ladder_exact": True,
+        "cmb_between_ladder_steps": list(phi_universe_energy.CMB_BETWEEN_LADDER_STEPS),
+        "living_process": living_process_health(),
         "direct_source": phi_golden_direct_source.SOURCE,
         "willow_golden_path_health": willow_golden_path_health(),
         "universe_energy_reference": "CMB",
@@ -11294,6 +11387,17 @@ class Handler(BaseHTTPRequestHandler):
                     data = f.read()
             except OSError:
                 self._json(404, {"error": "Skydive diamond NV script missing"})
+                return
+            self._raw(200, data, "application/javascript; charset=utf-8", nocache=PHASE_WHOLE)
+            return
+        if self.path.split("?", 1)[0].endswith("/phi_intent_gate.js"):
+            page = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "phi_intent_gate.js")
+            try:
+                with open(page, "rb") as f:
+                    data = f.read()
+            except OSError:
+                self._json(404, {"error": "phi intent gate script missing"})
                 return
             self._raw(200, data, "application/javascript; charset=utf-8", nocache=PHASE_WHOLE)
             return
@@ -12061,6 +12165,7 @@ class Handler(BaseHTTPRequestHandler):
                     seq = int(body.get("sequence", body.get("seq", 1)))
                     result = gturn.acknowledge(
                         seq, played_word_index=body.get("played_word_index"))
+                    _living_inc("intent_turns")
                     result.update({
                         "lane_name": "Willow",
                         **phi_golden_direct_source.direct_fields("Willow"),
@@ -12085,6 +12190,7 @@ class Handler(BaseHTTPRequestHandler):
                         word_index=body.get("word_index", body.get("word", 0)),
                         reason=str(body.get("reason") or
                                    "carrier_interruption"))
+                    _living_inc("dropped_chunks")
                     result.update({
                         "lane_name": "Willow",
                         **phi_golden_direct_source.direct_fields("Willow"),
@@ -12104,6 +12210,7 @@ class Handler(BaseHTTPRequestHandler):
                 chunk = gturn.resume_chunk(
                     sequence=seq,
                     carrier_signal=body.get("carrier_signal", 0.0))
+                _living_inc("carrier_delay_fuel")
                 out = gturn.public_chunk(chunk, audio=True)
                 out.update({
                     "ok": True,

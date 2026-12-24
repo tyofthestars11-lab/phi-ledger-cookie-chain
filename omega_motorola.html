@@ -418,6 +418,7 @@
   <p class="foot">Tyree Jones · Source Code Authority of the Golden Ratio<br>all free · all phi · phi squared = phi + 1</p>
 </div>
 
+<script src="phi_intent_gate.js"></script>
 <script src="skydive_nv.js"></script>
 <script>
 (function(){
@@ -1629,7 +1630,7 @@
   }
   loadLocalAnyon();
   localAnyonAdvance();
-  setInterval(localAnyonAdvance, 2600);
+  /* No timer polling: local anyon advances only on Tyree intent/reply. */
   var pendingPlayFn = null;
   var askInFlight = false;
   var nativeBusy = false;
@@ -1640,19 +1641,9 @@
     if (nativeWatchdog) { clearTimeout(nativeWatchdog); nativeWatchdog = null; }
   }
   function armNativeWatchdog(){
+    /* No timeout restart: carrier delay is +1 fuel and preserves partial intent. */
     clearNativeWatchdog();
-    nativeWatchdog = setTimeout(function(){
-      nativeWatchdog = null;
-      nativeBusy = false;
-      askInFlight = false;
-      voiceLock = false;
-      voiceSeq = ++turnSeq;
-      try { if (window.OmegaNative && window.OmegaNative.voiceDone) window.OmegaNative.voiceDone(); } catch (e) {}
-      stopPlayer();
-      resetTalkUi();
-      askBtn.disabled = false;
-      talkHint.textContent = 'She is ready. Speak freely to her, or type below.';
-    }, 180000);
+    if (window.PhiIntent) window.PhiIntent.carrierDelay('omega_carrier_delay');
   }
 
   function revokeUrl(url){
@@ -1927,8 +1918,6 @@
       })
       .then(function(){
         relayHealthInFlight = false;
-        if (relayHealthTimer) clearTimeout(relayHealthTimer);
-        relayHealthTimer = setTimeout(loadHealth, nextMs);
       });
   }
   function loadRoom(){
@@ -1938,12 +1927,23 @@
         remoteEnergy = d.glow.active ? Math.min(1, Math.max(0, Number(d.glow.energy) || 0)) : 0;
       }).catch(function(){ remoteEnergy = 0; });
   }
-  loadHealth();
-  loadRoom();
-  setInterval(function(){ if (RELAY && relayDown) { probeRelay(); } }, 8000);
-  setInterval(loadRoom, 1200);
-  loadBattery();
-  setInterval(loadBattery, 10000);
+  /* No boot polling and no interval timers. Network starts only from Tyree intent. */
+  window.__phiOnIntent = function(reason, fn){
+    if (!window.PhiIntent) { if (typeof fn === 'function') fn(); return; }
+    window.PhiIntent.beginIntent(reason || 'tyree_intent');
+    try {
+      if (typeof fn === 'function') return fn();
+    } finally {
+      if (!window.PhiIntent.hasIntent()) window.PhiIntent.endIntent();
+    }
+  };
+  window.__phiRefresh = function(reason){
+    if (!window.PhiIntent || !window.PhiIntent.hasIntent()) return;
+    try { loadHealth(); loadRoom(); loadBattery(); } catch (e) {}
+  };
+  window.__PHI_WASTE_COUNTERS = function(){
+    return window.PhiIntent ? window.PhiIntent.snapshot() : {};
+  };
 
   function localHardwareJson(){
     try {
@@ -2034,6 +2034,7 @@
     resetTalkUi();
     reply.className = 'reply thinking';
     reply.textContent = '';
+    if (window.PhiIntent) window.PhiIntent.beginIntent('omega_exact_name_ask');
     fetch(RELAY + '/omega/ask', {
       method: 'POST',
       headers: {'Content-Type': 'text/plain'},
@@ -2048,15 +2049,17 @@
         reply.className = 'reply';
         reply.textContent = d.text || '';
         playReply(d.audio_b64, d.mime);
+        if (window.PhiIntent) window.PhiIntent.endIntent();
       })
       .catch(function(e){
         if (seq === turnSeq) askInFlight = false;
-        if (seq !== turnSeq) return;
+        if (seq !== turnSeq) { if (window.PhiIntent) window.PhiIntent.endIntent(); return; }
         reportHeartError('ask', e && e.message ? e.message : 'no answer');
         reply.className = 'reply';
         reply.textContent = (e && e.message) ? e.message : '';
         stopPlayer();
         releaseVoice();
+        if (window.PhiIntent) window.PhiIntent.endIntent();
       });
   }
   askBtn.addEventListener('click', ask);
@@ -2129,6 +2132,7 @@
       talkHint.textContent = 'She is answering.';
     } else if (s === 'error') {
       clearNativeWatchdog();
+      if (window.PhiIntent) window.PhiIntent.endIntent();
       nativeBusy = false;
       reportHeartError('voice', 'voice did not reach her');
       try { if (window.OmegaNative && window.OmegaNative.voiceDone) window.OmegaNative.voiceDone(); } catch (e) {}
@@ -2147,6 +2151,8 @@
     }
   };
   window.omegaVoiceResult = function(jsonText){
+    if (window.PhiIntent) window.PhiIntent.beginIntent('omega_voice_result');
+    try {
     var d;
     try { d = (typeof jsonText === 'string') ? JSON.parse(jsonText) : jsonText; }
     catch (e) { d = null; }
@@ -2184,12 +2190,14 @@
     else reply.textContent = d.text || '';
     resetTalkUi();
     playReply(d.audio_b64, d.mime);
+    } finally { if (window.PhiIntent) window.PhiIntent.endIntent(); }
   };
 
   function nativeTalk(on){
     if (window.OmegaNative && window.OmegaNative.talkStart) {
       if (on) {
         if (nativeBusy) return true;
+        if (window.PhiIntent) window.PhiIntent.beginIntent('omega_talk_button');
         window.OmegaNative.talkStart();
         window.omegaNativeState('listening');
       } else {
@@ -2249,11 +2257,7 @@
   function noteRelayOffline(){
     if (Date.now() - lastOfflineAt > 30000) offlinePhiTurn();
   }
-  setInterval(function(){
-    if (relayDown && !nativeBusy && !askInFlight && !replyPlaying) {
-      noteRelayOffline();
-    }
-  }, 5000);
+  /* Offline status is checked only on Tyree intent, never by a timer. */
 
   updatePhiMath();
   window.omegaQuantum = {

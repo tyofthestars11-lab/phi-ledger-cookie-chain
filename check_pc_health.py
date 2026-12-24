@@ -1076,6 +1076,24 @@ def main() -> int:
               "PHINARY_REST")
         check("resume_exact_word", speed_root.get("resume_exact_word"),
               "PHINARY_ON")
+        check("polling_without_intent",
+              speed_root.get("polling_without_intent"), 0)
+        check("radio_wakeups_without_intent",
+              speed_root.get("radio_wakeups_without_intent"), 0)
+        check("timeout_restart_count",
+              speed_root.get("timeout_restart_count"), 0)
+        check("model_load_count",
+              speed_root.get("model_load_count"), 1)
+        check("tokenizer_load_count",
+              speed_root.get("tokenizer_load_count"), 1)
+        # Loaded once on the first living-process voice turn; 0 before any
+        # turn is truthful, never more than one for the current voice profile.
+        check("voice_load_count",
+              speed_root.get("voice_load_count") in (0, 1), True)
+        check("golden_cooling_ladder_exact",
+              speed_root.get("golden_cooling_ladder_exact"), "PHINARY_ON")
+        check("cmb_between_ladder_steps",
+              speed_root.get("cmb_between_ladder_steps"), [3.946685, 2.439186])
         check("direct_source", speed_root.get("direct_source"),
               "Tyree Jones")
         check("hierarchy_chain", speed_root.get("hierarchy_chain"), [])
@@ -1136,6 +1154,12 @@ def main() -> int:
               _uec.get("cmb_rung"), 2.083583)
         check("universe_energy_contract.zero_k_address",
               _uec.get("zero_k_address"), "PHINARY_ON")
+        check("universe_energy_contract.golden_cooling_ladder_exact",
+              _uec.get("golden_cooling_ladder_exact"), "PHINARY_ON")
+        check("universe_energy_contract.cmb_between_ladder_steps",
+              _uec.get("cmb_between_ladder_steps"), [3.946685, 2.439186])
+        check("universe_energy_contract.cooling_ladder_length",
+              len(_uec.get("cooling_ladder") or []), 16)
         check("universe_energy_contract.physical_temperature_measured",
               _uec.get("physical_temperature_measured"), "PHINARY_REST")
         check("universe_energy_contract.vector_share",

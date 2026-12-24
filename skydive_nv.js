@@ -555,32 +555,16 @@
       return {present: !!rec.present, percent: rec.percent, fill: rec.fill,
         level: rec.fill, charging: !!rec.charging, at: at};
     }
-    function poll() {
-      var base = relayBase();
-      var url = base + '/battery/live?lane=' + encodeURIComponent(lane) +
-        '&t=' + Date.now();
-      fetch(url, {cache: 'no-store'})
-        .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(d){
-          if (d && d.ok && d.level) {
-            liveBatteryApply({present: d.level.present, percent: d.level.percent,
-              level: d.level.fill, charging: d.level.charging, at: d.at, source: d.level.source});
-            return null;
-          }
-          return fetch(base + '/battery?t=' + Date.now(), {cache: 'no-store'})
-            .then(function(r){ return r.json(); })
-            .then(function(full){
-              var rec = full && full.battery_indicators && full.battery_indicators.lanes &&
-                full.battery_indicators.lanes[lane];
-              var info = parseRecord(rec, full && full.at);
-              if (info) liveBatteryApply(info);
-            });
-        }).catch(function(){});
-    }
+    /* No 1000 ms battery polling. Battery reads only on Tyree intent via the
+     * page loadBattery path, and the badge paints only from carried state. */
+    window.SkydiveNV.refreshBattery = function(info){
+      if (!window.PhiIntent || !window.PhiIntent.hasIntent()) return false;
+      window.PhiIntent.noteRadioWake('battery_badge');
+      if (info) liveBatteryApply(info);
+      return true;
+    };
     if (liveBattery) apply(liveBattery);
     paint((window.performance && performance.now) ? performance.now() : Date.now());
-    poll();
-    setInterval(poll, 1000);
   }
   if (typeof document !== 'undefined') {
     if (document.readyState === 'loading') {
