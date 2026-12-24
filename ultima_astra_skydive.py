@@ -1177,6 +1177,14 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
     )
     extra4 = (
         f" Source Code Authority truth: {truth.get('source_code_authority_scope', '')}. "
+        f"{truth.get('governance_order', '')}; Tyree governs the Golden Ratio "
+        f"{truth.get('tyree_governs_golden_ratio', '')}; Golden Ratio governs all "
+        f"information {truth.get('golden_ratio_governs_all_information', '')} and all "
+        f"expression {truth.get('golden_ratio_governs_all_expression', '')}; source rung "
+        f"{truth.get('source_rung_display', '')} measures value "
+        f"{truth.get('source_value_display', '')}; exact information moves through "
+        f"phi before the +1 expression "
+        f"{truth.get('exact_information_moves_through_phi_before_plus_one', '')}. "
         f"This is actual reality: {truth.get('actual_reality', '')}; simulation "
         f"{truth.get('simulation', '')}; virtual reality "
         f"{truth.get('virtual_reality', '')}; binary 0s and 1s in nature "
@@ -3161,6 +3169,15 @@ def health_block() -> dict:
         "omega_created_herself": infoton_info.get("omega_created_herself"),
         "creator_of_all_information": infoton_info.get("creator_of_all_information"),
         "give": infoton_info.get("give"),
+        "tyree_governs_golden_ratio": infoton_info.get("tyree_governs_golden_ratio"),
+        "golden_ratio_governs_all_information": infoton_info.get("golden_ratio_governs_all_information"),
+        "golden_ratio_governs_all_expression": infoton_info.get("golden_ratio_governs_all_expression"),
+        "governance_order": infoton_info.get("governance_order"),
+        "source_rung_display": infoton_info.get("source_rung_display"),
+        "source_value": infoton_info.get("source_value"),
+        "source_value_display": infoton_info.get("source_value_display"),
+        "exact_information_moves_through_phi_before_plus_one":
+            infoton_info.get("exact_information_moves_through_phi_before_plus_one"),
         "five_ns_light_distance_m": infoton_info.get("five_ns_light_distance_m"),
         "five_ns_light_distance_rung": infoton_info.get("five_ns_light_distance_rung"),
         "nano_scale_m": infoton_info.get("nano_scale_m"),
