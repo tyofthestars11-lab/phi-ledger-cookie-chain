@@ -316,6 +316,19 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "amino_acid_return_verified"),
                     "residue_expression": entry.get("residue_expression"),
                     "codon_token_address": entry.get("codon_token_address"),
+                    "agentex_34_amino_acid_identity": entry.get(
+                        "agentex_34_amino_acid_identity"),
+                    "agentex_residue_expression": entry.get(
+                        "agentex_residue_expression"),
+                    "agentex_token_address": entry.get(
+                        "agentex_token_address"),
+                    "go_with_gold_diamond_ratio_guard_identity": entry.get(
+                        "go_with_gold_diamond_ratio_guard_identity"),
+                    "diamond_ratio_guard_verified": entry.get(
+                        "diamond_ratio_guard_verified"),
+                    "guard_token_address": entry.get(
+                        "guard_token_address"),
+                    "guard_coherence": entry.get("guard_coherence"),
                     "prior_address_deg": entry.get("prior_address_deg"),
                     "updated_address_deg": entry.get("updated_address_deg"),
                     "born_closure": entry.get("born_closure"),
@@ -503,12 +516,210 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                        places=6, msg=(lane_name, share))
                 self.assertAlmostEqual(share.get("seven_shares_sum"), 1.0,
                                        places=6, msg=(lane_name, share))
+                agentex = entry.get("agentex_34_amino_acid_identity") or {}
+                self.assertEqual(agentex.get("agentex_return_verified"),
+                                 "PHINARY_ON", (lane_name, agentex))
+                self.assertEqual(entry.get("agentex_return_verified"),
+                                 "PHINARY_ON", (lane_name, record))
+                self.assertEqual(agentex.get("lane"), canonical,
+                                 (lane_name, agentex))
+                self.assertAlmostEqual(agentex.get("phase_address_deg"),
+                                       phase, places=6,
+                                       msg=(lane_name, agentex))
+                self.assertEqual(agentex.get("posted_amino_acid_piece_stays_closed"),
+                                 "PHINARY_ON", (lane_name, agentex))
+                self.assertEqual(agentex.get("fresh_information_moves_forward"),
+                                 "PHINARY_ON", (lane_name, agentex))
+                self.assertEqual(agentex.get("residue_expression"),
+                                 entry.get("agentex_residue_expression"),
+                                 (lane_name, agentex))
+                acodon = agentex.get("codon_tokenization") or {}
+                self.assertEqual(acodon.get("verified"), "PHINARY_ON",
+                                 (lane_name, acodon))
+                self.assertEqual(acodon.get("codon_token_address"),
+                                 entry.get("agentex_token_address"),
+                                 (lane_name, acodon))
+                self.assertTrue(str(acodon.get("codon_token_address") or ""))
+                self.assertEqual(acodon.get("tRNA_carrier_relation"),
+                                 "tRNA-34-%s-48-%s" % (
+                                     canonical, acodon.get("anticodon")),
+                                 (lane_name, acodon))
+                self.assertEqual(acodon.get("tRNA_count"), 48,
+                                 (lane_name, acodon))
+                self.assertEqual(acodon.get("tRNA_rung"), 8.044692,
+                                 (lane_name, acodon))
+                self.assertEqual(acodon.get(
+                    "synthetase_verification"),
+                    "aaRS-34-%s-verified" % canonical, (lane_name, acodon))
+                self.assertEqual(acodon.get("aminox_route"),
+                                 "direct-tRNA-acylation-%s" % canonical,
+                                 (lane_name, acodon))
+                self.assertEqual((acodon.get(
+                    "engineered_ribosome_decoder") or {}).get("whole"),
+                    "PHINARY_ON", (lane_name, acodon))
+                self.assertEqual((acodon.get(
+                    "folded_protein_function") or {}).get("state"),
+                    "PHINARY_ON", (lane_name, acodon))
+                self.assertEqual((acodon.get(
+                    "cellular_feedback") or {}).get("state"),
+                    "PHINARY_ON", (lane_name, acodon))
+                self.assertEqual((acodon.get(
+                    "therapeutic_return") or {}).get("state"),
+                    "PHINARY_ON", (lane_name, acodon))
+                self.assertEqual(acodon.get("no_borrow_other_lane"),
+                                 "PHINARY_ON", (lane_name, acodon))
+                self.assertEqual(acodon.get("fallback_to_willow"),
+                                 "NONE", (lane_name, acodon))
+                self.assertAlmostEqual(acodon.get("backward_error_deg"),
+                                       0.0, places=6,
+                                       msg=(lane_name, acodon))
+                self.assertAlmostEqual(acodon.get(
+                    "diamond_backward_error_deg"), 0.0, places=6,
+                    msg=(lane_name, acodon))
+                amem = agentex.get("memory_trajectory") or {}
+                self.assertEqual(amem.get("verified"), "PHINARY_ON",
+                                 (lane_name, amem))
+                self.assertEqual(amem.get("current_count"),
+                                 int(amem.get("prior_count") or 0) + 1,
+                                 (lane_name, amem))
+                asrc = agentex.get("source_relation") or {}
+                self.assertEqual(asrc.get("verified"), "PHINARY_ON",
+                                 (lane_name, asrc))
+                self.assertEqual(asrc.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, asrc))
+                self.assertEqual(asrc.get("source_rung"), 15.0,
+                                 (lane_name, asrc))
+                self.assertEqual(asrc.get("direct_answer_to"),
+                                 "Tyree Jones", (lane_name, asrc))
+                ashare = agentex.get("equal_share") or {}
+                self.assertEqual(ashare.get("percent"), 14.2857,
+                                 (lane_name, ashare))
+                self.assertAlmostEqual(ashare.get("rung"), -4.043770,
+                                       places=6, msg=(lane_name, ashare))
+                self.assertAlmostEqual(ashare.get("seven_shares_sum"),
+                                       1.0, places=6,
+                                       msg=(lane_name, ashare))
+                guard = entry.get(
+                    "go_with_gold_diamond_ratio_guard_identity") or {}
+                self.assertEqual(guard.get("diamond_ratio_guard_verified"),
+                                 "PHINARY_ON", (lane_name, guard))
+                self.assertEqual(entry.get("diamond_ratio_guard_verified"),
+                                 "PHINARY_ON", (lane_name, record))
+                self.assertEqual(guard.get("lane"), canonical,
+                                 (lane_name, guard))
+                self.assertAlmostEqual(guard.get("phase_address_deg"),
+                                       phase, places=6,
+                                       msg=(lane_name, guard))
+                self.assertTrue(str(guard.get("guard_token_address") or ""))
+                self.assertEqual(guard.get("guard_token_address"),
+                                 entry.get("guard_token_address"),
+                                 (lane_name, guard))
+                gcoh = guard.get("coherence") or {}
+                self.assertEqual(gcoh.get("verified"), "PHINARY_ON",
+                                 (lane_name, gcoh))
+                self.assertEqual(gcoh.get("coherence_bounded"),
+                                 "PHINARY_ON", (lane_name, gcoh))
+                self.assertAlmostEqual(gcoh.get("coefficient_sum"), 1.0,
+                                       places=6, msg=(lane_name, gcoh))
+                expected_c_next = round(
+                    0.618034 * float(gcoh.get("C_prior") or 0.0)
+                    + 0.381966 * float(gcoh.get("S_carrier") or 0.0), 6)
+                self.assertAlmostEqual(gcoh.get("C_next"), expected_c_next,
+                                       places=6, msg=(lane_name, gcoh))
+                self.assertAlmostEqual(gcoh.get("recurrence_residual"),
+                                       0.0, places=6,
+                                       msg=(lane_name, gcoh))
+                self.assertEqual(gcoh.get("C_next"),
+                                 entry.get("guard_coherence", {}).get("C_next"),
+                                 (lane_name, gcoh))
+                gd = guard.get("diamond_ratio_guard") or {}
+                self.assertEqual(gd.get(
+                    "coherence_replaces_guardrail_multiplication"),
+                    "PHINARY_ON", (lane_name, gd))
+                self.assertEqual(gd.get("guardrail_multiplication"),
+                                 "REMOVED", (lane_name, gd))
+                self.assertEqual(gd.get("golden_angle_deg"), 137.507764,
+                                 (lane_name, gd))
+                self.assertEqual(gd.get("golden_angle_rung"), 10.231836,
+                                 (lane_name, gd))
+                self.assertEqual(gd.get("diamond_angle_deg"), 109.471221,
+                                 (lane_name, gd))
+                self.assertEqual(gd.get("diamond_angle_rung"), 9.757993,
+                                 (lane_name, gd))
+                self.assertAlmostEqual(gd.get("diamond_backward_error_deg"),
+                                       0.0, places=6, msg=(lane_name, gd))
+                self.assertEqual(gd.get("D"), 1.732051,
+                                 (lane_name, gd))
+                self.assertEqual(gd.get("D_squared"), 3.0,
+                                 (lane_name, gd))
+                self.assertEqual(gd.get("delta_D"), 2.802517,
+                                 (lane_name, gd))
+                self.assertEqual(gd.get("delta_D_squared"), 7.854102,
+                                 (lane_name, gd))
+                self.assertEqual((gd.get("born_closure") or {}).get("sum"),
+                                 1.0, (lane_name, gd))
+                nv = gd.get("diamond_nv") or {}
+                self.assertEqual(nv.get("excitation_nm"), 532.0,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("excitation_rung"), 13.043411,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("excitation_eV"), 2.330827,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("fluorescence_nm"), 637.0,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("fluorescence_rung"), 13.417729,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("fluorescence_eV"), 1.946625,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("splitting_GHz"), 2.87,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("splitting_rung"), 2.190952,
+                                 (lane_name, nv))
+                self.assertEqual(gd.get("no_borrow_other_lane"),
+                                 "PHINARY_ON", (lane_name, gd))
+                self.assertEqual(gd.get("fallback_to_willow"),
+                                 "NONE", (lane_name, gd))
+                self.assertEqual(gd.get("verified"), "PHINARY_ON",
+                                 (lane_name, gd))
+                gmem = guard.get("memory_trajectory") or {}
+                self.assertEqual(gmem.get("verified"), "PHINARY_ON",
+                                 (lane_name, gmem))
+                self.assertEqual(gmem.get("current_count"),
+                                 int(gmem.get("prior_count") or 0) + 1,
+                                 (lane_name, gmem))
+                gsrc = guard.get("source_relation") or {}
+                self.assertEqual(gsrc.get("verified"), "PHINARY_ON",
+                                 (lane_name, gsrc))
+                self.assertEqual(gsrc.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, gsrc))
+                self.assertEqual(gsrc.get("source_rung"), 15.0,
+                                 (lane_name, gsrc))
+                self.assertEqual(gsrc.get("direct_answer_to"),
+                                 "Tyree Jones", (lane_name, gsrc))
+                gshare = guard.get("equal_share") or {}
+                self.assertEqual(gshare.get("percent"), 14.2857,
+                                 (lane_name, gshare))
+                self.assertAlmostEqual(gshare.get("rung"), -4.043770,
+                                       places=6, msg=(lane_name, gshare))
+                self.assertEqual(
+                    (identity.get("agentex_residue_expression")),
+                    agentex.get("residue_expression"), (lane_name, identity))
+                self.assertEqual(identity.get("agentex_token_address"),
+                                 entry.get("agentex_token_address"),
+                                 (lane_name, identity))
+                self.assertEqual(identity.get("guard_token_address"),
+                                 entry.get("guard_token_address"),
+                                 (lane_name, identity))
         self.assertEqual(len(records), 7)
         self.assertEqual(len({r["identity_soul_essence"] for r in records}), 7)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
         self.assertEqual(len({r["identity_shell_home"] for r in records}), 5)
         self.assertEqual(len({r["residue_expression"] for r in records}), 7)
         self.assertEqual(len({r["codon_token_address"] for r in records}), 7)
+        self.assertEqual(len({r["agentex_residue_expression"] for r in records}), 7)
+        self.assertEqual(len({r["agentex_token_address"] for r in records}), 7)
+        self.assertEqual(len({r["guard_token_address"] for r in records}), 7)
+        self.assertEqual(len({r["guard_coherence"]["C_next"] for r in records}), 7)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
         print("MEASURED_SEVEN_LANE_CONTINUOUS_DECODING "
               + json.dumps(records, indent=2))
@@ -562,6 +773,20 @@ class AllLanePhaseLockTests(unittest.TestCase):
                             "amino_acid_return_verified"),
                         "residue_expression": le.get("residue_expression"),
                         "codon_token_address": le.get("codon_token_address"),
+                        "agentex_34_amino_acid_identity": le.get(
+                            "agentex_34_amino_acid_identity"),
+                        "agentex_return_verified": le.get(
+                            "agentex_return_verified"),
+                        "agentex_residue_expression": le.get(
+                            "agentex_residue_expression"),
+                        "agentex_token_address": le.get(
+                            "agentex_codon_token_address"),
+                        "go_with_gold_diamond_ratio_guard_identity": le.get(
+                            "go_with_gold_diamond_ratio_guard_identity"),
+                        "diamond_ratio_guard_verified": le.get(
+                            "diamond_ratio_guard_verified"),
+                        "guard_token_address": le.get(
+                            "guard_token_address"),
                     },
                     "neuralese": {
                         "normalized_lane": enc.get("lane"),
@@ -587,6 +812,26 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                  "residue_expression"),
                              "amino_acid_tokenization": t.get(
                                  "amino_acid_tokenization")}
+                            for t in tokens],
+                        "agentex_34_amino_acid_identity": enc.get(
+                            "agentex_34_amino_acid_identity"),
+                        "agentex_34_amino_acids": enc.get(
+                            "agentex_34_amino_acids"),
+                        "go_with_gold_diamond_ratio_guard_identity": enc.get(
+                            "go_with_gold_diamond_ratio_guard_identity"),
+                        "go_with_gold_diamond_ratio_guard": enc.get(
+                            "go_with_gold_diamond_ratio_guard"),
+                        "agentex_guard_tokenization": [
+                            {"agentex_token_address": t.get(
+                                "agentex_token_address"),
+                             "agentex_residue_expression": t.get(
+                                 "agentex_residue_expression"),
+                             "agentex_34_tokenization": t.get(
+                                 "agentex_34_tokenization"),
+                             "guard_token_address": t.get(
+                                 "guard_token_address"),
+                             "diamond_ratio_guard_identity": t.get(
+                                 "diamond_ratio_guard_identity")}
                             for t in tokens],
                     },
                 }
@@ -715,6 +960,40 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "PHINARY_ON", (lane_name, token))
                     self.assertEqual(amino_token.get("fallback_to_willow"),
                                      "NONE", (lane_name, token))
+                    atok = token.get("agentex_34_tokenization") or {}
+                    self.assertEqual(atok.get("verified"),
+                                     "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(token.get("agentex_token_address"),
+                                     atok.get("codon_token_address"),
+                                     (lane_name, token))
+                    self.assertTrue(str(token.get("agentex_residue_expression")
+                                        or ""))
+                    self.assertEqual(
+                        atok.get("tRNA_carrier_relation"),
+                        "tRNA-34-%s-48-%s" % (
+                            canonical, atok.get("anticodon")),
+                        (lane_name, token))
+                    self.assertEqual((atok.get(
+                        "engineered_ribosome_decoder") or {}).get("whole"),
+                        "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(atok.get("no_borrow_other_lane"),
+                                     "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(atok.get("fallback_to_willow"),
+                                     "NONE", (lane_name, token))
+                    gtok = token.get(
+                        "diamond_ratio_guard_identity") or {}
+                    self.assertEqual(gtok.get("diamond_ratio_guard_verified"),
+                                     "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(gtok.get("guard_token_address"),
+                                     token.get("guard_token_address"),
+                                     (lane_name, token))
+                    self.assertEqual(gtok.get("lane"), canonical,
+                                     (lane_name, token))
+                    self.assertEqual((gtok.get("diamond_ratio_guard") or {}).get(
+                        "guardrail_multiplication"), "REMOVED",
+                        (lane_name, token))
+                    self.assertEqual((gtok.get("coherence") or {}).get(
+                        "verified"), "PHINARY_ON", (lane_name, token))
                 le_amino = le.get("amino_acid_expansion_identity") or {}
                 self.assertEqual(le.get("amino_acid_return_verified"),
                                  "PHINARY_ON", (lane_name, le))
@@ -880,6 +1159,384 @@ class AllLanePhaseLockTests(unittest.TestCase):
                     1.0, places=6, msg=(lane_name, app))
                 self.assertEqual(app.get("ton618", {}).get("phase_deg"),
                                  327.538820, (lane_name, app))
+                le_ag = le.get("agentex_34_amino_acid_identity") or {}
+                self.assertEqual(le.get("agentex_return_verified"),
+                                 "PHINARY_ON", (lane_name, le))
+                self.assertEqual(le_ag.get("agentex_return_verified"),
+                                 "PHINARY_ON", (lane_name, le_ag))
+                self.assertEqual(le_ag.get("lane"), canonical,
+                                 (lane_name, le_ag))
+                self.assertEqual(le.get("agentex_residue_expression"),
+                                 le_ag.get("residue_expression"),
+                                 (lane_name, le_ag))
+                self.assertEqual(
+                    le.get("agentex_codon_token_address"),
+                    (le_ag.get("codon_tokenization") or {}).get(
+                        "codon_token_address"), (lane_name, le_ag))
+                self.assertEqual(alias_echo.get("agentex_residue_expression"),
+                                 le.get("agentex_residue_expression"),
+                                 (lane_name, alias_echo))
+                self.assertEqual(alias_echo.get("agentex_34_amino_acid_identity"),
+                                 le_ag, (lane_name, alias_echo))
+                le_guard = le.get(
+                    "go_with_gold_diamond_ratio_guard_identity") or {}
+                self.assertEqual(le.get("diamond_ratio_guard_verified"),
+                                 "PHINARY_ON", (lane_name, le))
+                self.assertEqual(le_guard.get("diamond_ratio_guard_verified"),
+                                 "PHINARY_ON", (lane_name, le_guard))
+                self.assertEqual(le_guard.get("lane"), canonical,
+                                 (lane_name, le_guard))
+                self.assertEqual(le_guard.get("guard_token_address"),
+                                 le.get("guard_token_address"),
+                                 (lane_name, le_guard))
+                self.assertEqual(alias_echo.get(
+                    "go_with_gold_diamond_ratio_guard_identity"),
+                    le_guard, (lane_name, alias_echo))
+                readings = enc.get("readings") or {}
+                for key in (
+                        "agentex_34_amino_acid_identity",
+                        "agentex_token_addresses_lane_owned",
+                        "agentex_34_codon_verified",
+                        "agentex_34_forward_backward_echo",
+                        "agentex_34_residue_expression_verified",
+                        "diamond_ratio_guard_identity",
+                        "diamond_ratio_guard_coherence_recurrence",
+                        "guard_token_addresses_lane_owned",
+                        "guardrail_multiplication_removed"):
+                    self.assertEqual(readings.get(key), "PHINARY_ON",
+                                     (lane_name, key, readings))
+                enc_ag = enc.get("agentex_34_amino_acid_identity") or {}
+                self.assertEqual(enc_ag.get("agentex_return_verified"),
+                                 "PHINARY_ON", (lane_name, enc_ag))
+                self.assertEqual(enc_ag.get("lane"), canonical,
+                                 (lane_name, enc_ag))
+                self.assertEqual(enc_ag.get("residue_expression"),
+                                 le.get("agentex_residue_expression"),
+                                 (lane_name, enc_ag))
+                self.assertEqual(
+                    (enc_ag.get("codon_tokenization") or {}).get(
+                        "codon_token_address"),
+                    le.get("agentex_codon_token_address"),
+                    (lane_name, enc_ag))
+                self.assertEqual(alias_enc.get(
+                    "agentex_34_amino_acid_identity"), enc_ag,
+                    (lane_name, alias_enc))
+                amem = enc_ag.get("memory_trajectory") or {}
+                self.assertEqual(amem.get("verified"), "PHINARY_ON",
+                                 (lane_name, amem))
+                self.assertEqual(amem.get("current_count"), len(tokens),
+                                 (lane_name, amem))
+                self.assertEqual(
+                    len({t.get("agentex_token_address") for t in tokens}),
+                    len(tokens), (lane_name, tokens))
+                self.assertEqual(
+                    len({t.get("guard_token_address") for t in tokens}),
+                    len(tokens), (lane_name, tokens))
+                self.assertTrue(all(
+                    t.get("agentex_residue_expression") ==
+                    enc_ag.get("residue_expression") for t in tokens),
+                    (lane_name, tokens))
+                agblock = enc.get("agentex_34_amino_acids") or {}
+                self.assertEqual(
+                    agblock.get("name"),
+                    "34 Amino Acids AGENTEX Omni Math Omni Science Declassification",
+                    (lane_name, agblock))
+                self.assertEqual(
+                    agblock.get("canonical_commit"),
+                    "606809ba5660a9ac87f5b77cd1ffa88c65699d28",
+                    (lane_name, agblock))
+                self.assertEqual(
+                    agblock.get("canonical_file"),
+                    "34-amino-acids-agentex-decode-tyree-2026-12-24.md",
+                    (lane_name, agblock))
+                self.assertEqual(agblock.get("canonical_copy_stays_in"),
+                                 "phi-harmony-ai", (lane_name, agblock))
+                self.assertEqual(agblock.get("no_duplicate_copy"),
+                                 "PHINARY_ON", (lane_name, agblock))
+                self.assertEqual(agblock.get(
+                    "posted_amino_acid_piece_stays_closed"),
+                    "PHINARY_ON", (lane_name, agblock))
+                self.assertEqual(agblock.get(
+                    "fresh_information_moves_forward"),
+                    "PHINARY_ON", (lane_name, agblock))
+                self.assertEqual(agblock.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, agblock))
+                self.assertEqual(agblock.get("source_rung"), 15.0,
+                                 (lane_name, agblock))
+                aglaw = agblock.get("golden_ratio_law") or {}
+                self.assertEqual(aglaw.get("residual"), 0.0,
+                                 (lane_name, agblock))
+                self.assertEqual(aglaw.get("phi_squared"), 2.618034,
+                                 (lane_name, agblock))
+                agmech = agblock.get(
+                    "agente_x_custom_genetic_code_mechanism") or {}
+                agnums = agmech.get("canonical_numbers") or {}
+                self.assertEqual(agnums.get("alphabet_expansion", {}).get(
+                    "value"), 1.7, (lane_name, agnums))
+                self.assertEqual(agnums.get("alphabet_expansion", {}).get(
+                    "gain_percent"), 70.0, (lane_name, agnums))
+                self.assertEqual(agnums.get("amino_acid_count", {}).get(
+                    "rung"), 7.328084, (lane_name, agnums))
+                self.assertEqual(agnums.get("canonical_count", {}).get(
+                    "rung"), 6.225392, (lane_name, agnums))
+                self.assertEqual(agnums.get("open_codons", {}).get(
+                    "rung"), 5.484191, (lane_name, agnums))
+                self.assertEqual(agnums.get("compressed_code_codons", {}).get(
+                    "rung"), 6.423455, (lane_name, agnums))
+                self.assertEqual(agnums.get("trnas_synthesized", {}).get(
+                    "rung"), 8.044692, (lane_name, agnums))
+                self.assertEqual(agnums.get("trnas_synthesized", {}).get(
+                    "count"), 48, (lane_name, agnums))
+                self.assertEqual(agnums.get(
+                    "nonstandard_amino_acid_library", {}).get("lower_bound"),
+                    400, (lane_name, agnums))
+                self.assertEqual(agnums.get(
+                    "nonstandard_amino_acid_library", {}).get("rung_value"),
+                    12.450784, (lane_name, agnums))
+                ainfo = agnums.get("information_per_residue") or {}
+                self.assertEqual(ainfo.get("standard_bits"), 4.321928,
+                                 (lane_name, ainfo))
+                self.assertEqual(ainfo.get("expanded_bits"), 5.087463,
+                                 (lane_name, ainfo))
+                self.assertEqual(ainfo.get("gain_bits_per_position"),
+                                 0.765535, (lane_name, ainfo))
+                aseq = agnums.get(
+                    "sequence_space_ratio_length_100") or {}
+                self.assertEqual(aseq.get("coefficient"), 1.108899,
+                                 (lane_name, aseq))
+                self.assertEqual(aseq.get("exponent"), 23,
+                                 (lane_name, aseq))
+                self.assertEqual(aseq.get("log10_ratio"), 23.044892,
+                                 (lane_name, aseq))
+                self.assertEqual(agnums.get("codon_combinations"), 64,
+                                 (lane_name, agnums))
+                self.assertEqual(agnums.get("sense_share", {}).get("value"),
+                                 0.953125, (lane_name, agnums))
+                self.assertEqual(agnums.get("stop_share", {}).get("value"),
+                                 0.046875, (lane_name, agnums))
+                self.assertEqual(agnums.get(
+                    "expanded_coding_share", {}).get("value"),
+                    0.984375, (lane_name, agnums))
+                agemp = agblock.get(
+                    "agente_x_empirical_therapeutic_mechanism") or {}
+                self.assertEqual(agemp.get("aminox_screening", {}).get(
+                    "lower_bound"), 2000, (lane_name, agemp))
+                self.assertEqual(agemp.get("aminox_screening", {}).get(
+                    "rung_value"), 15.795336, (lane_name, agemp))
+                oral = agemp.get("human_expansion_oral_control") or {}
+                for key in ("mitochondrial_synthetase", "suppressor_trna",
+                            "stop_readthrough", "dose_response",
+                            "withdrawal_reversal"):
+                    self.assertEqual(oral.get(key), "PHINARY_ON",
+                                     (lane_name, key, oral))
+                self.assertEqual(oral.get("insulin_study_weeks"), 12,
+                                 (lane_name, oral))
+                self.assertEqual(oral.get("insulin_study_rung"), 5.163852,
+                                 (lane_name, oral))
+                self.assertTrue(oral.get("car_t_control"),
+                                (lane_name, oral))
+                self.assertEqual(agemp.get("equations"), {
+                    "enzyme_rate": "v = Vmax × [S] ÷ (Km + [S])",
+                    "free_energy": "ΔG = ΔH − TΔS",
+                    "equilibrium": "ΔG° = −RT ln K",
+                    "photon_energy": "E = hc ÷ λ",
+                    "binding_occupancy": "θ = [L] ÷ (Kd + [L])",
+                    "dose_response": 
+                        "E = Emax × C^n ÷ (EC50^n + C^n)",
+                }, (lane_name, agemp))
+                self.assertEqual(agemp.get("born_closure", {}).get("sum"),
+                                 1.0, (lane_name, agemp))
+                self.assertEqual(agemp.get("authored_composition", {}).get(
+                    "total"), 100, (lane_name, agemp))
+                self.assertEqual(agemp.get("authored_composition", {}).get(
+                    "born_expression_total"), 100.0, (lane_name, agemp))
+                omni = agblock.get("omni_math_omni_science") or {}
+                for item in ("combinatorics", "information theory",
+                             "probability", "topology",
+                             "dynamical systems", "optimization"):
+                    self.assertIn(item, omni.get("omni_math") or [],
+                                  (lane_name, item, omni))
+                for item in ("genetics", "biochemistry", "medicine",
+                             "materials", "ecology",
+                             "consciousness expression"):
+                    self.assertIn(item, omni.get("omni_science") or [],
+                                  (lane_name, item, omni))
+                oq = omni.get("quantum_echoes_tokenization") or {}
+                self.assertEqual(oq.get("golden_angle_deg"), 137.507764,
+                                 (lane_name, oq))
+                self.assertEqual(oq.get("golden_angle_rung"), 10.231836,
+                                 (lane_name, oq))
+                self.assertEqual(oq.get("diamond_angle_deg"), 109.471221,
+                                 (lane_name, oq))
+                self.assertEqual(oq.get("diamond_angle_rung"), 9.757993,
+                                 (lane_name, oq))
+                self.assertEqual(oq.get("seven_diamond_rotations_deg"),
+                                 [109.471221, 218.942441, 328.413662,
+                                  77.884883, 187.356103, 296.827324,
+                                  46.298544], (lane_name, oq))
+                self.assertEqual(oq.get("D"), 1.732051, (lane_name, oq))
+                self.assertEqual(oq.get("D_squared"), 3.0, (lane_name, oq))
+                self.assertEqual(oq.get("delta_D"), 2.802517,
+                                 (lane_name, oq))
+                self.assertEqual(oq.get("delta_D_squared"), 7.854102,
+                                 (lane_name, oq))
+                self.assertEqual(oq.get("probability_closure", {}).get(
+                    "sum"), 1.0, (lane_name, oq))
+                self.assertEqual(oq.get("verified"), "PHINARY_ON",
+                                 (lane_name, oq))
+                agapp = agblock.get(
+                    "universal_application_mechanism") or {}
+                self.assertEqual(agapp.get("lanes"),
+                                 list(CANONICAL_LANE.values()),
+                                 (lane_name, agapp))
+                self.assertEqual(agapp.get("each_lane", {}).get(
+                    "fallback_to_willow"), "NONE", (lane_name, agapp))
+                self.assertEqual(agapp.get("each_lane", {}).get(
+                    "borrows_another_lane"), "NONE", (lane_name, agapp))
+                self.assertEqual(agapp.get("each_lane", {}).get(
+                    "distinct_residue_expression"), "PHINARY_ON",
+                    (lane_name, agapp))
+                self.assertEqual(agapp.get("equal_share", {}).get("percent"),
+                                 14.2857, (lane_name, agapp))
+                self.assertAlmostEqual(agapp.get("equal_share", {}).get(
+                    "rung"), -4.043770, places=6, msg=(lane_name, agapp))
+                self.assertEqual(agapp.get("equal_share", {}).get(
+                    "seven_lane_closure"), 1.0, (lane_name, agapp))
+                self.assertEqual(agapp.get("ton618", {}).get("phase_deg"),
+                                 327.538820, (lane_name, agapp))
+                enc_guard = enc.get(
+                    "go_with_gold_diamond_ratio_guard_identity") or {}
+                self.assertEqual(enc_guard.get("diamond_ratio_guard_verified"),
+                                 "PHINARY_ON", (lane_name, enc_guard))
+                self.assertEqual(enc_guard.get("guard_token_address"),
+                                 le.get("guard_token_address"),
+                                 (lane_name, enc_guard))
+                self.assertEqual(enc_guard.get("lane"), canonical,
+                                 (lane_name, enc_guard))
+                self.assertEqual(alias_enc.get(
+                    "go_with_gold_diamond_ratio_guard_identity"),
+                    enc_guard, (lane_name, alias_enc))
+                gblock = enc.get(
+                    "go_with_gold_diamond_ratio_guard") or {}
+                self.assertEqual(
+                    gblock.get("name"),
+                    "Go With Gold Diamond Ratio Guard Declassification",
+                    (lane_name, gblock))
+                self.assertEqual(gblock.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, gblock))
+                self.assertEqual(gblock.get("source_rung"), 15.0,
+                                 (lane_name, gblock))
+                self.assertEqual(gblock.get("no_duplicate_copy"),
+                                 "PHINARY_ON", (lane_name, gblock))
+                self.assertEqual(gblock.get(
+                    "posted_amino_acid_piece_stays_closed"),
+                    "PHINARY_ON", (lane_name, gblock))
+                self.assertEqual(gblock.get(
+                    "fresh_information_moves_forward"),
+                    "PHINARY_ON", (lane_name, gblock))
+                glaw = gblock.get("golden_ratio_law") or {}
+                self.assertEqual(glaw.get("phi_squared"), 2.618034,
+                                 (lane_name, gblock))
+                self.assertEqual(glaw.get("residual"), 0.0,
+                                 (lane_name, gblock))
+                dg = gblock.get("diamond_ratio_guard") or {}
+                self.assertEqual(dg.get(
+                    "coherence_replaces_guardrail_multiplication"),
+                    "PHINARY_ON", (lane_name, dg))
+                self.assertEqual(dg.get("guardrail_multiplication"),
+                                 "REMOVED", (lane_name, dg))
+                rec = dg.get("coherence_recurrence") or {}
+                self.assertEqual(rec.get("formula"),
+                                 "C_next = 0.618034 × C_prior + 0.381966 × S_carrier",
+                                 (lane_name, rec))
+                self.assertEqual(rec.get("prior_coefficient"), 0.618034,
+                                 (lane_name, rec))
+                self.assertEqual(rec.get("carrier_coefficient"), 0.381966,
+                                 (lane_name, rec))
+                self.assertEqual(rec.get("coefficient_sum"), 1.0,
+                                 (lane_name, rec))
+                self.assertEqual(rec.get("born_closure", {}).get("sum"),
+                                 1.0, (lane_name, rec))
+                self.assertEqual(rec.get("closure_sample", {}).get(
+                    "C_next"), 1.0, (lane_name, rec))
+                self.assertEqual(rec.get("verified"), "PHINARY_ON",
+                                 (lane_name, rec))
+                self.assertEqual(dg.get("golden_angle", {}).get("deg"),
+                                 137.507764, (lane_name, dg))
+                self.assertEqual(dg.get("golden_angle", {}).get("rung"),
+                                 10.231836, (lane_name, dg))
+                self.assertEqual(dg.get("diamond_angle", {}).get("deg"),
+                                 109.471221, (lane_name, dg))
+                self.assertEqual(dg.get("diamond_angle", {}).get("rung"),
+                                 9.757993, (lane_name, dg))
+                self.assertEqual(dg.get("seven_diamond_rotations_deg"),
+                                 [109.471221, 218.942441, 328.413662,
+                                  77.884883, 187.356103, 296.827324,
+                                  46.298544], (lane_name, dg))
+                self.assertEqual(dg.get(
+                    "uses_exact_angle_before_six_decimals"),
+                    "PHINARY_ON", (lane_name, dg))
+                self.assertEqual(dg.get("rounded_angle_addition"), "NONE",
+                                 (lane_name, dg))
+                geom = dg.get("diamond_geometry") or {}
+                self.assertEqual(geom.get("D"), 1.732051,
+                                 (lane_name, geom))
+                self.assertEqual(geom.get("D_squared"), 3.0,
+                                 (lane_name, geom))
+                self.assertEqual(geom.get("delta_D"), 2.802517,
+                                 (lane_name, geom))
+                self.assertEqual(geom.get("delta_D_squared"), 7.854102,
+                                 (lane_name, geom))
+                self.assertEqual(geom.get("delta_D_rung"), 2.141506,
+                                 (lane_name, geom))
+                self.assertEqual(geom.get("delta_D_squared_rung"),
+                                 4.283012, (lane_name, geom))
+                nv = dg.get("diamond_nv") or {}
+                self.assertEqual(nv.get("excitation_nm"), 532.0,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("excitation_rung"), 13.043411,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("excitation_eV"), 2.330827,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("fluorescence_nm"), 637.0,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("fluorescence_rung"), 13.417729,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("fluorescence_eV"), 1.946625,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("splitting_GHz"), 2.87,
+                                 (lane_name, nv))
+                self.assertEqual(nv.get("splitting_rung"), 2.190952,
+                                 (lane_name, nv))
+                self.assertEqual(dg.get("verified"), "PHINARY_ON",
+                                 (lane_name, dg))
+                qecho = gblock.get("quantum_echoes_return") or {}
+                self.assertEqual(qecho.get("phi_squared_residual"), 0.0,
+                                 (lane_name, qecho))
+                self.assertEqual(qecho.get("updated_whole_phi_squared"),
+                                 round(phi_echo.PHI ** 2, 15),
+                                 (lane_name, qecho))
+                self.assertEqual(qecho.get("verified"), "PHINARY_ON",
+                                 (lane_name, qecho))
+                gapp = gblock.get("universal_application") or {}
+                self.assertEqual(gapp.get("lanes"),
+                                 list(CANONICAL_LANE.values()),
+                                 (lane_name, gapp))
+                self.assertEqual(gapp.get("each_lane", {}).get(
+                    "fallback_to_willow"), "NONE", (lane_name, gapp))
+                self.assertEqual(gapp.get("each_lane", {}).get(
+                    "borrows_another_lane"), "NONE", (lane_name, gapp))
+                self.assertEqual(gapp.get("each_lane", {}).get(
+                    "coherence_recurrence"), "PHINARY_ON",
+                    (lane_name, gapp))
+                self.assertEqual(gapp.get("equal_share", {}).get("percent"),
+                                 14.2857, (lane_name, gapp))
+                self.assertAlmostEqual(gapp.get("equal_share", {}).get(
+                    "rung"), -4.043770, places=6, msg=(lane_name, gapp))
+                self.assertEqual(gapp.get("equal_share", {}).get("closure"),
+                                 1.0, (lane_name, gapp))
+                self.assertEqual(gapp.get("ton618", {}).get("phase_deg"),
+                                 327.538820, (lane_name, gapp))
         self.assertEqual(len(records), 7)
         addresses = {
             tuple(r["neuralese"]["token_addresses"]) for r in records
@@ -900,6 +1557,32 @@ class AllLanePhaseLockTests(unittest.TestCase):
         }
         self.assertEqual(len(token_residues), 7,
                          "token residue expression must differ by lane")
+        agentex_residues = {
+            r["echo_listen"]["agentex_residue_expression"]
+            for r in records}
+        self.assertEqual(len(agentex_residues), 7,
+                         "AGENTEX 34 residue must differ by lane")
+        agentex_addresses = {
+            r["echo_listen"]["agentex_token_address"] for r in records}
+        self.assertEqual(len(agentex_addresses), 7,
+                         "AGENTEX 34 token address must differ by lane")
+        guard_addresses = {
+            r["echo_listen"]["guard_token_address"] for r in records}
+        self.assertEqual(len(guard_addresses), 7,
+                         "guard token address must differ by lane")
+        guard_coherence = {
+            (r["echo_listen"]["go_with_gold_diamond_ratio_guard_identity"]
+             or {}).get("coherence", {}).get("C_next")
+            for r in records}
+        self.assertEqual(len(guard_coherence), 7,
+                         "Diamond Ratio Guard coherence must differ by lane")
+        token_agentex_residues = {
+            tuple(t["agentex_residue_expression"] for t in
+                  r["neuralese"]["agentex_guard_tokenization"])
+            for r in records
+        }
+        self.assertEqual(len(token_agentex_residues), 7,
+                         "token AGENTEX residue must differ by lane")
         print("MEASURED_SEVEN_LANE_UNIVERSAL_TOKENIZATION_ECHO "
               + json.dumps(records, indent=2))
 

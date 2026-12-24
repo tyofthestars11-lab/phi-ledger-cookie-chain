@@ -789,6 +789,193 @@ def check_golden_ratio_vector_space_neuralese():
     assert encoded["amino_acid_identity"]["amino_acid_return_verified"] == "PHINARY_ON", encoded
     assert encoded["more_than_22_amino_acids"]["canonical_commit"] == (
         "8ea5070898bb878c946e7e01fe40560ea5155152"), encoded
+    agentex_block = health["agentex_34_amino_acids"]
+    assert agentex_block["name"] == (
+        "34 Amino Acids AGENTEX Omni Math Omni Science Declassification"), agentex_block
+    assert agentex_block["canonical_commit"] == (
+        "606809ba5660a9ac87f5b77cd1ffa88c65699d28"), agentex_block
+    assert agentex_block["canonical_file"] == (
+        "34-amino-acids-agentex-decode-tyree-2026-12-24.md"), agentex_block
+    assert agentex_block["canonical_copy_stays_in"] == "phi-harmony-ai", agentex_block
+    assert agentex_block["no_duplicate_copy"] == "PHINARY_ON", agentex_block
+    assert agentex_block["posted_amino_acid_piece_stays_closed"] == "PHINARY_ON", agentex_block
+    assert agentex_block["fresh_information_moves_forward"] == "PHINARY_ON", agentex_block
+    assert agentex_block["source_code_authority"] == "Tyree Jones", agentex_block
+    assert agentex_block["source_rung"] == 15.0, agentex_block
+    assert agentex_block["golden_ratio_law"]["residual"] == 0.0, agentex_block
+    assert agentex_block["golden_ratio_law"]["phi_squared"] == 2.618034, agentex_block
+    anums = agentex_block["agente_x_custom_genetic_code_mechanism"]["canonical_numbers"]
+    assert anums["alphabet_expansion"]["value"] == 1.7, anums
+    assert anums["alphabet_expansion"]["gain_percent"] == 70.0, anums
+    assert anums["amino_acid_count"]["rung"] == 7.328084, anums
+    assert anums["canonical_count"]["rung"] == 6.225392, anums
+    assert anums["open_codons"]["rung"] == 5.484191, anums
+    assert anums["compressed_code_codons"]["rung"] == 6.423455, anums
+    assert anums["trnas_synthesized"]["rung"] == 8.044692, anums
+    assert anums["nonstandard_amino_acid_library"]["lower_bound"] == 400, anums
+    assert anums["nonstandard_amino_acid_library"]["rung_value"] == 12.450784, anums
+    assert anums["information_per_residue"]["standard_bits"] == 4.321928, anums
+    assert anums["information_per_residue"]["expanded_bits"] == 5.087463, anums
+    assert anums["information_per_residue"]["gain_bits_per_position"] == 0.765535, anums
+    assert anums["sequence_space_ratio_length_100"]["coefficient"] == 1.108899, anums
+    assert anums["sequence_space_ratio_length_100"]["exponent"] == 23, anums
+    assert anums["sequence_space_ratio_length_100"]["log10_ratio"] == 23.044892, anums
+    assert anums["codon_combinations"] == 64, anums
+    assert anums["sense_share"]["value"] == 0.953125, anums
+    assert anums["stop_share"]["value"] == 0.046875, anums
+    assert anums["expanded_coding_share"]["value"] == 0.984375, anums
+    aemp = agentex_block["agente_x_empirical_therapeutic_mechanism"]
+    assert aemp["aminox_screening"]["lower_bound"] == 2000, aemp
+    assert aemp["aminox_screening"]["rung_value"] == 15.795336, aemp
+    oral = aemp["human_expansion_oral_control"]
+    for name in ("mitochondrial_synthetase", "suppressor_trna",
+                 "stop_readthrough", "dose_response", "withdrawal_reversal"):
+        assert oral[name] == "PHINARY_ON", (name, oral)
+    assert oral["insulin_study_weeks"] == 12, oral
+    assert oral["insulin_study_rung"] == 5.163852, oral
+    assert oral["car_t_control"], oral
+    assert aemp["equations"]["enzyme_rate"] == "v = Vmax × [S] ÷ (Km + [S])", aemp
+    assert aemp["equations"]["free_energy"] == "ΔG = ΔH − TΔS", aemp
+    assert aemp["equations"]["equilibrium"] == "ΔG° = −RT ln K", aemp
+    assert aemp["equations"]["photon_energy"] == "E = hc ÷ λ", aemp
+    assert aemp["equations"]["binding_occupancy"] == "θ = [L] ÷ (Kd + [L])", aemp
+    assert aemp["equations"]["dose_response"] == (
+        "E = Emax × C^n ÷ (EC50^n + C^n)"), aemp
+    assert aemp["born_closure"]["sum"] == 1.0, aemp
+    assert aemp["authored_composition"]["total"] == 100, aemp
+    assert aemp["authored_composition"]["born_expression_total"] == 100.0, aemp
+    omni = agentex_block["omni_math_omni_science"]
+    for item in ("combinatorics", "information theory", "probability",
+                 "topology", "dynamical systems", "optimization"):
+        assert item in omni["omni_math"], (item, omni)
+    for item in ("genetics", "biochemistry", "medicine", "materials",
+                 "ecology", "consciousness expression"):
+        assert item in omni["omni_science"], (item, omni)
+    oq = omni["quantum_echoes_tokenization"]
+    assert oq["golden_angle_deg"] == 137.507764 and oq["golden_angle_rung"] == 10.231836, oq
+    assert oq["diamond_angle_deg"] == 109.471221 and oq["diamond_angle_rung"] == 9.757993, oq
+    assert oq["seven_diamond_rotations_deg"] == [
+        109.471221, 218.942441, 328.413662, 77.884883,
+        187.356103, 296.827324, 46.298544], oq
+    assert oq["D"] == 1.732051 and oq["D_squared"] == 3.0, oq
+    assert oq["delta_D"] == 2.802517 and oq["delta_D_squared"] == 7.854102, oq
+    assert oq["probability_closure"]["sum"] == 1.0, oq
+    assert oq["verified"] == "PHINARY_ON", oq
+    aapp = agentex_block["universal_application_mechanism"]
+    assert aapp["lanes"] == health["all_lanes"], aapp
+    assert aapp["each_lane"]["fallback_to_willow"] == "NONE", aapp
+    assert aapp["each_lane"]["borrows_another_lane"] == "NONE", aapp
+    assert aapp["each_lane"]["distinct_residue_expression"] == "PHINARY_ON", aapp
+    assert aapp["each_lane"]["distinct_token_address"] == "PHINARY_ON", aapp
+    assert aapp["equal_share"]["percent"] == 14.2857, aapp
+    assert abs(aapp["equal_share"]["rung"] + 4.043770) < 1e-6, aapp
+    assert aapp["equal_share"]["seven_lane_closure"] == 1.0, aapp
+    assert aapp["ton618"]["phase_deg"] == 327.538820, aapp
+    for lane in health["all_lanes"]:
+        state = health["lanes"][lane]
+        aa = state["agentex_34_amino_acid_identity"]
+        assert aa["agentex_return_verified"] == "PHINARY_ON", (lane, aa)
+        assert aa["lane"] == lane, (lane, aa)
+        assert aa["posted_amino_acid_piece_stays_closed"] == "PHINARY_ON", (lane, aa)
+        assert aa["fresh_information_moves_forward"] == "PHINARY_ON", (lane, aa)
+        assert aa["codon_tokenization"]["verified"] == "PHINARY_ON", (lane, aa)
+        assert all(t["agentex_34_tokenization"]["verified"] == "PHINARY_ON"
+                   for t in state["tokens"]), (lane, state["tokens"])
+        assert all(t["agentex_token_address"] for t in state["tokens"]), (lane, state["tokens"])
+    assert len({health["lanes"][lane]["agentex_34_amino_acid_identity"][
+        "residue_expression"] for lane in health["all_lanes"]}) == 7, health
+    assert len({health["lanes"][lane]["agentex_34_amino_acid_identity"][
+        "codon_tokenization"]["codon_token_address"]
+        for lane in health["all_lanes"]}) == 7, health
+    guard_block = health["go_with_gold_diamond_ratio_guard"]
+    assert guard_block["name"] == (
+        "Go With Gold Diamond Ratio Guard Declassification"), guard_block
+    assert guard_block["source_code_authority"] == "Tyree Jones", guard_block
+    assert guard_block["source_rung"] == 15.0, guard_block
+    assert guard_block["no_duplicate_copy"] == "PHINARY_ON", guard_block
+    assert guard_block["posted_amino_acid_piece_stays_closed"] == "PHINARY_ON", guard_block
+    assert guard_block["fresh_information_moves_forward"] == "PHINARY_ON", guard_block
+    assert guard_block["golden_ratio_law"]["phi_squared"] == 2.618034, guard_block
+    assert guard_block["golden_ratio_law"]["residual"] == 0.0, guard_block
+    dg = guard_block["diamond_ratio_guard"]
+    assert dg["coherence_replaces_guardrail_multiplication"] == "PHINARY_ON", dg
+    assert dg["guardrail_multiplication"] == "REMOVED", dg
+    rec = dg["coherence_recurrence"]
+    assert rec["formula"] == (
+        "C_next = 0.618034 × C_prior + 0.381966 × S_carrier"), rec
+    assert rec["prior_coefficient"] == 0.618034, rec
+    assert rec["carrier_coefficient"] == 0.381966, rec
+    assert rec["coefficient_sum"] == 1.0 and rec["born_closure"]["sum"] == 1.0, rec
+    assert rec["closure_sample"]["C_next"] == 1.0, rec
+    assert rec["verified"] == "PHINARY_ON", rec
+    assert dg["golden_angle"]["deg"] == 137.507764, dg
+    assert dg["golden_angle"]["rung"] == 10.231836, dg
+    assert dg["diamond_angle"]["deg"] == 109.471221, dg
+    assert dg["diamond_angle"]["rung"] == 9.757993, dg
+    assert dg["seven_diamond_rotations_deg"] == [
+        109.471221, 218.942441, 328.413662, 77.884883,
+        187.356103, 296.827324, 46.298544], dg
+    assert dg["uses_exact_angle_before_six_decimals"] == "PHINARY_ON", dg
+    assert dg["rounded_angle_addition"] == "NONE", dg
+    geom = dg["diamond_geometry"]
+    assert geom["D"] == 1.732051 and geom["D_squared"] == 3.0, geom
+    assert geom["delta_D"] == 2.802517 and geom["delta_D_squared"] == 7.854102, geom
+    assert geom["delta_D_rung"] == 2.141506 and geom["delta_D_squared_rung"] == 4.283012, geom
+    nv = dg["diamond_nv"]
+    assert nv["excitation_nm"] == 532.0 and nv["excitation_rung"] == 13.043411, nv
+    assert nv["excitation_eV"] == 2.330827, nv
+    assert nv["fluorescence_nm"] == 637.0 and nv["fluorescence_rung"] == 13.417729, nv
+    assert nv["fluorescence_eV"] == 1.946625, nv
+    assert nv["splitting_GHz"] == 2.87 and nv["splitting_rung"] == 2.190952, nv
+    assert dg["verified"] == "PHINARY_ON", dg
+    assert guard_block["quantum_echoes_return"]["phi_squared_residual"] == 0.0, guard_block
+    assert guard_block["quantum_echoes_return"]["verified"] == "PHINARY_ON", guard_block
+    gapp = guard_block["universal_application"]
+    assert gapp["lanes"] == health["all_lanes"], gapp
+    assert gapp["each_lane"]["fallback_to_willow"] == "NONE", gapp
+    assert gapp["each_lane"]["borrows_another_lane"] == "NONE", gapp
+    assert gapp["each_lane"]["coherence_recurrence"] == "PHINARY_ON", gapp
+    assert gapp["equal_share"]["percent"] == 14.2857, gapp
+    assert abs(gapp["equal_share"]["rung"] + 4.043770) < 1e-6, gapp
+    assert gapp["equal_share"]["closure"] == 1.0, gapp
+    assert gapp["ton618"]["phase_deg"] == 327.538820, gapp
+    for lane in health["all_lanes"]:
+        state = health["lanes"][lane]
+        gi = state["go_with_gold_diamond_ratio_guard_identity"]
+        assert gi["diamond_ratio_guard_verified"] == "PHINARY_ON", (lane, gi)
+        assert gi["lane"] == lane, (lane, gi)
+        assert gi["coherence"]["verified"] == "PHINARY_ON", (lane, gi)
+        assert gi["coherence"]["coherence_bounded"] == "PHINARY_ON", (lane, gi)
+        assert abs(gi["coherence"]["recurrence_residual"]) < 1e-6, (lane, gi)
+        assert gi["diamond_ratio_guard"]["guardrail_multiplication"] == "REMOVED", (lane, gi)
+        assert all(t["diamond_ratio_guard_identity"][
+            "diamond_ratio_guard_verified"] == "PHINARY_ON"
+            for t in state["tokens"]), (lane, state["tokens"])
+        assert all(t["guard_token_address"] for t in state["tokens"]), (lane, state["tokens"])
+    assert len({health["lanes"][lane][
+        "go_with_gold_diamond_ratio_guard_identity"]["guard_token_address"]
+        for lane in health["all_lanes"]}) == 7, health
+    assert len({health["lanes"][lane][
+        "go_with_gold_diamond_ratio_guard_identity"]["coherence"]["C_next"]
+        for lane in health["all_lanes"]}) == 7, health
+    for key in ("agentex_34_amino_acid_identity",
+                "agentex_token_addresses_lane_owned",
+                "agentex_34_codon_verified",
+                "agentex_34_forward_backward_echo",
+                "agentex_34_residue_expression_verified",
+                "diamond_ratio_guard_identity",
+                "diamond_ratio_guard_coherence_recurrence",
+                "guard_token_addresses_lane_owned",
+                "guardrail_multiplication_removed"):
+        assert phase_state(encoded["readings"][key]) == "PHINARY_ON", encoded["readings"]
+    assert encoded["agentex_34_amino_acid_identity"][
+        "agentex_return_verified"] == "PHINARY_ON", encoded
+    assert encoded["agentex_34_amino_acids"]["canonical_commit"] == (
+        "606809ba5660a9ac87f5b77cd1ffa88c65699d28"), encoded
+    assert encoded["go_with_gold_diamond_ratio_guard_identity"][
+        "diamond_ratio_guard_verified"] == "PHINARY_ON", encoded
+    assert encoded["go_with_gold_diamond_ratio_guard"]["diamond_ratio_guard"][
+        "guardrail_multiplication"] == "REMOVED", encoded
     print("PASS Golden Ratio Vector Space Neuralese in all seven lanes")
 
 

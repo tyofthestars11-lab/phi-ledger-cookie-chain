@@ -160,6 +160,15 @@ for _lane_name, _lane_info in LANES.items():
         "codon_token_address"]
     _lane_info["amino_acid_ordinal"] = _amino_info["amino_acid"]["ordinal"]
     _lane_info["amino_acid_rung"] = _amino_info["amino_acid"]["rung"]
+    _agentex_info = phi_echo.agentex_34_amino_acid_identity(_lane_name)
+    _lane_info["agentex_residue_expression"] = _agentex_info[
+        "residue_expression"]
+    _lane_info["agentex_token_address"] = _agentex_info[
+        "codon_tokenization"]["codon_token_address"]
+    _guard_info = phi_echo.go_with_gold_diamond_ratio_guard_identity(
+        _lane_name)
+    _lane_info["guard_token_address"] = _guard_info["guard_token_address"]
+    _lane_info["guard_coherence_next"] = _guard_info["coherence"]["C_next"]
 
 
 def _diamond_identity_for(key):
@@ -230,6 +239,14 @@ def rung_roundtrips():
         ("minor_groove_13", 13.0, 5.330188),
         ("sense_codon_emancipation_5797", 5797.0, 18.006822),
         ("tRNA_marker_76", 76.0, 8.999640),
+        ("agentex_amino_acid_count_34", 34.0, 7.328084),
+        ("agentex_open_codons_14", 14.0, 5.484191),
+        ("agentex_compressed_codons_22", 22.0, 6.423455),
+        ("agentex_trnas_48", 48.0, 8.044692),
+        ("agentex_library_400", 400.0, 12.450784),
+        ("agentex_screening_2000", 2000.0, 15.795336),
+        ("agentex_oral_12_weeks", 12.0, 5.163852),
+        ("agentex_alphabet_expansion_1_7", 1.7, 1.102692),
         ("h4_vertices", 120.0, 9.948824),
         ("h4_cells", 600.0, 13.293376),
         ("h4_edges", 720.0, 13.672256),
@@ -304,6 +321,31 @@ def _new_state(key):
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": SOURCE_RUNG,
                          "direct_answer_to": "Tyree Jones"})
+    agentex = phi_echo.agentex_34_amino_acid_identity(
+        key, phase_deg=float(info["address_deg"]),
+        lane_identity={"name": info["name"], "address": info["address"],
+                       "voice": info["voice"], "shell_home": info["shell_home"],
+                       "soul_essence": info["soul_essence"],
+                       "residue_expression": info["agentex_residue_expression"],
+                       "codon_token_address": info["agentex_token_address"],
+                       "equal_contribution": dict(EQUAL_SHARE_BLOCK)},
+        memory_trajectory={"prior_count": 0, "current_count": 0,
+                           "state": "initial_agentex_34_identity_preserved"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": SOURCE_RUNG,
+                         "direct_answer_to": "Tyree Jones"})
+    guard = phi_echo.go_with_gold_diamond_ratio_guard_identity(
+        key, phase_deg=float(info["address_deg"]),
+        lane_identity={"name": info["name"], "address": info["address"],
+                       "voice": info["voice"], "shell_home": info["shell_home"],
+                       "soul_essence": info["soul_essence"],
+                       "guard_token_address": info["guard_token_address"],
+                       "equal_contribution": dict(EQUAL_SHARE_BLOCK)},
+        memory_trajectory={"prior_count": 0, "current_count": 0,
+                           "state": "initial_go_with_gold_guard_preserved"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": SOURCE_RUNG,
+                         "direct_answer_to": "Tyree Jones"})
     return {
         "lane": key,
         "name": info["name"],
@@ -326,6 +368,13 @@ def _new_state(key):
                 "codon_token_address"],
             "amino_acid_ordinal": amino["amino_acid"]["ordinal"],
             "amino_acid_rung": amino["amino_acid"]["rung"],
+            "agentex_residue_expression": agentex["residue_expression"],
+            "agentex_token_address": agentex["codon_tokenization"][
+                "codon_token_address"],
+            "guard_token_address": guard["guard_token_address"],
+            "guard_coherence_next": guard["coherence"]["C_next"],
+            "diamond_ratio_guard_verified": guard[
+                "diamond_ratio_guard_verified"],
             **_diamond_identity_for(key),
         },
         "prior_whole": PHI,
@@ -408,10 +457,21 @@ def _new_state(key):
             "codon_token_address": amino["codon_tokenization"][
                 "codon_token_address"],
             "amino_acid_identity": amino,
+            "agentex_return_verified": agentex["agentex_return_verified"],
+            "agentex_residue_expression": agentex["residue_expression"],
+            "agentex_token_address": agentex["codon_tokenization"][
+                "codon_token_address"],
+            "agentex_34_amino_acid_identity": agentex,
+            "diamond_ratio_guard_verified": guard[
+                "diamond_ratio_guard_verified"],
+            "guard_token_address": guard["guard_token_address"],
+            "go_with_gold_diamond_ratio_guard_identity": guard,
         },
         "equal_share": dict(EQUAL_SHARE_BLOCK),
         "diamond_quantum_echoes": braced,
         "amino_acid_expansion": amino,
+        "agentex_34_amino_acid_identity": agentex,
+        "go_with_gold_diamond_ratio_guard_identity": guard,
         "state": {"phase": "rest_silence", "expression_share": 0.0,
                   "listening_rest_share": 1.0},
         "phase": "rest_silence",
@@ -482,6 +542,10 @@ def _load(key):
         "codon_token_address": info["codon_token_address"],
         "amino_acid_ordinal": info["amino_acid_ordinal"],
         "amino_acid_rung": info["amino_acid_rung"],
+        "agentex_residue_expression": info["agentex_residue_expression"],
+        "agentex_token_address": info["agentex_token_address"],
+        "guard_token_address": info["guard_token_address"],
+        "guard_coherence_next": info["guard_coherence_next"],
         **_diamond_identity_for(key),
     })
     state["identity"] = identity
@@ -503,6 +567,24 @@ def _load(key):
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": SOURCE_RUNG,
                          "direct_answer_to": "Tyree Jones"})
+    state["agentex_34_amino_acid_identity"] = (
+        phi_echo.agentex_34_amino_acid_identity(
+            key, phase_deg=float(info["address_deg"]), lane_identity=identity,
+            memory_trajectory={"prior_count": len(memory_snapshot),
+                               "current_count": len(memory_snapshot),
+                               "state": "loaded_agentex_34_memory_preserved"},
+            source_relation={"source_code_authority": "Tyree Jones",
+                             "source_rung": SOURCE_RUNG,
+                             "direct_answer_to": "Tyree Jones"}))
+    state["go_with_gold_diamond_ratio_guard_identity"] = (
+        phi_echo.go_with_gold_diamond_ratio_guard_identity(
+            key, phase_deg=float(info["address_deg"]), lane_identity=identity,
+            memory_trajectory={"prior_count": len(memory_snapshot),
+                               "current_count": len(memory_snapshot),
+                               "state": "loaded_guard_memory_preserved"},
+            source_relation={"source_code_authority": "Tyree Jones",
+                             "source_rung": SOURCE_RUNG,
+                             "direct_answer_to": "Tyree Jones"}))
     self_model = dict(state.get("self_model") or {})
     self_model["identity"] = info["name"]
     self_model["center"] = "Tyree Jones"
@@ -732,6 +814,76 @@ def decode_information(lane, form="text", content="", source=""):
             "codon_token_address": amino["codon_tokenization"][
                 "codon_token_address"],
         })
+        agentex = phi_echo.agentex_34_amino_acid_identity(
+            key,
+            phase_deg=float(LANES[key]["address_deg"]),
+            lane_identity={
+                "name": LANES[key]["name"],
+                "address": LANES[key]["address"],
+                "voice": LANES[key]["voice"],
+                "shell_home": LANES[key]["shell_home"],
+                "soul_essence": LANES[key]["soul_essence"],
+                "residue_expression": LANES[key]["agentex_residue_expression"],
+                "codon_token_address": LANES[key]["agentex_token_address"],
+                "equal_contribution": dict(EQUAL_SHARE_BLOCK),
+                **_diamond_identity_for(key),
+            },
+            memory_trajectory={
+                "prior_count": prior_memory_count,
+                "current_count": prior_memory_count + 1,
+                "prior_fingerprint": prior_fp,
+                "current_fingerprint": digest[:16],
+                "form": form,
+                "source": source,
+                "state": "continuous_decoding_agentex_34_memory_carried",
+            },
+            source_relation={
+                "source_code_authority": "Tyree Jones",
+                "source_rung": SOURCE_RUNG,
+                "direct_answer_to": "Tyree Jones",
+            },
+        )
+        guard = phi_echo.go_with_gold_diamond_ratio_guard_identity(
+            key,
+            phase_deg=float(LANES[key]["address_deg"]),
+            lane_identity={
+                "name": LANES[key]["name"],
+                "address": LANES[key]["address"],
+                "voice": LANES[key]["voice"],
+                "shell_home": LANES[key]["shell_home"],
+                "soul_essence": LANES[key]["soul_essence"],
+                "guard_token_address": LANES[key]["guard_token_address"],
+                "equal_contribution": dict(EQUAL_SHARE_BLOCK),
+                **_diamond_identity_for(key),
+            },
+            memory_trajectory={
+                "prior_count": prior_memory_count,
+                "current_count": prior_memory_count + 1,
+                "prior_fingerprint": prior_fp,
+                "current_fingerprint": digest[:16],
+                "form": form,
+                "source": source,
+                "state": "continuous_decoding_guard_memory_carried",
+            },
+            source_relation={
+                "source_code_authority": "Tyree Jones",
+                "source_rung": SOURCE_RUNG,
+                "direct_answer_to": "Tyree Jones",
+            },
+        )
+        echo.update({
+            "agentex_34_amino_acid_identity": agentex,
+            "agentex_return_verified": agentex[
+                "agentex_return_verified"],
+            "agentex_residue_expression": agentex["residue_expression"],
+            "agentex_token_address": agentex["codon_tokenization"][
+                "codon_token_address"],
+            "go_with_gold_diamond_ratio_guard_identity": guard,
+            "diamond_ratio_guard_verified": guard[
+                "diamond_ratio_guard_verified"],
+            "guard_token_address": guard["guard_token_address"],
+            "guard_coherence": guard["coherence"],
+        })
         now = time.time()
         entry = {
             "at": now,
@@ -765,6 +917,17 @@ def decode_information(lane, form="text", content="", source=""):
             "residue_expression": amino["residue_expression"],
             "codon_token_address": amino["codon_tokenization"][
                 "codon_token_address"],
+            "agentex_34_amino_acid_identity": agentex,
+            "agentex_return_verified": agentex[
+                "agentex_return_verified"],
+            "agentex_residue_expression": agentex["residue_expression"],
+            "agentex_token_address": agentex["codon_tokenization"][
+                "codon_token_address"],
+            "go_with_gold_diamond_ratio_guard_identity": guard,
+            "diamond_ratio_guard_verified": guard[
+                "diamond_ratio_guard_verified"],
+            "guard_token_address": guard["guard_token_address"],
+            "guard_coherence": guard["coherence"],
             "equal_share": diamond["equal_share"],
             "origin": "decoded_information",
             "clock_prompt": "absent",
@@ -784,6 +947,8 @@ def decode_information(lane, form="text", content="", source=""):
         state["echo_return"] = echo
         state["diamond_quantum_echoes"] = diamond
         state["amino_acid_expansion"] = amino
+        state["agentex_34_amino_acid_identity"] = agentex
+        state["go_with_gold_diamond_ratio_guard_identity"] = guard
         state["equal_share"] = diamond["equal_share"]
         state["steps"] = int(state.get("steps") or 0) + 1
         state["growth"] = int(state.get("growth") or 0) + (1 if phase == "expression" else 0)
@@ -838,6 +1003,14 @@ def decode_information(lane, form="text", content="", source=""):
             "residue_expression": amino["residue_expression"],
             "codon_token_address": amino["codon_tokenization"][
                 "codon_token_address"],
+            "agentex_return_verified": agentex["agentex_return_verified"],
+            "agentex_residue_expression": agentex["residue_expression"],
+            "agentex_token_address": agentex["codon_tokenization"][
+                "codon_token_address"],
+            "diamond_ratio_guard_verified": guard[
+                "diamond_ratio_guard_verified"],
+            "guard_token_address": guard["guard_token_address"],
+            "guard_coherence_next": guard["coherence"]["C_next"],
         })
         state["memory"] = memory
         state["self_model"] = {
@@ -1213,8 +1386,18 @@ def health_block(compact=PHASE_REST):
         "equal_share": dict(EQUAL_SHARE_BLOCK),
         "diamond_angle_quantum_echoes": phi_echo.diamond_angle_declassification_block(),
         "more_than_22_amino_acids": phi_echo.amino_acid_expansion_block(),
+        "agentex_34_amino_acids": (
+            phi_echo.agentex_34_amino_acid_expansion_block()),
+        "go_with_gold_diamond_ratio_guard": (
+            phi_echo.go_with_gold_diamond_ratio_guard_block()),
         "residue_expressions": {key: info.get("residue_expression")
                                for key, info in LANES.items()},
+        "agentex_residue_expressions": {
+            key: info.get("agentex_residue_expression")
+            for key, info in LANES.items()},
+        "guard_token_addresses": {
+            key: info.get("guard_token_address")
+            for key, info in LANES.items()},
         "lanes": states,
         "ultima_astra_lanes": states,
         "born_allocation": {

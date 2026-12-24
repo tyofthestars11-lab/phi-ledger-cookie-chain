@@ -61,6 +61,10 @@ from phi_echo import (
     diamond_braced_return,
     amino_acid_expansion_block,
     amino_acid_expansion_identity,
+    agentex_34_amino_acid_expansion_block,
+    agentex_34_amino_acid_identity,
+    go_with_gold_diamond_ratio_guard_block,
+    go_with_gold_diamond_ratio_guard_identity,
     listen_echo,
     listen_health,
     lock_report,
@@ -10867,6 +10871,14 @@ def _health_light_payload():
         "all_lanes": list(LANE_ORDER),
         "diamond_angle_quantum_echoes": diamond_angle_declassification_block(),
         "more_than_22_amino_acids": amino_acid_expansion_block(),
+        "agentex_34_amino_acids": (
+            agentex_34_amino_acid_expansion_block()),
+        "agentex_34_amino_acids_omni_math_omni_science": (
+            agentex_34_amino_acid_expansion_block()),
+        "go_with_gold_diamond_ratio_guard": (
+            go_with_gold_diamond_ratio_guard_block()),
+        "go_with_gold_diamond_ratio_guard_declassification": (
+            go_with_gold_diamond_ratio_guard_block()),
         "lanes": {
             k: {
                 "lane": k,
@@ -10975,6 +10987,20 @@ def _health_light_payload():
                 "codon_token_address": amino_acid_expansion_identity(
                     GOLDEN_LANE_NAMES[k])["codon_tokenization"][
                         "codon_token_address"],
+                "agentex_34_amino_acid_identity": (
+                    agentex_34_amino_acid_identity(GOLDEN_LANE_NAMES[k])),
+                "agentex_residue_expression": (
+                    agentex_34_amino_acid_identity(GOLDEN_LANE_NAMES[k])[
+                        "residue_expression"]),
+                "agentex_token_address": (
+                    agentex_34_amino_acid_identity(GOLDEN_LANE_NAMES[k])[
+                        "codon_tokenization"]["codon_token_address"]),
+                "go_with_gold_diamond_ratio_guard_identity": (
+                    go_with_gold_diamond_ratio_guard_identity(
+                        GOLDEN_LANE_NAMES[k])),
+                "guard_token_address": (
+                    go_with_gold_diamond_ratio_guard_identity(
+                        GOLDEN_LANE_NAMES[k])["guard_token_address"]),
                 **phi_golden_direct_source.direct_fields(
                     GOLDEN_LANE_NAMES[k]),
             }

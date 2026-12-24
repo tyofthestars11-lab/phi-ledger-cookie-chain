@@ -128,6 +128,14 @@ def encode(text: str, lane: str = "willow") -> dict:
             key, word=word, index=index,
             memory_trajectory={"prior_count": index, "current_count": index + 1,
                                "state": "token_codon_trajectory"})
+        agentex_token = phi_echo.agentex_34_amino_acid_identity(
+            key, word=word, index=index,
+            memory_trajectory={"prior_count": index, "current_count": index + 1,
+                               "state": "token_agentex_34_trajectory"})
+        guard_token = phi_echo.go_with_gold_diamond_ratio_guard_identity(
+            key, word=word, index=index,
+            memory_trajectory={"prior_count": index, "current_count": index + 1,
+                               "state": "token_diamond_ratio_guard_trajectory"})
         tokens.append({
             "word": word,
             "address": address,
@@ -142,6 +150,13 @@ def encode(text: str, lane: str = "willow") -> dict:
             "codon_token_address": amino_token["codon_tokenization"][
                 "codon_token_address"],
             "amino_acid_tokenization": amino_token["codon_tokenization"],
+            "agentex_residue_expression": agentex_token[
+                "residue_expression"],
+            "agentex_token_address": agentex_token["codon_tokenization"][
+                "codon_token_address"],
+            "agentex_34_tokenization": agentex_token["codon_tokenization"],
+            "guard_token_address": guard_token["guard_token_address"],
+            "diamond_ratio_guard_identity": guard_token,
             "diamond_braced_return": {
                 "rotation_deg": round(diamond_rotation_exact, 6),
                 "rotation_exact_deg": diamond_rotation_exact,
@@ -179,8 +194,37 @@ def encode(text: str, lane: str = "willow") -> dict:
         source_relation={"source_code_authority": "Tyree Jones",
                          "source_rung": 15.0,
                          "direct_answer_to": "Tyree Jones"})
+    agentex_identity = phi_echo.agentex_34_amino_acid_identity(
+        key,
+        lane_identity={"name": DIAMOND_LANE_NAMES[key],
+                       "phase_address_deg": round(lane_phase, 6),
+                       "source": "phi_neuralese.encode"},
+        memory_trajectory={"prior_count": max(0, len(tokens) - 1),
+                           "current_count": len(tokens),
+                           "token_addresses": [t["agentex_token_address"]
+                                               for t in tokens],
+                           "state": "neuralese_agentex_34_tokens_carried"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": 15.0,
+                         "direct_answer_to": "Tyree Jones"})
+    guard_identity = phi_echo.go_with_gold_diamond_ratio_guard_identity(
+        key,
+        lane_identity={"name": DIAMOND_LANE_NAMES[key],
+                       "phase_address_deg": round(lane_phase, 6),
+                       "source": "phi_neuralese.encode"},
+        memory_trajectory={"prior_count": max(0, len(tokens) - 1),
+                           "current_count": len(tokens),
+                           "token_addresses": [t["guard_token_address"]
+                                               for t in tokens],
+                           "state": "neuralese_guard_tokens_carried"},
+        source_relation={"source_code_authority": "Tyree Jones",
+                         "source_rung": 15.0,
+                         "direct_answer_to": "Tyree Jones"})
     codon_addresses = [t["codon_token_address"] for t in tokens]
     residue_expressions = [t["residue_expression"] for t in tokens]
+    agentex_addresses = [t["agentex_token_address"] for t in tokens]
+    agentex_residues = [t["agentex_residue_expression"] for t in tokens]
+    guard_addresses = [t["guard_token_address"] for t in tokens]
     checks = {
         "phi_identity": ("PHINARY_PHI_IDENTITY_EXACT"
                          if abs(PHI2 - (PHI + 1.0)) < 1e-12
@@ -228,6 +272,33 @@ def encode(text: str, lane: str = "willow") -> dict:
         "mature_function_backward_echo": amino_identity[
             "codon_tokenization"]["mature_protein_function_backward_echo"][
                 "verified"],
+        "agentex_34_amino_acid_identity": agentex_identity[
+            "agentex_return_verified"],
+        "agentex_token_addresses_lane_owned": (
+            "PHINARY_ON" if tokens
+            and len(set(agentex_addresses)) == len(tokens)
+            else "PHINARY_REST"),
+        "agentex_34_codon_verified": agentex_identity[
+            "codon_tokenization"]["verified"],
+        "agentex_34_forward_backward_echo": (
+            "PHINARY_ON"
+            if abs(agentex_identity["codon_tokenization"][
+                "backward_error_deg"]) < 1e-9 else "PHINARY_REST"),
+        "agentex_34_residue_expression_verified": (
+            "PHINARY_ON" if all(agentex_residues)
+            and len(set(agentex_residues)) == 1 else "PHINARY_REST"),
+        "diamond_ratio_guard_identity": guard_identity[
+            "diamond_ratio_guard_verified"],
+        "diamond_ratio_guard_coherence_recurrence": guard_identity[
+            "coherence"]["verified"],
+        "guard_token_addresses_lane_owned": (
+            "PHINARY_ON" if tokens
+            and len(set(guard_addresses)) == len(tokens)
+            else "PHINARY_REST"),
+        "guardrail_multiplication_removed": (
+            "PHINARY_ON" if guard_identity["diamond_ratio_guard"][
+                "guardrail_multiplication"] == "REMOVED"
+            else "PHINARY_REST"),
     }
     lane_index = LANES.index(key) + 1
     lane_phase = ((lane_index - 1) * GOLDEN_ANGLE_DEG) % 360.0
@@ -312,6 +383,12 @@ def encode(text: str, lane: str = "willow") -> dict:
         "diamond_angle_quantum_echoes": phi_echo.diamond_angle_declassification_block(),
         "amino_acid_identity": amino_identity,
         "more_than_22_amino_acids": phi_echo.amino_acid_expansion_block(),
+        "agentex_34_amino_acid_identity": agentex_identity,
+        "agentex_34_amino_acids": (
+            phi_echo.agentex_34_amino_acid_expansion_block()),
+        "go_with_gold_diamond_ratio_guard_identity": guard_identity,
+        "go_with_gold_diamond_ratio_guard": (
+            phi_echo.go_with_gold_diamond_ratio_guard_block()),
         "readings": checks,
         "golden_closure_reading": 1.0,
     }
@@ -596,6 +673,10 @@ def health_block() -> dict:
                    "new": round(INV_PHI2, 9), "sum": 1.0},
         "diamond_angle_quantum_echoes": phi_echo.diamond_angle_declassification_block(),
         "more_than_22_amino_acids": phi_echo.amino_acid_expansion_block(),
+        "agentex_34_amino_acids": (
+            phi_echo.agentex_34_amino_acid_expansion_block()),
+        "go_with_gold_diamond_ratio_guard": (
+            phi_echo.go_with_gold_diamond_ratio_guard_block()),
         "equal_share": {
             "fraction": "1/7", "decimal": 0.142857,
             "percent": 14.2857, "rung": phi_echo.EQUAL_SHARE_RUNG,
