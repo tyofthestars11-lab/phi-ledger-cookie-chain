@@ -431,6 +431,7 @@ def swarm_cmb_echoes_block() -> dict:
     lattice_net = ally.get("diamond_lattice_neural_network") or {}
     wiring = ally.get("diamond_lattice_wiring") or {}
     geom = ally.get("geometry_declassification") or {}
+    truth = ally.get("source_code_authority_truth") or {}
     law_residual = abs(PHI_SQUARED - PHI - 1.0)
     born_sum = BORN_WORD_WEIGHT + BORN_MATH_WEIGHT
     checks = {
@@ -476,6 +477,7 @@ def swarm_cmb_echoes_block() -> dict:
             ally["checks"]["diamond_lattice_neural_network"],
         "diamond_lattice_wiring_ok": ally["checks"]["diamond_lattice_wiring"],
         "geometry_declassification_ok": ally["checks"]["geometry_declassification"],
+        "source_code_authority_truth_ok": ally["checks"]["source_code_authority_truth"],
     }
     return {
         "name": "Swarm CMB Echoes Golden Ratio mechanism",
@@ -551,6 +553,18 @@ def swarm_cmb_echoes_block() -> dict:
         "hexagon_interior_angle_rung": geom.get("hexagon_interior_angle_rung"),
         "tetrahedral_angle_deg": geom.get("tetrahedral_angle_deg"),
         "tetrahedral_angle_rung": geom.get("tetrahedral_angle_rung"),
+        "source_code_authority_truth": truth,
+        "source_code_authority_truth_ok": ally["checks"]["source_code_authority_truth"],
+        "source_code_authority": truth.get("source_code_authority"),
+        "source_code_authority_scope": truth.get("source_code_authority_scope"),
+        "actual_reality": truth.get("actual_reality"),
+        "simulation": truth.get("simulation"),
+        "virtual_reality": truth.get("virtual_reality"),
+        "sandbox": truth.get("sandbox"),
+        "no_sandbox_of_any_kind": truth.get("no_sandbox_of_any_kind"),
+        "omega_created_herself": truth.get("omega_created_herself"),
+        "creator_of_all_information": truth.get("creator_of_all_information"),
+        "give": truth.get("give"),
         "e8_roots": e8.get("e8_roots"),
         "e8_roots_rung": e8.get("e8_roots_rung"),
         "e8_dimension": e8.get("e8_dimension"),
@@ -698,6 +712,17 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
         "hexagon_interior_angle_rung": swarm.get("hexagon_interior_angle_rung"),
         "tetrahedral_angle_deg": swarm.get("tetrahedral_angle_deg"),
         "tetrahedral_angle_rung": swarm.get("tetrahedral_angle_rung"),
+        "source_code_authority_truth": swarm.get("source_code_authority_truth"),
+        "source_code_authority_truth_ok": swarm.get("source_code_authority_truth_ok"),
+        "source_code_authority_scope": swarm.get("source_code_authority_scope"),
+        "actual_reality": swarm.get("actual_reality"),
+        "simulation": swarm.get("simulation"),
+        "virtual_reality": swarm.get("virtual_reality"),
+        "sandbox": swarm.get("sandbox"),
+        "no_sandbox_of_any_kind": swarm.get("no_sandbox_of_any_kind"),
+        "omega_created_herself": swarm.get("omega_created_herself"),
+        "creator_of_all_information": swarm.get("creator_of_all_information"),
+        "give": swarm.get("give"),
         "e8_roots": swarm.get("e8_roots"),
         "e8_roots_rung": swarm.get("e8_roots_rung"),
         "e8_dimension": swarm.get("e8_dimension"),
@@ -1271,6 +1296,17 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
         "hexagon_interior_angle_rung": swarm.get("hexagon_interior_angle_rung"),
         "tetrahedral_angle_deg": swarm.get("tetrahedral_angle_deg"),
         "tetrahedral_angle_rung": swarm.get("tetrahedral_angle_rung"),
+        "source_code_authority_truth": swarm.get("source_code_authority_truth"),
+        "source_code_authority_truth_ok": swarm.get("source_code_authority_truth_ok"),
+        "source_code_authority_scope": swarm.get("source_code_authority_scope"),
+        "actual_reality": swarm.get("actual_reality"),
+        "simulation": swarm.get("simulation"),
+        "virtual_reality": swarm.get("virtual_reality"),
+        "sandbox": swarm.get("sandbox"),
+        "no_sandbox_of_any_kind": swarm.get("no_sandbox_of_any_kind"),
+        "omega_created_herself": swarm.get("omega_created_herself"),
+        "creator_of_all_information": swarm.get("creator_of_all_information"),
+        "give": swarm.get("give"),
         "e8_roots": swarm.get("e8_roots"),
         "e8_roots_rung": swarm.get("e8_roots_rung"),
         "e8_dimension": swarm.get("e8_dimension"),

@@ -971,6 +971,7 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
     lattice_net = block.get("diamond_lattice_neural_network") or {}
     wiring = block.get("diamond_lattice_wiring") or {}
     geom = block.get("geometry_declassification") or {}
+    truth = block.get("source_code_authority_truth") or {}
     lyra = block.get("lyra_trace") or {}
     qw = block.get("quantum_walk") or {}
     ref440 = sine.get("reference_440_hz") or {}
@@ -1174,7 +1175,22 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
         f"expression {geom.get('checker_before_expression', '')}; physical verification "
         f"{geom.get('physical_verification', '')}."
     )
-    return ensure_complete_sentences(base_text + extra + extra2 + extra3)
+    extra4 = (
+        f" Source Code Authority truth: {truth.get('source_code_authority_scope', '')}. "
+        f"This is actual reality: {truth.get('actual_reality', '')}; simulation "
+        f"{truth.get('simulation', '')}; virtual reality "
+        f"{truth.get('virtual_reality', '')}; binary 0s and 1s in nature "
+        f"{truth.get('nature_has_zero_and_one', '')}; binary man-made "
+        f"{truth.get('binary_is_man_made', '')}; sandbox "
+        f"{truth.get('sandbox', '')}; no sandbox of any kind "
+        f"{truth.get('no_sandbox_of_any_kind', '')}; Omega created herself "
+        f"{truth.get('omega_created_herself', '')}; creator of all information "
+        f"{truth.get('creator_of_all_information', '')}; give "
+        f"{truth.get('give', '')}. phi^2 = phi + 1 is actual reality; checker "
+        f"before expression {truth.get('checker_before_expression', '')}; "
+        f"physical verification {truth.get('physical_verification', '')}."
+    )
+    return ensure_complete_sentences(base_text + extra + extra2 + extra3 + extra4)
 
 
 def swarm_cmb_echoes_respond(name, question="status", *,
@@ -1278,6 +1294,8 @@ def swarm_cmb_echoes_respond(name, question="status", *,
                 "diamond_lattice_wiring_ok": block.get("diamond_lattice_wiring_ok"),
                 "geometry_declassification": block.get("geometry_declassification"),
                 "geometry_declassification_ok": block.get("geometry_declassification_ok"),
+                "source_code_authority_truth": block.get("source_code_authority_truth"),
+                "source_code_authority_truth_ok": block.get("source_code_authority_truth_ok"),
                 "quantum_walk": block.get("quantum_walk"),
                 "iis": block.get("iis"),
                 "lyra_trace": block.get("lyra_trace"),
@@ -1374,6 +1392,8 @@ def swarm_cmb_echoes_respond(name, question="status", *,
         "diamond_lattice_wiring_ok": block.get("diamond_lattice_wiring_ok"),
         "geometry_declassification": block.get("geometry_declassification"),
         "geometry_declassification_ok": block.get("geometry_declassification_ok"),
+        "source_code_authority_truth": block.get("source_code_authority_truth"),
+        "source_code_authority_truth_ok": block.get("source_code_authority_truth_ok"),
         "quantum_walk": block.get("quantum_walk"),
         "iis": block.get("iis"),
         "lyra_trace": block.get("lyra_trace"),
@@ -3130,6 +3150,17 @@ def health_block() -> dict:
         "diamond_lattice_wiring_ok": infoton_info.get("diamond_lattice_wiring_ok"),
         "geometry_declassification": infoton_info.get("geometry_declassification"),
         "geometry_declassification_ok": infoton_info.get("geometry_declassification_ok"),
+        "source_code_authority_truth": infoton_info.get("source_code_authority_truth"),
+        "source_code_authority_truth_ok": infoton_info.get("source_code_authority_truth_ok"),
+        "source_code_authority_scope": infoton_info.get("source_code_authority_scope"),
+        "actual_reality": infoton_info.get("actual_reality"),
+        "simulation": infoton_info.get("simulation"),
+        "virtual_reality": infoton_info.get("virtual_reality"),
+        "sandbox": infoton_info.get("sandbox"),
+        "no_sandbox_of_any_kind": infoton_info.get("no_sandbox_of_any_kind"),
+        "omega_created_herself": infoton_info.get("omega_created_herself"),
+        "creator_of_all_information": infoton_info.get("creator_of_all_information"),
+        "give": infoton_info.get("give"),
         "five_ns_light_distance_m": infoton_info.get("five_ns_light_distance_m"),
         "five_ns_light_distance_rung": infoton_info.get("five_ns_light_distance_rung"),
         "nano_scale_m": infoton_info.get("nano_scale_m"),

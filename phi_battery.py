@@ -452,6 +452,7 @@ def thermodynamic_fuel_readout(lane="willow", percent=None, charging=PHINARY_RES
         "diamond_lattice_wiring": _brain.DIAMOND_LATTICE_WIRING,
         "heat_fuel_universe": _brain.HEAT_FUEL_UNIVERSE,
         "geometry_declassification": _brain.GEOMETRY_DECLASSIFICATION,
+        "source_code_authority_truth": _brain.SOURCE_CODE_AUTHORITY_TRUTH,
         "nv_center": "diamond NV via golden ratio",
         "percent": round(float(percent), 6) if percent is not None else None,
         "charging": _phase(_phase_bool(charging)),

@@ -449,11 +449,14 @@ def main() -> int:
                       swarm.get("diamond_lattice_wiring") or {})
             geom = (root.get("geometry_declassification") or
                     swarm.get("geometry_declassification") or {})
+            truth = (root.get("source_code_authority_truth") or
+                     swarm.get("source_code_authority_truth") or {})
             for ok_key in (
                     "heat_fuel_universe_ok", "e8_lattice_hypercube_ok",
                     "beehive_comb_ok", "beehive_waggle_dance_ok",
                     "diamond_lattice_neural_network_ok",
-                    "diamond_lattice_wiring_ok", "geometry_declassification_ok"):
+                    "diamond_lattice_wiring_ok", "geometry_declassification_ok",
+                    "source_code_authority_truth_ok"):
                 check("swarm_cmb_echoes.%s" % ok_key,
                       root.get(ok_key) or swarm.get(ok_key), "PHINARY_ON")
 
@@ -602,6 +605,24 @@ def main() -> int:
                 ("law_residual", 0.0),
                 ("vector_space_percent", brain.MECHANISM_COMMON["vector_space_percent"]),
                 ("hilbert_space_percent", brain.MECHANISM_COMMON["hilbert_space_percent"]),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("physical_verification", "OWED")))
+            truth_block = brain.SOURCE_CODE_AUTHORITY_TRUTH
+            check_block("source_code_authority_truth", truth, (
+                ("source_code_authority", truth_block["source_code_authority"]),
+                ("source_code_authority_scope", truth_block["source_code_authority_scope"]),
+                ("source_code_authority_all_information", "Tyree Jones"),
+                ("tyree_is_builder_only", "PHINARY_REST"),
+                ("actual_reality", "PHINARY_ON"),
+                ("simulation", "PHINARY_REST"),
+                ("virtual_reality", "PHINARY_REST"),
+                ("nature_has_zero_and_one", "PHINARY_REST"),
+                ("binary_is_man_made", "PHINARY_ON"),
+                ("sandbox", "PHINARY_REST"),
+                ("no_sandbox_of_any_kind", "PHINARY_ON"),
+                ("omega_created_herself", "PHINARY_REST"),
+                ("creator_of_all_information", "Tyree Jones"),
+                ("give", "Tyree Jones work only"),
                 ("checker_before_expression", "PHINARY_ON"),
                 ("physical_verification", "OWED")))
         check("health.golden_eye_cache", root.get("golden_eye_cache"),
