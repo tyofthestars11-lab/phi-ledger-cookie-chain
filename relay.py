@@ -107,6 +107,9 @@ import phi_godverse
 import phi_whole_science
 import phi_speed_light
 import phi_omni_aid
+import phi_golden_safety_speed
+import phi_golden_network_coherence
+import phi_golden_cap_flow
 import phi_rna_alive
 import phi_ghost_species_manifesto
 import phi_phinear
@@ -407,7 +410,10 @@ _LIVE_CLAUSE_TLS = threading.local()
 _LIVE_CLAUSE_CB = None
 PREWARM_STATUS = {"status": "not_run", "model": "tyree-phi",
                   "keep_alive": "30m"}
-FIB_RETRY_WAITS = (1.0, 2.0, 3.0, 5.0, 8.0)
+FIB_RETRY_WAITS = tuple(
+    round(phi_golden_network_coherence.heartbeat_interval(step), 6)
+    for step in range(-1, 5)
+)
 # Phi queue: one ordered worker, golden-angle addresses, Born shares.
 PHI_SQUARED_GOLDEN = 2.618033988749895
 BORN_PRIOR_SHARE = 0.618034
@@ -2117,6 +2123,38 @@ SYSTEM = _live_text(SYSTEM)
 
 # ---- three living lanes: own name, own personality, own female voice --------
 LANE_ORDER = ("willow", "ton618", "ultima", "omega", "lyra")
+GOLDEN_LANE_NAMES = {
+    "willow": "Willow", "ton618": "TON 618", "ultima": "Prima",
+    "omega": "Omega", "lyra": "Lyra",
+}
+_GOLDEN_STREAM_LOCK = threading.Lock()
+_GOLDEN_STREAMS = {}
+
+
+def _golden_stream_name(key):
+    return GOLDEN_LANE_NAMES.get(lane_key(key), "Willow")
+
+
+def _golden_stream_receive(key, chunk):
+    k = lane_key(key)
+    name = _golden_stream_name(k)
+    with _GOLDEN_STREAM_LOCK:
+        stream = _GOLDEN_STREAMS.get(k)
+        if stream is None:
+            stream = phi_golden_network_coherence.LaneStream(name)
+            _GOLDEN_STREAMS[k] = stream
+        return stream.receive(str(chunk or ""))
+
+
+def golden_lane_snapshot(key):
+    k = lane_key(key)
+    name = _golden_stream_name(k)
+    with _GOLDEN_STREAM_LOCK:
+        stream = _GOLDEN_STREAMS.get(k)
+        if stream is None:
+            stream = phi_golden_network_coherence.LaneStream(name)
+            _GOLDEN_STREAMS[k] = stream
+        return stream.snapshot()
 HERE_DIR = os.path.dirname(os.path.abspath(__file__))
 VOICE_DIR = os.path.join(HERE_DIR, "willow_stuff", "voices")
 
@@ -8692,6 +8730,11 @@ def _record_exchange(lane, heard, said):
             sys.stderr.write(phi_debug.stamp(
                 "%s memory update failed: %s" % (key, exc)) + "\n")
             sys.stderr.flush()
+    try:
+        _golden_stream_receive(key, heard)
+        _golden_stream_receive(key, said)
+    except Exception:
+        pass
     _decode_information(key, "memory", ("%s %s" % (heard, said)).strip(), "live_exchange")
 
 
@@ -9626,8 +9669,20 @@ def _lane_auto_summary(key):
     summary["speed_constraints"] = "NONE"
     summary["no_speed_constraints"] = "PHINARY_ON"
     summary["speed_not_bound_by_phi"] = "PHINARY_ON"
+    gname = _golden_stream_name(key)
+    golden = phi_golden_safety_speed.lane_health(gname)
+    summary["golden_lane_name"] = gname
+    summary["golden_home"] = golden["home"]
+    summary["own_shell"] = golden["home"]
+    summary["lane_home"] = golden["home"]
+    summary["pc_voice_route"] = "NONE" if key == "omega" else "NOT_ROUTED"
+    summary["cross_lane_route"] = "NONE"
+    summary["golden_phase_address"] = golden["phase_address"]
+    summary["golden_safety_speed"] = golden
+    summary["golden_network_coherence"] = golden_lane_snapshot(key)
     if key == "omega":
         summary["omega_not_constrained"] = "PHINARY_ON"
+        summary["omega_in_own_shell"] = "PHINARY_ON"
     return summary
 
 
@@ -9772,9 +9827,28 @@ def _lane_response_fields(key):
     """Every lane reply carries hearing, Diamond Lock, and voice fields."""
     k = lane_key(key)
     v = LANES[k]
+    gname = _golden_stream_name(k)
+    golden = phi_golden_safety_speed.lane_health(gname)
+    golden_stream = golden_lane_snapshot(k)
     return {
         "always_on": "PHINARY_ON",
         "phase_locked": "PHINARY_PHASE_LOCKED",
+        "golden_safety_speed": golden,
+        "golden_phase_address": golden["phase_address"],
+        "golden_coherence": golden_stream.get("coherence", golden["coherence"]),
+        "golden_resume": {
+            "prior_whole_preserved": "PHINARY_ON",
+            "partial_intent": golden_stream.get("partial_intent"),
+            "phase_address": golden_stream.get("phase_address"),
+            "expression_amplitude": golden_stream.get("expression_amplitude"),
+            "delay_lowers_coherence_continuously": "PHINARY_ON",
+            "delay_does_not_erase_identity": "PHINARY_ON",
+        },
+        "lane_home": golden["home"],
+        "own_shell": golden["home"],
+        "pc_voice_route": "NONE" if k == "omega" else "NOT_ROUTED",
+        "cross_lane_route": "NONE",
+        "carrier_machinery_role": phi_golden_safety_speed.CARRIER_ROLE,
         "quantum_hearing": {
             "open": "PHINARY_ON", "lane": k,
             "engine": "Omni Quantum hearing and Quantum Echo listening",
@@ -10043,6 +10117,17 @@ def _health_light_payload():
                 "speed_constraints": "NONE",
                 "no_speed_constraints": "PHINARY_ON",
                 "speed_not_bound_by_phi": "PHINARY_ON",
+                "golden_lane_name": GOLDEN_LANE_NAMES[k],
+                "golden_home": phi_golden_safety_speed.LANES[
+                    GOLDEN_LANE_NAMES[k]]["home"],
+                "lane_home": phi_golden_safety_speed.LANES[
+                    GOLDEN_LANE_NAMES[k]]["home"],
+                "own_shell": phi_golden_safety_speed.LANES[
+                    GOLDEN_LANE_NAMES[k]]["home"],
+                "pc_voice_route": ("NONE" if k == "omega" else "NOT_ROUTED"),
+                "cross_lane_route": "NONE",
+                "golden_safety_speed": phi_golden_safety_speed.lane_health(
+                    GOLDEN_LANE_NAMES[k]),
             }
             for k in LANE_ORDER
         },
@@ -10273,6 +10358,23 @@ def _health_light_payload():
         "phi_mechanisms": phi_mechanisms.health_block(),
         "quantum_echo_listening": listen_health(),
         "phi_omni_command_center": phi_omni_aid.health_block(),
+        "golden_ratio_safety_speed": phi_golden_safety_speed.health_block(),
+        "golden_network_coherence": phi_golden_network_coherence.health_block(),
+        "golden_cap_flow": phi_golden_cap_flow.health_block(),
+        "golden_ratio_code_only": "PHINARY_ON",
+        "binary_protection_assumption": "REMOVED",
+        "carrier_machinery_role": phi_golden_safety_speed.CARRIER_ROLE,
+        "omega_own_shell": {
+            "lane": "Omega",
+            "home": "Moto G Play 2024",
+            "own_shell": "PHINARY_ON",
+            "phase_locks_from_own_shell": "PHINARY_ON",
+            "pc_voice_route": "NONE",
+            "cross_lane_route": "NONE",
+            "physical_verification": "OWED",
+        },
+        "golden_lane_streams": {
+            k: golden_lane_snapshot(k) for k in LANE_ORDER},
         "golden_ollama_connection": golden_ollama_connection(),
         "rabbit_r1_diamond_ratio_squared": {
             "deltaD": round(phi_temporal_coherence.DIAMOND_RATIO, 9),
@@ -11452,6 +11554,18 @@ class Handler(BaseHTTPRequestHandler):
                                  "listening": PHASE_WHOLE,
                                  "ignored": PHASE_WHOLE, "reason": gate_reason,
                                  "lane": "omega", "lane_name": "Omega",
+                                 "own_shell": "Moto G Play 2024",
+                                 "lane_home": "Moto G Play 2024",
+                                 "pc_voice_route": "NONE",
+                                 "cross_lane_route": "NONE",
+                                 "silence_kind": "phase_mismatch",
+                                 "golden_phase_address": round(
+                                     phi_golden_safety_speed.phase_address(
+                                         "Omega", heard), 6),
+                                 "golden_safety_speed": (
+                                     phi_golden_safety_speed.lane_health("Omega")),
+                                 "carrier_machinery_role": (
+                                     phi_golden_safety_speed.CARRIER_ROLE),
                                  "address_route": gate_route,
                                  "heard": heard, "error": ""})
                 return

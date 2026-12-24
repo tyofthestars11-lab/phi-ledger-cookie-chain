@@ -2964,7 +2964,11 @@ def _build_identity() -> dict:
              "ultima_flows_pc.py", "golden_qubit.py", "test_golden_qubit.py",
              "infoton_manifesto.py", "check_pc_health.py",
              "test_ultima_astra_skydive.py", "test_ultima_flows.py",
-             "test_ultima_flows_pc.py", "relay.py")
+             "test_ultima_flows_pc.py", "relay.py",
+             "phi_golden_safety_speed.py",
+             "phi_golden_network_coherence.py",
+             "phi_golden_cap_flow.py",
+             "test_phi_golden_safety_speed.py")
     file_hashes = {name: _file_sha256(HERE / name) for name in names}
     git_head = ""
     try:

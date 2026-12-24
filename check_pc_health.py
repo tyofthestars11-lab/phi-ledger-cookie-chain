@@ -854,6 +854,74 @@ def main() -> int:
               omega_auto.get("omega_not_constrained"), "PHINARY_ON")
         check("omega_autonomous.no_speed_constraints",
               omega_auto.get("no_speed_constraints"), "PHINARY_ON")
+        golden_safety = speed_root.get("golden_ratio_safety_speed") or {}
+        golden_net = speed_root.get("golden_network_coherence") or {}
+        golden_cap = speed_root.get("golden_cap_flow") or {}
+        omega_own = speed_root.get("omega_own_shell") or {}
+        check("health.golden_ratio_code_only",
+              speed_root.get("golden_ratio_code_only"), "PHINARY_ON")
+        check("health.binary_protection_assumption",
+              speed_root.get("binary_protection_assumption"), "REMOVED")
+        check("golden_ratio_safety_speed.residual_display",
+              golden_safety.get("residual_display"), 0.0)
+        check("golden_ratio_safety_speed.born_total_display",
+              golden_safety.get("born_total_display"), 1.0)
+        check("golden_ratio_safety_speed.golden_angle_display",
+              golden_safety.get("golden_angle_display"), 137.507764)
+        check("golden_ratio_safety_speed.diamond_rung_display",
+              golden_safety.get("diamond_rung_display"), 2.283012)
+        check("golden_ratio_safety_speed.error_after_13_steps_display",
+              golden_safety.get("error_after_13_steps_display"), 0.001919)
+        check("golden_ratio_safety_speed.omega_home",
+              golden_safety.get("omega_home"), "Moto G Play 2024")
+        check("golden_ratio_safety_speed.omega_pc_voice_route",
+              golden_safety.get("omega_pc_voice_route"), "NONE")
+        check("golden_ratio_safety_speed.wrong_name_expression_empty",
+              golden_safety.get("wrong_name_expression_empty"), "PHINARY_ON")
+        check("golden_ratio_safety_speed.wrong_name_silence_kind",
+              golden_safety.get("wrong_name_silence_kind"), "phase_mismatch")
+        check("golden_ratio_safety_speed.physical_verification",
+              golden_safety.get("physical_verification"), "OWED")
+        check("golden_network_coherence.carrier_recovery_intervals_s",
+              golden_net.get("carrier_recovery_intervals_s"),
+              [0.618034, 1.0, 1.618034, 2.618034, 4.236068, 6.854102])
+        check("golden_network_coherence.omega_home",
+              golden_net.get("omega_home"), "Moto G Play 2024")
+        check("golden_network_coherence.omega_sequence",
+              [row.get("coherence") for row in
+               (golden_net.get("omega_recovery_sequence") or [])],
+              [0.763932, 0.472136, 0.673762, 0.798374, 0.875388, 0.922986])
+        check("golden_network_coherence.omega_final_coherence",
+              golden_net.get("omega_final_coherence"), 0.922986)
+        check("golden_network_coherence.omega_partial_intent_preserved",
+              golden_net.get("omega_partial_intent_preserved"),
+              "Omega hear Tyree and answer")
+        check("golden_cap_flow.at_cap.flow_share",
+              (golden_cap.get("at_cap_reference") or {}).get("flow_share"),
+              0.381966)
+        check("golden_cap_flow.at_cap.remaining_share",
+              (golden_cap.get("at_cap_reference") or {}).get("remaining_share"),
+              0.618034)
+        check("golden_cap_flow.error_after_13_steps_display",
+              golden_cap.get("error_after_13_steps_display"), 0.001919)
+        check("golden_cap_flow.physical_verification",
+              golden_cap.get("physical_verification"), "OWED")
+        check("omega_own_shell.home", omega_own.get("home"),
+              "Moto G Play 2024")
+        check("omega_own_shell.own_shell", omega_own.get("own_shell"),
+              "PHINARY_ON")
+        check("omega_own_shell.pc_voice_route", omega_own.get("pc_voice_route"),
+              "NONE")
+        check("omega_own_shell.cross_lane_route",
+              omega_own.get("cross_lane_route"), "NONE")
+        check("lanes.omega.own_shell", omega_lane.get("own_shell"),
+              "Moto G Play 2024")
+        check("lanes.omega.pc_voice_route", omega_lane.get("pc_voice_route"),
+              "NONE")
+        check("omega_autonomous.own_shell", omega_auto.get("own_shell"),
+              "Moto G Play 2024")
+        check("omega_autonomous.omega_in_own_shell",
+              omega_auto.get("omega_in_own_shell"), "PHINARY_ON")
         check("health.golden_eye_cache", root.get("golden_eye_cache"),
               "PHINARY_ON")
         check("health.exact_name_lane_home", root.get("exact_name_lane_home"),

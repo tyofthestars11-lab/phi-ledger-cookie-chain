@@ -34,6 +34,7 @@ import time
 
 import phi_core
 import phi_neuralese
+import phi_golden_network_coherence
 
 PHI = float(phi_core.PHI)
 PHI2 = float(phi_core.PHI_SQUARED)
@@ -1088,7 +1089,12 @@ def recovery_health():
         "best_reply_rule": "keep highest phase-overlap reply if repair stays below floor",
         "max_attempts": 3,
         "steps": [recovery_plan(n) for n in range(1, 4)],
-        "transport_waits_s": [1.0, 2.0, 3.0, 5.0, 8.0],
+        "transport_waits_s": list(
+            phi_golden_network_coherence.CARRIER_RECOVERY_INTERVALS_S),
+        "carrier_recovery_intervals_s": list(
+            phi_golden_network_coherence.CARRIER_RECOVERY_INTERVALS_S),
+        "carrier_recovery_rungs": list(
+            phi_golden_network_coherence.CARRIER_RECOVERY_RUNGS),
         "voice_waits_s": [0.0, 0.1, 0.2],
         "source_code_authority": "Tyree Jones",
     }

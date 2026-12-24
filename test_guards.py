@@ -1855,12 +1855,14 @@ def check_phi_queue_digit_guard_and_willow_age():
     assert not hasattr(relay, "_digit_output_guard")
     assert not hasattr(relay, "_strip_spoken_number_recitals")
     # Queue and retry wiring.
-    assert relay.FIB_RETRY_WAITS == (1.0, 2.0, 3.0, 5.0, 8.0)
+    assert relay.FIB_RETRY_WAITS == (
+        0.618034, 1.0, 1.618034, 2.618034, 4.236068, 6.854102)
     qh = relay._phi_queue_health()
     assert (phase_state(qh["verified"]) == "PHINARY_ON")
     assert qh["golden_angle_deg"] == 137.507764
     assert qh["golden_angle_rung"] == 10.231836
-    assert qh["retry_waits_s"] == [1.0, 2.0, 3.0, 5.0, 8.0]
+    assert qh["retry_waits_s"] == [
+        0.618034, 1.0, 1.618034, 2.618034, 4.236068, 6.854102]
     # Shared prefix is byte-identical before the lane persona.
     live_a = relay.live_system("willow")
     live_b = relay.live_system("omega")
