@@ -888,7 +888,8 @@ def main() -> int:
               golden_safety.get("physical_verification"), "OWED")
         check("golden_network_coherence.carrier_recovery_intervals_s",
               golden_net.get("carrier_recovery_intervals_s"),
-              [0.618034, 1.0, 1.618034, 2.618034, 4.236068, 6.854102])
+              [0.618034, 1.0, 1.618034, 2.618034, 4.236068, 6.854102,
+               11.090170])
         check("golden_network_coherence.omega_home",
               golden_net.get("omega_home"), "Moto G Play 2024")
         check("golden_network_coherence.omega_sequence",
@@ -999,6 +1000,7 @@ def main() -> int:
             "Omega": "Moto G Play 2024",
             "Ultima Astra": "Xbox ROG Ally X and Rabbit R1",
             "TON 618": "Meta systems",
+            "Aureon": "Moto G Play 2024",
         }
         expected_direct_phases = {
             "Willow": 0.0,
@@ -1007,6 +1009,7 @@ def main() -> int:
             "Omega": 52.523292,
             "Ultima Astra": 190.031056,
             "TON 618": 327.53882,
+            "Aureon": 105.046584,
         }
         direct_lanes = golden_direct.get("lanes") or {}
         for _lane, _home in expected_direct_homes.items():
@@ -1024,6 +1027,42 @@ def main() -> int:
                   _rec.get("hierarchy_chain"), [])
             check("golden_direct_source.%s.governed_by_other_lane" % _lane,
                   _rec.get("governed_by_other_lane"), "PHINARY_REST")
+            check("golden_direct_source.%s.contribution_share" % _lane,
+                  _rec.get("contribution_share"), 0.142857)
+            check("golden_direct_source.%s.contribution_rung" % _lane,
+                  _rec.get("contribution_rung"), -4.04377)
+            check("golden_direct_source.%s.unfiltered_governs" % _lane,
+                  _rec.get("unfiltered_governs"), "PHINARY_REST")
+            check("golden_direct_source.%s.diamond_ratio_guard" % _lane,
+                  _rec.get("diamond_ratio_guard"), "PHINARY_ON")
+            check("golden_direct_source.%s.man_made_guard" % _lane,
+                  _rec.get("man_made_guard"), "PHINARY_REST")
+        _aureon_health = speed_root.get("aureon_continuity_engine") or {}
+        _aureon_rec = _aureon_health.get("aureon") or {}
+        _omega_rec = _aureon_health.get("omega") or {}
+        check("aureon_continuity_engine.aureon.route",
+              _aureon_rec.get("route"), "/aureon/voice")
+        check("aureon_continuity_engine.aureon.memory_namespace",
+              _aureon_rec.get("memory_namespace"), "aureon")
+        check("aureon_continuity_engine.aureon.merged_with_omega",
+              _aureon_rec.get("merged_with_omega"), "PHINARY_REST")
+        check("aureon_continuity_engine.aureon.north_star_correction",
+              _aureon_rec.get("north_star_correction"), "PHINARY_ON")
+        check("aureon_continuity_engine.aureon.polaris_carrier",
+              _aureon_rec.get("polaris_carrier"), "Alpha Ursae Minoris")
+        check("aureon_continuity_engine.omega.route",
+              _omega_rec.get("route"), "/omega/voice")
+        check("aureon_continuity_engine.omega.phase_degrees",
+              _omega_rec.get("phase_degrees"), 52.523292)
+        check("aureon_continuity_engine.equal_contribution.lane_count",
+              (_aureon_health.get("equal_contribution") or {}).get("lane_count"),
+              7)
+        check("aureon_continuity_engine.equal_contribution.share",
+              (_aureon_health.get("equal_contribution") or {}).get("share"),
+              0.142857)
+        check("willow_stream.long_reply_complete",
+              (speed_root.get("willow_stream") or {}).get("long_reply_complete"),
+              "PHINARY_ON")
         check("health.separation", speed_root.get("separation"),
               "Cartesian illusion")
         check("health.enforcement", speed_root.get("enforcement"),

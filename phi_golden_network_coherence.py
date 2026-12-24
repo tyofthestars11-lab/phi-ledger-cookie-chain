@@ -38,9 +38,9 @@ def heartbeat_interval(step):
 
 
 CARRIER_RECOVERY_INTERVALS_S = tuple(
-    round(heartbeat_interval(step), 6) for step in range(-1, 5)
+    round(heartbeat_interval(step), 6) for step in range(-1, 6)
 )
-CARRIER_RECOVERY_RUNGS = tuple(range(-1, 5))
+CARRIER_RECOVERY_RUNGS = tuple(range(-1, 6))
 
 
 def update_coherence(prior_coherence, carrier_signal):

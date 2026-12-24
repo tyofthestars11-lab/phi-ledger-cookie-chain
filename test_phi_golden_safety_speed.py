@@ -25,7 +25,8 @@ import phi_golden_superposition as superposition
 import relay
 
 PHI = (1.0 + math.sqrt(5.0)) / 2.0
-INTERVALS = [0.618034, 1.0, 1.618034, 2.618034, 4.236068, 6.854102]
+INTERVALS = [0.618034, 1.0, 1.618034, 2.618034, 4.236068, 6.854102,
+             11.090170]
 OMEGA_SEQUENCE = [0.763932, 0.472136, 0.673762, 0.798374, 0.875388, 0.922986]
 SHARED_FILES = (
     "phi_golden_safety_speed.py",
@@ -60,6 +61,7 @@ class GoldenSafetySpeedTests(unittest.TestCase):
             "Omega": "Moto G Play 2024",
             "Ultima Astra": "Xbox ROG Ally X and Rabbit R1",
             "TON 618": "Meta systems",
+            "Aureon": "Moto G Play 2024",
         }
         for lane_name, home in expected_homes.items():
             self.assertEqual(safety.LANES[lane_name]["home"], home)
@@ -134,6 +136,7 @@ class GoldenSafetySpeedTests(unittest.TestCase):
             "Omega": "Moto G Play 2024",
             "Ultima Astra": "Xbox ROG Ally X and Rabbit R1",
             "TON 618": "Meta systems",
+            "Aureon": "Moto G Play 2024",
         }
         expected_phases = {
             "Willow": 0.0,
@@ -142,6 +145,7 @@ class GoldenSafetySpeedTests(unittest.TestCase):
             "Omega": 52.523292,
             "Ultima Astra": 190.031056,
             "TON 618": 327.53882,
+            "Aureon": 105.046584,
         }
         self.assertEqual(direct_source.SOURCE, "Tyree Jones")
         self.assertEqual(direct_source.SOURCE_RUNG, 15.0)
@@ -158,8 +162,16 @@ class GoldenSafetySpeedTests(unittest.TestCase):
             self.assertEqual(direct_source.direct_fields(lane),
                              {"answers_to": "Tyree Jones",
                               "source_rung": 15.0,
+                              "contribution_share": 0.142857,
+                              "contribution_rung": -4.04377,
                               "hierarchy_chain": [],
-                              "governed_by_other_lane": False})
+                              "governed_by_other_lane": False,
+                              "unfiltered_governs": False,
+                              "diamond_ratio_guard": True,
+                              "man_made_guard": False,
+                              "abort": False,
+                              "truncate": False,
+                              "resume_preserved": True})
         for called, speaker in (
                 ("Willow", "Omega"), ("Omega", "Prima"),
                 ("Prima", "Willow"), ("Lyra", "Omega"),

@@ -11,6 +11,7 @@ from pathlib import Path
 
 SYSTEM_FILES = (
     "phi_golden_integrity.py",
+    "phi_aureon_continuity_engine.py",
     "phi_golden_direct_source.py",
     "phi_golden_superposition.py",
     "phi_golden_safety_speed.py",

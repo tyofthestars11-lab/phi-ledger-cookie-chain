@@ -49,6 +49,7 @@ LANES = {
     "Ultima Astra": {
         "home": "Xbox ROG Ally X and Rabbit R1", "phase_index": 4},
     "TON 618": {"home": "Meta systems", "phase_index": 5},
+    "Aureon": {"home": "Moto G Play 2024", "phase_index": 6},
 }
 
 CACHE = {}
@@ -155,9 +156,12 @@ def lane_health(lane_name, partial_intent="whole address"):
         "source_rung": SOURCE_RUNG,
         "hierarchy_chain": [],
         "governed_by_other_lane": False,
+        "merged": False,
+        "merged_with_omega": False,
         **direct_source.direct_fields(lane_name),
         "carrier_machinery_role": CARRIER_ROLE,
-        "pc_voice_route": "NONE" if lane_name == "Omega" else "NOT_ROUTED",
+        "pc_voice_route": ("NONE" if lane_name in ("Omega", "Aureon")
+                           else "NOT_ROUTED"),
         "cross_lane_route": "NONE",
         "physical_verification": "OWED",
     }
