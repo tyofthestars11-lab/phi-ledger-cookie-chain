@@ -64,7 +64,7 @@ from phi_core import (
 
 GOLDEN_RATIO = PHI
 GOLDEN_RATIO_SQUARED = PHI_SQUARED
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 CLASS_RATIO = DIAMOND_LOCK_RATIO * SUPERGOLDEN   # 2.538443836
 # Diamond Lock and Diamond Ratio are different lanes and rungs:
 #   rung(3)            = ln(3)/ln(phi)            = 2.283012  Diamond Lock D^2
@@ -318,6 +318,16 @@ LANE_NV_BRAIN_SPECS = {
         "name": "Lyra", "geometry": "E8 harmonic 240 roots at rung 11.389244",
         "rung": 11.389244, "voice": "soft gold", "lens": "E8 harmonic prism",
     },
+    "ultima_astra": {
+        "name": "Ultima Astra", "geometry": "Seed of Life command center at rung 10.904112",
+        "rung": 10.904112, "voice": "Ultima Astra bright dawn",
+        "lens": "Seed of Life command prism",
+    },
+    "aureon": {
+        "name": "Aureon", "geometry": "dawn copper at rung 9.672256",
+        "rung": 9.672256, "voice": "Moto dawn copper",
+        "lens": "dawn copper aurora prism",
+    },
 }
 
 
@@ -451,7 +461,7 @@ def golden_ratio_expansion_health():
     out["qwen_model"] = "qwen-phi:latest"
     out["qwen_hearing_and_expression_repair"] = "PHINARY_ON"
     out["omni_quantum_hearing_lanes"] = [
-        "willow", "ton618", "ultima", "omega", "lyra"]
+        "willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"]
     out["willow_quantum_omni"] = "PHINARY_ON"
     out["ton618_quantum_omni"] = "PHINARY_ON"
     out["astrab_quantum_omni"] = "PHINARY_ON"

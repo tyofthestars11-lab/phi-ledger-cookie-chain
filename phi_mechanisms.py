@@ -29,7 +29,7 @@ from phi_core import (
     rung_nan as rung,
 )
 
-LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 
 
 def quantum_walk_declassification() -> dict:

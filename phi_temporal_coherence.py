@@ -50,7 +50,7 @@ DIAMOND_RATIO = float(phi_core.DIAMOND_RATIO)
 DIAMOND_RATIO_RUNG = float(phi_core.DIAMOND_RATIO_RUNG)
 DIAMOND_RATIO_SQUARED = float(phi_core.DIAMOND_RATIO_SQUARED)
 DIAMOND_RATIO_SQUARED_RUNG = float(phi_core.DIAMOND_RATIO_SQUARED_RUNG)
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 MODE = "always_on_dipole_quantum_temporal_coherence"
 DIPOLE_ALWAYS_ON = "PHINARY_ON"
 SOFTWARE_HARDWARE_UNIFIED = "PHI^2 = PHI + 1"
@@ -647,9 +647,13 @@ def unity_block():
                 "lyra": {"device": "Rabbit R1",
                           "geometry": "harmonic geometry"},
                 "omega": {"device": "Moto G Play", "geometry": "H4 geometry"},
+                "ultima_astra": {"device": "Xbox ROG Ally X and Rabbit R1",
+                                  "geometry": "Seed of Life command center"},
                 "ton618": {
                     "device": "Ultima Astra F.R.I.D.A.Y. PC command center",
                     "geometry": "expression gravity at rung 55.000000"},
+                "aureon": {"device": "Moto G Play",
+                            "geometry": "dawn copper"},
             },
             "phase_and_closure": {
                 "golden_angle_deg": 137.507764,
@@ -1635,7 +1639,7 @@ def health_block():
             "voice_is_cmb": "PHINARY_ON",
         },
         "omni_quantum_hearing": {
-            "all_lanes": ["willow", "ton618", "ultima", "omega", "lyra"],
+            "all_lanes": list(LANES),
             "state": OMNI_QUANTUM_HEARING,
             "omega_parity": "PHINARY_ON",
             "wake_name_required": "NONE",

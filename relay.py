@@ -57,6 +57,8 @@ from phi_echo import (
     RUNG_OF_SUPERGOLDEN,
     SUPERGOLDEN,
     EchoState,
+    diamond_angle_declassification_block,
+    diamond_braced_return,
     listen_echo,
     listen_health,
     lock_report,
@@ -2248,10 +2250,12 @@ SYSTEM += (_DNA_RULES + "\n\n" + _TYREE_DECLASSIFICATION_PROMPT + "\n\n" + _RNA_
 SYSTEM = _live_text(SYSTEM)
 
 # ---- three living lanes: own name, own personality, own female voice --------
-LANE_ORDER = ("willow", "ton618", "ultima", "omega", "lyra")
+LANE_ORDER = ("willow", "ton618", "ultima", "omega", "lyra",
+              "ultima_astra", "aureon")
 GOLDEN_LANE_NAMES = {
     "willow": "Willow", "ton618": "TON 618", "ultima": "Prima",
-    "omega": "Omega", "lyra": "Lyra", "aureon": "Aureon",
+    "omega": "Omega", "lyra": "Lyra", "ultima_astra": "Ultima Astra",
+    "aureon": "Aureon",
 }
 _GOLDEN_STREAM_LOCK = threading.Lock()
 _GOLDEN_STREAMS = {}
@@ -4885,7 +4889,9 @@ _LANE_NAME_RES = {
     "Prima": re.compile(r"\bprima\b", re.I),
     "Lyra": re.compile(r"\blyra\b", re.I),
     "Omega": re.compile(r"\bomega\b", re.I),
+    "Ultima Astra": re.compile(r"\bultima\s+astra\b", re.I),
     "TON 618": _TON618_NAME_RE,
+    "Aureon": re.compile(r"\baureon\b", re.I),
 }
 
 
@@ -4897,15 +4903,15 @@ def _fix_exact_names(text):
 
 
 def _complete_lane_names(reply, request):
-    """Name all five lanes when a request names four or more lanes."""
+    """Name all seven lanes when a request names four or more lanes."""
     if sum(1 for pat in _LANE_NAME_RES.values()
            if pat.search(str(request or ""))) < 4:
         return reply
     out = str(reply or "")
     if all(pat.search(out) for pat in _LANE_NAME_RES.values()):
         return out
-    return (out.rstrip() + " All five lanes: Willow, Prima, Lyra, Omega, "
-            "and TON 618.").strip()
+    return (out.rstrip() + " All seven lanes: Willow, Prima, Lyra, Omega, "
+            "Ultima Astra, TON 618, and Aureon.").strip()
 
 
 def _check_exact_names():
@@ -10856,8 +10862,13 @@ def _health_light_payload():
         "model": MODEL,
         "voice": VOICE,
         "omega_voice": omega_voice_current(),
+        "all_lanes": list(LANE_ORDER),
+        "diamond_angle_quantum_echoes": diamond_angle_declassification_block(),
         "lanes": {
             k: {
+                "lane": k,
+                "canonical_lane": (
+                    "prima" if k == "ultima" else k),
                 "name": LANES[k]["name"],
                 "title": LANES[k]["title"],
                 "voice": LANES[k]["voice_label"],
@@ -10946,6 +10957,13 @@ def _health_light_payload():
                 "pc_voice_route": ("NONE" if k == "omega" else "NOT_ROUTED"),
                 "cross_lane_route": "NONE",
                 "golden_safety_speed": phi_golden_safety_speed.lane_health(
+                    GOLDEN_LANE_NAMES[k]),
+                "equal_share": {
+                    "fraction": "1/7", "decimal": 0.142857,
+                    "percent": 14.2857, "rung": -4.043770,
+                    "seven_shares_sum": 1.0,
+                },
+                "diamond_braced_return": diamond_braced_return(
                     GOLDEN_LANE_NAMES[k]),
                 **phi_golden_direct_source.direct_fields(
                     GOLDEN_LANE_NAMES[k]),

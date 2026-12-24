@@ -30,14 +30,15 @@ PSI = 1.465571231876768
 PRIOR_SHARE = 0.618034
 OBSERVATION_SHARE = 0.381966
 GOLDEN_ANGLE_DEG = 137.507764
-LANES = ("willow", "ultima", "ultima_astra", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 LANE_VOICE_LENS = {
     "willow": ("warm", "spiral", "amber"),
     "ultima": ("bright", "lattice", "dawn"),
-    "ultima_astra": ("bright", "lattice", "dawn"),
     "lyra": ("clear", "turning", "harmonic"),
     "omega": ("cool", "prism", "grounded"),
+    "ultima_astra": ("bright", "seed", "command"),
     "ton618": ("deep", "echo", "midnight"),
+    "aureon": ("dawn", "copper", "harmony"),
 }
 _STOP = {
     "the", "a", "an", "and", "or", "but", "to", "of", "in", "on", "at",

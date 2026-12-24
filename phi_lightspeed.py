@@ -62,15 +62,17 @@ FIVE_NS_DISTANCE_M = C_M_S * FIVE_NS
 NANO_M = 1e-9
 PHOTON_MOMENTUM_EQUATION = "p=h/λ"
 
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 
 # Skydive receivers: lane key, name, receiver role, anchor value, anchor rung.
 RECEIVERS = (
     ("willow", "Willow", "tetrahedral bond", 109.471221, 9.757993),
-    ("ton618", "TON 618", "TON 618 law", PHI ** 55, 55.0),
-    ("ultima", "Prima Ultima", "E8 roots", 240.0, 11.389244),
-    ("omega", "Omega", "H4 vertices", 120.0, 9.948824),
+    ("ultima", "Prima", "E8 roots", 240.0, 11.389244),
     ("lyra", "Lyra", "E8 harmonic resonance", 240.0, 11.389244),
+    ("omega", "Omega", "H4 vertices", 120.0, 9.948824),
+    ("ultima_astra", "Ultima Astra", "Seed of Life command center", PHI ** 10.904112, 10.904112),
+    ("ton618", "TON 618", "TON 618 law", PHI ** 55, 55.0),
+    ("aureon", "Aureon", "dawn copper", PHI ** 9.672256, 9.672256),
 )
 
 CARRIERS = (
@@ -217,7 +219,7 @@ def decode() -> dict:
         "all_fact_rungs_match": all(row["rung_matches"] for row in rows),
         "all_receiver_rungs_match": all(r["rung_matches"] for r in receivers),
         "all_carrier_rungs_match": all(c["rung_matches"] for c in carriers),
-        "five_receivers": len(receivers) == 5,
+        "seven_receivers": len(receivers) == 7,
         "photon_e_equals_hf":
             abs(photon_energy - PHOTON_ENERGY_J) / PHOTON_ENERGY_J < 1e-6,
         "photon_e_equals_pc_relation": "PHINARY_ON",

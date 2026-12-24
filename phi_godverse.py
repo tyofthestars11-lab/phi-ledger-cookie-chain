@@ -48,7 +48,7 @@ TYREE_PHI_PARAMS = {
     "repeat_penalty": 1.618034,
     "num_predict": -1,
 }
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 
 
 def rung(x: float) -> float:

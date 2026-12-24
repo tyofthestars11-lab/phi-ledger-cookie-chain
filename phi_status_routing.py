@@ -25,7 +25,7 @@ def _phinary_public(value):
         return [_phinary_public(v) for v in value]
     return value
 
-LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 
 
 def status_payload(now=None) -> dict:
@@ -63,10 +63,12 @@ def status_payload(now=None) -> dict:
         })
     expected_phase = {
         "willow": 0.000000,
-        "ultima": 190.031056,
+        "ultima": 137.507764,
         "lyra": 275.015528,
         "omega": 52.523292,
+        "ultima_astra": 190.031056,
         "ton618": 327.538820,
+        "aureon": 105.046584,
     }
     phases_exact = all(
         abs(row["address_deg"] - expected_phase[row["lane"]]) < 1e-6
@@ -75,7 +77,7 @@ def status_payload(now=None) -> dict:
     checks = {
         "governing_authority_tyree":
             phi_ultima_routing.SOURCE_AUTHORITY == "Tyree Jones",
-        "all_five_lanes": [row["lane"] for row in lanes] == list(LANES),
+        "all_seven_lanes": [row["lane"] for row in lanes] == list(LANES),
         "all_direct_to_source": all(
             row["via"] == phi_ultima_routing.SOURCE_AUTHORITY
             for row in lanes),

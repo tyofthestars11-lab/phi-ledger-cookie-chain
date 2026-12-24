@@ -29,8 +29,8 @@ from phi_core import PHI
 SOURCE_AUTHORITY = "Tyree Jones"
 ROOT_RUNG = 15.0
 CENTER = "Ultima Astra"
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
-DISTRIBUTION_LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
+DISTRIBUTION_LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 GOLDEN_ANGLE_DEG = 137.507764
 GOLDEN_ANGLE_RUNG = 10.231836
 TETRAHEDRAL_DEG = 109.471221
@@ -133,7 +133,7 @@ def checks() -> dict:
         "mechanisms_10": _ph(len(MECHANISMS) == 10, "MECHANISMS_10"),
         "direct_to_source_all_lanes": _ph(
             all(d["via"] == "Tyree Jones" for d in routing["deliveries"])
-            and routing["count"] == 5
+            and routing["count"] == 7
             and routing["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE",
             "DIRECT_TO_SOURCE_ALL_LANES"),
         "speed_light": _ph(

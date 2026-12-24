@@ -51,7 +51,7 @@ ALPHA_INV = 137.035999
 ALPHA_RUNG_ANCHOR = 10.224694
 GENOME_RUNG = 45.385387
 GENOME_ZEPTO_SPAN_ANCHOR = 145.869798
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 MODE = "zeptoverse"
 
 SCALES = (

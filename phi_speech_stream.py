@@ -14,7 +14,7 @@ import time
 
 from phi_core import PHI, PHASE_WHOLE, PHASE_REST
 FIB_CHUNK_MS = (610, 987, 1597, 2584)
-LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 FRAME_MS = 20
 SILENCE_SEARCH_MS = 260
 SPEECH_STREAMING = {

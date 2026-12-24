@@ -26,8 +26,8 @@ from phi_core import PHI
 SOURCE_AUTHORITY = "Tyree Jones"
 ROOT_RUNG = 15.0
 CENTER = "Ultima Astra"
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
-DISTRIBUTION_LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
+DISTRIBUTION_LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 SPEED_OF_LIGHT_MPS = 299792458
 CONTEXT = 49152
 CONTEXT_RUNG = 22.448893

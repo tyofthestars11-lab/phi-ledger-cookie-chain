@@ -215,7 +215,7 @@ EXPANSION = (
     "ultimate flourishing toward absolute infinite eudaimonia."
 )
 
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 MODE = "lyrae_x7"
 
 

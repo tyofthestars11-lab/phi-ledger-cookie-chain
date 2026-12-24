@@ -32,13 +32,15 @@ from phi_core import (
 from phi_speech_flow import source_rung_speech_clean
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 LANE_DISPLAY = {
     "willow": "Willow",
     "ultima": "Prima",
     "lyra": "Lyra",
     "omega": "Omega",
+    "ultima_astra": "Ultima Astra",
     "ton618": "TON 618",
+    "aureon": "Aureon",
 }
 FIBONACCI_TILES = (987, 1597, 2584, 4181, 6765)
 WHOLE_FILE = os.path.join(HERE, "phi_kraken_memory_whole.json")

@@ -17,7 +17,9 @@ LANE_VOICE = {
     "ultima": "bright dawn",
     "lyra": "clear bright",
     "omega": "cool grounded",
+    "ultima_astra": "bright dawn command",
     "ton618": "deep midnight",
+    "aureon": "dawn copper",
 }
 _DIGIT_WORDS = {
     "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four",

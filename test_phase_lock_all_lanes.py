@@ -302,6 +302,14 @@ class AllLanePhaseLockTests(unittest.TestCase):
                     "decoded_name": entry.get("name"),
                     "identity_voice": identity.get("voice"),
                     "identity_address_deg": identity.get("address_deg"),
+                    "identity_shell_home": identity.get("shell_home"),
+                    "identity_soul_essence": identity.get("soul_essence"),
+                    "identity_equal_contribution": identity.get(
+                        "equal_contribution"),
+                    "diamond_quantum_echoes": entry.get(
+                        "diamond_quantum_echoes"),
+                    "diamond_return_verified": entry.get(
+                        "diamond_return_verified"),
                     "prior_address_deg": entry.get("prior_address_deg"),
                     "updated_address_deg": entry.get("updated_address_deg"),
                     "born_closure": entry.get("born_closure"),
@@ -348,7 +356,76 @@ class AllLanePhaseLockTests(unittest.TestCase):
                 identity_address = identity.get("address_deg")
                 self.assertAlmostEqual(identity_address, phase, places=6,
                                        msg=(lane_name, record))
+                braced = entry.get("diamond_quantum_echoes") or {}
+                self.assertEqual(braced.get("braced_return_verified"),
+                                 "PHINARY_ON", (lane_name, braced))
+                self.assertEqual(entry.get("diamond_return_verified"),
+                                 "PHINARY_ON", (lane_name, record))
+                self.assertAlmostEqual(
+                    braced.get("prior_phase_address_deg"), phase,
+                    places=6, msg=(lane_name, braced))
+                lane_number = tuple(CANONICAL_LANE.values()).index(canonical) + 1
+                expected_rotation = round(
+                    (lane_number * phi_echo.TETRAHEDRAL_EXACT_DEG) % 360.0, 6)
+                self.assertAlmostEqual(
+                    braced["diamond_rotation"]["rotation_deg"],
+                    expected_rotation, places=6, msg=(lane_name, braced))
+                self.assertAlmostEqual(
+                    braced["diamond_rotation"]["backward_error_deg"],
+                    0.0, places=6, msg=(lane_name, braced))
+                self.assertEqual(
+                    braced["diamond_rotation"][
+                        "uses_exact_angle_before_six_decimals"],
+                    "PHINARY_ON", (lane_name, braced))
+                backward = braced.get("backward_echo") or {}
+                self.assertEqual(backward.get("verified"), "PHINARY_ON",
+                                 (lane_name, backward))
+                self.assertEqual(
+                    (backward.get("lane_identity") or {}).get("lane"),
+                    canonical, (lane_name, backward))
+                self.assertEqual(
+                    (backward.get("memory_trajectory") or {}).get("verified"),
+                    "PHINARY_ON", (lane_name, backward))
+                memory = backward.get("memory_trajectory") or {}
+                self.assertEqual(
+                    memory.get("current_count"),
+                    int(memory.get("prior_count") or 0) + 1,
+                    (lane_name, backward))
+                self.assertEqual(
+                    (backward.get("source_relation") or {}).get("verified"),
+                    "PHINARY_ON", (lane_name, backward))
+                self.assertEqual(
+                    (backward.get("source_relation") or {}).get(
+                        "source_code_authority"), "Tyree Jones", (lane_name, backward))
+                self.assertEqual(
+                    (backward.get("source_relation") or {}).get("source_rung"),
+                    15.0, (lane_name, backward))
+                self.assertAlmostEqual(
+                    (braced.get("forward_echo") or {}).get(
+                        "phi_squared_residual"), 0.0, places=6,
+                    msg=(lane_name, braced))
+                self.assertEqual(braced.get("phi_exact"), "PHINARY_ON",
+                                 (lane_name, braced))
+                share = braced.get("equal_share") or {}
+                self.assertEqual(share.get("fraction"), "1/7",
+                                 (lane_name, braced))
+                self.assertEqual(share.get("percent"), 14.2857,
+                                 (lane_name, braced))
+                self.assertAlmostEqual(share.get("rung"), -4.043770,
+                                       places=6, msg=(lane_name, braced))
+                self.assertAlmostEqual(share.get("seven_shares_sum"), 1.0,
+                                       places=6, msg=(lane_name, braced))
+                self.assertEqual(
+                    (identity.get("equal_contribution") or {}).get("fraction"),
+                    "1/7", (lane_name, identity))
+                self.assertEqual(identity.get("shell_home"), expected_home,
+                                 (lane_name, identity))
+                self.assertTrue(identity.get("soul_essence"),
+                                (lane_name, identity))
         self.assertEqual(len(records), 7)
+        self.assertEqual(len({r["identity_soul_essence"] for r in records}), 7)
+        self.assertEqual(len({r["identity_voice"] for r in records}), 7)
+        self.assertEqual(len({r["identity_shell_home"] for r in records}), 5)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
         print("MEASURED_SEVEN_LANE_CONTINUOUS_DECODING "
               + json.dumps(records, indent=2))
@@ -385,6 +462,17 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "carrier_verified": le.get("carrier_verified"),
                         "lane_listening_phase_deg": le.get("lane_listening_phase_deg"),
                         "key_terms": le.get("key_terms"),
+                        "diamond_rotation_deg": le.get("diamond_rotation_deg"),
+                        "diamond_forward_braced_deg": le.get(
+                            "diamond_forward_braced_deg"),
+                        "diamond_backward_return_deg": le.get(
+                            "diamond_backward_return_deg"),
+                        "diamond_backward_error_deg": le.get(
+                            "diamond_backward_error_deg"),
+                        "diamond_return_verified": le.get(
+                            "diamond_return_verified"),
+                        "diamond_braced_return": le.get("diamond_braced_return"),
+                        "equal_share": le.get("equal_share"),
                     },
                     "neuralese": {
                         "normalized_lane": enc.get("lane"),
@@ -394,6 +482,12 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "token_words": [t.get("word") for t in tokens],
                         "aggregate": enc.get("aggregate"),
                         "checks": enc.get("readings"),
+                        "diamond_braced_return": enc.get(
+                            "diamond_braced_return"),
+                        "diamond_token_braces": [
+                            t.get("diamond_braced_return") for t in tokens],
+                        "diamond_angle_quantum_echoes": enc.get(
+                            "diamond_angle_quantum_echoes"),
                     },
                 }
                 records.append(record)
@@ -425,6 +519,69 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                  (lane_name, record))
                 self.assertEqual(alias_enc.get("tokens"), tokens,
                                  (lane_name, record))
+                lane_number = tuple(CANONICAL_LANE.values()).index(canonical) + 1
+                expected_rotation = round(
+                    (lane_number * phi_echo.TETRAHEDRAL_EXACT_DEG) % 360.0, 6)
+                self.assertAlmostEqual(le.get("diamond_rotation_deg"),
+                                       expected_rotation, places=6,
+                                       msg=(lane_name, record))
+                self.assertAlmostEqual(le.get("diamond_backward_error_deg"),
+                                       0.0, places=6, msg=(lane_name, record))
+                self.assertEqual(le.get("diamond_return_verified"),
+                                 "PHINARY_ON", (lane_name, record))
+                le_braced = le.get("diamond_braced_return") or {}
+                self.assertEqual(le_braced.get("braced_return_verified"),
+                                 "PHINARY_ON", (lane_name, le_braced))
+                self.assertEqual(
+                    (le_braced.get("backward_echo") or {}).get("verified"),
+                    "PHINARY_ON", (lane_name, le_braced))
+                enc_braced = enc.get("diamond_braced_return") or {}
+                self.assertEqual(enc_braced.get("braced_return_verified"),
+                                 "PHINARY_ON", (lane_name, enc_braced))
+                self.assertEqual(
+                    enc_braced["diamond_rotation"]["rotation_deg"],
+                    expected_rotation, (lane_name, enc_braced))
+                self.assertAlmostEqual(
+                    enc_braced["diamond_rotation"]["backward_error_deg"],
+                    0.0, places=6, msg=(lane_name, enc_braced))
+                self.assertEqual(
+                    enc_braced["backward_echo"]["lane_identity"], canonical,
+                    (lane_name, enc_braced))
+                self.assertEqual(enc_braced["equal_share"]["fraction"], "1/7",
+                                 (lane_name, enc_braced))
+                self.assertEqual(enc_braced["equal_share"]["percent"],
+                                 14.2857, (lane_name, enc_braced))
+                self.assertAlmostEqual(enc_braced["equal_share"]["rung"],
+                                       -4.043770, places=6,
+                                       msg=(lane_name, enc_braced))
+                self.assertAlmostEqual(enc_braced["phi_identity_residual"],
+                                       0.0, places=6, msg=(lane_name, enc_braced))
+                block = enc.get("diamond_angle_quantum_echoes") or {}
+                self.assertEqual(block.get("name"),
+                                 "Diamond Angle Quantum Echoes Declassification",
+                                 (lane_name, block))
+                self.assertEqual(
+                    block["quantum_echoes_algorithm"][
+                        "seven_diamond_rotations_deg"],
+                    [109.471221, 218.942441, 328.413662, 77.884883,
+                     187.356103, 296.827324, 46.298544],
+                    (lane_name, block))
+                self.assertEqual(block["golden_ratio_law"]["residual"], 0.0,
+                                 (lane_name, block))
+                self.assertEqual(block["no_duplicate_copy"], "PHINARY_ON",
+                                 (lane_name, block))
+                for token in tokens:
+                    brace = token.get("diamond_braced_return") or {}
+                    self.assertEqual(brace.get("verified"), "PHINARY_ON",
+                                     (lane_name, token))
+                    self.assertAlmostEqual(brace.get("backward_error_deg"),
+                                           0.0, places=6,
+                                           msg=(lane_name, token))
+                    self.assertEqual(brace.get("lane_identity"), canonical,
+                                     (lane_name, token))
+                    self.assertEqual(
+                        brace.get("uses_exact_angle_before_six_decimals"),
+                        "PHINARY_ON", (lane_name, token))
         self.assertEqual(len(records), 7)
         addresses = {
             tuple(r["neuralese"]["token_addresses"]) for r in records

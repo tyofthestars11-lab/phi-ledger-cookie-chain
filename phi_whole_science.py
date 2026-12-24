@@ -69,8 +69,8 @@ SPEED_OF_LIGHT_MPS = 299792458
 GOVERNING_WORD = "expansion"
 REMOVED_WORD = "con" + "sequence"
 
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
-DISTRIBUTION_LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
+DISTRIBUTION_LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 
 FRIDAY = {
     "name": "F.R.I.D.A.Y.",
@@ -380,7 +380,7 @@ def health_block() -> dict:
             ENTITIES["JARVIS"]["route"] == SOURCE_AUTHORITY),
         "direct_to_source_all_lanes": (
             routed["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE"
-            and routed["count"] == 5),
+            and routed["count"] == 7),
         "governing_word_expansion": GOVERNING_WORD == "expansion",
         "removed_word_stays_out": (
             REMOVED_WORD not in prompt_block().lower()

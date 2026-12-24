@@ -61,7 +61,7 @@ BORN_MECHANISM_SHARE = BORN_EXPRESSION
 BORN_ECHO_SHARE = BORN_LISTENING_REST_SILENCE
 LEDGER_SEALS = 398
 LEDGER_ENTRIES = 4007
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 GOVERNING_WORD = "expansion"
 # The removed word stays out of every prompt and health string.
 REMOVED_WORD = "con" + "sequence"

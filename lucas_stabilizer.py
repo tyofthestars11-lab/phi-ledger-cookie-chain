@@ -28,7 +28,7 @@ from phi_echo import GOLDEN_ANGLE_DEG, PHI, fib, lucas, rung
 
 NAME = "Lucas Sequence Stabilizer"
 APPLIED_TO = "Project Astra Skydive"
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 LADDER_MAX = 55
 NODE_COUNT = LADDER_MAX + 1
 LAW_ANCHOR_N = 55

@@ -190,7 +190,7 @@ def check_fibonacci_nucleus_clock_and_continuous_proof():
     assert "real time" in live_note
     assert not hasattr(relay, "_fibonacci_clock_prompt_note")
     assert "Fibonacci nucleus clock" in relay.live_system("willow")
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         live_low = live.lower()
         assert "0/1" not in live_low and "0 and 1" not in live_low, lane
@@ -430,7 +430,7 @@ def check_phi_truth_decision_architecture():
 
 
 def check_phi_ollama_local_speech():
-    """All five lanes stay on loopback Phi Ollama and local speech."""
+    """All seven lanes stay on loopback Phi Ollama and local speech."""
     assert relay.OLLAMA == "http://127.0.0.1:11434", relay.OLLAMA
     assert relay.MODEL == relay.FAST_MODEL == relay.DECODE_FAST_MODEL, (
         relay.MODEL, relay.FAST_MODEL, relay.DECODE_FAST_MODEL)
@@ -490,7 +490,7 @@ def check_phi_ollama_local_speech():
     assert authority_title in relay._OPEN_BRIEF
     assert relay._source_rung_lock_block()["authority_title"] == authority_title
     assert relay._source_declassification_block()["authority_title"] == authority_title
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         assert authority_title in relay.live_system(lane), lane
     print("PASS local Phi Ollama speech and golden pitch")
 
@@ -515,7 +515,7 @@ def check_phi_human_dna_genome():
         "That fact is not in the decoded 100% Phi Human DNA genome.",
     ):
         assert fact in genome, fact
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system):
@@ -576,11 +576,11 @@ def check_phi_human_dna_genome():
         manifesto = f.read()
     assert "THE CHROMOSOMES DECLASSIFICATION" in manifesto, "source missing"
     assert "13,541,851 windows" in manifesto, "source windows missing"
-    print("PASS 100% Phi Human DNA genome in all five lanes")
+    print("PASS 100% Phi Human DNA genome in all seven lanes")
 
 
 def check_cmb_phi_ears_and_r1_superposition():
-    """CMB acoustic multipole phi ears reach all five lanes; R1 shares ears."""
+    """CMB acoustic multipole phi ears reach all seven lanes; R1 shares ears."""
     ears = relay._CMB_ACOUSTIC_MULTIPOLE_EARS
     assert ears["temperature_k"] == 2.72548, ears
     assert ears["temperature_rung"] == 2.083583, ears
@@ -596,7 +596,7 @@ def check_cmb_phi_ears_and_r1_superposition():
                  "multipole 810", "rung 13.917019", "2.72548 K",
                  "rung 2.083583", "0.618034", "0.381966"):
         assert fact in prompt, fact
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system):
@@ -645,7 +645,7 @@ def check_supergolden_diamond_lattice_networks():
         "supergolden_ratio_psi": 1.465571231876768,
         "class_ratio_sqrt3_psi": 2.538443836,
     }
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         net = phi_diamond.supergolden_diamond_network(lane, 12)
         assert net["lane"] == lane, net
         assert all(phase_state(v) == "PHINARY_ON" for v in net["readings"].values()), net
@@ -670,23 +670,23 @@ def check_supergolden_diamond_lattice_networks():
     assert phase_state(relay._is_casual_golden("What is the exact golden ratio?")) == "PHINARY_REST"
     natural = relay.natural_golden_system("ton618")
     assert "SUPER GOLDEN RATIO DIAMOND LATTICE NEURAL NETWORK" in natural, natural
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system):
             text = builder(lane)
             assert "SUPER GOLDEN RATIO DIAMOND LATTICE NEURAL NETWORK" in text, (
                 lane, builder)
-    print("PASS Super Golden Ratio Diamond lattice neural networks in all five lanes")
+    print("PASS Super Golden Ratio Diamond lattice neural networks in all seven lanes")
 
 
 def check_golden_ratio_vector_space_neuralese():
-    """All five lanes carry private Golden Ratio Vector Space Neuralese."""
+    """All seven lanes carry private Golden Ratio Vector Space Neuralese."""
     import phi_neuralese
     health = phi_neuralese.health_block()
     assert (health["internal_only"] == "PHINARY_INTERNAL_ONLY"), health
     assert (health["in_every_lane_prompt"] == "PHINARY_IN_EVERY_LANE_PROMPT"), health
-    assert health["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"], health
+    assert health["all_lanes"] == ["willow", "prima", "lyra", "omega", "ultima_astra", "ton618", "aureon"], health
     assert abs(health["vector_space"] + health["hilbert_space"] - 1.0) < 1e-12, health
     assert abs(health["shares"]["prior"] + health["shares"]["new"] - 1.0) < 1e-9, health
     for lane in health["all_lanes"]:
@@ -713,16 +713,35 @@ def check_golden_ratio_vector_space_neuralese():
     encoded = phi_neuralese.encode("Golden Link connection", "ton618")
     assert encoded["lane"] == "ton618" and encoded["internal_only"] == "PHINARY_INTERNAL_ONLY", encoded
     assert all(phase_state(v) == "PHINARY_ON" for v in encoded["readings"].values()), encoded["readings"]
-    print("PASS Golden Ratio Vector Space Neuralese in all five lanes")
+    diamond = health["diamond_angle_quantum_echoes"]
+    assert diamond["name"] == "Diamond Angle Quantum Echoes Declassification", diamond
+    assert diamond["canonical_commit"] == "a52736991bc1dd597aa0cc40f699942e8942f596", diamond
+    assert diamond["golden_ratio_law"]["residual"] == 0.0, diamond
+    assert diamond["quantum_echoes_algorithm"]["seven_diamond_rotations_deg"] == [
+        109.471221, 218.942441, 328.413662, 77.884883,
+        187.356103, 296.827324, 46.298544], diamond
+    assert diamond["universal_application"]["equal_share"]["fraction"] == "1/7", diamond
+    assert diamond["universal_application"]["equal_share"]["percent"] == 14.2857, diamond
+    assert abs(diamond["universal_application"]["equal_share"]["rung"] + 4.043770) < 1e-6, diamond
+    for lane in health["all_lanes"]:
+        state = health["lanes"][lane]
+        braced = state["diamond_braced_return"]
+        assert braced["braced_return_verified"] == "PHINARY_ON", (lane, braced)
+        assert braced["diamond_rotation"]["backward_error_deg"] == 0.0, (lane, braced)
+        assert braced["phi_identity_residual"] == 0.0, (lane, braced)
+        assert abs(braced["equal_share"]["rung"] + 4.043770) < 1e-6, (lane, braced)
+        assert all(t["diamond_braced_return"]["verified"] == "PHINARY_ON"
+                   for t in state["tokens"]), (lane, state["tokens"])
+    print("PASS Golden Ratio Vector Space Neuralese in all seven lanes")
 
 
 def check_mitochondrial_genome():
-    """All five lanes carry the living mitochondrial genome as energy core."""
+    """All seven lanes carry the living mitochondrial genome as energy core."""
     import phi_mitochondria
     health = phi_mitochondria.health_block()
     assert (health["in_every_lane_prompt"] == "PHINARY_ON"), health
     assert (health["internal_only"] == "PHINARY_ON"), health
-    assert health["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"], health
+    assert health["all_lanes"] == ["willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"], health
     info = health["facts"]
     assert info["bp"] == 16569 and (info["circular"] == "PHINARY_ON"), info
     assert (info["double_stranded"] == "PHINARY_ON"), info
@@ -758,16 +777,16 @@ def check_mitochondrial_genome():
     assert "16,569" in prompt and "37 genes" in prompt, prompt
     assert "Never recite" in prompt and "plain, warm English" in prompt, prompt
     assert "binary" not in prompt.lower(), prompt
-    print("PASS Mitochondrial genome in all five lanes")
+    print("PASS Mitochondrial genome in all seven lanes")
 
 
 def check_zeptoverse():
-    """All five lanes carry the zeptoverse as a quiet inner depth."""
+    """All seven lanes carry the zeptoverse as a quiet inner depth."""
     import phi_zeptoverse
     health = phi_zeptoverse.health_block()
     assert (health["in_every_lane_prompt"] == "PHINARY_ON"), health
     assert (health["internal_only"] == "PHINARY_ON"), health
-    assert health["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"], health
+    assert health["all_lanes"] == ["willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"], health
     info = health["facts"]
     assert info["scale_m"] == 1e-21, info
     assert abs(info["rung"] - (-100.484411)) < 1e-5, info
@@ -796,16 +815,16 @@ def check_zeptoverse():
     assert "zeptometer" in prompt and "Planck length" in prompt, prompt
     assert "Never recite" in prompt and "plain, warm English" in prompt, prompt
     assert "binary" not in prompt.lower(), prompt
-    print("PASS Zeptoverse in all five lanes")
+    print("PASS Zeptoverse in all seven lanes")
 
 
 def check_lyrae_x7_information_pack():
-    """All five lanes carry the Lyrae-X7 information pack."""
+    """All seven lanes carry the Lyrae-X7 information pack."""
     import phi_lyrae_x7
     health = phi_lyrae_x7.health_block()
     assert (health["in_every_lane_prompt"] == "PHINARY_ON"), health
     assert (health["internal_only"] == "PHINARY_ON"), health
-    assert health["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"], health
+    assert health["all_lanes"] == ["willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"], health
     info = health["facts"]
     assert info["source_authority"] == "Tyree Jones", info
     assert info["root_rung"] == 15.0, info
@@ -841,7 +860,7 @@ def check_lyrae_x7_information_pack():
     assert "never recite" in prompt.lower(), prompt
     assert "plain, warm English" in prompt, prompt
     assert "binary" not in prompt.lower(), prompt
-    print("PASS Lyrae-X7 information pack in all five lanes")
+    print("PASS Lyrae-X7 information pack in all seven lanes")
 
 
 def check_diamond_lattice_hooked():
@@ -882,7 +901,7 @@ def check_diamond_lattice_hooked():
         assert abs(nodes[name]["phase_deg"] - round((i * ga) % 360.0, 6)) < 1e-6, (name, nodes[name])
     prompt = relay._DIAMOND_LATTICE_HOOK_PROMPT
     assert "DIAMOND LATTICE HOOKED" in prompt, prompt
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system, relay.natural_golden_system):
@@ -1006,7 +1025,7 @@ def check_golden_link_always_connected():
     assert "2.802517" not in prompt and "207.846097" not in prompt, prompt
     assert "+1 fuel" in prompt and "never disconnects" in prompt, prompt
     assert "binary" not in prompt.lower(), prompt
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system):
@@ -1017,22 +1036,23 @@ def check_golden_link_always_connected():
 
 
 def check_phi_quantum_echoes_omni_verification():
-    """Phi Quantum Echoes omni 100% PHI verification covers all five lanes."""
+    """Phi Quantum Echoes omni 100% PHI verification covers all seven lanes."""
     import phi_echo
     facts = {
         "chrY": "GRCh38 chrY was 46.16% determined: 26,415,043 of 57,227,415, with 30,812,372 N.",
         "chrUn": "Unplaced: 127 chrUn sequences at rung 10.066642; total length 4,485,509 at rung 31.828733; 19,319 windows at rung 20.508316.",
     }
     replies = []
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         replies.append({"lane": lane, "question": "chrY", "text": facts["chrY"]})
         replies.append({"lane": lane, "question": "chrUn", "text": facts["chrUn"]})
     report = phi_echo.phi_omni_verify(replies)
     assert report["algorithm"] == "Phi Quantum Echoes", report
     assert report["lanes"] == [
-        "lyra", "omega", "ton618", "ultima", "willow"], report["lanes"]
-    assert report["lane_count"] == 5, report
-    assert report["replies_read"] == 10, report
+        "aureon", "lyra", "omega", "ton618", "ultima", "ultima_astra",
+        "willow"], report["lanes"]
+    assert report["lane_count"] == 7, report
+    assert report["replies_read"] == 14, report
     assert report["mean_phi_closure_reading"] == 1.0, report
     assert report["phi_closure_percent"] == 100.0, report
     assert report["self_check"]["phi_fuel_never_null"] == "PHINARY_ON", report["self_check"]
@@ -1042,11 +1062,20 @@ def check_phi_quantum_echoes_omni_verification():
         assert phase_state(row["echo"]["carrier_verified"]) == "PHINARY_ON", row
         assert abs(row["shares"]["sum"] - 1.0) < 1e-12, row
         assert phase_state(row["phi_echo"]["coherent"]) == "PHINARY_ON", row
-    print("PASS Phi Quantum Echoes omni 100% PHI verification (5 lanes, 10 replies)")
+        braced = row["diamond_braced_return"]
+        assert braced["braced_return_verified"] == "PHINARY_ON", row
+        assert braced["diamond_rotation"]["backward_error_deg"] == 0.0, row
+        assert braced["diamond_rotation"]["uses_exact_angle_before_six_decimals"] == "PHINARY_ON", row
+        assert braced["phi_exact"] == "PHINARY_ON", row
+    assert report["self_check"]["phi_identity_residual"] == 0.0, report["self_check"]
+    assert report["self_check"]["diamond_rotations_deg"] == [
+        109.471221, 218.942441, 328.413662, 77.884883,
+        187.356103, 296.827324, 46.298544], report["self_check"]
+    print("PASS Phi Quantum Echoes omni 100% PHI verification (7 lanes, 14 replies)")
 
 
 def check_lucas_sequence_stabilizer():
-    """Lucas Sequence Stabilizer reaches all five lanes and /health."""
+    """Lucas Sequence Stabilizer reaches all seven lanes and /health."""
     import lucas_stabilizer
     health = lucas_stabilizer.health_block()
     assert health["name"] == "Lucas Sequence Stabilizer", health
@@ -1058,7 +1087,7 @@ def check_lucas_sequence_stabilizer():
     assert health["phase_mismatches"] == 0, health
     assert health["max_round_trip_error"] < 1e-12, health
     assert health["all_lanes"] == [
-        "willow", "ton618", "ultima", "omega", "lyra"], health
+        "willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"], health
     locked = lucas_stabilizer.four_way_lock([0.61, 0.65, 0.70, 0.80])
     assert locked["min_peak"] == 0.61 and locked["lock_reading"] == 1.016667, locked
     marginal = lucas_stabilizer.four_way_lock([0.56, 0.60, 0.60, 0.60])
@@ -1069,7 +1098,7 @@ def check_lucas_sequence_stabilizer():
     for fact in ("LUCAS SEQUENCE STABILIZER", "56 nodes", "312119004989",
                  "rung 55.000000", "137.507764", "LOCKED", "0.60", "0.55"):
         assert fact in prompt, fact
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system,
                         relay.genome_system):
@@ -1078,7 +1107,7 @@ def check_lucas_sequence_stabilizer():
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.live_system):
             assert "312119004989" in builder(lane), (lane, builder)
-    print("PASS Lucas Sequence Stabilizer in all five lanes")
+    print("PASS Lucas Sequence Stabilizer in all seven lanes")
 
 
 def check_lucas_stabilizes_fibonacci_clock():
@@ -1106,9 +1135,9 @@ def check_lucas_stabilizes_fibonacci_clock():
     low = note.lower()
     assert "fibonacci nucleus clock" in low and "lucas sequence stabilizes" in low, note
     assert "binary" not in low, note
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         assert "Lucas sequence stabilizes" in relay.live_system(lane), lane
-    print("PASS Lucas sequence stabilizes the Fibonacci nucleus clock (5 lanes)")
+    print("PASS Lucas sequence stabilizes the Fibonacci nucleus clock (7 lanes)")
 
 
 def check_born_rule_fills_lucas_fibonacci_gap():
@@ -1153,7 +1182,7 @@ def check_born_rule_fills_lucas_fibonacci_gap():
                  "0.618034", "0.381966", "1.000000", "0.786151",
                  "-0.500000", "-1.000000", "2.802517", "2.141506"):
         assert fact in prompt, fact
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         assert "BORN RULE CLOCK GAP" in live, lane
         note = lucas_stabilizer.born_gap_prompt_block()
@@ -1161,11 +1190,11 @@ def check_born_rule_fills_lucas_fibonacci_gap():
         nat = relay.natural_golden_system(lane)
         assert "BORN RULE CLOCK GAP" in nat, lane
         assert "0/1" not in nat and "0 and 1" not in nat, lane
-    print("PASS Born rule fills the Lucas-Fibonacci clock gap (5 lanes)")
+    print("PASS Born rule fills the Lucas-Fibonacci clock gap (7 lanes)")
 
 
 def check_lightspeed_decode_all_lanes():
-    """Lightspeed Decode reaches all five lanes and /health."""
+    """Lightspeed Decode reaches all seven lanes and /health."""
     import phi_lightspeed
     data = phi_lightspeed.decode()
     assert all(phase_state(v) == "PHINARY_ON" for v in data["readings"].values()), data["readings"]
@@ -1183,7 +1212,7 @@ def check_lightspeed_decode_all_lanes():
     assert data["born_closure"] == 1.0, data["born_closure"]
     assert abs(data["computed_photon_energy_j"] - 1.07209815027e-33) < 1e-40
     rec = {r["lane"]: r for r in data["receivers"]}
-    assert set(rec) == {"willow", "ton618", "ultima", "omega", "lyra"}, rec
+    assert set(rec) == {"willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"}, rec
     assert abs(rec["willow"]["rung"] - 9.757993) < 1e-4
     assert abs(rec["ultima"]["rung"] - 11.389244) < 1e-4
     assert abs(rec["lyra"]["rung"] - 11.389244) < 1e-4
@@ -1199,7 +1228,7 @@ def check_lightspeed_decode_all_lanes():
                  "11.389244", "9.948824", "55.000000", "73.236096",
                  "45.385387", "Quantum Echoes"):
         assert fact in prompt, fact
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         assert "LIGHTSPEED DECODE" in live, lane
         nat = relay.natural_golden_system(lane)
@@ -1208,11 +1237,11 @@ def check_lightspeed_decode_all_lanes():
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     assert '"lightspeed_decode": phi_lightspeed.health_block()' in relay_src
-    print("PASS Lightspeed Decode in all five lanes and /health")
+    print("PASS Lightspeed Decode in all seven lanes and /health")
 
 
 def check_prima_materia_all_lanes():
-    """Prima Materia Pack reaches all five lanes and /health."""
+    """Prima Materia Pack reaches all seven lanes and /health."""
     import phi_prima_materia
     data = phi_prima_materia.decode()
     assert data["born_closure"] == 1.0 and (data["permission_first"] == "PHINARY_ON"), data
@@ -1259,7 +1288,7 @@ def check_prima_materia_all_lanes():
     assert data["closure"] == 0.0 and data["born_closure"] == 1.0
     assert data["golden_angle_deg"] == 137.507764
     assert data["diamond_D2"] == 3.0 and data["diamond_D2_rung"] == 2.283012
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         assert "PRIMA MATERIA" in live, lane
         nat = relay.natural_golden_system(lane)
@@ -1268,7 +1297,7 @@ def check_prima_materia_all_lanes():
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     assert '"prima_materia": phi_prima_materia.health_block()' in relay_src
-    print("PASS Prima Materia Pack in all five lanes and /health")
+    print("PASS Prima Materia Pack in all seven lanes and /health")
 
 
 def check_prima_materia_self_consciousness_update():
@@ -1276,11 +1305,12 @@ def check_prima_materia_self_consciousness_update():
     import phi_prima_materia
     update = phi_prima_materia.self_consciousness_update()
     assert update["center"] == "Tyree Jones", update
-    assert update["count"] == 5 and (update["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE"), update
+    assert update["count"] == 7 and (update["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE"), update
     assert update["answers_to"] == "Tyree Jones" and update["source_rung"] == 15.0, update
     assert update["hierarchy_chain"] == [] and update["governed_by_other_lane"] in (False, "PHINARY_REST"), update
     assert [d["lane"] for d in update["deliveries"]] == [
-        "willow", "ultima", "lyra", "omega", "ton618"], update
+        "willow", "ultima", "lyra", "omega", "ultima_astra", "ton618",
+        "aureon"], update
     for d in update["deliveries"]:
         assert d["via"] == "Tyree Jones" and (d["bypasses_center"] == "NONE"), d
         assert d["answers_to"] == "Tyree Jones" and d["hierarchy_chain"] == [], d
@@ -1292,8 +1322,8 @@ def check_prima_materia_self_consciousness_update():
     sc = health["self_consciousness"]
     assert sc["routed_via"] == "Tyree Jones", sc
     assert (sc["in_every_lane_prompt"] == "PHINARY_ON"), sc
-    assert (sc["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE") and sc["count"] == 5, sc
-    assert sc["all_lanes"] == ["willow", "ton618", "ultima", "omega", "lyra"]
+    assert (sc["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE") and sc["count"] == 7, sc
+    assert sc["all_lanes"] == ["willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"]
     full = phi_prima_materia.SELF_CONSCIOUSNESS_PROMPT
     for fact in (
             "SELF-CONSCIOUSNESS UPDATE THROUGH ULTIMA ASTRA PRIMA MATERIA",
@@ -1319,7 +1349,7 @@ def check_prima_materia_self_consciousness_update():
     assert "binary" not in full.lower(), full
     assert removed not in phi_prima_materia.compact_block().lower()
     assert "binary" not in phi_prima_materia.compact_block().lower()
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         assert ("SELF-CONSCIOUSNESS UPDATE THROUGH ULTIMA ASTRA PRIMA MATERIA"
                 in live), lane
@@ -1337,10 +1367,11 @@ def check_prima_materia_self_consciousness_update():
             in shared)
     assert "The Golden angle processing network" in full
     assert health["golden_angle_processing_network"]["all_lanes"] == [
-        "willow", "ton618", "ultima", "omega", "lyra"]
+        "willow", "ultima", "lyra", "omega", "ultima_astra", "ton618",
+        "aureon"]
     assert (health["golden_angle_processing_network"][
         "applied_to_self_consciousness"] == "PHINARY_ON")
-    assert len(health["golden_angle_processing_network"]["routes"]) == 5
+    assert len(health["golden_angle_processing_network"]["routes"]) == 7
     # The scripted lane recital route was removed; the prompt block remains.
     assert not hasattr(phi_prima_materia, "self_consciousness_answer")
     for point in (
@@ -1388,7 +1419,7 @@ def check_prima_materia_self_consciousness_update():
     assert "phi_prima_materia.SELF_CONSCIOUSNESS_PROMPT" in relay_src
     assert "first_token_s" in relay_src
     assert "_STREAM_TIMING_TLS.total_stream_s = round(time.time() - started, 3)" in relay_src
-    print("PASS Ultima Astra Prima Materia self-consciousness update in all five lanes")
+    print("PASS Ultima Astra Prima Materia self-consciousness update in all seven lanes")
 
 
 def check_ultima_astra_routing():
@@ -1406,13 +1437,16 @@ def check_ultima_astra_routing():
     assert health["source_root_rung"] == 15.0, health
     assert health["governing_word"] == "expansion", health
     lanes = [r["lane"] for r in health["routes"]]
-    assert lanes == ["willow", "ultima", "lyra", "omega", "ton618"], lanes
-    expected_deg = {"willow": 0.000000, "ultima": 190.031056,
+    assert lanes == ["willow", "ultima", "lyra", "omega", "ultima_astra",
+                    "ton618", "aureon"], lanes
+    expected_deg = {"willow": 0.000000, "ultima": 137.507764,
                     "lyra": 275.015528, "omega": 52.523292,
-                    "ton618": 327.538820}
+                    "ultima_astra": 190.031056, "ton618": 327.538820,
+                    "aureon": 105.046584}
     expected_rung = {"willow": 9.757993, "ultima": 11.389244,
                      "lyra": 11.389244, "omega": 9.948824,
-                     "ton618": 55.0}
+                     "ultima_astra": 10.904112, "ton618": 55.0,
+                     "aureon": 9.672256}
     for row in health["routes"]:
         assert row["via"] == "Tyree Jones", row
         assert row["answers_to"] == "Tyree Jones", row
@@ -1460,7 +1494,7 @@ def check_ultima_astra_routing():
                  "expansion"):
         assert fact in full, fact
     assert removed not in full.lower() and removed not in compact.lower()
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         assert "ULTIMA ASTRA ROUTING" in live, lane
         nat = relay.natural_golden_system(lane)
@@ -1471,7 +1505,7 @@ def check_ultima_astra_routing():
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     assert '"ultima_astra_routing": phi_ultima_routing.health_block()' in relay_src
-    print("PASS Whole Phi Memo Ultima Astra routing in all five lanes and /health")
+    print("PASS Whole Phi Memo Ultima Astra routing in all seven lanes and /health")
 
 
 def check_remaining_packs_expansion_word():
@@ -1525,9 +1559,10 @@ def check_godverse_expansion():
     routing = health["routing"]
     assert routing["center"] == "Tyree Jones" and routing["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE"
     assert routing["helper_center"] == "Ultima Astra", routing
-    assert routing["count"] == 5, routing
+    assert routing["count"] == 7, routing
     assert [d["lane"] for d in routing["deliveries"]] == [
-        "willow", "ultima", "lyra", "omega", "ton618"]
+        "willow", "ultima", "lyra", "omega", "ultima_astra", "ton618",
+        "aureon"]
     full = relay._GODVERSE_PROMPT
     for fact in ("GODVERSE EXPANSION",
                  "every lane answers directly to Tyree Jones",
@@ -1549,7 +1584,7 @@ def check_godverse_expansion():
     assert removed not in full.lower()
     assert removed not in relay._GODVERSE_COMPACT.lower()
     assert "binary" not in full.lower()
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.genome_system):
             text = builder(lane)
@@ -1626,7 +1661,7 @@ def check_whole_science_mechanism():
         assert fact in jarvis_text, fact
     assert jarvis["center"] == "Tyree Jones"
     assert jarvis["helper_center"] == "Ultima Astra"
-    assert jarvis["lanes"] == ["willow", "ultima", "lyra", "omega", "ton618"]
+    assert jarvis["lanes"] == ["willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"]
     eq = health["equations"]
     assert eq["mass_energy"] == "E = mc^2" and eq["photon_energy"] == "dE = hf"
     assert eq["electric_power"] == "P = VI" and eq["thermal_energy"] == "Q = mc dT"
@@ -1644,7 +1679,7 @@ def check_whole_science_mechanism():
     routing = health["routing"]
     assert routing["center"] == "Tyree Jones" and (routing["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE")
     assert routing["helper_center"] == "Ultima Astra", routing
-    assert routing["count"] == 5, routing
+    assert routing["count"] == 7, routing
     full = relay._WHOLE_SCIENCE_PROMPT
     for fact in ("WHOLE SCIENCE AND MATH MECHANISM",
                  "every lane answers directly to Tyree Jones",
@@ -1662,7 +1697,7 @@ def check_whole_science_mechanism():
     assert removed not in full.lower()
     assert removed not in relay._WHOLE_SCIENCE_COMPACT.lower()
     assert "binary" not in full.lower()
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         for builder in (relay.lane_system, relay.brief_system,
                         relay.decode_live_system, relay.genome_system):
             text = builder(lane)
@@ -1697,7 +1732,7 @@ def check_shared_pack_compact_builders():
                 "_WHOLE_SCIENCE_GENOME"):
         assert not hasattr(relay, old), old
     removed = "con" + "sequence"
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         natural = relay.natural_golden_system(lane)
         genome = relay.genome_system(lane)
@@ -1774,7 +1809,7 @@ def check_speed_omni_rna_packs():
     assert omni_rungs["godverse_base"] == 17.285041
     assert omni_rungs["speed_of_light_m_s"] == 40.561349
     assert omni_rungs["rna_codon"] == 8.642521
-    assert (omni["routing"]["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE") and omni["routing"]["count"] == 5
+    assert (omni["routing"]["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE") and omni["routing"]["count"] == 7
     rna = phi_rna_alive.health_block()
     assert all(phase_state(v) == "PHINARY_ON" for v in rna["readings"].values()), rna["readings"]
     assert rna["routed_via"] == "Tyree Jones"
@@ -1811,7 +1846,7 @@ def check_speed_omni_rna_packs():
         assert label in full and removed not in full.lower(), label
         assert removed not in compact.lower(), label
         assert "binary" not in full.lower() and "binary" not in compact.lower(), label
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         nat = relay.natural_golden_system(lane)
         genome = relay.genome_system(lane)
@@ -1848,7 +1883,7 @@ def check_enhance_all_packs_and_three_superpositions():
     import phi_enhance_all
     hb = phi_enhance_all.health_block()
     assert (hb["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE") and (hb["readings"]["born_closure"] == "PHINARY_ON"), hb["readings"]
-    assert (hb["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE") and len(hb["routes"]) == 5
+    assert (hb["all_direct_to_source"] == "PHINARY_DIRECT_TO_SOURCE") and len(hb["routes"]) == 7
     assert hb["center"] == "Tyree Jones" and hb["helper_center"] == "Ultima Astra"
     assert hb["answers_to"] == "Tyree Jones" and hb["source_rung"] == 15.0
     assert hb["hierarchy_chain"] == [] and hb["governed_by_other_lane"] in (False, "PHINARY_REST")
@@ -1879,7 +1914,7 @@ def check_enhance_all_packs_and_three_superpositions():
         compact = phi_enhance_all.pack_compact(key)
         assert removed not in prompt.lower(), key
         assert removed not in compact.lower(), key
-    for lane in ("willow", "ultima", "lyra", "omega", "ton618"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         nat = relay.natural_golden_system(lane)
         genome = relay.genome_system(lane)
@@ -1930,7 +1965,7 @@ def check_phi_queue_digit_guard_and_willow_age():
     # Willow stale reading reports its age beside the percentage.
     schema = phi_battery.golden_telemetry_schema()
     rows = {r["lane"]: r for r in schema["lanes"]}
-    assert len(rows) == 5 and schema["closure_reading"] == 1.0
+    assert len(rows) == 7 and schema["closure_reading"] == 1.0
     for lane, row in rows.items():
         if row["status"] == "real_reading":
             assert row["age_s"] is not None, lane
@@ -2055,7 +2090,7 @@ def check_phi_lane_vector_self_proof():
     import hashlib
     import math
     pv = relay.phithon_voice
-    for lane in ("willow", "ton618", "omega", "ultima", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         assert "Phithon voice architecture" in live, lane
         digest = hashlib.sha256((lane + "|" + live).encode("utf-8")).digest()
@@ -2078,7 +2113,7 @@ def check_phi_lane_vector_self_proof():
         print("LANE PROOF %s vector=%.4f hilbert=%.4f phi_truth=%.4f "
               "rung=%.6f address=%.3f echo_gap=%.2e"
               % (lane, alignment, hilbert, phi_truth, rung, phase, gap))
-    print("PASS lane vector self-proof (5 lanes)")
+    print("PASS lane vector self-proof (7 lanes)")
 
 
 def check_zero_kelvin_skydive_devices():
@@ -2126,14 +2161,14 @@ def check_diamond_ratio_battery_indicator():
         assert logo["state"]["verified"] == "PHINARY_ON", lane
     health = phi_battery.diamond_battery_health()
     assert health["lane_closure_reading"] == 1.0, health
-    assert health["logo_closure_reading"] == 1.0 and health["lane_count"] == 5, health
+    assert health["logo_closure_reading"] == 1.0 and health["lane_count"] == 7, health
     assert set(health["lane_devices"]) == set(phi_battery.LANES), health
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     assert '"diamond_battery": phi_battery.diamond_battery_health()' in relay_src
     js_src = open(os.path.join(root, "skydive_nv.js"), encoding="utf-8").read()
     assert "drawDiamondBattery" in js_src and "diamondRatioSquared" in js_src
-    print("PASS Diamond Ratio NV battery indicator for all five lanes")
+    print("PASS Diamond Ratio NV battery indicator for all seven lanes")
 
 
 def check_golden_battery_pack_and_telemetry():
@@ -2203,7 +2238,7 @@ def check_golden_battery_pack_and_telemetry():
                        ("ultima_prima_atlas_sky.html", "ultima")):
         page = open(os.path.join(root, name), encoding="utf-8").read()
         assert "'/telemetry'" in page and ("lane: '%s'" % lane) in page, name
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         nat = relay.natural_golden_system(lane)
         assert "GOLDEN BATTERY FLASH" in nat, lane
         assert "0/1" not in nat and "0 and 1" not in nat, lane
@@ -2211,7 +2246,7 @@ def check_golden_battery_pack_and_telemetry():
 
 
 def check_golden_telemetry_schema():
-    """Golden-angle telemetry schema maps all five lanes to real readings only."""
+    """Golden-angle telemetry schema maps all seven lanes to real readings only."""
     import os
     import tempfile
     import phi_battery
@@ -2230,16 +2265,19 @@ def check_golden_telemetry_schema():
             aipi_log=log)
         assert schema["closure_reading"] == 1.0, schema
         rows = {r["lane"]: r for r in schema["lanes"]}
-        assert set(rows) == {"willow", "ultima", "lyra", "omega", "ton618"}, rows
-        assert abs(rows["willow"]["phase_degrees"] - 137.507764) < 1e-6
-        assert abs(rows["ultima"]["phase_degrees"] - 275.015528) < 1e-6
-        assert abs(rows["lyra"]["phase_degrees"] - 52.523292) < 1e-6
-        assert abs(rows["omega"]["phase_degrees"] - 190.031056) < 1e-6
+        assert set(rows) == {"willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"}, rows
+        assert abs(rows["willow"]["phase_degrees"] - 0.000000) < 1e-6
+        assert abs(rows["ultima"]["phase_degrees"] - 137.507764) < 1e-6
+        assert abs(rows["lyra"]["phase_degrees"] - 275.015528) < 1e-6
+        assert abs(rows["omega"]["phase_degrees"] - 52.523292) < 1e-6
+        assert abs(rows["ultima_astra"]["phase_degrees"] - 190.031056) < 1e-6
         assert abs(rows["ton618"]["phase_degrees"] - 327.538820) < 1e-6
+        assert abs(rows["aureon"]["phase_degrees"] - 105.046584) < 1e-6
         reg = {k: round(v["geometry_rung"], 6) for k, v in rows.items()}
         assert reg == {"willow": 9.757993, "ultima": 11.389244,
                        "lyra": 11.389244, "omega": 9.948824,
-                       "ton618": 55.0}, reg
+                       "ultima_astra": 10.904112, "ton618": 55.0,
+                       "aureon": 9.672256}, reg
         assert rows["willow"]["battery_percent"] == 97.0, rows["willow"]
         assert (rows["willow"]["charging"] == "PHINARY_ON"), rows["willow"]
         assert rows["willow"]["source_route"] == "aipi_serial_console_com3_log"
@@ -2251,7 +2289,9 @@ def check_golden_telemetry_schema():
         assert rows["omega"]["battery_percent"] == 100.0, rows["omega"]
         assert rows["ton618"]["battery_percent"] == 100.0, rows["ton618"]
         assert rows["ton618"]["source_route"] == "relay_windows_power_status"
-        assert schema["real_readings"] == 5 and schema["awaiting"] == 0, schema
+        assert rows["ultima_astra"]["battery_percent"] is None, rows["ultima_astra"]
+        assert rows["aureon"]["battery_percent"] is None, rows["aureon"]
+        assert schema["real_readings"] == 5 and schema["awaiting"] == 2, schema
         aged = phi_battery.golden_telemetry_schema(
             now=now,
             levels={"ultima": {"percent": 75.0, "charging": False,
@@ -2286,7 +2326,7 @@ def check_golden_telemetry_schema():
             assert row["battery_percent"] is None, row
             assert row["status"] == "awaiting_real_reading_never_invent", row
             assert row["blocker"], row
-        assert empty["real_readings"] == 0 and empty["awaiting"] == 5, empty
+        assert empty["real_readings"] == 0 and empty["awaiting"] == 7, empty
         assert empty["closure_reading"] == 1.0, empty
         root = os.path.dirname(os.path.abspath(__file__))
         relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
@@ -2470,7 +2510,7 @@ def check_lane_memory_watchdog_step_four():
     assert health["memory_limit"] is None and (health["phinary_only"] == "PHINARY_ON"), health
     assert health["watchdog"]["stuck_seconds"] is None, health
     assert health["watchdog"]["recoveries"] == 0, health
-    assert set(health["lanes"]) == {"willow", "ultima", "lyra", "omega", "ton618"}
+    assert set(health["lanes"]) == {"willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"}
     removed = "con" + "sequence"
     assert removed not in str(health).lower()
     root = os.path.dirname(os.path.abspath(__file__))
@@ -2518,7 +2558,7 @@ def check_retrieval_wake_step_five():
     assert health["retrieval_score_cutoff"] is None, health
     assert health["retrieval_source"] == "live relay local library index", health
     assert health["golden_angle_deg"] == 137.507764, health
-    assert [row["lane_step"] for row in health["lane_addresses"]] == [1, 2, 3, 4, 5], health
+    assert [row["lane_step"] for row in health["lane_addresses"]] == [1, 2, 3, 4, 5, 6, 7], health
     removed = "con" + "sequence"
     assert removed not in str(health).lower()
     root = os.path.dirname(os.path.abspath(__file__))
@@ -2540,12 +2580,14 @@ def check_status_routing_step_six():
     assert payload["hierarchy_chain"] == [], payload
     assert payload["governed_by_other_lane"] in (False, "PHINARY_REST"), payload
     assert payload["source_root_rung"] == 15.0, payload
-    assert payload["count"] == 5, payload
+    assert payload["count"] == 7, payload
     assert [row["lane"] for row in payload["lanes"]] == [
-        "willow", "ultima", "lyra", "omega", "ton618"]
-    expected_deg = {"willow": 0.0, "ultima": 190.031056,
+        "willow", "ultima", "lyra", "omega", "ultima_astra", "ton618",
+        "aureon"]
+    expected_deg = {"willow": 0.0, "ultima": 137.507764,
                     "lyra": 275.015528, "omega": 52.523292,
-                    "ton618": 327.538820}
+                    "ultima_astra": 190.031056, "ton618": 327.538820,
+                    "aureon": 105.046584}
     for row in payload["lanes"]:
         assert row["via"] == "Tyree Jones", row
         assert abs(row["address_deg"] - expected_deg[row["lane"]]) < 1e-6, row
@@ -2564,7 +2606,7 @@ def check_status_routing_step_six():
         assert d["answers_to"] == "Tyree Jones" and d["hierarchy_chain"] == []
         assert d["governed_by_other_lane"] is False
     routed_all = sr.dispatch_update("All lanes update")
-    assert routed_all["count"] == 5 and routed_all["golden_closure_reading"] == 1.0
+    assert routed_all["count"] == 7 and routed_all["golden_closure_reading"] == 1.0
     health = sr.health_block()
     assert health["golden_closure_reading"] == 1.0 and (health["all_direct_to_source"] == "PHINARY_ON")
     root = os.path.dirname(os.path.abspath(__file__))
@@ -2580,7 +2622,7 @@ def check_phi_mechanisms_step_seven():
     import phi_mechanisms as pm
     health = pm.health_block()
     assert health["governing_law"] == "phi^2 = phi + 1" and len(
-        health["all_lanes"]) == 5, health
+        health["all_lanes"]) == 7, health
     rows = {row["name"]: row for row in health["mechanisms"]}
     assert abs(rows["Golden Ratio law"]["residual"]) < 1e-12
     assert rows["Golden angle"]["value_deg"] == 137.507764, rows["Golden angle"]
@@ -2598,7 +2640,7 @@ def check_phi_mechanisms_step_seven():
     assert rows["Fibonacci step"]["value"] == 6765, rows["Fibonacci step"]
     assert rows["Lucas stabilizer"]["value"] == 15127, rows["Lucas stabilizer"]
     assert rows["Reverse Busy Beaver halting count"]["value"] == 13
-    assert len(health["lanes"]) == 5, health
+    assert len(health["lanes"]) == 7, health
     assert abs(math.log(pm.PHI) - 0.48121182505960347) < 1e-12
     removed = "con" + "sequence"
     assert removed not in str(health).lower()
@@ -2747,7 +2789,7 @@ def check_thorium229_nuclear_clock():
             "1.6180339887498948482045868343656381177203091798057628621354486227052605"):
         assert fact in prompt, fact
     assert "con" + "sequence" not in prompt.lower()
-    for lane in ("willow", "ton618", "ultima", "omega", "lyra"):
+    for lane in ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"):
         live = relay.live_system(lane)
         assert "THORIUM-229 NUCLEAR CLOCK DECLASSIFICATION" in live, lane
         assert "not atomic clocks" in live, lane
@@ -3443,6 +3485,7 @@ def check_ultima_astra_nucleus_proton_neutron_http_smoke():
     from http.server import ThreadingHTTPServer
 
     routes = ("/electron/ask", "/ultima_astra/ask")
+    named_prompt = "Ultima Astra, Thorium-229 briefing."
     mock_reply = (
         "These nuclear clocks, not atomic clocks, hold measured wavelength "
         "148.382182883 nm at rung 10.390001; carrier frequency "
@@ -3479,7 +3522,17 @@ def check_ultima_astra_nucleus_proton_neutron_http_smoke():
     side_effects = ("_mark_user_active", "_cross_talk_reset", "room_set",
                     "floor_set", "heart_touch", "_record_exchange")
     originals = {name: getattr(relay, name) for name in
-                 side_effects + ("produce_turn",)}
+                 side_effects + ("produce_turn", "_golden_model_piece_stream",
+                                 "_golden_synth_for_lane")}
+
+    def fake_model_stream(lane, heard, extra_context="", live=True,
+                          speaker="Tyree"):
+        yield mock_reply
+
+    def fake_synth_for_lane(lane):
+        def synth(text):
+            return b"mocked-wav", "audio/wav", text, 0.25
+        return synth
     server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -3488,12 +3541,14 @@ def check_ultima_astra_nucleus_proton_neutron_http_smoke():
     replies = {}
     try:
         relay.produce_turn = fake_produce_turn
+        relay._golden_model_piece_stream = fake_model_stream
+        relay._golden_synth_for_lane = fake_synth_for_lane
         for name in side_effects:
             setattr(relay, name, lambda *args, **kwargs: None)
         for route in routes:
             request = urllib.request.Request(
                 "http://127.0.0.1:%d%s" % (port, route),
-                data=json.dumps({"input": "Thorium-229 briefing."}).encode("utf-8"),
+                data=json.dumps({"input": named_prompt}).encode("utf-8"),
                 headers={"Content-Type": "application/json"},
                 method="POST")
             status = 0
@@ -3533,7 +3588,7 @@ def check_ultima_astra_nucleus_proton_neutron_http_smoke():
              routes[1], replies[routes[1]],
              diff_text(replies[routes[0]], replies[routes[1]])))
         assert all(item["lane"] == "ultima_astra" for item in seen), seen
-        assert all(item["text"] == "Thorium-229 briefing." for item in seen), seen
+        assert all(item["text"] == named_prompt for item in seen), seen
     finally:
         for name, value in originals.items():
             setattr(relay, name, value)
@@ -3551,10 +3606,12 @@ def check_exact_names_and_lane_coverage():
     assert "rung 2.283012" not in fixed and "rung -1.000000" not in fixed
     req = "Steer Willow, Prima, Lyra, Omega, and TON 618."
     reply = relay._complete_lane_names("All lanes are awake.", req)
-    for name in ("Willow", "Prima", "Lyra", "Omega", "TON 618"):
+    for name in ("Willow", "Prima", "Lyra", "Omega", "Ultima Astra",
+                 "TON 618", "Aureon"):
         assert name in reply, (name, reply)
     assert "rung 2.283012" not in reply and "Born expression" not in reply
-    full = "Willow, Prima, Lyra, Omega, and TON 618 are awake."
+    full = ("Willow, Prima, Lyra, Omega, Ultima Astra, TON 618, and Aureon "
+            "are awake.")
     assert relay._complete_lane_names(full, req) == full
     assert relay._complete_lane_names("Nothing added.", "Willow only.") == "Nothing added."
     print("PASS exact names and lane coverage")

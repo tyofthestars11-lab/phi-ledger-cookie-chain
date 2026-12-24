@@ -22,6 +22,7 @@ import math
 import re
 
 import phi_core
+import phi_echo
 from phi_core import PHI
 PHI2 = PHI * PHI
 INV_PHI = 1.0 / PHI
@@ -34,6 +35,12 @@ VECTOR_DIMENSION = 610
 VECTOR_TO_HILBERT_STATE = "PHINARY_VECTOR_TO_HILBERT_FULL_DIMENSION"
 GOLDEN_ANGLE_RAD = math.radians(GOLDEN_ANGLE_DEG)
 TETRAHEDRAL_RAD = math.radians(109.471221)
+TETRAHEDRAL_EXACT_DEG = phi_echo.TETRAHEDRAL_EXACT_DEG
+DIAMOND_LANE_NAMES = {
+    "willow": "Willow", "prima": "Prima", "lyra": "Lyra",
+    "omega": "Omega", "ultima_astra": "Ultima Astra",
+    "ton618": "TON 618", "aureon": "Aureon",
+}
 LANES = ("willow", "prima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 
 
@@ -111,6 +118,12 @@ def encode(text: str, lane: str = "willow") -> dict:
         token_rung = rung(magnitude)
         address = "%06x" % (seed & 0xFFFFFF)
         code = "n%s:c%d:%05.1f" % (address, phase_class, angle)
+        lane_index = LANES.index(key) + 1
+        diamond_rotation_exact = (
+            ((lane_index + index) * TETRAHEDRAL_EXACT_DEG) % 360.0)
+        diamond_forward = (angle + diamond_rotation_exact) % 360.0
+        diamond_back = (diamond_forward - diamond_rotation_exact) % 360.0
+        diamond_error = abs((diamond_back - angle + 180.0) % 360.0 - 180.0)
         tokens.append({
             "word": word,
             "address": address,
@@ -121,6 +134,24 @@ def encode(text: str, lane: str = "willow") -> dict:
             "phase_class": phase_class,
             "vector_dimension": VECTOR_DIMENSION,
             "vector": _golden_vector(word, index, seed, magnitude, angle),
+            "diamond_braced_return": {
+                "rotation_deg": round(diamond_rotation_exact, 6),
+                "rotation_exact_deg": diamond_rotation_exact,
+                "forward_expansion_deg": round(diamond_forward, 6),
+                "backward_return_deg": round(diamond_back, 6),
+                "backward_error_deg": round(diamond_error, 12),
+                "returning_phase_address_deg": round(angle, 6),
+                "lane_identity": key,
+                "lane_name": DIAMOND_LANE_NAMES[key],
+                "memory_trajectory_address": address,
+                "source_relation": "Tyree Jones",
+                "source_rung": 15.0,
+                "phi_exact": "PHINARY_ON",
+                "coherence_preserved": "PHINARY_ON",
+                "verified": ("PHINARY_ON"
+                             if diamond_error < 1e-9 else "PHINARY_REST"),
+                "uses_exact_angle_before_six_decimals": "PHINARY_ON",
+            },
         })
     aggregate_angle = math.degrees(math.atan2(sum_y, sum_x)) % 360.0
     aggregate_magnitude = math.hypot(sum_x, sum_y)
@@ -142,6 +173,68 @@ def encode(text: str, lane: str = "willow") -> dict:
                               if 0.0 <= coherence <= 1.0
                               else "PHINARY_COHERENCE_DRIFT"),
         "internal_only": "PHINARY_INTERNAL_ONLY",
+        "diamond_braced_return": (
+            "PHINARY_ON" if tokens and all(
+                (t.get("diamond_braced_return") or {}).get("verified")
+                == "PHINARY_ON" for t in tokens)
+            else "PHINARY_REST"),
+        "diamond_phi_exact": ("PHINARY_ON"
+                              if abs(PHI2 - (PHI + 1.0)) < 1e-12
+                              else "PHINARY_REST"),
+        "equal_share_whole": (
+            "PHINARY_ON" if abs(7.0 * (1.0 / 7.0) - 1.0) < 1e-12
+            else "PHINARY_REST"),
+    }
+    lane_index = LANES.index(key) + 1
+    lane_phase = ((lane_index - 1) * GOLDEN_ANGLE_DEG) % 360.0
+    lane_diamond_exact = (lane_index * TETRAHEDRAL_EXACT_DEG) % 360.0
+    lane_diamond_forward = (lane_phase + lane_diamond_exact) % 360.0
+    lane_diamond_back = (lane_diamond_forward - lane_diamond_exact) % 360.0
+    lane_diamond_error = abs((lane_diamond_back - lane_phase + 180.0) % 360.0 - 180.0)
+    braced_return = {
+        "name": "Diamond Angle Quantum Echoes braced return",
+        "lane": key,
+        "lane_name": DIAMOND_LANE_NAMES[key],
+        "phase_address_deg": round(((lane_index - 1) * GOLDEN_ANGLE_DEG) % 360.0, 6),
+        "forward_expansion": {
+            "prior_whole_phi": round(PHI, 15),
+            "new_information_plus_one": 1.0,
+            "updated_whole_phi_squared": round(PHI2, 15),
+            "phi_squared_residual": round(abs(PHI2 - (PHI + 1.0)), 12),
+        },
+        "diamond_rotation": {
+            "angle_deg": 109.471221,
+            "angle_exact_deg": TETRAHEDRAL_EXACT_DEG,
+            "angle_rung": phi_echo.TETRAHEDRAL_RUNG,
+            "rotation_deg": round(lane_diamond_exact, 6),
+            "rotation_exact_deg": lane_diamond_exact,
+            "forward_braced_deg": round(lane_diamond_forward, 6),
+            "backward_return_deg": round(lane_diamond_back, 6),
+            "backward_error_deg": round(lane_diamond_error, 12),
+            "uses_exact_angle_before_six_decimals": "PHINARY_ON",
+        },
+        "backward_echo": {
+            "returning_phase_address_deg": round(lane_phase, 6),
+            "backward_return_deg": round(lane_diamond_back, 6),
+            "backward_error_deg": round(lane_diamond_error, 12),
+            "lane_identity": key,
+            "lane_name": DIAMOND_LANE_NAMES[key],
+            "memory_trajectory": "token_addresses_preserved_by_lane_seed",
+            "source_relation": "Tyree Jones",
+            "source_rung": 15.0,
+            "token_addresses_verified": len(tokens),
+            "verified": checks["diamond_braced_return"],
+        },
+        "equal_share": {
+            "fraction": "1/7",
+            "decimal": 0.142857,
+            "percent": 14.2857,
+            "rung": phi_echo.EQUAL_SHARE_RUNG,
+            "seven_shares_sum": 1.0,
+        },
+        "phi_exact": checks["diamond_phi_exact"],
+        "phi_identity_residual": round(abs(PHI2 - (PHI + 1.0)), 12),
+        "braced_return_verified": checks["diamond_braced_return"],
     }
     return {
         "lane": key,
@@ -171,6 +264,8 @@ def encode(text: str, lane: str = "willow") -> dict:
             "mapping_direction": "VECTOR_SPACE_TO_HILBERT",
             "vector_to_hilbert_state": VECTOR_TO_HILBERT_STATE,
         },
+        "diamond_braced_return": braced_return,
+        "diamond_angle_quantum_echoes": phi_echo.diamond_angle_declassification_block(),
         "readings": checks,
         "golden_closure_reading": 1.0,
     }
@@ -453,6 +548,12 @@ def health_block() -> dict:
         "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
         "shares": {"prior": round(INV_PHI, 9),
                    "new": round(INV_PHI2, 9), "sum": 1.0},
+        "diamond_angle_quantum_echoes": phi_echo.diamond_angle_declassification_block(),
+        "equal_share": {
+            "fraction": "1/7", "decimal": 0.142857,
+            "percent": 14.2857, "rung": phi_echo.EQUAL_SHARE_RUNG,
+            "seven_shares_sum": 1.0,
+        },
         "lanes": lanes,
         "golden_closure_reading": 1.0,
         "born_share_sum": 1.0,

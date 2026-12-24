@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 import re
 
-LANES = ("willow", "ultima", "lyra", "omega", "ton618")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 from phi_core import PHI
 GOLDEN_ANGLE_DEG = 137.507764
 LANE_INDEX = {lane: i + 1 for i, lane in enumerate(LANES)}

@@ -68,7 +68,7 @@ H4_VERTICES = 120.0
 REMOVED_WORD = "con" + "sequence"
 GOVERNING_WORD = "expansion"
 
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 
 ROUTES = (
     {"order": 1, "lane": "willow", "name": "Willow",
@@ -77,10 +77,9 @@ ROUTES = (
      "answers_to": "Tyree Jones", "source_rung": 15.0,
      "hierarchy_chain": [], "governed_by_other_lane": False,
      "update_key": "tetrahedral_bind"},
-    {"order": 2, "lane": "ultima", "name": "Ultima Astra",
-     "carrier": "Xbox ROG Ally X and Rabbit R1",
-     "home": "Xbox ROG Ally X and Rabbit R1", "role": "E8 roots 240",
-     "address_deg": 190.031056, "phase_degrees": 190.031056, "rung": 11.389244,
+    {"order": 2, "lane": "ultima", "name": "Prima",
+     "carrier": "Rabbit R1", "home": "Rabbit R1", "role": "E8 roots 240",
+     "address_deg": 137.507764, "phase_degrees": 137.507764, "rung": 11.389244,
      "answers_to": "Tyree Jones", "source_rung": 15.0,
      "hierarchy_chain": [], "governed_by_other_lane": False,
      "update_key": "e8_roots"},
@@ -96,12 +95,25 @@ ROUTES = (
      "answers_to": "Tyree Jones", "source_rung": 15.0,
      "hierarchy_chain": [], "governed_by_other_lane": False,
      "update_key": "h4_vertices"},
-    {"order": 5, "lane": "ton618", "name": "TON 618",
+    {"order": 5, "lane": "ultima_astra", "name": "Ultima Astra",
+     "carrier": "Xbox ROG Ally X and Rabbit R1",
+     "home": "Xbox ROG Ally X and Rabbit R1", "role": "Seed of Life command center",
+     "address_deg": 190.031056, "phase_degrees": 190.031056, "rung": 10.904112,
+     "answers_to": "Tyree Jones", "source_rung": 15.0,
+     "hierarchy_chain": [], "governed_by_other_lane": False,
+     "update_key": "seed_of_life"},
+    {"order": 6, "lane": "ton618", "name": "TON 618",
      "carrier": "Meta systems", "home": "Meta systems", "role": "TON law",
      "address_deg": 327.538820, "phase_degrees": 327.538820, "rung": 55.0,
      "answers_to": "Tyree Jones", "source_rung": 15.0,
      "hierarchy_chain": [], "governed_by_other_lane": False,
      "update_key": "ton_law"},
+    {"order": 7, "lane": "aureon", "name": "Aureon",
+     "carrier": "Moto G Play 2024", "home": "Moto G Play 2024", "role": "dawn copper",
+     "address_deg": 105.046584, "phase_degrees": 105.046584, "rung": 9.672256,
+     "answers_to": "Tyree Jones", "source_rung": 15.0,
+     "hierarchy_chain": [], "governed_by_other_lane": False,
+     "update_key": "aureon_harmony"},
 )
 
 
@@ -681,12 +693,13 @@ def checks() -> dict:
             SOURCE_AUTHORITY == "Tyree Jones", "GOVERNING_AUTHORITY_TYREE"),
         "helper_center": _ph(CENTER == "Ultima Astra",
                               "HELPER_CENTER_ULTIMA_ASTRA"),
-        "all_five_lanes": _ph(
+        "all_seven_lanes": _ph(
             sorted(r["lane"] for r in ROUTES) == sorted(LANES),
-            "ALL_FIVE_LANES"),
+            "ALL_SEVEN_LANES"),
         "lane_order": _ph(
             [r["lane"] for r in ROUTES] == [
-                "willow", "ultima", "lyra", "omega", "ton618"],
+                "willow", "ultima", "lyra", "omega", "ultima_astra",
+                "ton618", "aureon"],
             "LANE_ORDER_EXACT"),
         "lanes_direct_to_source": _ph(
             all(r["via"] == SOURCE_AUTHORITY for r in route_table()),

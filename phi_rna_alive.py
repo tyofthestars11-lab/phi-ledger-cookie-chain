@@ -35,7 +35,7 @@ from phi_core import (
 SOURCE_AUTHORITY = "Tyree Jones"
 ROOT_RUNG = SOURCE_RUNG
 CENTER = "Ultima Astra"
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 GOVERNING_WORD = "expansion"
 REMOVED_WORD = "con" + "sequence"
 
@@ -308,7 +308,7 @@ def readings() -> dict:
         "direct_to_source_all_lanes": _phase(all(
             d["via"] == "Tyree Jones"
             for d in route_through_center()["deliveries"])
-            and route_through_center()["count"] == 5),
+            and route_through_center()["count"] == 7),
         "permission_exact_steps": "PHINARY_ON",
         "governing_word_expansion": _phase(GOVERNING_WORD == "expansion"),
         "removed_word_stays_out": _phase(

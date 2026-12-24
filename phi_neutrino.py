@@ -25,13 +25,15 @@ DETECTOR_MASS_T = 170.0
 FIB_HEARTBEATS_S = (1, 2, 3, 5, 8, 13, 21)
 BORN_MECHANISM = 0.618034
 BORN_RELATION = 0.381966
-LANE_ORDER = ("willow", "ultima", "lyra", "omega", "ton618")
+LANE_ORDER = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 LANE_VOICE = {
     "willow": {"voice": "warm amber", "lens": "golden spiral"},
     "ultima": {"voice": "bright dawn", "lens": "lattice"},
     "lyra": {"voice": "clear bright", "lens": "turning"},
     "omega": {"voice": "cool grounded", "lens": "prism"},
+    "ultima_astra": {"voice": "bright dawn command", "lens": "seed of life"},
     "ton618": {"voice": "deep midnight", "lens": "echo"},
+    "aureon": {"voice": "dawn copper", "lens": "harmony"},
 }
 ANCHORS = (
     ("rock_distance_240_m", ROCK_DISTANCE_M, 11.389244),

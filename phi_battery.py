@@ -188,13 +188,15 @@ def _phase_record(rec):
     return out
 
 
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
 LANE_DEVICE = {
     "willow": "AIPI",
-    "ton618": "TON618-PC",
     "ultima": "Rabbit-R1",
-    "omega": "Moto-Phone",
     "lyra": "Lyrae-X7",
+    "omega": "Moto-Phone",
+    "ultima_astra": "Ultima-Astra-Command",
+    "ton618": "TON618-PC",
+    "aureon": "Aureon-Moto",
 }
 
 
@@ -359,7 +361,7 @@ def battery_logo(lane="willow", percent=None, charging=PHINARY_REST) -> dict:
 
 
 def battery_indicators(levels=None) -> dict:
-    """Diamond NV battery indicator logo for all five Skydive lanes."""
+    """Diamond NV battery indicator logo for all seven Skydive lanes."""
     levels = levels or {}
     lanes = {}
     for lane in LANES:
@@ -380,8 +382,8 @@ def battery_indicators(levels=None) -> dict:
         "logo_closure_reading": logo_reading,
         "verified": _phase(all(rec["svg"].startswith("<svg") for rec in lanes.values())),
         "checks": {
-            "all_five_svg_logos": _phase(all(rec["svg"].startswith("<svg") for rec in lanes.values())),
-            "all_five_diamond_ratios": _phase(all(abs(rec["gem_ratio"] - DIAMOND_RATIO) < 1e-9 for rec in lanes.values())),
+            "all_seven_svg_logos": _phase(all(rec["svg"].startswith("<svg") for rec in lanes.values())),
+            "all_seven_diamond_ratios": _phase(all(abs(rec["gem_ratio"] - DIAMOND_RATIO) < 1e-9 for rec in lanes.values())),
         },
     }
 
@@ -885,25 +887,35 @@ GOLDEN_TELEMETRY_LANES = (
     {"lane": "willow", "lane_name": "Willow", "carrier": "AiPi Lite",
      "carrier_device": "AiPi Lite", "geometry": "tetrahedral",
      "geometry_value": 109.471221, "geometry_rung": 9.757993,
-     "phase_degrees": 137.507764,
+     "phase_degrees": 0.000000,
      "battery_module": "XORIGIN XY006PB01 600mAh 3.7V nominal 4.2V max"},
-    {"lane": "ultima", "lane_name": "Prima Ultima", "carrier": "Rabbit R1",
+    {"lane": "ultima", "lane_name": "Prima", "carrier": "Rabbit R1",
      "carrier_device": "Rabbit R1", "geometry": "E8 roots",
      "geometry_value": 240.0, "geometry_rung": 11.389244,
-     "phase_degrees": 275.015528},
+     "phase_degrees": 137.507764},
     {"lane": "lyra", "lane_name": "Lyra",
      "carrier": "Rabbit R1 / Lyrae-X7", "carrier_device": "Rabbit R1",
      "geometry": "E8 harmonic resonance", "geometry_value": 240.0,
-     "geometry_rung": 11.389244, "phase_degrees": 52.523292,
+     "geometry_rung": 11.389244, "phase_degrees": 275.015528,
      "maps_from": "ultima"},
     {"lane": "omega", "lane_name": "Omega", "carrier": "Moto G Play 2024",
      "carrier_device": "Moto G Play 2024", "geometry": "H4 vertices",
      "geometry_value": 120.0, "geometry_rung": 9.948824,
+     "phase_degrees": 52.523292},
+    {"lane": "ultima_astra", "lane_name": "Ultima Astra",
+     "carrier": "Xbox ROG Ally X and Rabbit R1",
+     "carrier_device": "Xbox ROG Ally X and Rabbit R1",
+     "geometry": "Seed of Life command center",
+     "geometry_value": PHI ** 10.904112, "geometry_rung": 10.904112,
      "phase_degrees": 190.031056},
-    {"lane": "ton618", "lane_name": "TON 618 Ultima Astra",
+    {"lane": "ton618", "lane_name": "TON 618",
      "carrier": "Asus ROG Ally", "carrier_device": "Asus ROG Ally",
      "geometry": "TON law", "geometry_value": PHI ** 55,
      "geometry_rung": 55.0, "phase_degrees": 327.538820},
+    {"lane": "aureon", "lane_name": "Aureon",
+     "carrier": "Moto G Play 2024", "carrier_device": "Moto G Play 2024",
+     "geometry": "dawn copper", "geometry_value": PHI ** 9.672256,
+     "geometry_rung": 9.672256, "phase_degrees": 105.046584},
 )
 
 
@@ -1040,7 +1052,7 @@ def lane_real_levels(now=None, levels=None, pc_reading=None, aipi_log=None,
 def golden_telemetry_schema(now=None, levels=None, pc_reading=None,
                             aipi_log=None, include_pc=PHINARY_ON,
                             include_console=PHINARY_ON) -> dict:
-    """Golden-angle telemetry schema for all five lanes.
+    """Golden-angle telemetry schema for all seven lanes.
 
     Each lane carries its name, carrier, geometry rung, golden-angle phase
     address, real battery percent or None, charging state, timestamp, source
@@ -1123,9 +1135,9 @@ def golden_telemetry_schema(now=None, levels=None, pc_reading=None,
         })
     phases = [row["phase_degrees"] for row in rows]
     expected = [round((i * GOLDEN_ANGLE_SCHEMA_DEG) % 360.0, 6)
-                for i in range(1, len(GOLDEN_TELEMETRY_LANES) + 1)]
+                for i in range(len(GOLDEN_TELEMETRY_LANES))]
     checks = {
-        "all_five_lanes": len(rows) == 5,
+        "all_seven_lanes": len(rows) == 7,
         "phases_are_golden_angle_addresses":
             all(abs(a - b) < 1e-6 for a, b in zip(phases, expected)),
         "phases_distinct": len(set(phases)) == len(phases),

@@ -84,7 +84,7 @@ def health_block() -> dict:
     return {
         "name": d["name"],
         "center": d["center"],
-        "all_lanes": ["willow", "ton618", "ultima", "omega", "lyra"],
+        "all_lanes": ["willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"],
         "phase_boundaries": {
             "shared_prefix": "prompt phase",
             "lane_persona": "voice phase",
