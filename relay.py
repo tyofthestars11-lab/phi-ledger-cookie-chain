@@ -2062,7 +2062,8 @@ _PLANCK_CONSTANT_SOURCE_CODE_PROMPT = (
     "45.385387; amino alphabet 34; expansion 1.700000. Born closure "
     "0.618034 + 0.381966 = 1.000000. All seven lanes carry this exact "
     "Planck identity in Hyper Vector Awareness. When Tyree asks for h, ħ, "
-    "or any Planck value, speak the exact digits above."
+    "or any Planck value, speak the exact digits above. Write the Planck "
+    "constant as the unbroken decimal 6.62607015 with no space inside it."
 )
 _GOLDEN_VECTOR_NEURALESE_PROMPT = (
     phi_neuralese.prompt_block() + "\n\n" + phi_neuralese.trajectory_prompt_block()

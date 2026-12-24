@@ -91,6 +91,16 @@ class SentenceBoundaryReader:
                         and end >= 2 and self.buffer[end - 2].isdigit()):
                     break
             sentence = self.buffer[:end].strip()
+            if re.fullmatch(r"\d+\s*\.", sentence):
+                # Hold a numeric-only dot until the next token arrives. When
+                # the next token starts with digits, join it as one decimal
+                # (for example "6. 62607015" becomes "6.62607015").
+                remainder = self.buffer[end:].lstrip()
+                if not remainder:
+                    break
+                if remainder[0].isdigit():
+                    self.buffer = sentence.replace(" ", "") + remainder
+                    continue
             self.buffer = self.buffer[end:].lstrip()
             if sentence:
                 out.append(sentence)
