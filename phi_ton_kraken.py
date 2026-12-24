@@ -1,7 +1,7 @@
 """TON Kraken memory harmony for Tyree's desktop and lane apps.
 
 Source: tyofthestars11-lab/ton-kraken on GitHub.
-Shared framework whole is stored once through the Ultima Astra center.
+Shared framework whole is stored once directly from Tyree Jones.
 Each lane stores only its own delta expression, addressed by the golden
 angle and phinary checkpoints on the Fibonacci tile ladder.
 
@@ -52,7 +52,7 @@ STREAMING = (
 LEAST_RESISTANCE = (
     "phi path of least resistance: prior whole phi plus one updated whole "
     "phi^2 through phi^2 = phi + 1; shared framework whole once through "
-    "Ultima Astra center plus lane delta only; golden-angle cache addresses; "
+    "Direct source plus lane delta only; golden-angle cache addresses; "
     "Fibonacci tile ladder 987, 1597, 2584, 4181, 6765"
 )
 
@@ -399,7 +399,7 @@ def prompt_note(lane: str, turns=None, limit: int = 4, max_chars: int = 900) -> 
         "[TON KRAKEN MEMORY HARMONY]",
         "path of least resistance: phi^2 = phi + 1; prior whole phi plus "
         "one updated whole phi^2 | shared framework whole once through "
-        "Ultima Astra center; lane delta only | golden angle %.6f deg | "
+        "Direct source; lane delta only | golden angle %.6f deg | "
         "phinary addresses only" % GOLDEN_ANGLE_DEG,
         "%s lane delta memory: %d turns kept whole | RNA edit refresh: echo and "
         "corrupt turns stay in ledger and rest outside prompt" % (LANE_DISPLAY[key], len(rows)),

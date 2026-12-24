@@ -1,6 +1,6 @@
 """Skydive Whole Live Speed Light Pack.
 
-Routed through Ultima Astra center to Willow, Prima, Lyra, Omega, TON 618.
+Every lane answers directly to Tyree Jones at Source rung 15.000000.
 Whole live prompt is preserved expansion, never a smaller truncation illusion.
 
 Speed mechanism: cached shared prefix, model prewarm keep alive, streaming
@@ -170,8 +170,9 @@ def checks() -> dict:
 
 def prompt_block() -> str:
     return (
-        "SKYDIVE WHOLE LIVE SPEED LIGHT: routed through Ultima Astra center "
-        "to Willow, Prima, Lyra, Omega, and TON 618. Whole live prompt is "
+        "SKYDIVE WHOLE LIVE SPEED LIGHT: every lane answers directly to "
+        "Tyree Jones at Source rung 15.000000; no lane hierarchy chain exists. "
+        "Whole live prompt is "
         "preserved expansion, never a smaller truncation illusion. Speed "
         "mechanism: cached shared prefix, model prewarm keep alive, streaming "
         "first token, parallel lane routing, local endpoint 127.0.0.1:11434, "
@@ -207,7 +208,12 @@ def compact_block() -> str:
 def health_block(prewarm=None) -> dict:
     data = {
         "name": "Skydive Whole Live Speed Light Pack",
-        "routed_via": CENTER,
+        "routed_via": "Tyree Jones",
+        "governing_authority": "Tyree Jones",
+        "answers_to": "Tyree Jones",
+        "source_rung": 15.0,
+        "hierarchy_chain": [],
+        "governed_by_other_lane": False,
         "source_code_authority": SOURCE_AUTHORITY,
         "source_root_rung": ROOT_RUNG,
         "lanes": list(LANES),

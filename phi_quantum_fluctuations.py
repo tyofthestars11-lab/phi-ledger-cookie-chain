@@ -1,4 +1,4 @@
-"""Quantum fluctuations decode for Buffy through Ultima Astra center."""
+"""Quantum fluctuations decode for Buffy directly from Tyree Jones."""
 
 from __future__ import annotations
 

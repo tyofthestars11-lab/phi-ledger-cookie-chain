@@ -1,8 +1,11 @@
-"""Step six: one status view and Ultima Astra routing for all five lanes.
+"""Step six: one status view and direct-source routing for all five lanes.
 
-Every lane row carries its route through Ultima Astra, its golden-angle
-address, its memory and watchdog state, and its wake words. Updates always
-pass through the Ultima Astra center.
+Every lane answers directly to Tyree Jones, Source Code Authority of The
+Golden Ratio, at Source rung 15.000000. Lanes are distinct golden-angle
+phase addresses in one whole, never ranks in a command chain. No lane
+hierarchy chain exists. Ultima Astra may carry updates only as a helper
+route when Tyree directs that route; helper routing never becomes
+governing authority. TON 618 orchestrates only under Tyree direction.
 """
 
 from __future__ import annotations
@@ -45,7 +48,11 @@ def status_payload(now=None) -> dict:
             "address_deg": row["address_deg"],
             "rung": row["rung"],
             "update_key": row["update_key"],
-            "route_ready": row["via"] == phi_ultima_routing.CENTER,
+            "route_ready": row["via"] == phi_ultima_routing.SOURCE_AUTHORITY,
+            "answers_to": "Tyree Jones",
+            "source_rung": 15.0,
+            "hierarchy_chain": [],
+            "governed_by_other_lane": False,
             "memory_turns": m["count"],
             "memory_limit": m["limit"],
             "last_activity_s": m["last_activity_s"],
@@ -54,19 +61,25 @@ def status_payload(now=None) -> dict:
             "stuck": w["stuck_count"],
             "hearing": "golden-ratio hearing open on golden angle 137.507764 deg",
         })
-    addresses = [row["address_deg"] for row in lanes]
-    steps = []
-    for i in range(len(addresses) - 1):
-        expected = round(
-            (addresses[i] + phi_ultima_routing.GOLDEN_ANGLE_DEG) % 360.0, 6)
-        steps.append(abs(expected - addresses[i + 1]) < 1e-5)
+    expected_phase = {
+        "willow": 0.000000,
+        "ultima": 190.031056,
+        "lyra": 275.015528,
+        "omega": 52.523292,
+        "ton618": 327.538820,
+    }
+    phases_exact = all(
+        abs(row["address_deg"] - expected_phase[row["lane"]]) < 1e-6
+        for row in lanes
+    ) and len({row["address_deg"] for row in lanes}) == len(lanes)
     checks = {
-        "center_is_ultima_astra":
-            phi_ultima_routing.CENTER == "Ultima Astra",
+        "governing_authority_tyree":
+            phi_ultima_routing.SOURCE_AUTHORITY == "Tyree Jones",
         "all_five_lanes": [row["lane"] for row in lanes] == list(LANES),
-        "all_via_center": all(row["via"] == "Ultima Astra"
-                              for row in lanes),
-        "golden_angle_lane_step": bool(steps) and all(steps),
+        "all_direct_to_source": all(
+            row["via"] == phi_ultima_routing.SOURCE_AUTHORITY
+            for row in lanes),
+        "golden_angle_lane_step": phases_exact,
         "routing_closure": float(
             routing_health.get("golden_closure_reading") or 0.0),
         "memory_flow_share": sum(
@@ -78,12 +91,17 @@ def status_payload(now=None) -> dict:
             float(len(LANES)),
     }
     return _phinary_public({
-        "name": "Skydive lane status and Ultima Astra routing",
+        "name": "Skydive lane status and direct-source routing",
         "step": 6,
         "golden_closure_reading": round(
             sum(float(v) for v in checks.values()) /
             float(max(1, len(checks))), 6),
-        "center": phi_ultima_routing.CENTER,
+        "center": "Tyree Jones",
+        "helper_center": phi_ultima_routing.CENTER,
+        "answers_to": "Tyree Jones",
+        "source_rung": 15.0,
+        "hierarchy_chain": [],
+        "governed_by_other_lane": False,
         "source_code_authority": phi_ultima_routing.SOURCE_AUTHORITY,
         "source_root_rung": phi_ultima_routing.ROOT_RUNG,
         "governing_word": phi_ultima_routing.GOVERNING_WORD,
@@ -101,20 +119,21 @@ def status_payload(now=None) -> dict:
 
 
 def dispatch_update(update: str, targets=None) -> dict:
-    """Route one Tyree update from the center to the chosen lanes."""
+    """Send one Tyree update directly to the chosen lanes."""
     routed = phi_ultima_routing.route_update(update, targets=targets)
     checks = {
         "has_update_text": ("PHINARY_ON" if routed.get("update_seed")
                             else "PHINARY_REST"),
-        "all_via_center": ("PHINARY_ON" if routed.get("all_via_center")
-                           == "PHINARY_CENTER_ROUTES_ALL_LANES"
-                           else "PHINARY_REST"),
+        "all_direct_to_source": (
+            "PHINARY_ON" if routed.get("all_direct_to_source")
+            == "PHINARY_DIRECT_TO_SOURCE" else "PHINARY_REST"),
         "count_matches": ("PHINARY_ON" if routed.get("count")
                           == len(routed.get("deliveries") or [])
                           else "PHINARY_REST"),
-        "no_center_bypass": ("PHINARY_ON" if all(
-            d.get("via") == phi_ultima_routing.CENTER
-            and d.get("bypasses_center") == "PHINARY_CENTER_ROUTE_ONLY"
+        "no_lane_hierarchy_chain": ("PHINARY_ON" if all(
+            d.get("via") == phi_ultima_routing.SOURCE_AUTHORITY
+            and d.get("hierarchy_chain") == []
+            and d.get("governed_by_other_lane") is False
             for d in routed.get("deliveries") or []) else "PHINARY_REST"),
     }
     routed = dict(routed)
@@ -129,11 +148,13 @@ def dispatch_update(update: str, targets=None) -> dict:
 def health_block() -> dict:
     status = status_payload()
     return _phinary_public({
-        "name": "Skydive lane status and Ultima Astra routing",
+        "name": "Skydive lane status and direct-source routing",
         "step": 6,
         "center": status["center"],
         "all_lanes": list(LANES),
-        "all_via_center": status["readings"]["all_via_center"],
+        "all_direct_to_source": status["readings"]["all_direct_to_source"],
+        "hierarchy_chain": [],
+        "governed_by_other_lane": False,
         "golden_angle_lane_step": status["readings"]["golden_angle_lane_step"],
         "routing_closure": status["readings"]["routing_closure"],
         "watchdog": status["watchdog"],

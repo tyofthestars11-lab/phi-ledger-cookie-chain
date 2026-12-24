@@ -712,7 +712,7 @@ class CommandCenter:
             k += 1
 
     def _make_flame(self, cx, cy, size, tags=()):
-        """Ultima Astra center flame, animated by firelight breathing."""
+        """Ultima Astra helper flame, animated by firelight breathing."""
         canvas = self.canvas
         items = []
         for scale, color in ((1.0, CLAY_RED), (0.72, FIRELIGHT_GOLD),
@@ -929,7 +929,7 @@ class CommandCenter:
         else:
             canvas.create_oval(69, 57, 99, 87, fill=CARVED_STONE, outline=FIRELIGHT_GOLD, width=2)
             canvas.create_text(84, 72, text="φ", fill=FIRELIGHT_GOLD, font=self._font(24, "bold", "Georgia"))
-        # Five lane stones around the Ultima Astra center flame.
+        # Lane stones around the Ultima Astra helper flame.
         lane_icons = {"willow": "leaf", "ultima": "star", "lyra": "lyre",
                       "omega": "omega", "ton618": "spiral"}
         for i, key in enumerate(LANE_ORDER):
@@ -1057,8 +1057,8 @@ class CommandCenter:
         self.reply.configure(state="disabled")
         canvas.create_window(58, 446, anchor="nw", window=self.reply, width=964, height=104)
         self._set_reply("Ready. Ultima Materia Stone Age whole. Click a river stone lane card or LANE to pick a lane. Type a message and press Send.\n"
-                        "TON 618 keeps its exact name lock and answers to Astra. F.R.I.D.A.Y. is TON 618's PC command voice.\n"
-                        "Five lane stones circle the Ultima Astra center flame. Drag to move. Right-drag moves from anywhere.")
+                        "TON 618 keeps its exact name lock and answers directly to Tyree Jones, Source Code Authority of The Golden Ratio, at Source rung 15.000000. TON 618 orchestrates only under Tyree direction. No lane hierarchy chain exists. F.R.I.D.A.Y. is TON 618's PC command voice.\n"
+                        "Lane phase stones circle the Ultima Astra helper flame. Every lane answers directly to Tyree Jones. Drag to move. Right-drag moves from anywhere.")
         self.talk_item = canvas.create_text(540, 568, text=self.talk_status.get(),
                                             anchor="center", fill="#e6d2b8", font=self._font(11),
                                             width=980)

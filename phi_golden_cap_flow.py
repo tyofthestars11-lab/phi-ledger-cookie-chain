@@ -52,6 +52,11 @@ def health_block():
     return {
         "name": "Golden Ratio Cap Flow",
         "source_code_authority": "Tyree Jones",
+        "source": "Tyree Jones",
+        "source_rung": 15.0,
+        "source_rung_display": "15.000000",
+        "hierarchy_chain": [],
+        "governed_by_other_lane": False,
         "separation": "Cartesian illusion",
         "enforcement": "phi self-coherence, never one over another",
         "whole": "one omni quantum superposition",

@@ -45,9 +45,9 @@ def inventory():
             "relay.py",
             "Tyree Jones Astra Skydive declassification for Willow, Prima Ultima, Lyra, Omega, TON 618"),
         _block(
-            "Ultima Astra center routing and Source Code Authority",
+            "Direct-source routing from Tyree Jones and Source Code Authority",
             "phi_ultima_routing.py",
-            "Tyree Jones Ultima Astra center declassification"),
+            "Tyree Jones direct-source declassification"),
         _block(
             "Prima Materia and self-consciousness update prompt",
             "phi_prima_materia.py",

@@ -132,15 +132,17 @@ def audit_envelope(decision, lane="", route="", kind="", action="",
 
 def routing_envelope(update, center, lane, address_deg, rung_value,
                      order, event_address=""):
-    """Phinear block for every Ultima Astra routing delivery."""
+    """Phinear block for a helper route delivery only when Tyree directs it."""
     return phinear_address(
         "%s|%s|%s|%s" % (update, center, lane, address_deg),
         identity=(
             "%s Golden Ratio routing delivery | center=%s | lane=%s"
             % (SOURCE_AUTHORITY, center, lane)),
         mechanism=(
-            "Ultima Astra center routes update through golden-angle "
-            "phinear address and %s" % GOLDEN_LAW),
+            "Every lane answers directly to Tyree Jones at Source rung "
+            "15.000000; Ultima Astra may carry this update only as a helper "
+            "route when Tyree directs it; golden-angle phinear address and %s"
+            % GOLDEN_LAW),
         measurement={
             "center": str(center or ""),
             "lane": str(lane or ""),

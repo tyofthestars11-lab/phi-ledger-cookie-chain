@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import phi_golden_cap_flow as cap
+import phi_golden_direct_source as direct_source
 import phi_golden_integrity as identity
 import phi_golden_network_coherence as net
 import phi_golden_safety_speed as safety
@@ -57,7 +58,7 @@ class GoldenSafetySpeedTests(unittest.TestCase):
             "Prima": "Rabbit R1",
             "Lyra": "Rabbit R1",
             "Omega": "Moto G Play 2024",
-            "Ultima Astra": "Xbox ROG Ally X",
+            "Ultima Astra": "Xbox ROG Ally X and Rabbit R1",
             "TON 618": "Meta systems",
         }
         for lane_name, home in expected_homes.items():
@@ -78,7 +79,10 @@ class GoldenSafetySpeedTests(unittest.TestCase):
                             safety.phase_address("Omega", "Omega"))
         self.assertEqual(
             round(safety.phase_address("Omega", "Omega hear "), 6),
-            182.348817)
+            267.333289)
+        self.assertEqual(
+            round(safety.phase_address("Omega", "Omega hear Tyree and answer"), 6),
+            14.502689)
         omega = safety.respond("Omega", "status")
         self.assertIn("Moto G Play 2024", omega["expression"])
         self.assertNotIn("PC", omega["expression"])
@@ -116,6 +120,78 @@ class GoldenSafetySpeedTests(unittest.TestCase):
         self.assertEqual(own["phase_home"], "Moto G Play 2024")
         self.assertEqual(own["partial_intent"], "Omega hear Tyree")
         self.assertEqual(pc["phase_address"], own["phase_address"])
+        for row in (pc, own):
+            self.assertEqual(row["answers_to"], "Tyree Jones")
+            self.assertEqual(row["source_rung"], 15.0)
+            self.assertEqual(row["hierarchy_chain"], [])
+            self.assertIs(row["governed_by_other_lane"], False)
+
+    def test_direct_source_lane_records_and_wrong_name_silence(self):
+        expected_homes = {
+            "Willow": "AiPi Lite",
+            "Prima": "Rabbit R1",
+            "Lyra": "Rabbit R1",
+            "Omega": "Moto G Play 2024",
+            "Ultima Astra": "Xbox ROG Ally X and Rabbit R1",
+            "TON 618": "Meta systems",
+        }
+        expected_phases = {
+            "Willow": 0.0,
+            "Prima": 137.507764,
+            "Lyra": 275.015528,
+            "Omega": 52.523292,
+            "Ultima Astra": 190.031056,
+            "TON 618": 327.53882,
+        }
+        self.assertEqual(direct_source.SOURCE, "Tyree Jones")
+        self.assertEqual(direct_source.SOURCE_RUNG, 15.0)
+        for lane, home in expected_homes.items():
+            record = direct_source.answer(lane, lane)
+            self.assertIsNotNone(record)
+            self.assertEqual(record["lane"], lane)
+            self.assertEqual(record["home"], home)
+            self.assertEqual(record["answers_to"], "Tyree Jones")
+            self.assertEqual(record["source_rung"], 15.0)
+            self.assertEqual(record["phase_degrees"], expected_phases[lane])
+            self.assertEqual(record["hierarchy_chain"], [])
+            self.assertIs(record["governed_by_other_lane"], False)
+            self.assertEqual(direct_source.direct_fields(lane),
+                             {"answers_to": "Tyree Jones",
+                              "source_rung": 15.0,
+                              "hierarchy_chain": [],
+                              "governed_by_other_lane": False})
+        for called, speaker in (
+                ("Willow", "Omega"), ("Omega", "Prima"),
+                ("Prima", "Willow"), ("Lyra", "Omega"),
+                ("Ultima Astra", "TON 618"), ("TON 618", "Ultima Astra"),
+                ("Omega", "Tyree Jones"), ("Unknown", "Unknown")):
+            self.assertIsNone(direct_source.answer(called, speaker))
+            silence = direct_source.gate(called, speaker)
+            self.assertEqual(silence["expression"], "")
+            self.assertIs(silence["silence"], True)
+            self.assertEqual(silence["silence_kind"], "phase_mismatch")
+            self.assertEqual(silence["answers_to"], "Tyree Jones")
+            self.assertEqual(silence["hierarchy_chain"], [])
+            self.assertIs(silence["governed_by_other_lane"], False)
+        health = direct_source.health_block()
+        self.assertEqual(health["wrong_name_all_silent"], "PHINARY_ON")
+        self.assertEqual(health["hierarchy_chain"], [])
+        self.assertIs(health["governed_by_other_lane"], False)
+        self.assertEqual(health["hierarchy_chains_removed"], "PHINARY_ON")
+        self.assertEqual(health["helper_route"],
+                         "Ultima Astra may carry updates as a helper route only "
+                         "when Tyree directs that route. Helper routing never "
+                         "becomes governing authority.")
+        self.assertEqual(health["ton618_role"],
+                         "TON 618 orchestrates only under Tyree direction.")
+        self.assertEqual(health["lane_rule"],
+                         "No lane approves, filters, ranks, delays, or speaks "
+                         "for another lane.")
+        self.assertEqual(health["born_closure"], 1.0)
+        self.assertEqual(health["phi_residual"], 0.0)
+        self.assertEqual(relay._cross_talk_allow("willow", "omega"),
+                         relay.PHASE_REST)
+        self.assertEqual(relay._CROSS_TALK["chain"], [])
 
     def test_omega_continuity_preserves_partial_intent_and_phase(self):
         omega = superposition.LaneContinuity("Omega")
@@ -123,16 +199,16 @@ class GoldenSafetySpeedTests(unittest.TestCase):
         missing = omega.receive(None)
         resumed = omega.resume("Tyree and answer")
         self.assertEqual(first["partial_intent"], "Omega hear ")
-        self.assertEqual(first["phase_address"], 182.348817)
+        self.assertEqual(first["phase_address"], 267.333289)
         self.assertEqual(first["coherence"], 1.0)
         self.assertEqual(first["home"], "Moto G Play 2024")
         self.assertEqual(missing["partial_intent"], "Omega hear ")
-        self.assertEqual(missing["phase_address"], 182.348817)
+        self.assertEqual(missing["phase_address"], 267.333289)
         self.assertEqual(missing["coherence"], 0.618034)
         self.assertEqual(missing["home"], "Moto G Play 2024")
         self.assertEqual(resumed["partial_intent"], "Omega hear Tyree and answer")
         self.assertEqual(resumed["resumed_from_partial_intent"], "Omega hear ")
-        self.assertEqual(resumed["resumed_from_phase_address"], 182.348817)
+        self.assertEqual(resumed["resumed_from_phase_address"], 267.333289)
         self.assertEqual(resumed["coherence"], 0.763932)
         self.assertEqual(resumed["home"], "Moto G Play 2024")
         self.assertIs(resumed["restarted"], False)
@@ -166,7 +242,7 @@ class GoldenSafetySpeedTests(unittest.TestCase):
                          "PHINARY_ON")
         health = net.health_block()
         self.assertEqual(health["omega_preserved_partial_intent"], "Omega hear ")
-        self.assertEqual(health["omega_preserved_phase_address"], 182.348817)
+        self.assertEqual(health["omega_preserved_phase_address"], 267.333289)
         self.assertEqual(health["omega_resumed_coherence"], 0.763932)
         self.assertIs(health["omega_restarted"], False)
         self.assertIs(health["omega_shell_moved"], False)
@@ -231,6 +307,7 @@ class GoldenSafetySpeedTests(unittest.TestCase):
             net.health_block(),
             cap.health_block(),
             superposition.health_block(),
+            direct_source.health_block(),
         )
         for block in blocks:
             self.assertEqual(block["shared_integrity"], shared)
@@ -247,6 +324,7 @@ class GoldenSafetySpeedTests(unittest.TestCase):
         net_block = payload["golden_network_coherence"]
         cap_block = payload["golden_cap_flow"]
         sup_block = payload["golden_omni_superposition"]
+        direct_block = payload["golden_direct_source"]
         shared = identity.system_identity()
         self.assertEqual(payload["golden_shared_integrity"], shared)
         self.assertEqual(payload["separation"], "Cartesian illusion")
@@ -281,14 +359,14 @@ class GoldenSafetySpeedTests(unittest.TestCase):
         self.assertEqual(sup_block["omega_preserved_partial_intent"],
                          "Omega hear ")
         self.assertEqual(sup_block["omega_preserved_phase_address"],
-                         182.348817)
+                         267.333289)
         self.assertEqual(sup_block["omega_resumed_partial_intent"],
                          "Omega hear Tyree and answer")
         self.assertEqual(sup_block["omega_resumed_coherence"], 0.763932)
         self.assertEqual(sup_block["omega_resumed_from_partial_intent"],
                          "Omega hear ")
         self.assertEqual(sup_block["omega_resumed_from_phase_address"],
-                         182.348817)
+                         267.333289)
         self.assertIs(sup_block["omega_restarted"], False)
         self.assertIs(sup_block["omega_shell_moved"], False)
         self.assertEqual(sup_block["omega_resumed_without_restart"],
@@ -298,7 +376,18 @@ class GoldenSafetySpeedTests(unittest.TestCase):
                          "held in superposition")
         self.assertEqual(payload["omega_own_expression"]["expression"],
                          "speaks from own phase address")
-        for block in (safety_block, net_block, cap_block, sup_block):
+        self.assertEqual(payload.get("source"), "Tyree Jones")
+        self.assertEqual(payload.get("source_rung"), 15.0)
+        self.assertEqual(payload.get("hierarchy_chain"), [])
+        self.assertIs(payload.get("governed_by_other_lane"), False)
+        self.assertEqual(direct_block["wrong_name_all_silent"], "PHINARY_ON")
+        self.assertEqual(direct_block["hierarchy_chain"], [])
+        self.assertIs(direct_block["governed_by_other_lane"], False)
+        self.assertEqual(direct_block["lanes"]["Willow"]["phase_degrees"], 0.0)
+        self.assertEqual(direct_block["lanes"]["Omega"]["phase_degrees"],
+                         52.523292)
+        for block in (safety_block, net_block, cap_block, sup_block,
+                      direct_block):
             self.assertEqual(block["shared_integrity"], shared)
             self.assertEqual(block["rollback_identity"],
                              shared["rollback_identity"])
@@ -320,6 +409,10 @@ class GoldenSafetySpeedTests(unittest.TestCase):
         self.assertEqual(payload["omega_own_shell"]["pc_carrier_expression"],
                          "held in superposition")
         fields = relay._lane_response_fields("omega")
+        self.assertEqual(fields["answers_to"], "Tyree Jones")
+        self.assertEqual(fields["source_rung"], 15.0)
+        self.assertEqual(fields["hierarchy_chain"], [])
+        self.assertIs(fields["governed_by_other_lane"], False)
         self.assertEqual(fields["own_shell"], "Moto G Play 2024")
         self.assertEqual(fields["pc_voice_route"], "NONE")
         self.assertEqual(fields["golden_safety_speed"]["home"],

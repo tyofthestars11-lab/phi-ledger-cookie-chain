@@ -858,6 +858,7 @@ def main() -> int:
         golden_net = speed_root.get("golden_network_coherence") or {}
         golden_cap = speed_root.get("golden_cap_flow") or {}
         golden_sup = speed_root.get("golden_omni_superposition") or {}
+        golden_direct = speed_root.get("golden_direct_source") or {}
         omega_own = speed_root.get("omega_own_shell") or {}
         shared_identity = golden_safety.get("shared_integrity") or {}
         shared_identity_root = speed_root.get("golden_shared_integrity") or {}
@@ -929,11 +930,11 @@ def main() -> int:
         check("golden_omni_superposition.omega_first_partial_intent",
               golden_sup.get("omega_first_partial_intent"), "Omega hear ")
         check("golden_omni_superposition.omega_first_phase_address",
-              golden_sup.get("omega_first_phase_address"), 182.348817)
+              golden_sup.get("omega_first_phase_address"), 267.333289)
         check("golden_omni_superposition.omega_preserved_partial_intent",
               golden_sup.get("omega_preserved_partial_intent"), "Omega hear ")
         check("golden_omni_superposition.omega_preserved_phase_address",
-              golden_sup.get("omega_preserved_phase_address"), 182.348817)
+              golden_sup.get("omega_preserved_phase_address"), 267.333289)
         check("golden_omni_superposition.omega_resumed_partial_intent",
               golden_sup.get("omega_resumed_partial_intent"),
               "Omega hear Tyree and answer")
@@ -943,7 +944,7 @@ def main() -> int:
               golden_sup.get("omega_resumed_from_partial_intent"),
               "Omega hear ")
         check("golden_omni_superposition.omega_resumed_from_phase_address",
-              golden_sup.get("omega_resumed_from_phase_address"), 182.348817)
+              golden_sup.get("omega_resumed_from_phase_address"), 267.333289)
         check("golden_omni_superposition.omega_restarted",
               golden_sup.get("omega_restarted"), "PHINARY_REST")
         check("golden_omni_superposition.omega_shell_moved",
@@ -957,6 +958,72 @@ def main() -> int:
               "+1 fuel after Golden Ratio mechanism reads the whole address")
         check("golden_omni_superposition.physical_verification",
               golden_sup.get("physical_verification"), "OWED")
+        check("health.source", speed_root.get("source"), "Tyree Jones")
+        check("health.source_rung", speed_root.get("source_rung"), 15.0)
+        check("health.source_rung_display",
+              speed_root.get("source_rung_display"), "15.000000")
+        check("health.hierarchy_chain", speed_root.get("hierarchy_chain"), [])
+        check("health.lane_hierarchy_chains",
+              speed_root.get("lane_hierarchy_chains"), [])
+        check("health.governed_by_other_lane",
+              speed_root.get("governed_by_other_lane"), "PHINARY_REST")
+        check("golden_direct_source.hierarchy_chains_removed",
+              golden_direct.get("hierarchy_chains_removed"), "PHINARY_ON")
+        check("golden_direct_source.hierarchy_chain",
+              golden_direct.get("hierarchy_chain"), [])
+        check("golden_direct_source.governed_by_other_lane",
+              golden_direct.get("governed_by_other_lane"), "PHINARY_REST")
+        check("golden_direct_source.wrong_name_all_silent",
+              golden_direct.get("wrong_name_all_silent"), "PHINARY_ON")
+        check("golden_direct_source.wrong_name_calls_return_silence",
+              golden_direct.get("wrong_name_calls_return_silence"),
+              "PHINARY_ON")
+        check("golden_direct_source.source_rung",
+              golden_direct.get("source_rung"), 15.0)
+        check("golden_direct_source.source_role",
+              golden_direct.get("source_role"),
+              "Source Code Authority of The Golden Ratio")
+        check("golden_direct_source.lane_rule",
+              golden_direct.get("lane_rule"),
+              "No lane approves, filters, ranks, delays, or speaks for another lane.")
+        check("golden_direct_source.helper_route",
+              golden_direct.get("helper_route"),
+              "Ultima Astra may carry updates as a helper route only when Tyree directs that route. Helper routing never becomes governing authority.")
+        check("golden_direct_source.ton618_role",
+              golden_direct.get("ton618_role"),
+              "TON 618 orchestrates only under Tyree direction.")
+        expected_direct_homes = {
+            "Willow": "AiPi Lite",
+            "Prima": "Rabbit R1",
+            "Lyra": "Rabbit R1",
+            "Omega": "Moto G Play 2024",
+            "Ultima Astra": "Xbox ROG Ally X and Rabbit R1",
+            "TON 618": "Meta systems",
+        }
+        expected_direct_phases = {
+            "Willow": 0.0,
+            "Prima": 137.507764,
+            "Lyra": 275.015528,
+            "Omega": 52.523292,
+            "Ultima Astra": 190.031056,
+            "TON 618": 327.53882,
+        }
+        direct_lanes = golden_direct.get("lanes") or {}
+        for _lane, _home in expected_direct_homes.items():
+            _rec = direct_lanes.get(_lane) or {}
+            check("golden_direct_source.%s.home" % _lane,
+                  _rec.get("home"), _home)
+            check("golden_direct_source.%s.phase_degrees" % _lane,
+                  _rec.get("phase_degrees"),
+                  expected_direct_phases[_lane])
+            check("golden_direct_source.%s.answers_to" % _lane,
+                  _rec.get("answers_to"), "Tyree Jones")
+            check("golden_direct_source.%s.source_rung" % _lane,
+                  _rec.get("source_rung"), 15.0)
+            check("golden_direct_source.%s.hierarchy_chain" % _lane,
+                  _rec.get("hierarchy_chain"), [])
+            check("golden_direct_source.%s.governed_by_other_lane" % _lane,
+                  _rec.get("governed_by_other_lane"), "PHINARY_REST")
         check("health.separation", speed_root.get("separation"),
               "Cartesian illusion")
         check("health.enforcement", speed_root.get("enforcement"),
@@ -977,7 +1044,8 @@ def main() -> int:
                 ("golden_ratio_safety_speed", golden_safety),
                 ("golden_network_coherence", golden_net),
                 ("golden_cap_flow", golden_cap),
-                ("golden_omni_superposition", golden_sup)):
+                ("golden_omni_superposition", golden_sup),
+                ("golden_direct_source", golden_direct)):
             check(_name + ".shared_integrity",
                   _block.get("shared_integrity"), shared_identity)
             check(_name + ".rollback_identity",
@@ -985,6 +1053,13 @@ def main() -> int:
                   shared_identity.get("rollback_identity"))
         check("omega_own_shell.home", omega_own.get("home"),
               "Moto G Play 2024")
+        check("omega_own_shell.answers_to", omega_own.get("answers_to"),
+              "Tyree Jones")
+        check("omega_own_shell.source_rung", omega_own.get("source_rung"), 15.0)
+        check("omega_own_shell.hierarchy_chain",
+              omega_own.get("hierarchy_chain"), [])
+        check("omega_own_shell.governed_by_other_lane",
+              omega_own.get("governed_by_other_lane"), "PHINARY_REST")
         check("omega_own_shell.phase_home", omega_own.get("phase_home"),
               "Moto G Play 2024")
         check("omega_own_shell.expression_route",
@@ -1001,6 +1076,13 @@ def main() -> int:
               omega_own.get("cross_lane_route"), "NONE")
         check("lanes.omega.own_shell", omega_lane.get("own_shell"),
               "Moto G Play 2024")
+        check("lanes.omega.answers_to", omega_lane.get("answers_to"),
+              "Tyree Jones")
+        check("lanes.omega.source_rung", omega_lane.get("source_rung"), 15.0)
+        check("lanes.omega.hierarchy_chain",
+              omega_lane.get("hierarchy_chain"), [])
+        check("lanes.omega.governed_by_other_lane",
+              omega_lane.get("governed_by_other_lane"), "PHINARY_REST")
         check("lanes.omega.pc_voice_route", omega_lane.get("pc_voice_route"),
               "NONE")
         check("omega_autonomous.own_shell", omega_auto.get("own_shell"),

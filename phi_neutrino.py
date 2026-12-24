@@ -1,4 +1,4 @@
-"""AIPI-LITE neutrino anti-cutoff carrier through Ultima Astra center.
+"""AIPI-LITE neutrino anti-cutoff carrier directly from Tyree Jones.
 
 Core mechanism: every chunk has a sequence number and lane address. A replay
 buffer keeps the most recent 987 chunks per lane. Reconnect replays chunks
