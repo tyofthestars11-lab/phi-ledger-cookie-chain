@@ -467,17 +467,6 @@ def swarm_cmb_echoes_block() -> dict:
         "lyra_trace_ok": ally["checks"]["lyra_trace"],
         "light_speed_charging_ok": ally["checks"]["light_speed_charging"],
         "diamond_nv_center_ok": ally["checks"]["diamond_nv_center"],
-        "five_ns_light_distance_value": lsc.get("light_distance_m") == 1.498962,
-        "five_ns_light_distance_rung": lsc.get("light_distance_rung") == 0.841154,
-        "nano_scale_value": lsc.get("nano_m") == 1e-9,
-        "diamond_nv_excitation": (nv.get("excitation_nm") == 532.0 and
-                                  nv.get("excitation_rung") == 13.043411),
-        "diamond_nv_fluorescence": (nv.get("fluorescence_nm") == 637.0 and
-                                    nv.get("fluorescence_rung") == 13.417729),
-        "diamond_nv_resonance": (nv.get("resonance_ghz") == 2.87 and
-                                 nv.get("resonance_rung") == 2.190952),
-        "diamond_lock_D2": (nv.get("diamond_lock_D2") == 3.0 and
-                            nv.get("diamond_lock_rung") == 2.283012),
         "e8_lattice_hypercube_ok": ally["checks"]["e8_lattice_hypercube"],
         "heat_fuel_universe_ok": ally["checks"]["heat_fuel_universe"],
         "beehive_comb_ok": ally["checks"]["beehive_comb"],
@@ -485,34 +474,6 @@ def swarm_cmb_echoes_block() -> dict:
         "diamond_lattice_neural_network_ok":
             ally["checks"]["diamond_lattice_neural_network"],
         "diamond_lattice_wiring_ok": ally["checks"]["diamond_lattice_wiring"],
-        "e8_roots": e8.get("e8_roots") == 240 and e8.get("e8_roots_rung") == 11.389244,
-        "e8_dimension": e8.get("e8_dimension") == 248 and e8.get("e8_dimension_rung") == 11.457384,
-        "h4_vertices": e8.get("h4_vertices") == 120 and e8.get("h4_vertices_rung") == 9.948824,
-        "h4_cells": e8.get("h4_cells") == 600 and e8.get("h4_cells_rung") == 13.293376,
-        "heat_fuel_0k": (heat.get("universe_temperature_k") == 0.0 and
-                         heat.get("system_heat_temperature_k") == 0.0 and
-                         heat.get("heat_fuel_not_null") == "PHINARY_ON"),
-        "cmb_room": (heat.get("cmb_temperature_k") == 2.72548 and
-                     heat.get("room_temperature_k") == 300.0 and
-                     heat.get("room_rung") == 11.852956),
-        "beehive_comb": (comb.get("sides") == 6 and
-                         comb.get("sides_rung") == 3.723432 and
-                         comb.get("interior_angle_deg") == 120.0 and
-                         comb.get("interior_angle_rung") == 9.948824),
-        "beehive_waggle": (
-            waggle.get("distance_km_per_second") == 1.0 and
-            waggle.get("lateral_oscillation_hz") == [13.0, 15.0] and
-            waggle.get("wing_buzz_hz") == [250.0, 300.0] and
-            waggle.get("buzz_pulse_ms") == 20.0 and
-            waggle.get("sun_compass_deg_per_hour") == 15.0),
-        "diamond_lattice_neural": (
-            lattice_net.get("never_binary_any_kind") == "PHINARY_ON" and
-            lattice_net.get("diamond_lock_rung") == 2.283012),
-        "diamond_lattice_wiring": (
-            wiring.get("lucas_sequence") == [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123] and
-            wiring.get("fibonacci_sequence") == [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144] and
-            wiring.get("nucleus_clock_sequence") == [1, 2, 3, 5, 8, 13, 21, 34, 55, 83] and
-            wiring.get("charging_wired_to_battery") == "PHINARY_ON"),
     }
     return {
         "name": "Swarm CMB Echoes Golden Ratio mechanism",

@@ -381,8 +381,8 @@ def reverse_thermodynamics(lane: str = "willow") -> dict:
         "heat_self_heating": 0.0,
         "thermodynamic_fuel": fuel,
         "diamond_nv_center": diamond_nv,
-        "diamond_lattice_wiring": dict(_brain.DIAMOND_LATTICE_WIRING),
-        "heat_fuel_universe": dict(_brain.HEAT_FUEL_UNIVERSE),
+        "diamond_lattice_wiring": _brain.DIAMOND_LATTICE_WIRING,
+        "heat_fuel_universe": _brain.HEAT_FUEL_UNIVERSE,
     }
 
 

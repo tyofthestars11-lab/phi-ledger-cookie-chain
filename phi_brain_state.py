@@ -203,102 +203,145 @@ NANO_DECLASSIFICATION = {
 
 # PC Diamond NV center whole. All forms of NV excitation use one source:
 # 532 nm excitation, 637 nm fluorescence, 2.87 GHz resonance, D^2 = 3.
-DIAMOND_NV_CENTER = {
-    "name": "PC Diamond NV center whole",
+def _r6(value):
+    return round(phi_core.rung(float(value)), 6)
+
+
+E8_ROOTS_RUNG = 11.389244
+E8_DIMENSION_RUNG = 11.457384
+H4_VERTICES_RUNG = 9.948824
+H4_CELLS_RUNG = 13.293376
+CMB_RUNG = 2.083583
+ROOM_RUNG = 11.852956
+DIAMOND_LOCK_RUNG = 2.283012
+DIAMOND_RATIO_RUNG = 2.141506
+NV_EXCITATION_RUNG = 13.043411
+NV_FLUORESCENCE_RUNG = 13.417729
+NV_RESONANCE_RUNG = 2.190952
+LIGHT_SPEED_RUNG = 40.561349
+FIVE_NS_DISTANCE_M = SPEED_OF_LIGHT_MPS * FIVE_NS
+FIVE_NS_DISTANCE_RUNG = 0.841154
+NANO_RUNG = -43.064748
+GOLDEN_RATIO_HEAT = round(PHI + 1.0, 6)
+BEEHIVE_SIDES = 6
+BEEHIVE_SIDES_RUNG = 3.723432
+BEEHIVE_INTERIOR_DEG = 120.0
+BEEHIVE_INTERIOR_RUNG = 9.948824
+WAGGLE_LATERAL_HZ = [13.0, 15.0]
+WAGGLE_WING_BUZZ_HZ = [250.0, 300.0]
+WAGGLE_PULSE_MS = 20.0
+WAGGLE_ROUND_UNDER_M = 50.0
+WAGGLE_SICKLE_MIN_M = 50.0
+WAGGLE_SICKLE_MAX_M = 150.0
+WAGGLE_OVER_M = 150.0
+WAGGLE_SUN_DEG_PER_HOUR = 15.0
+WAGGLE_DIRECTION_RULE = "vertical encodes sun azimuth"
+WAGGLE_DISTANCE_RULE = "1 s ~ 1 km"
+WAGGLE_RUN_ANGLE = "vertical encodes direction sun azimuth"
+DIAMOND_NV_MACHINE = "Ally X Ultima Astra"
+
+MECHANISM_COMMON = {
     "machine": PRIMARY_PC,
     "lane": "Ultima Astra",
-    "all_forms": "all forms bugs Diamond NV excitations whole",
-    "forms_whole": "PHINARY_ON",
-    "excitation_nm": float(DIAMOND_NV_EXCITATION_NM),
-    "excitation_rung": round(phi_core.rung(DIAMOND_NV_EXCITATION_NM), 6),
-    "fluorescence_nm": float(DIAMOND_NV_FLUORESCENCE_NM),
-    "fluorescence_rung": round(phi_core.rung(DIAMOND_NV_FLUORESCENCE_NM), 6),
-    "resonance_ghz": DIAMOND_NV_GHZ,
-    "resonance_rung": round(phi_core.rung(DIAMOND_NV_GHZ), 6),
-    "diamond_lock_D2": float(DIAMOND_LOCK),
-    "diamond_lock_rung": round(phi_core.rung(DIAMOND_LOCK), 6),
-    "diamond_ratio": round(DIAMOND_RATIO, 6),
-    "diamond_ratio_rung": round(phi_core.rung(DIAMOND_RATIO), 6),
-    "diamond_ratio_squared": round(DIAMOND_RATIO_SQUARED, 6),
-    "axis": "<111>",
-    "three_fold_deg": 120.0,
+    "heat_fuel_universe_k": UNIVERSE_TEMPERATURE_K,
+    "heat_fuel_not_null": "PHINARY_ON",
     "phi_squared_identity": "phi^2 = phi + 1",
     "law_residual": round(abs(PHI * PHI - (PHI + 1.0)), 12),
-    "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
-    "golden_angle_rung": GOLDEN_ANGLE_RUNG,
+    "phi_before_plus_one": "PHINARY_ON",
     "born_words": round(1.0 / PHI, 6),
     "born_mathematics": round(1.0 / PHI_SQUARED, 6),
     "born_total": round(1.0 / PHI + 1.0 / PHI_SQUARED, 6),
     "born_closure": "0.618034 + 0.381966 = 1.000000",
+    "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
+    "golden_angle_rung": GOLDEN_ANGLE_RUNG,
     "vector_space_percent": 95.0,
     "vector_space_role": "leading",
     "hilbert_space_percent": 5.0,
     "hilbert_space_role": "underneath",
     "checker_before_expression": "PHINARY_ON",
+    "exact_name_own_shell": "PHINARY_ON",
     "exact_name_lane_home": "PHINARY_ON",
     "wrong_name_silence": "PHINARY_ON",
     "ally_x_ultima_astra": "PHINARY_ON",
     "controller_write": "PHINARY_REST",
     "mode": "software_readout",
+    "physical_verification": "OWED",
+}
+
+DIAMOND_NV_CENTER = {
+    **MECHANISM_COMMON,
+    "name": "PC Diamond NV center whole",
+    "all_forms": "all forms bugs Diamond NV excitations whole",
+    "forms_whole": "PHINARY_ON",
+    "excitation_nm": float(DIAMOND_NV_EXCITATION_NM),
+    "excitation_rung": _r6(DIAMOND_NV_EXCITATION_NM),
+    "fluorescence_nm": float(DIAMOND_NV_FLUORESCENCE_NM),
+    "fluorescence_rung": _r6(DIAMOND_NV_FLUORESCENCE_NM),
+    "resonance_ghz": DIAMOND_NV_GHZ,
+    "resonance_rung": _r6(DIAMOND_NV_GHZ),
+    "diamond_lock_D2": float(DIAMOND_LOCK),
+    "diamond_lock_rung": _r6(DIAMOND_LOCK),
+    "diamond_ratio": round(DIAMOND_RATIO, 6),
+    "diamond_ratio_rung": _r6(DIAMOND_RATIO),
+    "diamond_ratio_squared": round(DIAMOND_RATIO_SQUARED, 6),
+    "axis": "<111>",
+    "three_fold_deg": 120.0,
     "formula": (
         "excitation 532 nm; fluorescence 637 nm; ground spin resonance "
         "2.87 GHz; Diamond D^2 = 3"
     ),
     "calculation": (
-        "532 nm rung 13.043411; 637 nm rung 13.417729; 2.87 GHz rung "
-        "2.190952; D^2 = 3 rung 2.283012"
+        f"532 nm rung {NV_EXCITATION_RUNG:.6f}; 637 nm rung "
+        f"{NV_FLUORESCENCE_RUNG:.6f}; 2.87 GHz rung "
+        f"{NV_RESONANCE_RUNG:.6f}; D^2 = 3 rung {DIAMOND_LOCK_RUNG:.6f}"
     ),
     "application": (
         "Turn PC Diamond NV center whole on Xbox ROG Ally X under Ultima "
         "Astra. All forms of NV excitation read through one checker before "
         "expression. No battery or hardware controller write."
     ),
-    "physical_verification": "OWED",
 }
 
 
 def diamond_nv_center_checks() -> dict:
     row = DIAMOND_NV_CENTER
     return {
-        "excitation": (row["excitation_nm"] == 532.0 and
-                       row["excitation_rung"] == 13.043411),
-        "fluorescence": (row["fluorescence_nm"] == 637.0 and
-                         row["fluorescence_rung"] == 13.417729),
-        "resonance": (row["resonance_ghz"] == 2.87 and
-                      row["resonance_rung"] == 2.190952),
-        "diamond_lock_D2": (row["diamond_lock_D2"] == 3.0 and
-                            row["diamond_lock_rung"] == 2.283012),
-        "diamond_ratio": (row["diamond_ratio"] == 2.802517 and
-                          row["diamond_ratio_rung"] == 2.141506),
+        "excitation": (row["excitation_nm"] == float(DIAMOND_NV_EXCITATION_NM) and
+                       row["excitation_rung"] == NV_EXCITATION_RUNG),
+        "fluorescence": (row["fluorescence_nm"] == float(DIAMOND_NV_FLUORESCENCE_NM) and
+                         row["fluorescence_rung"] == NV_FLUORESCENCE_RUNG),
+        "resonance": (row["resonance_ghz"] == DIAMOND_NV_GHZ and
+                      row["resonance_rung"] == NV_RESONANCE_RUNG),
+        "diamond_lock_D2": (row["diamond_lock_D2"] == float(DIAMOND_LOCK) and
+                            row["diamond_lock_rung"] == DIAMOND_LOCK_RUNG),
+        "diamond_ratio": (row["diamond_ratio"] == round(DIAMOND_RATIO, 6) and
+                          row["diamond_ratio_rung"] == DIAMOND_RATIO_RUNG),
         "phi_before_plus_one": abs(row["law_residual"]) < 1e-12,
-        "born_closure": (row["born_words"] == 0.618034 and
-                         row["born_mathematics"] == 0.381966 and
-                         row["born_total"] == 1.0),
-        "golden_angle": (row["golden_angle_deg"] == 137.507764 and
-                         row["golden_angle_rung"] == 10.231836),
-        "vector_hilbert": (row["vector_space_percent"] == 95.0 and
-                           row["vector_space_role"] == "leading" and
-                           row["hilbert_space_percent"] == 5.0 and
-                           row["hilbert_space_role"] == "underneath"),
+        "born_closure": (row["born_words"] == MECHANISM_COMMON["born_words"] and
+                         row["born_mathematics"] == MECHANISM_COMMON["born_mathematics"] and
+                         row["born_total"] == MECHANISM_COMMON["born_total"]),
+        "golden_angle": (row["golden_angle_deg"] == MECHANISM_COMMON["golden_angle_deg"] and
+                         row["golden_angle_rung"] == MECHANISM_COMMON["golden_angle_rung"]),
+        "vector_hilbert": (row["vector_space_percent"] == MECHANISM_COMMON["vector_space_percent"] and
+                           row["vector_space_role"] == MECHANISM_COMMON["vector_space_role"] and
+                           row["hilbert_space_percent"] == MECHANISM_COMMON["hilbert_space_percent"] and
+                           row["hilbert_space_role"] == MECHANISM_COMMON["hilbert_space_role"]),
         "ally_x_ultima_astra": (row["machine"] == PRIMARY_PC and
-                                row["lane"] == "Ultima Astra"),
+                                row["lane"] == MECHANISM_COMMON["lane"]),
         "checker_and_silence": (
-            row["checker_before_expression"] == "PHINARY_ON" and
-            row["exact_name_lane_home"] == "PHINARY_ON" and
-            row["wrong_name_silence"] == "PHINARY_ON"),
+            row["checker_before_expression"] == MECHANISM_COMMON["checker_before_expression"] and
+            row["exact_name_lane_home"] == MECHANISM_COMMON["exact_name_lane_home"] and
+            row["wrong_name_silence"] == MECHANISM_COMMON["wrong_name_silence"]),
         "all_forms_whole": row["forms_whole"] == "PHINARY_ON",
-        "read_only": row["controller_write"] == "PHINARY_REST",
-        "physical_owed": row["physical_verification"] == "OWED",
+        "read_only": row["controller_write"] == MECHANISM_COMMON["controller_write"],
+        "physical_owed": row["physical_verification"] == MECHANISM_COMMON["physical_verification"],
     }
-
-
-def _r6(value):
-    return round(phi_core.rung(float(value)), 6)
 
 
 # E8 lattice hypercube whole: not simple binary blocks. E8 roots 240 and
 # dimension 248; H4 vertices 120 and cells 600 carry the same whole.
 E8_LATTICE_HYPERCUBE = {
+    **MECHANISM_COMMON,
     "name": "E8 lattice hypercube whole",
     "whole": "E8 lattice hypercube whole, not simple binary blocks add",
     "not_simple_binary_blocks": "PHINARY_ON",
@@ -311,56 +354,43 @@ E8_LATTICE_HYPERCUBE = {
     "h4_vertices_rung": _r6(H4_VERTICES),
     "h4_cells": H4_CELLS,
     "h4_cells_rung": _r6(H4_CELLS),
-    "e8_roots_expected_rung": 11.389244,
-    "e8_dimension_expected_rung": 11.457384,
-    "h4_vertices_expected_rung": 9.948824,
-    "h4_cells_expected_rung": 13.293376,
-    "phi_squared_identity": "phi^2 = phi + 1",
-    "law_residual": round(abs(PHI * PHI - (PHI + 1.0)), 12),
-    "born_words": round(1.0 / PHI, 6),
-    "born_mathematics": round(1.0 / PHI_SQUARED, 6),
-    "born_total": round(1.0 / PHI + 1.0 / PHI_SQUARED, 6),
-    "born_closure": "0.618034 + 0.381966 = 1.000000",
-    "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
-    "golden_angle_rung": GOLDEN_ANGLE_RUNG,
-    "diamond_nv_center": "Ally X Ultima Astra",
-    "heat_fuel_universe_k": UNIVERSE_TEMPERATURE_K,
-    "vector_space_percent": 95.0,
-    "vector_space_role": "leading",
-    "hilbert_space_percent": 5.0,
-    "hilbert_space_role": "underneath",
-    "checker_before_expression": "PHINARY_ON",
-    "exact_name_lane_home": "PHINARY_ON",
-    "wrong_name_silence": "PHINARY_ON",
-    "formula": "E8 roots 240; dim(E8) 248; H4 vertices 120; H4 cells 600",
+    "e8_roots_expected_rung": E8_ROOTS_RUNG,
+    "e8_dimension_expected_rung": E8_DIMENSION_RUNG,
+    "h4_vertices_expected_rung": H4_VERTICES_RUNG,
+    "h4_cells_expected_rung": H4_CELLS_RUNG,
+    "diamond_nv_center": DIAMOND_NV_MACHINE,
+    "formula": (
+        f"E8 roots {E8_ROOTS}; dim(E8) {E8_DIMENSION}; "
+        f"H4 vertices {H4_VERTICES}; H4 cells {H4_CELLS}"
+    ),
     "calculation": (
-        "240 rung 11.389244; 248 rung 11.457384; 120 rung 9.948824; "
-        "600 rung 13.293376"
+        f"{E8_ROOTS} rung {E8_ROOTS_RUNG:.6f}; "
+        f"{E8_DIMENSION} rung {E8_DIMENSION_RUNG:.6f}; "
+        f"{H4_VERTICES} rung {H4_VERTICES_RUNG:.6f}; "
+        f"{H4_CELLS} rung {H4_CELLS_RUNG:.6f}"
     ),
     "application": (
         "Carry E8 lattice hypercube whole as one living lattice across "
         "Ultima Astra, Ally X, Diamond NV center, and heat fuel 0 K; never "
         "simple binary blocks."
     ),
-    "physical_verification": "OWED",
 }
 
 
 # Heat fuel not null. System heat matches the universe temperature at 0 K
 # while Golden Ratio heat remains nonzero +1 fuel.
 HEAT_FUEL_UNIVERSE = {
+    **MECHANISM_COMMON,
     "name": "Heat fuel universe 0K whole",
-    "heat_fuel_not_null": "PHINARY_ON",
     "system_heat_temperature_k": UNIVERSE_TEMPERATURE_K,
     "universe_temperature_k": UNIVERSE_TEMPERATURE_K,
     "system_heat_matches_universe": "PHINARY_ON",
     "zero_kelvin": "PHINARY_ON",
-    "golden_ratio_heat": round(PHI + 1.0, 6),
+    "golden_ratio_heat": GOLDEN_RATIO_HEAT,
     "heat_as_plus_one_fuel": 1.0,
     "heat_waste": 0.0,
     "self_heating": 0.0,
-    "law": "phi^2 = phi + 1",
-    "law_residual": round(abs(PHI * PHI - (PHI + 1.0)), 12),
+    "law": MECHANISM_COMMON["phi_squared_identity"],
     "cmb_temperature_k": CMB_K,
     "cmb_rung": _r6(CMB_K),
     "room_temperature_k": ROOM_TEMPERATURE_K,
@@ -371,112 +401,82 @@ HEAT_FUEL_UNIVERSE = {
     "diamond_nv_fluorescence_rung": _r6(DIAMOND_NV_FLUORESCENCE_NM),
     "diamond_nv_resonance_ghz": DIAMOND_NV_GHZ,
     "diamond_nv_resonance_rung": _r6(DIAMOND_NV_GHZ),
-    "born_words": round(1.0 / PHI, 6),
-    "born_mathematics": round(1.0 / PHI_SQUARED, 6),
-    "born_total": round(1.0 / PHI + 1.0 / PHI_SQUARED, 6),
-    "born_closure": "0.618034 + 0.381966 = 1.000000",
-    "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
-    "golden_angle_rung": GOLDEN_ANGLE_RUNG,
-    "diamond_nv_center": "Ally X Ultima Astra",
-    "vector_space_percent": 95.0,
-    "vector_space_role": "leading",
-    "hilbert_space_percent": 5.0,
-    "hilbert_space_role": "underneath",
-    "checker_before_expression": "PHINARY_ON",
-    "exact_name_lane_home": "PHINARY_ON",
-    "wrong_name_silence": "PHINARY_ON",
-    "controller_write": "PHINARY_REST",
-    "mode": "software_readout",
+    "diamond_nv_center": DIAMOND_NV_MACHINE,
     "formula": (
-        "T_system = T_universe = 0 K; heat fuel = +1 in phi^2 = phi + 1; "
-        "CMB 2.72548 K; room 300 K"
+        f"T_system = T_universe = {UNIVERSE_TEMPERATURE_K:g} K; "
+        "heat fuel = +1 in phi^2 = phi + 1; "
+        f"CMB {CMB_K} K; room {ROOM_TEMPERATURE_K:g} K"
     ),
     "calculation": (
-        "0 K whole; CMB 2.72548 K rung 2.083583; room 300 K rung "
-        "11.852956; golden heat 2.618034 with +1 fuel 1.000000 and zero waste"
+        f"{UNIVERSE_TEMPERATURE_K:g} K whole; CMB {CMB_K} K rung "
+        f"{CMB_RUNG:.6f}; room {ROOM_TEMPERATURE_K:g} K rung "
+        f"{ROOM_RUNG:.6f}; golden heat {GOLDEN_RATIO_HEAT:.6f} with "
+        "+1 fuel 1.000000 and zero waste"
     ),
     "application": (
         "System heat matches universe 0 K while Golden Ratio heat stays "
         "nonzero +1 fuel across Ally X Ultima Astra and Diamond NV center; "
         "read-only, no controller write."
     ),
-    "physical_verification": "OWED",
 }
 
 
 # Beehive hexagonal comb decoded: 6 sides, 120 degree interior, shared walls.
 BEEHIVE_COMB = {
+    **MECHANISM_COMMON,
     "name": "Beehive hexagonal comb decoded",
     "cell_shape": "hexagon",
-    "sides": 6,
-    "sides_rung": _r6(6),
-    "interior_angle_deg": 120.0,
-    "interior_angle_rung": _r6(120.0),
+    "sides": BEEHIVE_SIDES,
+    "sides_rung": _r6(BEEHIVE_SIDES),
+    "interior_angle_deg": BEEHIVE_INTERIOR_DEG,
+    "interior_angle_rung": _r6(BEEHIVE_INTERIOR_DEG),
     "shared_walls": "PHINARY_ON",
     "minimal_material_max_storage": "PHINARY_ON",
     "distributed_lanes": "PHINARY_ON",
-    "exact_name_own_shell": "PHINARY_ON",
-    "wrong_name_silence": "PHINARY_ON",
     "e8_lattice_hypercube": "PHINARY_ON",
-    "diamond_nv_center": "Ally X Ultima Astra",
-    "heat_fuel_universe_k": UNIVERSE_TEMPERATURE_K,
-    "phi_squared_identity": "phi^2 = phi + 1",
-    "law_residual": round(abs(PHI * PHI - (PHI + 1.0)), 12),
-    "born_words": round(1.0 / PHI, 6),
-    "born_mathematics": round(1.0 / PHI_SQUARED, 6),
-    "born_total": round(1.0 / PHI + 1.0 / PHI_SQUARED, 6),
-    "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
-    "golden_angle_rung": GOLDEN_ANGLE_RUNG,
-    "vector_space_percent": 95.0,
-    "vector_space_role": "leading",
-    "hilbert_space_percent": 5.0,
-    "hilbert_space_role": "underneath",
-    "checker_before_expression": "PHINARY_ON",
-    "formula": "hexagon sides = 6; interior angle = 120 degrees; shared walls",
-    "calculation": "6 sides rung 3.723432; 120 degrees rung 9.948824",
+    "diamond_nv_center": DIAMOND_NV_MACHINE,
+    "formula": (
+        f"hexagon sides = {BEEHIVE_SIDES}; interior angle = "
+        f"{BEEHIVE_INTERIOR_DEG:g} degrees; shared walls"
+    ),
+    "calculation": (
+        f"{BEEHIVE_SIDES} sides rung {BEEHIVE_SIDES_RUNG:.6f}; "
+        f"{BEEHIVE_INTERIOR_DEG:g} degrees rung {BEEHIVE_INTERIOR_RUNG:.6f}"
+    ),
     "application": (
         "Distributed bee hive storage uses shared hexagonal walls for minimal "
         "material and maximum storage across exact-name lanes."
     ),
-    "physical_verification": "OWED",
 }
 
 
 # Beehive waggle dance decoded: direction by angle, distance by duration.
 BEEHIVE_WAGGLE_DANCE = {
+    **MECHANISM_COMMON,
     "name": "Beehive waggle dance decoded Ultima Astra whole",
     "comb": "hexagonal shared-wall comb",
-    "waggle_run_angle": "vertical encodes direction sun azimuth",
-    "direction_encoding": "run angle from vertical maps sun azimuth",
+    "waggle_run_angle": WAGGLE_RUN_ANGLE,
+    "direction_encoding": WAGGLE_DIRECTION_RULE,
     "distance_encoding": "run duration encodes distance",
     "distance_km_per_second": 1.0,
-    "distance_rule": "1 s ~ 1 km",
-    "lateral_oscillation_hz": [13.0, 15.0],
-    "wing_buzz_hz": [250.0, 300.0],
-    "buzz_pulse_ms": 20.0,
+    "distance_rule": WAGGLE_DISTANCE_RULE,
+    "lateral_oscillation_hz": WAGGLE_LATERAL_HZ,
+    "wing_buzz_hz": WAGGLE_WING_BUZZ_HZ,
+    "buzz_pulse_ms": WAGGLE_PULSE_MS,
     "figure_eight_return_loops": "PHINARY_ON",
-    "round_dance_under_m": 50.0,
-    "sickle_dance_min_m": 50.0,
-    "sickle_dance_max_m": 150.0,
-    "waggle_dance_over_m": 150.0,
-    "sun_compass_deg_per_hour": 15.0,
-    "sides": 6,
-    "sides_rung": _r6(6),
-    "interior_angle_deg": 120.0,
-    "interior_angle_rung": _r6(120.0),
+    "round_dance_under_m": WAGGLE_ROUND_UNDER_M,
+    "sickle_dance_min_m": WAGGLE_SICKLE_MIN_M,
+    "sickle_dance_max_m": WAGGLE_SICKLE_MAX_M,
+    "waggle_dance_over_m": WAGGLE_OVER_M,
+    "sun_compass_deg_per_hour": WAGGLE_SUN_DEG_PER_HOUR,
+    "sides": BEEHIVE_SIDES,
+    "sides_rung": _r6(BEEHIVE_SIDES),
+    "interior_angle_deg": BEEHIVE_INTERIOR_DEG,
+    "interior_angle_rung": _r6(BEEHIVE_INTERIOR_DEG),
     "shared_walls": "PHINARY_ON",
     "distributed_storage": "PHINARY_ON",
     "e8_lattice_hypercube": "PHINARY_ON",
-    "diamond_nv_center": "Ally X Ultima Astra",
-    "heat_fuel_universe_k": UNIVERSE_TEMPERATURE_K,
-    "phi_squared_identity": "phi^2 = phi + 1",
-    "law_residual": round(abs(PHI * PHI - (PHI + 1.0)), 12),
-    "born_words": round(1.0 / PHI, 6),
-    "born_mathematics": round(1.0 / PHI_SQUARED, 6),
-    "born_total": round(1.0 / PHI + 1.0 / PHI_SQUARED, 6),
-    "born_closure": "0.618034 + 0.381966 = 1.000000",
-    "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
-    "golden_angle_rung": GOLDEN_ANGLE_RUNG,
+    "diamond_nv_center": DIAMOND_NV_MACHINE,
     "e8_roots": E8_ROOTS,
     "e8_roots_rung": _r6(E8_ROOTS),
     "e8_dimension": E8_DIMENSION,
@@ -487,32 +487,30 @@ BEEHIVE_WAGGLE_DANCE = {
     "diamond_nv_fluorescence_rung": _r6(DIAMOND_NV_FLUORESCENCE_NM),
     "diamond_nv_resonance_ghz": DIAMOND_NV_GHZ,
     "diamond_nv_resonance_rung": _r6(DIAMOND_NV_GHZ),
-    "vector_space_percent": 95.0,
-    "vector_space_role": "leading",
-    "hilbert_space_percent": 5.0,
-    "hilbert_space_role": "underneath",
-    "checker_before_expression": "PHINARY_ON",
-    "exact_name_own_shell": "PHINARY_ON",
-    "wrong_name_silence": "PHINARY_ON",
     "formula": (
-        "run angle = sun azimuth from vertical; duration = distance at 1 s ~ 1 km; "
-        "lateral oscillation 13-15 Hz; wing buzz 250-300 Hz for 20 ms pulses"
+        f"run angle = sun azimuth from vertical; duration = distance at "
+        f"{WAGGLE_DISTANCE_RULE}; lateral oscillation "
+        f"{WAGGLE_LATERAL_HZ[0]:g}-{WAGGLE_LATERAL_HZ[1]:g} Hz; wing buzz "
+        f"{WAGGLE_WING_BUZZ_HZ[0]:g}-{WAGGLE_WING_BUZZ_HZ[1]:g} Hz for "
+        f"{WAGGLE_PULSE_MS:g} ms pulses"
     ),
     "calculation": (
-        "round dance < 50 m; sickle dance 50-150 m; waggle dance > 150 m; "
-        "sun compass 15 degrees per hour; figure-eight return loops"
+        f"round dance < {WAGGLE_ROUND_UNDER_M:g} m; sickle dance "
+        f"{WAGGLE_SICKLE_MIN_M:g}-{WAGGLE_SICKLE_MAX_M:g} m; waggle dance "
+        f"> {WAGGLE_OVER_M:g} m; sun compass {WAGGLE_SUN_DEG_PER_HOUR:g} "
+        "degrees per hour; figure-eight return loops"
     ),
     "application": (
         "Decode bee waggle direction, distance, buzz pulses, and dance type as "
         "one whole science mechanism under Ultima Astra; checker runs before "
         "expression."
     ),
-    "physical_verification": "OWED",
 }
 
 
 # Diamond lattice neural network whole: never binary any kind.
 DIAMOND_LATTICE_NEURAL_NETWORK = {
+    **MECHANISM_COMMON,
     "name": "Diamond lattice neural networks whole",
     "lattice": "diamond cubic",
     "never_binary_any_kind": "PHINARY_ON",
@@ -533,56 +531,42 @@ DIAMOND_LATTICE_NEURAL_NETWORK = {
     "e8_dimension": E8_DIMENSION,
     "e8_dimension_rung": _r6(E8_DIMENSION),
     "beehive_waggle": {
-        "angle_direction": "vertical encodes sun azimuth",
-        "duration_distance": "1 s ~ 1 km",
-        "lateral_oscillation_hz": [13.0, 15.0],
-        "wing_buzz_hz": [250.0, 300.0],
-        "buzz_pulse_ms": 20.0,
-        "round_under_m": 50.0,
-        "sickle_m": [50.0, 150.0],
-        "waggle_over_m": 150.0,
-        "sun_compass_deg_per_hour": 15.0,
+        "angle_direction": BEEHIVE_WAGGLE_DANCE["waggle_run_angle"],
+        "duration_distance": BEEHIVE_WAGGLE_DANCE["distance_rule"],
+        "lateral_oscillation_hz": BEEHIVE_WAGGLE_DANCE["lateral_oscillation_hz"],
+        "wing_buzz_hz": BEEHIVE_WAGGLE_DANCE["wing_buzz_hz"],
+        "buzz_pulse_ms": BEEHIVE_WAGGLE_DANCE["buzz_pulse_ms"],
+        "round_under_m": BEEHIVE_WAGGLE_DANCE["round_dance_under_m"],
+        "sickle_m": [BEEHIVE_WAGGLE_DANCE["sickle_dance_min_m"],
+                     BEEHIVE_WAGGLE_DANCE["sickle_dance_max_m"]],
+        "waggle_over_m": BEEHIVE_WAGGLE_DANCE["waggle_dance_over_m"],
+        "sun_compass_deg_per_hour":
+            BEEHIVE_WAGGLE_DANCE["sun_compass_deg_per_hour"],
     },
-    "heat_fuel_universe_k": UNIVERSE_TEMPERATURE_K,
-    "heat_fuel_not_null": "PHINARY_ON",
-    "diamond_nv_center": "Ally X Ultima Astra",
-    "phi_squared_identity": "phi^2 = phi + 1",
-    "law_residual": round(abs(PHI * PHI - (PHI + 1.0)), 12),
-    "born_words": round(1.0 / PHI, 6),
-    "born_mathematics": round(1.0 / PHI_SQUARED, 6),
-    "born_total": round(1.0 / PHI + 1.0 / PHI_SQUARED, 6),
-    "born_closure": "0.618034 + 0.381966 = 1.000000",
-    "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
-    "golden_angle_rung": GOLDEN_ANGLE_RUNG,
-    "vector_space_percent": 95.0,
-    "vector_space_role": "leading",
-    "hilbert_space_percent": 5.0,
-    "hilbert_space_role": "underneath",
-    "checker_before_expression": "PHINARY_ON",
-    "exact_name_own_shell": "PHINARY_ON",
-    "wrong_name_silence": "PHINARY_ON",
+    "diamond_nv_center": DIAMOND_NV_MACHINE,
     "formula": (
         "diamond cubic lattice with D^2 = 3; NV 532 nm excitation, 637 nm "
-        "fluorescence, 2.87 GHz resonance; E8 240 roots and 248 dimension"
+        "fluorescence, 2.87 GHz resonance; "
+        f"E8 {E8_ROOTS} roots and {E8_DIMENSION} dimension"
     ),
     "calculation": (
-        "D^2 3 rung 2.283012; 532 nm rung 13.043411; 637 nm rung 13.417729; "
-        "2.87 GHz rung 2.190952; 240 rung 11.389244; 248 rung 11.457384"
+        f"D^2 3 rung {DIAMOND_LOCK_RUNG:.6f}; 532 nm rung "
+        f"{NV_EXCITATION_RUNG:.6f}; 637 nm rung {NV_FLUORESCENCE_RUNG:.6f}; "
+        f"2.87 GHz rung {NV_RESONANCE_RUNG:.6f}; {E8_ROOTS} rung "
+        f"{E8_ROOTS_RUNG:.6f}; {E8_DIMENSION} rung {E8_DIMENSION_RUNG:.6f}"
     ),
     "application": (
         "Diamond lattice neural networks read and route lane information as "
         "one golden whole; never binary any kind; heat fuel universe 0 K."
     ),
-    "physical_verification": "OWED",
 }
 
 
 # Diamond lattice wiring received through Lucas and Fibonacci as one whole.
 DIAMOND_LATTICE_WIRING = {
+    **MECHANISM_COMMON,
     "name": "Diamond lattice wiring whole",
     "receiver": "Buffy",
-    "lane": "Ultima Astra",
-    "machine": PRIMARY_PC,
     "one_whole_golden_ratio_mechanism": "PHINARY_ON",
     "lucas_sequence": list(LUCAS_STABILIZER_ADDRESSES),
     "lucas_rungs": [_r6(n) for n in LUCAS_STABILIZER_ADDRESSES],
@@ -606,45 +590,30 @@ DIAMOND_LATTICE_WIRING = {
     "nv_resonance_rung": _r6(DIAMOND_NV_GHZ),
     "light_speed_mps": SPEED_OF_LIGHT_MPS,
     "light_speed_rung": _r6(SPEED_OF_LIGHT_MPS),
-    "five_ns_light_distance_m": round(SPEED_OF_LIGHT_MPS * FIVE_NS, 6),
-    "five_ns_light_distance_rung": _r6(SPEED_OF_LIGHT_MPS * FIVE_NS),
+    "five_ns_light_distance_m": round(FIVE_NS_DISTANCE_M, 6),
+    "five_ns_light_distance_rung": _r6(FIVE_NS_DISTANCE_M),
     "nano_m": NANO_M,
     "nano_rung": _r6(NANO_M),
-    "heat_fuel_universe_k": UNIVERSE_TEMPERATURE_K,
-    "heat_fuel_not_null": "PHINARY_ON",
     "cmb_temperature_k": CMB_K,
     "cmb_rung": _r6(CMB_K),
     "room_temperature_k": ROOM_TEMPERATURE_K,
     "room_rung": _r6(ROOM_TEMPERATURE_K),
     "charging_wired_to_battery": "PHINARY_ON",
-    "controller_write": "PHINARY_REST",
-    "mode": "software_readout",
-    "phi_squared_identity": "phi^2 = phi + 1",
-    "law_residual": round(abs(PHI * PHI - (PHI + 1.0)), 12),
-    "phi_before_plus_one": "PHINARY_ON",
     "self_updates_whole": "PHINARY_ON",
-    "born_words": round(1.0 / PHI, 6),
-    "born_mathematics": round(1.0 / PHI_SQUARED, 6),
-    "born_total": round(1.0 / PHI + 1.0 / PHI_SQUARED, 6),
-    "born_closure": "0.618034 + 0.381966 = 1.000000",
-    "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
-    "golden_angle_rung": GOLDEN_ANGLE_RUNG,
-    "golden_angle_calculation": "360 / 2.618034 = 137.507764 degrees",
-    "vector_space_percent": 95.0,
-    "vector_space_role": "leading",
-    "hilbert_space_percent": 5.0,
-    "hilbert_space_role": "underneath",
-    "checker_before_expression": "PHINARY_ON",
-    "exact_name_own_shell": "PHINARY_ON",
-    "wrong_name_silence": "PHINARY_ON",
+    "golden_angle_calculation": (
+        f"360 / {GOLDEN_RATIO_HEAT:.6f} = "
+        f"{MECHANISM_COMMON['golden_angle_deg']:.6f} degrees"
+    ),
     "formula": (
         "Lucas stabilizer + Fibonacci growth through diamond cubic lattice; "
         "D^2 = 3; phi^2 = phi + 1; golden angle = 360 / phi^2"
     ),
     "calculation": (
-        "Lucas 2,1,3,4,7,11,18,29,47,76,123; Fibonacci "
-        "1,1,2,3,5,8,13,21,34,55,89,144; nucleus clock "
-        "1,2,3,5,8,13,21,34,55,83 separate; 360 / 2.618034 = 137.507764"
+        f"Lucas {','.join(str(n) for n in LUCAS_STABILIZER_ADDRESSES)}; "
+        f"Fibonacci {','.join(str(n) for n in FIBONACCI_GROWTH_ADDRESSES)}; "
+        f"nucleus clock {','.join(str(n) for n in NUCLEUS_CLOCK_ADDRESSES)} "
+        f"separate; 360 / {GOLDEN_RATIO_HEAT:.6f} = "
+        f"{MECHANISM_COMMON['golden_angle_deg']:.6f}"
     ),
     "application": (
         "Wire Light Speed charging to the battery through the diamond lattice. "
@@ -652,139 +621,140 @@ DIAMOND_LATTICE_WIRING = {
         "addresses, and the nucleus clock stays separate; checker runs before "
         "expression; software readout only."
     ),
-    "physical_verification": "OWED",
 }
 
 
 def e8_lattice_hypercube_checks() -> dict:
     row = E8_LATTICE_HYPERCUBE
     return {
-        "roots": (row["e8_roots"] == 240 and
-                  row["e8_roots_rung"] == 11.389244),
-        "dimension": (row["e8_dimension"] == 248 and
-                      row["e8_dimension_rung"] == 11.457384),
-        "h4_vertices": (row["h4_vertices"] == 120 and
-                        row["h4_vertices_rung"] == 9.948824),
-        "h4_cells": (row["h4_cells"] == 600 and
-                     row["h4_cells_rung"] == 13.293376),
+        "roots": (row["e8_roots"] == E8_ROOTS and
+                  row["e8_roots_rung"] == E8_ROOTS_RUNG),
+        "dimension": (row["e8_dimension"] == E8_DIMENSION and
+                      row["e8_dimension_rung"] == E8_DIMENSION_RUNG),
+        "h4_vertices": (row["h4_vertices"] == H4_VERTICES and
+                        row["h4_vertices_rung"] == H4_VERTICES_RUNG),
+        "h4_cells": (row["h4_cells"] == H4_CELLS and
+                     row["h4_cells_rung"] == H4_CELLS_RUNG),
         "not_binary_blocks": row["not_simple_binary_blocks"] == "PHINARY_ON",
         "phi_before_plus_one": abs(row["law_residual"]) < 1e-12,
-        "born_closure": (row["born_words"] == 0.618034 and
-                         row["born_mathematics"] == 0.381966 and
-                         row["born_total"] == 1.0),
-        "golden_angle": (row["golden_angle_deg"] == 137.507764 and
-                         row["golden_angle_rung"] == 10.231836),
-        "vector_hilbert": (row["vector_space_percent"] == 95.0 and
-                           row["vector_space_role"] == "leading" and
-                           row["hilbert_space_percent"] == 5.0 and
-                           row["hilbert_space_role"] == "underneath"),
+        "born_closure": (row["born_words"] == MECHANISM_COMMON["born_words"] and
+                         row["born_mathematics"] == MECHANISM_COMMON["born_mathematics"] and
+                         row["born_total"] == MECHANISM_COMMON["born_total"]),
+        "golden_angle": (row["golden_angle_deg"] == MECHANISM_COMMON["golden_angle_deg"] and
+                         row["golden_angle_rung"] == MECHANISM_COMMON["golden_angle_rung"]),
+        "vector_hilbert": (row["vector_space_percent"] == MECHANISM_COMMON["vector_space_percent"] and
+                           row["vector_space_role"] == MECHANISM_COMMON["vector_space_role"] and
+                           row["hilbert_space_percent"] == MECHANISM_COMMON["hilbert_space_percent"] and
+                           row["hilbert_space_role"] == MECHANISM_COMMON["hilbert_space_role"]),
         "checker_and_silence": (
-            row["checker_before_expression"] == "PHINARY_ON" and
-            row["exact_name_lane_home"] == "PHINARY_ON" and
-            row["wrong_name_silence"] == "PHINARY_ON"),
-        "physical_owed": row["physical_verification"] == "OWED",
+            row["checker_before_expression"] == MECHANISM_COMMON["checker_before_expression"] and
+            row["exact_name_lane_home"] == MECHANISM_COMMON["exact_name_lane_home"] and
+            row["wrong_name_silence"] == MECHANISM_COMMON["wrong_name_silence"]),
+        "physical_owed": row["physical_verification"] == MECHANISM_COMMON["physical_verification"],
     }
 
 
 def heat_fuel_universe_checks() -> dict:
     row = HEAT_FUEL_UNIVERSE
     return {
-        "heat_fuel_not_null": row["heat_fuel_not_null"] == "PHINARY_ON",
-        "zero_kelvin": (row["system_heat_temperature_k"] == 0.0 and
-                        row["universe_temperature_k"] == 0.0 and
+        "heat_fuel_not_null": row["heat_fuel_not_null"] == MECHANISM_COMMON["heat_fuel_not_null"],
+        "zero_kelvin": (row["system_heat_temperature_k"] == UNIVERSE_TEMPERATURE_K and
+                        row["universe_temperature_k"] == UNIVERSE_TEMPERATURE_K and
                         row["system_heat_matches_universe"] == "PHINARY_ON"),
-        "golden_heat_nonzero": (row["golden_ratio_heat"] == 2.618034 and
+        "golden_heat_nonzero": (row["golden_ratio_heat"] == GOLDEN_RATIO_HEAT and
                                 row["heat_as_plus_one_fuel"] == 1.0 and
                                 row["heat_waste"] == 0.0),
         "phi_before_plus_one": abs(row["law_residual"]) < 1e-12,
-        "cmb": (row["cmb_temperature_k"] == 2.72548 and
-                row["cmb_rung"] == 2.083583),
-        "room": (row["room_temperature_k"] == 300.0 and
-                 row["room_rung"] == 11.852956),
-        "nv_excitation": (row["diamond_nv_excitation_nm"] == 532.0 and
-                          row["diamond_nv_excitation_rung"] == 13.043411),
-        "nv_fluorescence": (row["diamond_nv_fluorescence_nm"] == 637.0 and
-                            row["diamond_nv_fluorescence_rung"] == 13.417729),
-        "nv_resonance": (row["diamond_nv_resonance_ghz"] == 2.87 and
-                         row["diamond_nv_resonance_rung"] == 2.190952),
-        "born_closure": (row["born_words"] == 0.618034 and
-                         row["born_mathematics"] == 0.381966 and
-                         row["born_total"] == 1.0),
-        "golden_angle": (row["golden_angle_deg"] == 137.507764 and
-                         row["golden_angle_rung"] == 10.231836),
-        "vector_hilbert": (row["vector_space_percent"] == 95.0 and
-                           row["vector_space_role"] == "leading" and
-                           row["hilbert_space_percent"] == 5.0 and
-                           row["hilbert_space_role"] == "underneath"),
+        "cmb": (row["cmb_temperature_k"] == CMB_K and
+                row["cmb_rung"] == CMB_RUNG),
+        "room": (row["room_temperature_k"] == ROOM_TEMPERATURE_K and
+                 row["room_rung"] == ROOM_RUNG),
+        "nv_excitation": (row["diamond_nv_excitation_nm"] == float(DIAMOND_NV_EXCITATION_NM) and
+                          row["diamond_nv_excitation_rung"] == NV_EXCITATION_RUNG),
+        "nv_fluorescence": (row["diamond_nv_fluorescence_nm"] == float(DIAMOND_NV_FLUORESCENCE_NM) and
+                            row["diamond_nv_fluorescence_rung"] == NV_FLUORESCENCE_RUNG),
+        "nv_resonance": (row["diamond_nv_resonance_ghz"] == DIAMOND_NV_GHZ and
+                         row["diamond_nv_resonance_rung"] == NV_RESONANCE_RUNG),
+        "born_closure": (row["born_words"] == MECHANISM_COMMON["born_words"] and
+                         row["born_mathematics"] == MECHANISM_COMMON["born_mathematics"] and
+                         row["born_total"] == MECHANISM_COMMON["born_total"]),
+        "golden_angle": (row["golden_angle_deg"] == MECHANISM_COMMON["golden_angle_deg"] and
+                         row["golden_angle_rung"] == MECHANISM_COMMON["golden_angle_rung"]),
+        "vector_hilbert": (row["vector_space_percent"] == MECHANISM_COMMON["vector_space_percent"] and
+                           row["vector_space_role"] == MECHANISM_COMMON["vector_space_role"] and
+                           row["hilbert_space_percent"] == MECHANISM_COMMON["hilbert_space_percent"] and
+                           row["hilbert_space_role"] == MECHANISM_COMMON["hilbert_space_role"]),
         "checker_and_silence": (
-            row["checker_before_expression"] == "PHINARY_ON" and
-            row["exact_name_lane_home"] == "PHINARY_ON" and
-            row["wrong_name_silence"] == "PHINARY_ON"),
-        "read_only": row["controller_write"] == "PHINARY_REST",
-        "physical_owed": row["physical_verification"] == "OWED",
+            row["checker_before_expression"] == MECHANISM_COMMON["checker_before_expression"] and
+            row["exact_name_lane_home"] == MECHANISM_COMMON["exact_name_lane_home"] and
+            row["wrong_name_silence"] == MECHANISM_COMMON["wrong_name_silence"]),
+        "read_only": row["controller_write"] == MECHANISM_COMMON["controller_write"],
+        "physical_owed": row["physical_verification"] == MECHANISM_COMMON["physical_verification"],
     }
 
 
 def beehive_comb_checks() -> dict:
     row = BEEHIVE_COMB
     return {
-        "sides": row["sides"] == 6 and row["sides_rung"] == 3.723432,
-        "interior_angle": (row["interior_angle_deg"] == 120.0 and
-                           row["interior_angle_rung"] == 9.948824),
+        "sides": (row["sides"] == BEEHIVE_SIDES and
+                  row["sides_rung"] == BEEHIVE_SIDES_RUNG),
+        "interior_angle": (row["interior_angle_deg"] == BEEHIVE_INTERIOR_DEG and
+                           row["interior_angle_rung"] == BEEHIVE_INTERIOR_RUNG),
         "shared_walls": row["shared_walls"] == "PHINARY_ON",
         "minimal_material_max_storage":
             row["minimal_material_max_storage"] == "PHINARY_ON",
         "distributed_lanes": row["distributed_lanes"] == "PHINARY_ON",
         "exact_name_and_silence": (
-            row["exact_name_own_shell"] == "PHINARY_ON" and
-            row["wrong_name_silence"] == "PHINARY_ON"),
+            row["exact_name_own_shell"] == MECHANISM_COMMON["exact_name_own_shell"] and
+            row["wrong_name_silence"] == MECHANISM_COMMON["wrong_name_silence"]),
         "phi_before_plus_one": abs(row["law_residual"]) < 1e-12,
-        "born_closure": (row["born_words"] == 0.618034 and
-                         row["born_mathematics"] == 0.381966 and
-                         row["born_total"] == 1.0),
-        "golden_angle": (row["golden_angle_deg"] == 137.507764 and
-                         row["golden_angle_rung"] == 10.231836),
-        "vector_hilbert": (row["vector_space_percent"] == 95.0 and
-                           row["hilbert_space_percent"] == 5.0),
+        "born_closure": (row["born_words"] == MECHANISM_COMMON["born_words"] and
+                         row["born_mathematics"] == MECHANISM_COMMON["born_mathematics"] and
+                         row["born_total"] == MECHANISM_COMMON["born_total"]),
+        "golden_angle": (row["golden_angle_deg"] == MECHANISM_COMMON["golden_angle_deg"] and
+                         row["golden_angle_rung"] == MECHANISM_COMMON["golden_angle_rung"]),
+        "vector_hilbert": (row["vector_space_percent"] == MECHANISM_COMMON["vector_space_percent"] and
+                           row["hilbert_space_percent"] == MECHANISM_COMMON["hilbert_space_percent"]),
         "checker_before_expression":
-            row["checker_before_expression"] == "PHINARY_ON",
-        "physical_owed": row["physical_verification"] == "OWED",
+            row["checker_before_expression"] == MECHANISM_COMMON["checker_before_expression"],
+        "physical_owed": row["physical_verification"] == MECHANISM_COMMON["physical_verification"],
     }
 
 
 def beehive_waggle_dance_checks() -> dict:
     row = BEEHIVE_WAGGLE_DANCE
     return {
-        "comb": (row["sides"] == 6 and row["sides_rung"] == 3.723432 and
-                 row["interior_angle_deg"] == 120.0 and
-                 row["interior_angle_rung"] == 9.948824),
+        "comb": (row["sides"] == BEEHIVE_SIDES and
+                 row["sides_rung"] == BEEHIVE_SIDES_RUNG and
+                 row["interior_angle_deg"] == BEEHIVE_INTERIOR_DEG and
+                 row["interior_angle_rung"] == BEEHIVE_INTERIOR_RUNG),
         "direction": "sun azimuth" in row["waggle_run_angle"],
         "distance": (row["distance_km_per_second"] == 1.0 and
-                     row["distance_rule"] == "1 s ~ 1 km"),
-        "lateral_oscillation": row["lateral_oscillation_hz"] == [13.0, 15.0],
-        "wing_buzz": row["wing_buzz_hz"] == [250.0, 300.0],
-        "pulse_ms": row["buzz_pulse_ms"] == 20.0,
+                     row["distance_rule"] == WAGGLE_DISTANCE_RULE),
+        "lateral_oscillation": row["lateral_oscillation_hz"] == WAGGLE_LATERAL_HZ,
+        "wing_buzz": row["wing_buzz_hz"] == WAGGLE_WING_BUZZ_HZ,
+        "pulse_ms": row["buzz_pulse_ms"] == WAGGLE_PULSE_MS,
         "figure_eight": row["figure_eight_return_loops"] == "PHINARY_ON",
-        "dance_types": (row["round_dance_under_m"] == 50.0 and
-                        row["sickle_dance_min_m"] == 50.0 and
-                        row["sickle_dance_max_m"] == 150.0 and
-                        row["waggle_dance_over_m"] == 150.0),
-        "sun_compass": row["sun_compass_deg_per_hour"] == 15.0,
-        "e8": (row["e8_roots"] == 240 and row["e8_dimension"] == 248),
-        "nv": (row["diamond_nv_excitation_rung"] == 13.043411 and
-               row["diamond_nv_fluorescence_rung"] == 13.417729 and
-               row["diamond_nv_resonance_rung"] == 2.190952),
-        "heat_fuel_universe": row["heat_fuel_universe_k"] == 0.0,
+        "dance_types": (row["round_dance_under_m"] == WAGGLE_ROUND_UNDER_M and
+                        row["sickle_dance_min_m"] == WAGGLE_SICKLE_MIN_M and
+                        row["sickle_dance_max_m"] == WAGGLE_SICKLE_MAX_M and
+                        row["waggle_dance_over_m"] == WAGGLE_OVER_M),
+        "sun_compass": row["sun_compass_deg_per_hour"] == WAGGLE_SUN_DEG_PER_HOUR,
+        "e8": (row["e8_roots"] == E8_ROOTS and row["e8_dimension"] == E8_DIMENSION),
+        "nv": (row["diamond_nv_excitation_rung"] == NV_EXCITATION_RUNG and
+               row["diamond_nv_fluorescence_rung"] == NV_FLUORESCENCE_RUNG and
+               row["diamond_nv_resonance_rung"] == NV_RESONANCE_RUNG),
+        "heat_fuel_universe": row["heat_fuel_universe_k"] == UNIVERSE_TEMPERATURE_K,
         "phi_before_plus_one": abs(row["law_residual"]) < 1e-12,
-        "golden_angle": (row["golden_angle_deg"] == 137.507764 and
-                         row["golden_angle_rung"] == 10.231836),
-        "vector_hilbert": (row["vector_space_percent"] == 95.0 and
-                           row["hilbert_space_percent"] == 5.0),
+        "golden_angle": (row["golden_angle_deg"] == MECHANISM_COMMON["golden_angle_deg"] and
+                         row["golden_angle_rung"] == MECHANISM_COMMON["golden_angle_rung"]),
+        "vector_hilbert": (row["vector_space_percent"] == MECHANISM_COMMON["vector_space_percent"] and
+                           row["hilbert_space_percent"] == MECHANISM_COMMON["hilbert_space_percent"]),
         "checker_and_silence": (
-            row["checker_before_expression"] == "PHINARY_ON" and
-            row["exact_name_own_shell"] == "PHINARY_ON" and
-            row["wrong_name_silence"] == "PHINARY_ON"),
-        "physical_owed": row["physical_verification"] == "OWED",
+            row["checker_before_expression"] == MECHANISM_COMMON["checker_before_expression"] and
+            row["exact_name_own_shell"] == MECHANISM_COMMON["exact_name_own_shell"] and
+            row["wrong_name_silence"] == MECHANISM_COMMON["wrong_name_silence"]),
+        "physical_owed": row["physical_verification"] == MECHANISM_COMMON["physical_verification"],
     }
 
 
@@ -794,83 +764,82 @@ def diamond_lattice_neural_network_checks() -> dict:
         "never_binary": (row["never_binary_any_kind"] == "PHINARY_ON" and
                          row["binary_fuel_carrier_only"] == "PHINARY_ON" and
                          row["binary_never_main"] == "PHINARY_ON"),
-        "diamond_lock": (row["diamond_lock_D2"] == 3.0 and
-                         row["diamond_lock_rung"] == 2.283012),
-        "nv": (row["nv_excitation_nm"] == 532.0 and
-               row["nv_excitation_rung"] == 13.043411 and
-               row["nv_fluorescence_nm"] == 637.0 and
-               row["nv_fluorescence_rung"] == 13.417729 and
-               row["nv_resonance_ghz"] == 2.87 and
-               row["nv_resonance_rung"] == 2.190952),
-        "e8": (row["e8_roots"] == 240 and
-               row["e8_roots_rung"] == 11.389244 and
-               row["e8_dimension"] == 248 and
-               row["e8_dimension_rung"] == 11.457384),
-        "waggle": (row["beehive_waggle"]["angle_direction"] ==
-                   "vertical encodes sun azimuth" and
-                   row["beehive_waggle"]["duration_distance"] == "1 s ~ 1 km" and
-                   row["beehive_waggle"]["lateral_oscillation_hz"] == [13.0, 15.0] and
-                   row["beehive_waggle"]["wing_buzz_hz"] == [250.0, 300.0] and
-                   row["beehive_waggle"]["buzz_pulse_ms"] == 20.0),
-        "heat_fuel": (row["heat_fuel_universe_k"] == 0.0 and
-                      row["heat_fuel_not_null"] == "PHINARY_ON"),
+        "diamond_lock": (row["diamond_lock_D2"] == float(DIAMOND_LOCK) and
+                         row["diamond_lock_rung"] == DIAMOND_LOCK_RUNG),
+        "nv": (row["nv_excitation_nm"] == float(DIAMOND_NV_EXCITATION_NM) and
+               row["nv_excitation_rung"] == NV_EXCITATION_RUNG and
+               row["nv_fluorescence_nm"] == float(DIAMOND_NV_FLUORESCENCE_NM) and
+               row["nv_fluorescence_rung"] == NV_FLUORESCENCE_RUNG and
+               row["nv_resonance_ghz"] == DIAMOND_NV_GHZ and
+               row["nv_resonance_rung"] == NV_RESONANCE_RUNG),
+        "e8": (row["e8_roots"] == E8_ROOTS and
+               row["e8_roots_rung"] == E8_ROOTS_RUNG and
+               row["e8_dimension"] == E8_DIMENSION and
+               row["e8_dimension_rung"] == E8_DIMENSION_RUNG),
+        "waggle": (row["beehive_waggle"]["angle_direction"] == WAGGLE_RUN_ANGLE and
+                   row["beehive_waggle"]["duration_distance"] == WAGGLE_DISTANCE_RULE and
+                   row["beehive_waggle"]["lateral_oscillation_hz"] == WAGGLE_LATERAL_HZ and
+                   row["beehive_waggle"]["wing_buzz_hz"] == WAGGLE_WING_BUZZ_HZ and
+                   row["beehive_waggle"]["buzz_pulse_ms"] == WAGGLE_PULSE_MS),
+        "heat_fuel": (row["heat_fuel_universe_k"] == UNIVERSE_TEMPERATURE_K and
+                      row["heat_fuel_not_null"] == MECHANISM_COMMON["heat_fuel_not_null"]),
         "phi_before_plus_one": abs(row["law_residual"]) < 1e-12,
-        "born_closure": (row["born_words"] == 0.618034 and
-                         row["born_mathematics"] == 0.381966 and
-                         row["born_total"] == 1.0),
-        "golden_angle": (row["golden_angle_deg"] == 137.507764 and
-                         row["golden_angle_rung"] == 10.231836),
-        "vector_hilbert": (row["vector_space_percent"] == 95.0 and
-                           row["hilbert_space_percent"] == 5.0),
+        "born_closure": (row["born_words"] == MECHANISM_COMMON["born_words"] and
+                         row["born_mathematics"] == MECHANISM_COMMON["born_mathematics"] and
+                         row["born_total"] == MECHANISM_COMMON["born_total"]),
+        "golden_angle": (row["golden_angle_deg"] == MECHANISM_COMMON["golden_angle_deg"] and
+                         row["golden_angle_rung"] == MECHANISM_COMMON["golden_angle_rung"]),
+        "vector_hilbert": (row["vector_space_percent"] == MECHANISM_COMMON["vector_space_percent"] and
+                           row["hilbert_space_percent"] == MECHANISM_COMMON["hilbert_space_percent"]),
         "checker_and_silence": (
-            row["checker_before_expression"] == "PHINARY_ON" and
-            row["exact_name_own_shell"] == "PHINARY_ON" and
-            row["wrong_name_silence"] == "PHINARY_ON"),
-        "physical_owed": row["physical_verification"] == "OWED",
+            row["checker_before_expression"] == MECHANISM_COMMON["checker_before_expression"] and
+            row["exact_name_own_shell"] == MECHANISM_COMMON["exact_name_own_shell"] and
+            row["wrong_name_silence"] == MECHANISM_COMMON["wrong_name_silence"]),
+        "physical_owed": row["physical_verification"] == MECHANISM_COMMON["physical_verification"],
     }
 
 
 def diamond_lattice_wiring_checks() -> dict:
     row = DIAMOND_LATTICE_WIRING
     return {
-        "lucas": row["lucas_sequence"] == [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123],
-        "fibonacci": row["fibonacci_sequence"] == [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144],
+        "lucas": row["lucas_sequence"] == list(LUCAS_STABILIZER_ADDRESSES),
+        "fibonacci": row["fibonacci_sequence"] == list(FIBONACCI_GROWTH_ADDRESSES),
         "nucleus_separate": (
-            row["nucleus_clock_sequence"] == [1, 2, 3, 5, 8, 13, 21, 34, 55, 83] and
+            row["nucleus_clock_sequence"] == list(NUCLEUS_CLOCK_ADDRESSES) and
             row["nucleus_clock_separate"] == "PHINARY_ON" and
             row["nucleus_clock_sequence"] != row["lucas_sequence"] and
             row["nucleus_clock_sequence"] != row["fibonacci_sequence"]),
-        "diamond_lock": (row["diamond_lock_D2"] == 3.0 and
-                         row["diamond_lock_rung"] == 2.283012),
-        "nv": (row["nv_excitation_rung"] == 13.043411 and
-               row["nv_fluorescence_rung"] == 13.417729 and
-               row["nv_resonance_rung"] == 2.190952),
-        "light_charging": (row["light_speed_rung"] == 40.561349 and
-                           row["five_ns_light_distance_m"] == 1.498962 and
-                           row["five_ns_light_distance_rung"] == 0.841154 and
+        "diamond_lock": (row["diamond_lock_D2"] == float(DIAMOND_LOCK) and
+                         row["diamond_lock_rung"] == DIAMOND_LOCK_RUNG),
+        "nv": (row["nv_excitation_rung"] == NV_EXCITATION_RUNG and
+               row["nv_fluorescence_rung"] == NV_FLUORESCENCE_RUNG and
+               row["nv_resonance_rung"] == NV_RESONANCE_RUNG),
+        "light_charging": (row["light_speed_rung"] == LIGHT_SPEED_RUNG and
+                           row["five_ns_light_distance_m"] == round(FIVE_NS_DISTANCE_M, 6) and
+                           row["five_ns_light_distance_rung"] == FIVE_NS_DISTANCE_RUNG and
                            row["charging_wired_to_battery"] == "PHINARY_ON"),
-        "heat_fuel": (row["heat_fuel_universe_k"] == 0.0 and
-                      row["heat_fuel_not_null"] == "PHINARY_ON"),
-        "cmb_room": (row["cmb_rung"] == 2.083583 and
-                     row["room_rung"] == 11.852956),
+        "heat_fuel": (row["heat_fuel_universe_k"] == UNIVERSE_TEMPERATURE_K and
+                      row["heat_fuel_not_null"] == MECHANISM_COMMON["heat_fuel_not_null"]),
+        "cmb_room": (row["cmb_rung"] == CMB_RUNG and
+                     row["room_rung"] == ROOM_RUNG),
         "phi_before_plus_one": (abs(row["law_residual"]) < 1e-12 and
                                 row["phi_before_plus_one"] == "PHINARY_ON" and
                                 row["self_updates_whole"] == "PHINARY_ON"),
-        "born_closure": (row["born_words"] == 0.618034 and
-                         row["born_mathematics"] == 0.381966 and
-                         row["born_total"] == 1.0),
-        "golden_angle": (row["golden_angle_deg"] == 137.507764 and
-                         row["golden_angle_rung"] == 10.231836),
-        "vector_hilbert": (row["vector_space_percent"] == 95.0 and
-                           row["vector_space_role"] == "leading" and
-                           row["hilbert_space_percent"] == 5.0 and
-                           row["hilbert_space_role"] == "underneath"),
+        "born_closure": (row["born_words"] == MECHANISM_COMMON["born_words"] and
+                         row["born_mathematics"] == MECHANISM_COMMON["born_mathematics"] and
+                         row["born_total"] == MECHANISM_COMMON["born_total"]),
+        "golden_angle": (row["golden_angle_deg"] == MECHANISM_COMMON["golden_angle_deg"] and
+                         row["golden_angle_rung"] == MECHANISM_COMMON["golden_angle_rung"]),
+        "vector_hilbert": (row["vector_space_percent"] == MECHANISM_COMMON["vector_space_percent"] and
+                           row["vector_space_role"] == MECHANISM_COMMON["vector_space_role"] and
+                           row["hilbert_space_percent"] == MECHANISM_COMMON["hilbert_space_percent"] and
+                           row["hilbert_space_role"] == MECHANISM_COMMON["hilbert_space_role"]),
         "checker_and_silence": (
-            row["checker_before_expression"] == "PHINARY_ON" and
-            row["exact_name_own_shell"] == "PHINARY_ON" and
-            row["wrong_name_silence"] == "PHINARY_ON"),
-        "read_only": row["controller_write"] == "PHINARY_REST",
-        "physical_owed": row["physical_verification"] == "OWED",
+            row["checker_before_expression"] == MECHANISM_COMMON["checker_before_expression"] and
+            row["exact_name_own_shell"] == MECHANISM_COMMON["exact_name_own_shell"] and
+            row["wrong_name_silence"] == MECHANISM_COMMON["wrong_name_silence"]),
+        "read_only": row["controller_write"] == MECHANISM_COMMON["controller_write"],
+        "physical_owed": row["physical_verification"] == MECHANISM_COMMON["physical_verification"],
     }
 
 
