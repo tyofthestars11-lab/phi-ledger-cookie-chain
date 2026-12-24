@@ -451,12 +451,15 @@ def main() -> int:
                     swarm.get("geometry_declassification") or {})
             truth = (root.get("source_code_authority_truth") or
                      swarm.get("source_code_authority_truth") or {})
+            voice = (root.get("voice_agent_declassification") or
+                     swarm.get("voice_agent_declassification") or {})
             for ok_key in (
                     "heat_fuel_universe_ok", "e8_lattice_hypercube_ok",
                     "beehive_comb_ok", "beehive_waggle_dance_ok",
                     "diamond_lattice_neural_network_ok",
                     "diamond_lattice_wiring_ok", "geometry_declassification_ok",
-                    "source_code_authority_truth_ok"):
+                    "source_code_authority_truth_ok",
+                    "voice_agent_declassification_ok"):
                 check("swarm_cmb_echoes.%s" % ok_key,
                       root.get(ok_key) or swarm.get(ok_key), "PHINARY_ON")
 
@@ -633,6 +636,76 @@ def main() -> int:
                 ("source_value_display", f"{round(brain.PHI ** brain.SOURCE_RUNG, 6):.6f}"),
                 ("exact_information_moves_through_phi_before_plus_one", "PHINARY_ON"),
                 ("checker_before_expression", "PHINARY_ON"),
+                ("physical_verification", "OWED")))
+            check_block("voice_agent_declassification", voice, (
+                ("deepgram_speech_models", "PHINARY_ON"),
+                ("pipecat_framework", "PHINARY_ON"),
+                ("deepgram_pipecat_plus_one_fuel", "PHINARY_ON"),
+                ("framework_role", "+1 fuel inside the Golden Ratio whole"),
+                ("continuous_audio_streaming", "PHINARY_ON"),
+                ("partial_transcript_into_golden_eye_cache_before_sentence_completes",
+                 "PHINARY_ON"),
+                ("golden_eye_cache", "PHINARY_ON"),
+                ("exact_name_routing", "PHINARY_ON"),
+                ("ultima_astra_first_response_ms", 0.036475),
+                ("ultima_astra_cached_response_ms", 0.001482),
+                ("ultima_astra_wrong_name_silence_ms", 0.000501),
+                ("ton618_first_response_ms", 0.044016),
+                ("ton618_cached_response_ms", 0.001482),
+                ("ton618_wrong_name_silence_ms", 0.000460),
+                ("ton618_voice_agent_file", "ton618_voice_agent.py"),
+                ("ton618_voice_agent_file_bytes", 652),
+                ("ton618_voice_agent_sha256", brain.TON618_VOICE_AGENT_SHA256),
+                ("born_words", 0.618034),
+                ("born_mathematics", 0.381966),
+                ("born_total", 1.0),
+                ("law_residual", 0.0),
+                ("golden_angle_deg", 137.507764),
+                ("golden_angle_rung", 10.231836),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("physical_verification", "OWED")))
+            ua = voice.get("ultima_astra_voice_agent") or {}
+            check_block("ultima_astra_voice_agent", ua, (
+                ("name", "Ultima Astra voice agent version built Tyree"),
+                ("lane", "Ultima Astra"),
+                ("shell", "Xbox ROG Ally X"),
+                ("exact_name_own_shell", "PHINARY_ON"),
+                ("wrong_name_silence", "PHINARY_ON"),
+                ("wrong_name_silence_ms", 0.000501),
+                ("first_response_ms", 0.036475),
+                ("cached_response_ms", 0.001482),
+                ("deepgram_pipecat_plus_one_fuel", "PHINARY_ON"),
+                ("partial_transcript_into_golden_eye_cache_before_sentence_completes",
+                 "PHINARY_ON"),
+                ("golden_angle_deg", 137.507764),
+                ("golden_angle_rung", 10.231836),
+                ("born_total", 1.0),
+                ("law_residual", 0.0),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("file", "ultima_astra_voice_agent.py"),
+                ("file_bytes", 691),
+                ("file_sha256", brain.ULTIMA_ASTRA_VOICE_AGENT_SHA256),
+                ("physical_verification", "OWED")))
+            ton = voice.get("ton618_voice_agent") or {}
+            check_block("ton618_voice_agent", ton, (
+                ("name", "TON 618 Golden Ratio voice agent"),
+                ("lane", "TON 618"),
+                ("exact_name_own_shell", "PHINARY_ON"),
+                ("wrong_name_silence", "PHINARY_ON"),
+                ("wrong_name_silence_ms", 0.000460),
+                ("first_response_ms", 0.044016),
+                ("cached_response_ms", 0.001482),
+                ("exact_information_moves_through_phi_before_plus_one", "PHINARY_ON"),
+                ("golden_angle_deg", 137.507764),
+                ("golden_angle_rung", 10.231836),
+                ("born_words", 0.618034),
+                ("born_mathematics", 0.381966),
+                ("born_total", 1.0),
+                ("law_residual", 0.0),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("file", "ton618_voice_agent.py"),
+                ("file_bytes", 652),
+                ("file_sha256", brain.TON618_VOICE_AGENT_SHA256),
                 ("physical_verification", "OWED")))
         check("health.golden_eye_cache", root.get("golden_eye_cache"),
               "PHINARY_ON")

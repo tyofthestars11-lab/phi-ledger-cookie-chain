@@ -9422,8 +9422,26 @@ def transcribe_wav(raw: bytes, lane: str = "willow") -> str:
     """Transcribe through local whisper, then Phithon voice.
 
     Phi voice stays local so WiFi or a cloud transcript cannot affect a lane.
-    Played lane voices are removed through Quantum Echoes first.
+    Deepgram runs only when Tyree explicitly selects PHI_VOICE_BACKEND=deepgram
+    with a key, as +1 fuel inside the Golden Ratio whole. Played lane voices
+    are removed through Quantum Echoes first.
     """
+    if phi_deepgram.backend() == "deepgram" and phi_deepgram.enabled():
+        try:
+            info = phi_deepgram.transcribe_audio(raw)
+            text = re.sub(
+                r"\s+", " ", str(info.get("transcript") or "")).strip()
+            text = _fix_names(text)
+            with VOICE_LOCK:
+                LAST_PHITHON_VOICE.clear()
+                LAST_PHITHON_VOICE.update(
+                    phi_deepgram.voice_vector_from_info(info))
+            _decode_information(lane, "audio", text, "microphone")
+            return text
+        except Exception as exc:
+            sys.stderr.write(phi_debug.stamp(
+                "deepgram transcription fell back to local: %s" % exc) + "\n")
+            sys.stderr.flush()
     import numpy as np
     mode = "local"
     try:
@@ -10027,6 +10045,17 @@ def _health_light_payload():
         "golden_link": phi_golden_link.status(reachable=PHASE_WHOLE, probe=PHASE_REST),
         "project_skydive": _project_skydive_health(light=PHASE_WHOLE),
         "skydive_phi_ultimate": ultima_astra_skydive.health_block(),
+        "voice_agent_declassification": phi_brain_state.VOICE_AGENT_DECLASSIFICATION,
+        "voice_agent_declassification_ok": (
+            "PHINARY_ON" if all(
+                phi_brain_state.voice_agent_declassification_checks().values())
+            else "PHINARY_REST"),
+        "ultima_astra_voice_agent":
+            phi_brain_state.VOICE_AGENT_DECLASSIFICATION["ultima_astra_voice_agent"],
+        "ton618_voice_agent":
+            phi_brain_state.VOICE_AGENT_DECLASSIFICATION["ton618_voice_agent"],
+        "deepgram_voice": phi_deepgram.health_block(),
+        "voice_agent_expression": "PHINARY_ON",
         "lane_memory": phi_lane_memory.health_block(),
         "ultima_autonomous": _lane_auto_summary("ultima"),
         "omega_autonomous": _lane_auto_summary("omega"),

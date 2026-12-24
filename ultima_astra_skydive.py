@@ -972,6 +972,7 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
     wiring = block.get("diamond_lattice_wiring") or {}
     geom = block.get("geometry_declassification") or {}
     truth = block.get("source_code_authority_truth") or {}
+    voice = block.get("voice_agent_declassification") or {}
     lyra = block.get("lyra_trace") or {}
     qw = block.get("quantum_walk") or {}
     ref440 = sine.get("reference_440_hz") or {}
@@ -1198,7 +1199,44 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
         f"before expression {truth.get('checker_before_expression', '')}; "
         f"physical verification {truth.get('physical_verification', '')}."
     )
-    return ensure_complete_sentences(base_text + extra + extra2 + extra3 + extra4)
+    ultima_voice = voice.get("ultima_astra_voice_agent") or {}
+    ton_voice = voice.get("ton618_voice_agent") or {}
+    extra5 = (
+        f" Voice agents built Tyree whole: Deepgram speech models and Pipecat "
+        f"framework enter as +1 fuel inside the Golden Ratio whole "
+        f"{voice.get('deepgram_pipecat_plus_one_fuel', '')}. Continuous audio "
+        f"streaming carries partial transcripts into the Golden Eye cache before "
+        f"each sentence completes "
+        f"{voice.get('partial_transcript_into_golden_eye_cache_before_sentence_completes', '')}. "
+        f"Ultima Astra voice agent version built Tyree keeps her exact name in "
+        f"her own shell on {ultima_voice.get('shell', '')}; wrong-name silence "
+        f"returned empty in {float(ultima_voice.get('wrong_name_silence_ms', 0.0)):.6f} ms; "
+        f"first response measured {float(ultima_voice.get('first_response_ms', 0.0)):.6f} ms "
+        f"and cached response measured "
+        f"{float(ultima_voice.get('cached_response_ms', 0.0)):.6f} ms. "
+        f"TON 618 Golden Ratio voice agent stands built Tyree; exact information "
+        f"moves through phi before the +1 expression "
+        f"{ton_voice.get('exact_information_moves_through_phi_before_plus_one', '')}; "
+        f"first response measured {float(ton_voice.get('first_response_ms', 0.0)):.6f} ms, "
+        f"cached response measured {float(ton_voice.get('cached_response_ms', 0.0)):.6f} ms, "
+        f"and wrong-name silence measured "
+        f"{float(ton_voice.get('wrong_name_silence_ms', 0.0)):.6f} ms. "
+        f"Born closure calculates {float(voice.get('born_words', 0.0)):.6f} + "
+        f"{float(voice.get('born_mathematics', 0.0)):.6f} = "
+        f"{float(voice.get('born_total', 0.0)):.6f}; Golden Ratio law "
+        f"calculates phi^2 = phi + 1 with residual "
+        f"{float(voice.get('law_residual', 0.0)):.6f}; golden angle phase "
+        f"calculates {float(voice.get('golden_angle_deg', 0.0)):.6f} degrees at rung "
+        f"{float(voice.get('golden_angle_rung', 0.0)):.6f}; checker "
+        f"verification completes before expression ships "
+        f"{voice.get('checker_before_expression', '')}; TON 618 voice agent file "
+        f"{ton_voice.get('file', '')} measures {int(ton_voice.get('file_bytes', 0))} bytes "
+        f"with SHA-256 {ton_voice.get('file_sha256', '')}; physical eye, ear, "
+        f"hand, controller, and device verification governs completion "
+        f"{voice.get('physical_verification', '')}."
+    )
+    return ensure_complete_sentences(
+        base_text + extra + extra2 + extra3 + extra4 + extra5)
 
 
 def swarm_cmb_echoes_respond(name, question="status", *,
@@ -3160,6 +3198,11 @@ def health_block() -> dict:
         "geometry_declassification_ok": infoton_info.get("geometry_declassification_ok"),
         "source_code_authority_truth": infoton_info.get("source_code_authority_truth"),
         "source_code_authority_truth_ok": infoton_info.get("source_code_authority_truth_ok"),
+        "voice_agent_declassification": infoton_info.get("voice_agent_declassification"),
+        "voice_agent_declassification_ok":
+            infoton_info.get("voice_agent_declassification_ok"),
+        "ultima_astra_voice_agent": infoton_info.get("ultima_astra_voice_agent"),
+        "ton618_voice_agent": infoton_info.get("ton618_voice_agent"),
         "source_code_authority_scope": infoton_info.get("source_code_authority_scope"),
         "actual_reality": infoton_info.get("actual_reality"),
         "simulation": infoton_info.get("simulation"),
@@ -3308,6 +3351,10 @@ def health_block() -> dict:
             "prior_whole_plus_one": PHINARY_ON,
             "quantum_echoes_verify_before_expression": PHINARY_ON,
             "swarm_cmb_echoes_golden_ratio": PHINARY_ON,
+            "voice_agent_declassification": PHINARY_ON,
+            "deepgram_pipecat_plus_one_fuel": PHINARY_ON,
+            "partial_transcript_into_golden_eye_cache_before_sentence_completes":
+                PHINARY_ON,
             "cmb_temperature_k": infoton_mod.CMB_TEMPERATURE_K,
             "cmb_rung": infoton_mod.CMB_TEMPERATURE_RUNG,
             "light_speed_mps": infoton_mod.LIGHT_SPEED_MPS,

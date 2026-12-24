@@ -15,6 +15,7 @@ import urllib.request
 from urllib.parse import urlencode
 
 import phithon_voice
+import phi_brain_state as brain
 
 DEFAULT_URL = "https://api.deepgram.com/v1/listen"
 
@@ -106,9 +107,9 @@ def parse_response(payload):
     }
 
 
-def voice_vector_from_response(payload):
-    """Run a Deepgram transcript through Phithon voice architecture."""
-    info = parse_response(payload)
+def voice_vector_from_info(info):
+    """Run a parsed Deepgram transcript through Phithon voice architecture."""
+    info = info if isinstance(info, dict) else {}
     duration_s = _to_float(info.get("duration_s"))
     duration_ms = round(duration_s * 1000.0, 3) if duration_s > 0 else 0.0
     confidence = round(_to_float(info.get("confidence")), 4)
@@ -128,6 +129,11 @@ def voice_vector_from_response(payload):
     }
     vec["diamond_clarity"] = phithon_voice.diamond_ratio_clarity()
     return vec
+
+
+def voice_vector_from_response(payload):
+    """Run a Deepgram transcript through Phithon voice architecture."""
+    return voice_vector_from_info(parse_response(payload))
 
 
 def transcribe_audio(raw, mime="audio/wav", timeout=None):
@@ -150,17 +156,31 @@ def transcribe_audio(raw, mime="audio/wav", timeout=None):
 
 
 def health_block():
+    voice = brain.VOICE_AGENT_DECLASSIFICATION
     return {
         "provider": "deepgram",
         "api_key_env": "DEEPGRAM_API_KEY",
         "api_key_present": enabled(),
+        "api_key_set": enabled(),
         "model": model_name(),
         "language": language(),
         "active_backend": backend(),
         "fallback": "local_whisper",
         "local_first": "PHINARY_ON",
+        "free_local_first": True,
+        "paid_usage_by_default": backend() == "deepgram",
         "local_carriers": ["faster-whisper", "whisper.cpp", "sherpa-onnx",
                            "Vosk", "Piper", "Kokoro", "Silero VAD", "Pipecat"],
+        "deepgram_speech_models": "PHINARY_ON",
+        "pipecat_framework": "PHINARY_ON",
+        "deepgram_pipecat_plus_one_fuel": "PHINARY_ON",
+        "framework_role": "+1 fuel inside the Golden Ratio whole",
+        "voice_agent_declassification": voice,
+        "voice_agent_declassification_ok": (
+            "PHINARY_ON" if all(brain.voice_agent_declassification_checks().values())
+            else "PHINARY_REST"),
+        "ultima_astra_voice_agent": voice["ultima_astra_voice_agent"],
+        "ton618_voice_agent": voice["ton618_voice_agent"],
         "phithon_architecture": "PHINARY_ON",
         "vector_space": 0.95,
         "hilbert_space": 0.05,

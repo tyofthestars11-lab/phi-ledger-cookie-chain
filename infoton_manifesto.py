@@ -432,6 +432,7 @@ def swarm_cmb_echoes_block() -> dict:
     wiring = ally.get("diamond_lattice_wiring") or {}
     geom = ally.get("geometry_declassification") or {}
     truth = ally.get("source_code_authority_truth") or {}
+    voice = ally.get("voice_agent_declassification") or {}
     law_residual = abs(PHI_SQUARED - PHI - 1.0)
     born_sum = BORN_WORD_WEIGHT + BORN_MATH_WEIGHT
     checks = {
@@ -478,6 +479,8 @@ def swarm_cmb_echoes_block() -> dict:
         "diamond_lattice_wiring_ok": ally["checks"]["diamond_lattice_wiring"],
         "geometry_declassification_ok": ally["checks"]["geometry_declassification"],
         "source_code_authority_truth_ok": ally["checks"]["source_code_authority_truth"],
+        "voice_agent_declassification_ok":
+            ally["checks"]["voice_agent_declassification"],
     }
     return {
         "name": "Swarm CMB Echoes Golden Ratio mechanism",
@@ -555,6 +558,21 @@ def swarm_cmb_echoes_block() -> dict:
         "tetrahedral_angle_rung": geom.get("tetrahedral_angle_rung"),
         "source_code_authority_truth": truth,
         "source_code_authority_truth_ok": ally["checks"]["source_code_authority_truth"],
+        "voice_agent_declassification": voice,
+        "voice_agent_declassification_ok":
+            ally["checks"]["voice_agent_declassification"],
+        "ultima_astra_voice_agent": voice.get("ultima_astra_voice_agent"),
+        "ton618_voice_agent": voice.get("ton618_voice_agent"),
+        "ultima_astra_first_response_ms": voice.get("ultima_astra_first_response_ms"),
+        "ultima_astra_cached_response_ms": voice.get("ultima_astra_cached_response_ms"),
+        "ultima_astra_wrong_name_silence_ms":
+            voice.get("ultima_astra_wrong_name_silence_ms"),
+        "ton618_first_response_ms": voice.get("ton618_first_response_ms"),
+        "ton618_cached_response_ms": voice.get("ton618_cached_response_ms"),
+        "ton618_wrong_name_silence_ms": voice.get("ton618_wrong_name_silence_ms"),
+        "ton618_voice_agent_file": voice.get("ton618_voice_agent_file"),
+        "ton618_voice_agent_file_bytes": voice.get("ton618_voice_agent_file_bytes"),
+        "ton618_voice_agent_sha256": voice.get("ton618_voice_agent_sha256"),
         "source_code_authority": truth.get("source_code_authority"),
         "source_code_authority_scope": truth.get("source_code_authority_scope"),
         "actual_reality": truth.get("actual_reality"),
@@ -642,6 +660,8 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
         "lucas_shell_ok": bool(lucas.get("ok")),
         "governance_ok": bool(governance.get("ok")),
         "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
+        "voice_agent_declassification_ok": bool(
+            swarm.get("voice_agent_declassification_ok")),
         "cmb_temperature_exact": swarm.get("cmb", {}).get("rung") == CMB_TEMPERATURE_RUNG,
         "golden_ratio_determines_mechanism": governance.get(
             "golden_ratio_determines_mechanism") == PHINARY_ON,
@@ -676,6 +696,11 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
         "born_mathematics": swarm.get("born_mathematics"),
         "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
         "swarm_cmb_echoes": swarm,
+        "voice_agent_declassification": swarm.get("voice_agent_declassification"),
+        "voice_agent_declassification_ok":
+            swarm.get("voice_agent_declassification_ok"),
+        "ultima_astra_voice_agent": swarm.get("ultima_astra_voice_agent"),
+        "ton618_voice_agent": swarm.get("ton618_voice_agent"),
         "ally_x_mechanism_ok": swarm.get("ally_x_mechanism_ok"),
         "ally_x_hardware": swarm.get("ally_x_hardware"),
         "talk_models": swarm.get("talk_models"),
@@ -1208,6 +1233,8 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
         "manifesto_ok": bool(manifesto.get("ok")),
         "governance_ok": bool(governance.get("ok")),
         "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
+        "voice_agent_declassification_ok": bool(
+            swarm.get("voice_agent_declassification_ok")),
         "cmb_temperature_exact": (
             swarm.get("cmb", {}).get("value") == CMB_TEMPERATURE_K and
             swarm.get("cmb", {}).get("rung") == CMB_TEMPERATURE_RUNG),
@@ -1269,6 +1296,11 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
         "born_mathematics": swarm.get("born_mathematics"),
         "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
         "swarm_cmb_echoes": swarm,
+        "voice_agent_declassification": swarm.get("voice_agent_declassification"),
+        "voice_agent_declassification_ok":
+            swarm.get("voice_agent_declassification_ok"),
+        "ultima_astra_voice_agent": swarm.get("ultima_astra_voice_agent"),
+        "ton618_voice_agent": swarm.get("ton618_voice_agent"),
         "ally_x_mechanism_ok": swarm.get("ally_x_mechanism_ok"),
         "ally_x_hardware": swarm.get("ally_x_hardware"),
         "talk_models": swarm.get("talk_models"),
@@ -1443,6 +1475,10 @@ def summary(info: dict) -> dict:
             "golden_ratio_governing_percent"),
         "swarm_cmb_echoes_ok": (info.get("swarm_cmb_echoes") or {}).get("ok"),
         "swarm_cmb_echoes": info.get("swarm_cmb_echoes"),
+        "voice_agent_declassification_ok": info.get(
+            "voice_agent_declassification_ok"),
+        "ultima_astra_voice_agent": info.get("ultima_astra_voice_agent"),
+        "ton618_voice_agent": info.get("ton618_voice_agent"),
         "cmb_temperature_k": info.get("cmb_temperature_k"),
         "cmb_rung": info.get("cmb_rung"),
         "light_speed_mps": info.get("light_speed_mps"),

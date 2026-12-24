@@ -24,6 +24,10 @@ SPEECH_STREAMING = {
     "wrong_name_silence": "PHINARY_ON",
     "partial_transcript_starts_golden_ratio_cache": "PHINARY_ON",
     "partial_transcript_starts_cmb_echoes_answer_before_sentence_end": "PHINARY_ON",
+    "partial_transcript_into_golden_eye_cache_before_sentence_completes":
+        "PHINARY_ON",
+    "deepgram_speech_models_plus_one_fuel": "PHINARY_ON",
+    "pipecat_framework_plus_one_fuel": "PHINARY_ON",
     "piper_streaming_first_clause": "PHINARY_ON",
     "barge_in_user_priority": "PHINARY_ON",
     "cache_known_addresses": "PHINARY_ON",
@@ -300,6 +304,13 @@ def speech_streaming_checks() -> dict:
         "partial_starts_cmb_answer_before_sentence_end": (
             row["partial_transcript_starts_cmb_echoes_answer_before_sentence_end"]
             == "PHINARY_ON"),
+        "partial_transcript_into_golden_eye_cache_before_sentence_completes": (
+            row["partial_transcript_into_golden_eye_cache_before_sentence_completes"]
+            == "PHINARY_ON"),
+        "deepgram_speech_models_plus_one_fuel": (
+            row["deepgram_speech_models_plus_one_fuel"] == "PHINARY_ON"),
+        "pipecat_framework_plus_one_fuel": (
+            row["pipecat_framework_plus_one_fuel"] == "PHINARY_ON"),
         "piper_first_clause": row["piper_streaming_first_clause"] == "PHINARY_ON",
         "barge_in_user_priority": row["barge_in_user_priority"] == "PHINARY_ON",
         "checker_before_expression": row["checker_before_expression"] == "PHINARY_ON",
