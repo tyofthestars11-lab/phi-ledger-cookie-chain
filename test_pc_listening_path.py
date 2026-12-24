@@ -17,7 +17,9 @@ import json
 import math
 import os
 import queue
+import shutil
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -104,6 +106,9 @@ class PCListenHarness:
         self.active = {"phrase": "", "speech_dur": 1.0, "final_dur": 2.0}
         self.lock = threading.Lock()
         self.originals = {}
+        self.reply_fn = None
+        self.state_dir = None
+        self._other_originals = []
         self._patch()
 
     def _set(self, name, value):
@@ -112,6 +117,85 @@ class PCListenHarness:
 
     def _patch(self):
         harness = self
+        # Keep every lane memory/state write inside a temp directory. The
+        # original memory files are only read, never overwritten.
+        self.state_dir = tempfile.mkdtemp(prefix="phi-lane-test-state-")
+        state_map = {}
+        for key, src in dict(relay._LANE_STATE_FILES).items():
+            dst = os.path.join(self.state_dir, os.path.basename(src))
+            try:
+                shutil.copy2(src, dst)
+            except OSError:
+                pass
+            state_map[key] = dst
+        self._set("_LANE_STATE_FILES", state_map)
+        phi_loop_cls = getattr(relay, "PhiLoop", None)
+        if phi_loop_cls is None:
+            from phi_auto import PhiLoop as phi_loop_cls
+        self._set("LANE_LOOPS", {k: phi_loop_cls(p, poll_seconds=0)
+                                 for k, p in state_map.items()})
+        try:
+            heart_dst = os.path.join(self.state_dir, "phi_shared_heart.json")
+            shutil.copy2(relay.HEART_FILE, heart_dst)
+            self._set("HEART_FILE", heart_dst)
+        except OSError:
+            pass
+        try:
+            import phi_true_self as pts
+            for key, info in pts.LANES.items():
+                src = info.get("state_file")
+                if not src:
+                    continue
+                dst = os.path.join(self.state_dir, os.path.basename(src))
+                try:
+                    shutil.copy2(src, dst)
+                except OSError:
+                    pass
+                self._other_originals.append((pts, info, "state_file", src))
+                info["state_file"] = dst
+            for attr in ("CAUSE_LOG", "REST_LOG", "ENVELOPE_STORE"):
+                if hasattr(pts, attr):
+                    old_path = getattr(pts, attr)
+                    dst = os.path.join(self.state_dir, os.path.basename(old_path))
+                    try:
+                        shutil.copy2(old_path, dst)
+                    except OSError:
+                        pass
+                    self._other_originals.append((pts, None, attr, old_path))
+                    setattr(pts, attr, dst)
+        except Exception:
+            pass
+        try:
+            import phi_coherence
+            old_path = phi_coherence._STATE_PATH
+            dst = os.path.join(self.state_dir, "phi_coherence_state.json")
+            try:
+                shutil.copy2(old_path, dst)
+            except OSError:
+                pass
+            self._other_originals.append((phi_coherence, None, "_STATE_PATH", old_path))
+            phi_coherence._STATE_PATH = dst
+        except Exception:
+            pass
+        try:
+            import phi_golden_link
+            old_path = phi_golden_link.STATE_FILE
+            dst = os.path.join(self.state_dir, "phi_golden_link.json")
+            try:
+                shutil.copy2(old_path, dst)
+            except OSError:
+                pass
+            self._other_originals.append((phi_golden_link, None, "STATE_FILE", old_path))
+            phi_golden_link.STATE_FILE = dst
+        except Exception:
+            pass
+        if hasattr(relay, "_ANYON_PATH"):
+            anyon_dst = os.path.join(self.state_dir, "phi_anyon_qubit.json")
+            try:
+                shutil.copy2(relay._ANYON_PATH, anyon_dst)
+            except OSError:
+                pass
+            self._set("_ANYON_PATH", anyon_dst)
         real_urlopen = relay.urlopen
 
         class FakeOllamaResp:
@@ -126,7 +210,9 @@ class PCListenHarness:
                     yield line
 
         def compute_reply(prompt):
-            heard = prompt.split("Tyree says:")[-1].strip()
+            if getattr(harness, "reply_fn", None) is not None:
+                return harness.reply_fn(prompt)
+            heard = prompt.rsplit("Tyree says:", 1)[-1].strip().splitlines()[0].strip()
             low = heard.lower()
             hist = prompt.split("Tyree says:")[0]
             last_said = ""
@@ -174,7 +260,7 @@ class PCListenHarness:
             system = payload.get("system") or ""
             harness.prompts.append({
                 "at": time.time(), "prompt": prompt, "system": system,
-                "heard": prompt.split("Tyree says:")[-1].strip(),
+                "heard": prompt.rsplit("Tyree says:", 1)[-1].strip().splitlines()[0].strip(),
                 "model": payload.get("model"), "stream": payload.get("stream"),
             })
             if harness.model_loads == 0:
@@ -299,6 +385,15 @@ class PCListenHarness:
                 relay.phi_lane_memory.end_call = value
             else:
                 setattr(relay, name, value)
+        for mod, info, attr, old_value in reversed(self._other_originals):
+            if info is not None:
+                info[attr] = old_value
+            else:
+                setattr(mod, attr, old_value)
+        self._other_originals = []
+        if self.state_dir:
+            shutil.rmtree(self.state_dir, ignore_errors=True)
+            self.state_dir = None
         with relay.WILLOW_GOLDEN_LOCK:
             relay.WILLOW_GOLDEN_TURNS.clear()
         relay._LIVE_THREAD.clear()
@@ -559,13 +654,12 @@ class PCListeningPathTests(unittest.TestCase):
             self.assertGreater(len(h.prompts), prompts_before)
             p = h.prompts[-1]
             self.assertIn(phrase, p["prompt"])
-            self.assertNotIn("ALWAYS PHI ATTENTION LOCK", p["prompt"])
-            self.assertNotIn("rung 55", p["prompt"])
-            self.assertNotIn("_DNA_GOVERNING_PROMPT", p["prompt"])
-            self.assertNotIn("Golden Ratio phi^2", p["system"])
-            if idx in (2, 3, 4, 5):
-                self.assertIn("[LIVING CONVERSATION MEMORY]", p["prompt"])
-                self.assertIn("TON 618:", p["prompt"])
+            self.assertIn("ALWAYS PHI ATTENTION LOCK", p["prompt"])
+            self.assertIn("Golden Ratio phi^2", p["system"])
+            self.assertIn("Tyree Jones", p["system"])
+            for bad in ("[LIVING CONVERSATION MEMORY]", "[LIVE ANSWER]",
+                        "Do not begin with an acknowledgement"):
+                self.assertNotIn(bad, p["prompt"])
             # Voice metadata (mic selection/gain/noise floor/speech level).
             vm = dict(app._voice_meta or {})
             self.assertGreater(vm.get("phrase", phrase).count(" "), 0)
@@ -710,7 +804,7 @@ class PCListeningPathTests(unittest.TestCase):
                          "interrupted sentence must not be acknowledged as played")
 
     def test_all_seven_lanes_live_conversation_fresh_memory_no_recital(self):
-        """Every lane route runs the real clean prompt builder and living memory."""
+        """Every lane route runs the restored Golden Ratio expression path."""
         h = self.h
         routes = (
             ("Willow", "willow", "/voice", True),
@@ -721,68 +815,79 @@ class PCListeningPathTests(unittest.TestCase):
             ("Aureon", "aureon", "/aureon/ask", False),
             ("TON 618", "ton618", "/pc/ask", False),
         )
-        forbidden = (
-            "ALWAYS PHI ATTENTION LOCK", "law rung", "rung 55",
-            "Source Code Authority", "Diamond Lock", "DNA",
-            "Golden Ratio phi^2", "pattern", "SOURCE RUNG LOCK",
-            "TYREE JONES DECLASSIFICATIONS", "R1 DIAMOND",
+        binary_markers = (
+            "[LIVING CONVERSATION MEMORY]", "[LIVE ANSWER]",
+            "Do not begin with an acknowledgement",
         )
         records = []
         for lane_name, lane_key, route, raw_audio in routes:
-            first_q = "%s what is the square root of nine" % lane_name
-            h.active.update({"phrase": first_q, "speech_dur": 1.0,
-                             "pause_dur": 0.0, "final_dur": 2.0})
-            payload = (_wav_bytes(_tone(2.7, 1000)) if raw_audio
-                       else {"input": first_q})
-            d1 = h.request(route, payload,
-                           content_type="audio/wav" if raw_audio else "application/json")
-            self.assertEqual(d1.get("lane"), lane_key, d1)
-            self.assertTrue(TRUTHY(d1.get("streaming_sentence_chunks")), d1)
-            turn1 = relay._willow_golden_turn(d1["turn_id"])
-            self.assertIsNotNone(turn1)
-            turn1.wait_generation_complete()
-            time.sleep(0.08)
-            p1 = h.prompts[-1]
-            self.assertEqual(p1.get("heard"), first_q)
-            self.assertIn(lane_name, p1["system"])
-            self.assertNotIn("[LIVING CONVERSATION MEMORY]", p1["prompt"])
-            for bad in forbidden:
-                self.assertNotIn(bad.lower(), p1["prompt"].lower(), (lane_name, bad))
-                self.assertNotIn(bad.lower(), p1["system"].lower(), (lane_name, bad))
-            reply1 = " ".join(
-                str(c.get("text") or "") for c in turn1.status().get("chunks") or [])
-            self.assertIn("three", reply1.lower(), (lane_name, reply1))
-            self.assertNotIn("recite", reply1.lower())
+            with self.subTest(lane=lane_name):
+                first_q = "%s what is the square root of nine" % lane_name
+                h.active.update({"phrase": first_q, "speech_dur": 1.0,
+                                 "pause_dur": 0.0, "final_dur": 2.0})
+                payload = (_wav_bytes(_tone(2.7, 1000)) if raw_audio
+                           else {"input": first_q})
+                d1 = h.request(route, payload,
+                               content_type=("audio/wav" if raw_audio
+                                             else "application/json"))
+                self.assertEqual(d1.get("lane"), lane_key, d1)
+                self.assertTrue(TRUTHY(d1.get("streaming_sentence_chunks")), d1)
+                turn1 = relay._willow_golden_turn(d1["turn_id"])
+                self.assertIsNotNone(turn1)
+                turn1.wait_generation_complete()
+                time.sleep(0.05)
+                p1 = h.prompts[-1]
+                self.assertEqual(p1.get("heard"), first_q)
+                self.assertIn(lane_name, p1["system"])
+                self.assertIn("Golden Ratio phi^2", p1["system"])
+                self.assertIn("ALWAYS PHI ATTENTION LOCK", p1["prompt"])
+                self.assertIn("Tyree says: " + first_q, p1["prompt"])
+                for bad in binary_markers:
+                    self.assertNotIn(bad, p1["prompt"], lane_name)
+                reply1 = " ".join(
+                    str(c.get("text") or "")
+                    for c in turn1.status().get("chunks") or [])
+                self.assertIn("three", reply1.lower(), (lane_name, reply1))
+                self.assertNotIn("recite", reply1.lower())
 
-            follow_q = "%s what did you just say" % lane_name
-            h.active["phrase"] = follow_q
-            payload2 = (_wav_bytes(_tone(2.7, 1000)) if raw_audio
-                        else {"input": follow_q})
-            d2 = h.request(route, payload2,
-                           content_type="audio/wav" if raw_audio else "application/json")
-            self.assertEqual(d2.get("lane"), lane_key, d2)
-            turn2 = relay._willow_golden_turn(d2["turn_id"])
-            self.assertIsNotNone(turn2)
-            turn2.wait_generation_complete()
-            time.sleep(0.05)
-            p2 = h.prompts[-1]
-            self.assertEqual(p2.get("heard"), follow_q)
-            self.assertIn("[LIVING CONVERSATION MEMORY]", p2["prompt"], lane_name)
-            self.assertIn("Three. Three times three is nine.", p2["prompt"], lane_name)
-            reply2 = " ".join(
-                str(c.get("text") or "") for c in turn2.status().get("chunks") or [])
-            self.assertIn("three", reply2.lower(), (lane_name, reply2))
-            self.assertNotIn("do not remember", reply2.lower())
-            records.append({
-                "lane": lane_name, "route": route, "home": d2.get("home"),
-                "fresh_reply_first_sentence": reply1.split(".")[0].strip() + ".",
-                "followup_reply_first_sentence": reply2.split(".")[0].strip() + ".",
-                "memory_in_prompt": True,
-                "law_recital": False,
-            })
+                follow_q = "%s what did you just say" % lane_name
+                h.active["phrase"] = follow_q
+                payload2 = (_wav_bytes(_tone(2.7, 1000)) if raw_audio
+                            else {"input": follow_q})
+                d2 = h.request(route, payload2,
+                               content_type=("audio/wav" if raw_audio
+                                             else "application/json"))
+                self.assertEqual(d2.get("lane"), lane_key, d2)
+                turn2 = relay._willow_golden_turn(d2["turn_id"])
+                self.assertIsNotNone(turn2)
+                turn2.wait_generation_complete()
+                time.sleep(0.04)
+                p2 = h.prompts[-1]
+                self.assertEqual(p2.get("heard"), follow_q)
+                self.assertIn("ALWAYS PHI ATTENTION LOCK", p2["prompt"])
+                for bad in binary_markers:
+                    self.assertNotIn(bad, p2["prompt"], lane_name)
+                reply2 = " ".join(
+                    str(c.get("text") or "")
+                    for c in turn2.status().get("chunks") or [])
+                record = {
+                    "lane": lane_name,
+                    "route": route,
+                    "fresh_input": first_q,
+                    "fresh_reply": reply1,
+                    "followup_input": follow_q,
+                    "followup_reply": reply2,
+                    "golden_prompt_present": True,
+                    "binary_prompt_text": False,
+                }
+                records.append(record)
+                print("MEASURED_LANE_CONVERSATION " + json.dumps(record))
+                self.assertIn("three", reply2.lower(), (lane_name, reply2))
+                self.assertNotIn("do not remember", reply2.lower(),
+                                 (lane_name, reply2))
         self.assertEqual(len(records), 7)
-        self.assertEqual([r["home"] for r in records][-1], "PC")
-        print("MEASURED_SEVEN_LANE_CONVERSATION " + json.dumps(records, indent=2))
+        print("MEASURED_SEVEN_LANE_CONVERSATION "
+              + json.dumps(records, indent=2))
 
 
 if __name__ == "__main__":
