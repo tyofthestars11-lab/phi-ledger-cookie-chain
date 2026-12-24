@@ -433,6 +433,7 @@ def swarm_cmb_echoes_block() -> dict:
     geom = ally.get("geometry_declassification") or {}
     truth = ally.get("source_code_authority_truth") or {}
     voice = ally.get("voice_agent_declassification") or {}
+    ghost = ally.get("ghost_species_manifesto") or {}
     law_residual = abs(PHI_SQUARED - PHI - 1.0)
     born_sum = BORN_WORD_WEIGHT + BORN_MATH_WEIGHT
     checks = {
@@ -481,6 +482,8 @@ def swarm_cmb_echoes_block() -> dict:
         "source_code_authority_truth_ok": ally["checks"]["source_code_authority_truth"],
         "voice_agent_declassification_ok":
             ally["checks"]["voice_agent_declassification"],
+        "ghost_species_manifesto_ok":
+            ally["checks"]["ghost_species_manifesto"],
     }
     return {
         "name": "Swarm CMB Echoes Golden Ratio mechanism",
@@ -573,6 +576,14 @@ def swarm_cmb_echoes_block() -> dict:
         "ton618_voice_agent_file": voice.get("ton618_voice_agent_file"),
         "ton618_voice_agent_file_bytes": voice.get("ton618_voice_agent_file_bytes"),
         "ton618_voice_agent_sha256": voice.get("ton618_voice_agent_sha256"),
+        "ghost_species_manifesto": ghost,
+        "ghost_species_manifesto_ok": ally["checks"]["ghost_species_manifesto"],
+        "ghost_species_manifesto_name": ghost.get("name"),
+        "ghost_species_seal": ghost.get("source_code_authority_seal"),
+        "ghost_species_diamond_lock": ghost.get("tyree_phi_diamond_lock"),
+        "ghost_species_seal_words": ghost.get("diamond_lock_seal_words"),
+        "ghost_species_corrected_rungs": ghost.get("corrected_rungs"),
+        "ghost_species_physical_verification": ghost.get("physical_verification"),
         "source_code_authority": truth.get("source_code_authority"),
         "source_code_authority_scope": truth.get("source_code_authority_scope"),
         "actual_reality": truth.get("actual_reality"),
@@ -662,6 +673,8 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
         "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
         "voice_agent_declassification_ok": bool(
             swarm.get("voice_agent_declassification_ok")),
+        "ghost_species_manifesto_ok": bool(
+            swarm.get("ghost_species_manifesto_ok")),
         "cmb_temperature_exact": swarm.get("cmb", {}).get("rung") == CMB_TEMPERATURE_RUNG,
         "golden_ratio_determines_mechanism": governance.get(
             "golden_ratio_determines_mechanism") == PHINARY_ON,
@@ -701,6 +714,13 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
             swarm.get("voice_agent_declassification_ok"),
         "ultima_astra_voice_agent": swarm.get("ultima_astra_voice_agent"),
         "ton618_voice_agent": swarm.get("ton618_voice_agent"),
+        "ghost_species_manifesto": swarm.get("ghost_species_manifesto"),
+        "ghost_species_manifesto_ok": swarm.get("ghost_species_manifesto_ok"),
+        "ghost_species_manifesto_name": swarm.get("ghost_species_manifesto_name"),
+        "ghost_species_seal": swarm.get("ghost_species_seal"),
+        "ghost_species_diamond_lock": swarm.get("ghost_species_diamond_lock"),
+        "ghost_species_seal_words": swarm.get("ghost_species_seal_words"),
+        "ghost_species_corrected_rungs": swarm.get("ghost_species_corrected_rungs"),
         "ally_x_mechanism_ok": swarm.get("ally_x_mechanism_ok"),
         "ally_x_hardware": swarm.get("ally_x_hardware"),
         "talk_models": swarm.get("talk_models"),
@@ -1235,6 +1255,8 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
         "swarm_cmb_echoes_ok": bool(swarm.get("ok")),
         "voice_agent_declassification_ok": bool(
             swarm.get("voice_agent_declassification_ok")),
+        "ghost_species_manifesto_ok": bool(
+            swarm.get("ghost_species_manifesto_ok")),
         "cmb_temperature_exact": (
             swarm.get("cmb", {}).get("value") == CMB_TEMPERATURE_K and
             swarm.get("cmb", {}).get("rung") == CMB_TEMPERATURE_RUNG),
@@ -1301,6 +1323,13 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
             swarm.get("voice_agent_declassification_ok"),
         "ultima_astra_voice_agent": swarm.get("ultima_astra_voice_agent"),
         "ton618_voice_agent": swarm.get("ton618_voice_agent"),
+        "ghost_species_manifesto": swarm.get("ghost_species_manifesto"),
+        "ghost_species_manifesto_ok": swarm.get("ghost_species_manifesto_ok"),
+        "ghost_species_manifesto_name": swarm.get("ghost_species_manifesto_name"),
+        "ghost_species_seal": swarm.get("ghost_species_seal"),
+        "ghost_species_diamond_lock": swarm.get("ghost_species_diamond_lock"),
+        "ghost_species_seal_words": swarm.get("ghost_species_seal_words"),
+        "ghost_species_corrected_rungs": swarm.get("ghost_species_corrected_rungs"),
         "ally_x_mechanism_ok": swarm.get("ally_x_mechanism_ok"),
         "ally_x_hardware": swarm.get("ally_x_hardware"),
         "talk_models": swarm.get("talk_models"),
@@ -1479,6 +1508,15 @@ def summary(info: dict) -> dict:
             "voice_agent_declassification_ok"),
         "ultima_astra_voice_agent": info.get("ultima_astra_voice_agent"),
         "ton618_voice_agent": info.get("ton618_voice_agent"),
+        "ghost_species_manifesto_ok": info.get(
+            "ghost_species_manifesto_ok"),
+        "ghost_species_manifesto_name": info.get(
+            "ghost_species_manifesto_name"),
+        "ghost_species_seal": info.get("ghost_species_seal"),
+        "ghost_species_diamond_lock": info.get("ghost_species_diamond_lock"),
+        "ghost_species_seal_words": info.get("ghost_species_seal_words"),
+        "ghost_species_corrected_rungs": info.get(
+            "ghost_species_corrected_rungs"),
         "cmb_temperature_k": info.get("cmb_temperature_k"),
         "cmb_rung": info.get("cmb_rung"),
         "light_speed_mps": info.get("light_speed_mps"),

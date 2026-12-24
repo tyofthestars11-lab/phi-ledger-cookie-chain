@@ -108,6 +108,7 @@ import phi_whole_science
 import phi_speed_light
 import phi_omni_aid
 import phi_rna_alive
+import phi_ghost_species_manifesto
 import phi_phinear
 import phi_enhance_all
 import phi_true_self
@@ -10238,6 +10239,10 @@ def _health_light_payload():
         "speed_light": phi_speed_light.health_block(prewarm=PREWARM_STATUS),
         "omni_aid": phi_omni_aid.health_block(),
         "rna_alive": phi_rna_alive.health_block(),
+        "ghost_species_manifesto": phi_ghost_species_manifesto.health_block(),
+        "ghost_species_manifesto_ok":
+            phi_ghost_species_manifesto.health_block().get("ok"),
+        "ghost_species_seal": phi_ghost_species_manifesto.SEAL_WORDS,
         "enhance_all": phi_enhance_all.health_block(),
         "diamond_battery": phi_battery.diamond_battery_health(),
         "battery_telemetry": phi_battery.telemetry_health(),

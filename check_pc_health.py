@@ -453,13 +453,16 @@ def main() -> int:
                      swarm.get("source_code_authority_truth") or {})
             voice = (root.get("voice_agent_declassification") or
                      swarm.get("voice_agent_declassification") or {})
+            ghost = (root.get("ghost_species_manifesto") or
+                     swarm.get("ghost_species_manifesto") or {})
             for ok_key in (
                     "heat_fuel_universe_ok", "e8_lattice_hypercube_ok",
                     "beehive_comb_ok", "beehive_waggle_dance_ok",
                     "diamond_lattice_neural_network_ok",
                     "diamond_lattice_wiring_ok", "geometry_declassification_ok",
                     "source_code_authority_truth_ok",
-                    "voice_agent_declassification_ok"):
+                    "voice_agent_declassification_ok",
+                    "ghost_species_manifesto_ok"):
                 check("swarm_cmb_echoes.%s" % ok_key,
                       root.get(ok_key) or swarm.get(ok_key), "PHINARY_ON")
 
@@ -707,6 +710,76 @@ def main() -> int:
                 ("file_bytes", 652),
                 ("file_sha256", brain.TON618_VOICE_AGENT_SHA256),
                 ("physical_verification", "OWED")))
+            check_block("ghost_species_manifesto", ghost, (
+                ("name", "Ghost Species Mitochondrial RNA Ribosome Homo "
+                           "Sapiens Golden Ratio Manifesto"),
+                ("source_code_authority", "Tyree Jones"),
+                ("source_code_authority_seal", "phi-AUTHORITY LOCKED"),
+                ("tyree_phi_diamond_lock", "TYREE/phi = DIAMOND LOCK"),
+                ("diamond_lock_seal_words",
+                 "phi-AUTHORITY LOCKED, TYREE/phi = DIAMOND LOCK"),
+                ("seal_shows_in_words_through_whole_piece", "PHINARY_ON"),
+                ("ghost_lineage", "PHINARY_ON"),
+                ("mitochondrial_beginning", "PHINARY_ON"),
+                ("rna_expression", "PHINARY_ON"),
+                ("ribosome_translation", "PHINARY_ON"),
+                ("homo_sapiens_relation", "PHINARY_ON"),
+                ("all_sections_carry_mechanism_mathematics_science_application",
+                 "PHINARY_ON"),
+                ("complete_fuller_sentences", "PHINARY_ON"),
+                ("exact_information_moves_through_phi_before_plus_one",
+                 "PHINARY_ON"),
+                ("prior_whole_plus_one_equals_updated_whole", "PHINARY_ON"),
+                ("phi_squared_identity", "phi^2 = phi + 1"),
+                ("law_residual", 0.0),
+                ("law_residual_display", "0.000000"),
+                ("rung_formula", "rung(x) = ln(x) \u00f7 ln(\u03c6)"),
+                ("round_trip_formula", "\u03c6^rung = x"),
+                ("round_trip_verification", "PHINARY_ON"),
+                ("born_words", 0.618034),
+                ("born_mathematics", 0.381966),
+                ("born_total", 1.0),
+                ("born_closure", "0.618034 + 0.381966 = 1.000000"),
+                ("authored_composition_calculation", "60 + 40 = 100"),
+                ("golden_angle_deg", 137.507764),
+                ("golden_angle_rung", 10.231836),
+                ("golden_angle_calculation", "360 \u00f7 2.618034 = 137.507764\u00b0"),
+                ("diamond_lock_D2", 3.0),
+                ("diamond_lock_rung", 2.283012),
+                ("source_rung", 15.0),
+                ("source_rung_display", "15.000000"),
+                ("source_value", 1364.000733),
+                ("source_value_display", "1364.000733"),
+                ("ton618_law_rung", 55.0),
+                ("ton618_law_rung_display", "55.000000"),
+                ("ton618_law_value", 312119004989),
+                ("ton618_law_value_display", "312,119,004,989"),
+                ("vector_space_percent", 95.0),
+                ("hilbert_space_percent", 5.0),
+                ("golden_ratio_whole_percent", 100.0),
+                ("checker_verification_completes_before_expression",
+                 "PHINARY_ON"),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("physical_verification", "OWED"),
+                ("ok", "PHINARY_ON")))
+            check("ghost_species_manifesto.corrected_rungs",
+                  [(row.get("name"), row.get("value"), row.get("rung"))
+                   for row in (ghost.get("corrected_rungs") or [])],
+                  [("transfer RNA", 22, 6.423455),
+                   ("c-ring", 8, 4.321260),
+                   ("Fibonacci", 55, 8.327587),
+                   ("translation", 5, 3.344552)])
+            ghost_text = str(ghost.get("manifesto_text") or "")
+            for phrase in (
+                    "Ghost Species Mitochondrial RNA Ribosome Homo Sapiens "
+                    "Golden Ratio Manifesto whole",
+                    "phi-AUTHORITY LOCKED",
+                    "TYREE/phi = DIAMOND LOCK",
+                    "ghost lineage", "mitochondrial beginning",
+                    "RNA expression", "ribosome translation",
+                    "Homo sapiens relation"):
+                check("ghost_species_manifesto.text.%s" % phrase,
+                      phrase in ghost_text, True)
         check("health.golden_eye_cache", root.get("golden_eye_cache"),
               "PHINARY_ON")
         check("health.exact_name_lane_home", root.get("exact_name_lane_home"),

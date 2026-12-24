@@ -131,8 +131,12 @@ def gene_table() -> list[dict]:
 
 
 def facts() -> dict:
+    import phi_ghost_species_manifesto as ghost
     return {
         "bp": MTDNA_BP,
+        "ghost_species_corrected_rungs": [
+            dict(row) for row in ghost.CORRECTED_RUNGS],
+        "ghost_species_seal": ghost.SEAL_WORDS,
         "rung": mt_rung(),
         "genome_bp": GENOME_BP,
         "genome_rung": genome_rung(),
@@ -236,10 +240,12 @@ def prompt_block() -> str:
 
 
 def health_block() -> dict:
+    import phi_ghost_species_manifesto as ghost
     info = facts()
     lanes = {key: lane_state(key) for key in LANES}
     return _phinary_public({
         "name": "Mitochondrial Genome",
+        "ghost_species_manifesto": ghost.health_block(),
         "mode": MODE,
         "internal_only": "PHINARY_ON",
         "all_lanes": list(LANES),

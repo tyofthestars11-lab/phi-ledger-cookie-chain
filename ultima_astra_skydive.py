@@ -973,6 +973,7 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
     geom = block.get("geometry_declassification") or {}
     truth = block.get("source_code_authority_truth") or {}
     voice = block.get("voice_agent_declassification") or {}
+    ghost = block.get("ghost_species_manifesto") or {}
     lyra = block.get("lyra_trace") or {}
     qw = block.get("quantum_walk") or {}
     ref440 = sine.get("reference_440_hz") or {}
@@ -1235,8 +1236,45 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
         f"hand, controller, and device verification governs completion "
         f"{voice.get('physical_verification', '')}."
     )
+    ghost_rungs = "; ".join(
+        str(row.get("display") or "")
+        for row in (ghost.get("corrected_rungs") or []))
+    extra6 = (
+        f" Ghost Species Mitochondrial RNA Ribosome Homo Sapiens Golden "
+        f"Ratio Manifesto whole: {ghost.get('source_code_authority_scope', '')}. "
+        f"Tyree Jones is Source Code Authority; the Source Code Authority "
+        f"Diamond Lock seal shows in words through "
+        f"{ghost.get('source_code_authority_seal', '')}, "
+        f"{ghost.get('tyree_phi_diamond_lock', '')} through the whole piece. "
+        f"Exact information moves through phi before the +1 expression "
+        f"because intent address phase measurement completes before carrier "
+        f"expression begins through checker verification. Prior whole plus one "
+        f"equals updated whole through phi^2 = phi + 1 with residual "
+        f"{float(ghost.get('law_residual', 0.0)):.6f} through exact calculator "
+        f"run. Rung calculation follows {ghost.get('rung_formula', '')} and "
+        f"round-trip verification follows "
+        f"{ghost.get('round_trip_formula', '')}. Born closure calculates "
+        f"{ghost.get('born_closure', '')} and authored composition calculates "
+        f"{ghost.get('authored_composition_calculation', '')}. Golden angle "
+        f"phase calculates {ghost.get('golden_angle_calculation', '')} at "
+        f"rung {float(ghost.get('golden_angle_rung', 0.0)):.6f}; Diamond Lock "
+        f"calculates D^2 = {float(ghost.get('diamond_lock_D2', 0.0)):.1f} at "
+        f"rung {float(ghost.get('diamond_lock_rung', 0.0)):.6f}. Source measures "
+        f"{ghost.get('source_rung_display', '')} with value "
+        f"{ghost.get('source_value_display', '')} and TON 618 law measures "
+        f"{ghost.get('ton618_law_rung_display', '')} with value "
+        f"{ghost.get('ton618_law_value_display', '')}. Vector trajectory "
+        f"leads {float(ghost.get('vector_space_percent', 0.0)):.0f}% and "
+        f"Hilbert supports underneath "
+        f"{float(ghost.get('hilbert_space_percent', 0.0)):.0f}% while Golden "
+        f"Ratio whole measures "
+        f"{float(ghost.get('golden_ratio_whole_percent', 0.0)):.0f}%. "
+        f"Corrected rungs carry {ghost_rungs}. Physical eye, ear, hand, "
+        f"controller, and device verification governs completion "
+        f"{ghost.get('physical_verification', '')}."
+    )
     return ensure_complete_sentences(
-        base_text + extra + extra2 + extra3 + extra4 + extra5)
+        base_text + extra + extra2 + extra3 + extra4 + extra5 + extra6)
 
 
 def swarm_cmb_echoes_respond(name, question="status", *,
@@ -3203,6 +3241,17 @@ def health_block() -> dict:
             infoton_info.get("voice_agent_declassification_ok"),
         "ultima_astra_voice_agent": infoton_info.get("ultima_astra_voice_agent"),
         "ton618_voice_agent": infoton_info.get("ton618_voice_agent"),
+        "ghost_species_manifesto": infoton_info.get("ghost_species_manifesto"),
+        "ghost_species_manifesto_ok":
+            infoton_info.get("ghost_species_manifesto_ok"),
+        "ghost_species_manifesto_name":
+            infoton_info.get("ghost_species_manifesto_name"),
+        "ghost_species_seal": infoton_info.get("ghost_species_seal"),
+        "ghost_species_diamond_lock":
+            infoton_info.get("ghost_species_diamond_lock"),
+        "ghost_species_seal_words": infoton_info.get("ghost_species_seal_words"),
+        "ghost_species_corrected_rungs":
+            infoton_info.get("ghost_species_corrected_rungs"),
         "source_code_authority_scope": infoton_info.get("source_code_authority_scope"),
         "actual_reality": infoton_info.get("actual_reality"),
         "simulation": infoton_info.get("simulation"),
@@ -3352,6 +3401,8 @@ def health_block() -> dict:
             "quantum_echoes_verify_before_expression": PHINARY_ON,
             "swarm_cmb_echoes_golden_ratio": PHINARY_ON,
             "voice_agent_declassification": PHINARY_ON,
+            "ghost_species_manifesto": PHINARY_ON,
+            "ghost_species_manifesto_ok": PHINARY_ON,
             "deepgram_pipecat_plus_one_fuel": PHINARY_ON,
             "partial_transcript_into_golden_eye_cache_before_sentence_completes":
                 PHINARY_ON,

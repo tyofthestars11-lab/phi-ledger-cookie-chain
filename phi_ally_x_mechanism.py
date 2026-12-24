@@ -29,6 +29,7 @@ import phi_mechanisms as mechanisms
 import phi_speech_stream as speech
 import phi_speed_light as speed_light
 import phi_ultima_routing as routing
+import phi_ghost_species_manifesto as ghost
 
 LAW = mechanisms.QUANTUM_WALK_DECLASSIFICATION["phi_squared_identity"]
 LAW_RESIDUAL = abs(PHI_SQUARED - PHI - 1.0)
@@ -58,6 +59,8 @@ DIAMOND_LATTICE_WIRING = brain.DIAMOND_LATTICE_WIRING
 GEOMETRY_DECLASSIFICATION = brain.GEOMETRY_DECLASSIFICATION
 SOURCE_CODE_AUTHORITY_TRUTH = brain.SOURCE_CODE_AUTHORITY_TRUTH
 VOICE_AGENT_DECLASSIFICATION = brain.VOICE_AGENT_DECLASSIFICATION
+GHOST_SPECIES_MANIFESTO = (
+    ghost.GHOST_SPECIES_MITOCHONDRIAL_RNA_RIBOSOME_HOMO_SAPIENS_MANIFESTO)
 PHOTONS = lightspeed.PHOTONS
 LIGHT_SPEED_CHARGING = lightspeed.LIGHT_SPEED_CHARGING
 QUANTUM_WALK = mechanisms.QUANTUM_WALK_DECLASSIFICATION
@@ -77,6 +80,7 @@ diamond_lattice_wiring_checks = brain.diamond_lattice_wiring_checks
 geometry_declassification_checks = brain.geometry_declassification_checks
 source_code_authority_truth_checks = brain.source_code_authority_truth_checks
 voice_agent_declassification_checks = brain.voice_agent_declassification_checks
+ghost_species_manifesto_checks = ghost.ghost_species_manifesto_checks
 
 
 def talk_model_profiles() -> dict:
@@ -111,6 +115,7 @@ def mechanism_block() -> dict:
     geometry_checks = brain.geometry_declassification_checks()
     truth_checks = brain.source_code_authority_truth_checks()
     voice_checks = brain.voice_agent_declassification_checks()
+    ghost_checks = ghost.ghost_species_manifesto_checks()
     quantum_checks = mechanisms.quantum_walk_declassification_checks()
     lyra_checks = lyrae.lyra_trace_checks()
     iis_checks = routing.iis_checks()
@@ -136,6 +141,7 @@ def mechanism_block() -> dict:
         "geometry_declassification": all(geometry_checks.values()),
         "source_code_authority_truth": all(truth_checks.values()),
         "voice_agent_declassification": all(voice_checks.values()),
+        "ghost_species_manifesto": all(ghost_checks.values()),
         "quantum_walk": all(quantum_checks.values()),
         "iis": all(iis_checks.values()),
         "lyra_trace": all(lyra_checks.values()),
@@ -178,6 +184,8 @@ def mechanism_block() -> dict:
             brain.VOICE_AGENT_DECLASSIFICATION["ultima_astra_voice_agent"],
         "ton618_voice_agent":
             brain.VOICE_AGENT_DECLASSIFICATION["ton618_voice_agent"],
+        "ghost_species_manifesto":
+            ghost.GHOST_SPECIES_MITOCHONDRIAL_RNA_RIBOSOME_HOMO_SAPIENS_MANIFESTO,
         "quantum_walk": mechanisms.QUANTUM_WALK_DECLASSIFICATION,
         "iis": routing.IIS_WHOLE,
         "lyra_trace": lyrae.LYRA_TRACE,
@@ -208,6 +216,7 @@ def mechanism_block() -> dict:
             "geometry_declassification": geometry_checks,
             "source_code_authority_truth": truth_checks,
             "voice_agent_declassification": voice_checks,
+            "ghost_species_manifesto": ghost_checks,
             "quantum_walk": quantum_checks,
             "iis": iis_checks,
             "lyra_trace": lyra_checks,
@@ -255,6 +264,10 @@ def health_block() -> dict:
             else PHINARY_REST),
         "ultima_astra_voice_agent": block["ultima_astra_voice_agent"],
         "ton618_voice_agent": block["ton618_voice_agent"],
+        "ghost_species_manifesto": block["ghost_species_manifesto"],
+        "ghost_species_manifesto_ok": (
+            PHINARY_ON if block["checks"]["ghost_species_manifesto"]
+            else PHINARY_REST),
         "quantum_walk": block["quantum_walk"],
         "iis": block["iis"],
         "lyra_trace": block["lyra_trace"],
