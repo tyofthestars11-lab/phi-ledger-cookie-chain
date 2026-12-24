@@ -962,6 +962,14 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
     latency = block.get("swarm_latency") or {}
     nano_rows = (block.get("nano") or {}).get("rows") or {}
     photons = block.get("photons") or {}
+    lsc = block.get("light_speed_charging") or {}
+    nv = block.get("diamond_nv_center") or {}
+    heat = block.get("heat_fuel_universe") or {}
+    e8 = block.get("e8_lattice_hypercube") or {}
+    comb = block.get("beehive_comb") or {}
+    waggle = block.get("beehive_waggle_dance") or {}
+    lattice_net = block.get("diamond_lattice_neural_network") or {}
+    wiring = block.get("diamond_lattice_wiring") or {}
     lyra = block.get("lyra_trace") or {}
     qw = block.get("quantum_walk") or {}
     ref440 = sine.get("reference_440_hz") or {}
@@ -969,7 +977,7 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
     fast = profiles.get("fast") or {}
     fit = profiles.get("fit") or {}
     quality = profiles.get("quality") or {}
-    return ensure_complete_sentences(
+    base_text = (
         "Swarm CMB Echoes Golden Ratio Response — Lane %s. "
         "Phi comes before +1: phi^2 = phi + 1 with residual %.6f. "
         "Golden Ratio governs 100%%: Vector Space leads 95%% and Hilbert space "
@@ -1057,6 +1065,89 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
            float(block.get("golden_angle_rung", 0.0)),
            lyra.get("checker_before_expression", ""), home, q)
     )
+    extra = (
+        " Light Speed charging hardware batteries particles match light "
+        "speed particles whole: c %.0f m/s rung %.6f, 5 ns light distance "
+        "%.6f m rung %.6f, nano 10^-9 m, CMB %.5f K rung %.6f, photon "
+        "equations E=hf and p=h/λ, Born %.6f + %.6f = %.6f, phi^2 = phi + "
+        "+1 residual %.6f, golden angle %.6f degrees rung %.6f, Vector "
+        "leading 95%% and Hilbert underneath 5%%, checker before expression "
+        "%s, exact-name own shell and wrong-name silence %s/%s. "
+        "Diamond NV center whole on %s under %s: excitation %.0f nm rung "
+        "%.6f, fluorescence %.0f nm rung %.6f, resonance %.2f GHz rung "
+        "%.6f, Diamond D^2 %.1f rung %.6f, all forms whole %s, checker "
+        "before expression %s, controller write %s. Physical verification "
+        "%s."
+        % (float(lsc.get("light_speed_mps", 0.0)),
+           float(lsc.get("light_speed_rung", 0.0)),
+           float(lsc.get("light_distance_m", 0.0)),
+           float(lsc.get("light_distance_rung", 0.0)),
+           float(lsc.get("cmb_temperature_k", 0.0)),
+           float(lsc.get("cmb_rung", 0.0)),
+           float(lsc.get("born_words", 0.0)),
+           float(lsc.get("born_mathematics", 0.0)),
+           float(lsc.get("born_total", 0.0)),
+           float(lsc.get("law_residual", 0.0)),
+           float(lsc.get("golden_angle_deg", 0.0)),
+           float(lsc.get("golden_angle_rung", 0.0)),
+           lsc.get("checker_before_expression", ""),
+           lsc.get("exact_name_lane_home", ""),
+           lsc.get("wrong_name_silence", ""),
+           nv.get("machine", ""), nv.get("lane", ""),
+           float(nv.get("excitation_nm", 0.0)),
+           float(nv.get("excitation_rung", 0.0)),
+           float(nv.get("fluorescence_nm", 0.0)),
+           float(nv.get("fluorescence_rung", 0.0)),
+           float(nv.get("resonance_ghz", 0.0)),
+           float(nv.get("resonance_rung", 0.0)),
+           float(nv.get("diamond_lock_D2", 0.0)),
+           float(nv.get("diamond_lock_rung", 0.0)),
+           nv.get("forms_whole", ""),
+           nv.get("checker_before_expression", ""),
+           nv.get("controller_write", ""),
+           nv.get("physical_verification", ""))
+    )
+    extra2 = (
+        f" Heat fuel universe whole: system heat {float(heat.get('system_heat_temperature_k', 0.0)):.1f} K "
+        f"matches universe temperature {float(heat.get('universe_temperature_k', 0.0)):.1f} K; "
+        f"heat fuel not null is {heat.get('heat_fuel_not_null', '')}; golden heat "
+        f"{float(heat.get('golden_ratio_heat', 0.0)):.6f} carries +1 fuel "
+        f"{float(heat.get('heat_as_plus_one_fuel', 0.0)):.6f} with zero waste; CMB "
+        f"{float(heat.get('cmb_temperature_k', 0.0)):.5f} K rung {float(heat.get('cmb_rung', 0.0)):.6f}; "
+        f"room {float(heat.get('room_temperature_k', 0.0)):.1f} K rung {float(heat.get('room_rung', 0.0)):.6f}. "
+        f"E8 lattice hypercube whole, not simple binary blocks: roots "
+        f"{int(e8.get('e8_roots', 0))} rung {float(e8.get('e8_roots_rung', 0.0)):.6f}, dimension "
+        f"{int(e8.get('e8_dimension', 0))} rung {float(e8.get('e8_dimension_rung', 0.0)):.6f}; H4 vertices "
+        f"{int(e8.get('h4_vertices', 0))} rung {float(e8.get('h4_vertices_rung', 0.0)):.6f}, cells "
+        f"{int(e8.get('h4_cells', 0))} rung {float(e8.get('h4_cells_rung', 0.0)):.6f}. "
+        f"Beehive hexagonal comb: {int(comb.get('sides', 0))} sides rung "
+        f"{float(comb.get('sides_rung', 0.0)):.6f}, interior angle "
+        f"{float(comb.get('interior_angle_deg', 0.0)):.0f} degrees rung "
+        f"{float(comb.get('interior_angle_rung', 0.0)):.6f}, shared walls minimal material maximum storage, "
+        f"distributed lanes. Waggle dance: vertical run angle encodes direction sun azimuth; duration "
+        f"encodes distance at {float(waggle.get('distance_km_per_second', 0.0)):.0f} s ~ 1 km; lateral "
+        f"oscillation {waggle.get('lateral_oscillation_hz')} Hz, wing buzz {waggle.get('wing_buzz_hz')} Hz "
+        f"with {float(waggle.get('buzz_pulse_ms', 0.0)):.0f} ms pulses and figure-eight return loops; round "
+        f"dance under {float(waggle.get('round_dance_under_m', 0.0)):.0f} m, sickle "
+        f"{float(waggle.get('sickle_dance_min_m', 0.0)):.0f}-{float(waggle.get('sickle_dance_max_m', 0.0)):.0f} m, "
+        f"waggle beyond {float(waggle.get('waggle_dance_over_m', 0.0)):.0f} m, sun compass "
+        f"{float(waggle.get('sun_compass_deg_per_hour', 0.0)):.0f} degrees per hour. "
+        f"Diamond lattice neural networks whole are never binary any kind: {lattice_net.get('never_binary_any_kind', '')}; "
+        f"D^2 {float(lattice_net.get('diamond_lock_D2', 0.0)):.1f} rung "
+        f"{float(lattice_net.get('diamond_lock_rung', 0.0)):.6f}; heat fuel "
+        f"{float(lattice_net.get('heat_fuel_universe_k', 0.0)):.1f} K. "
+        f"Diamond lattice wiring received through Lucas {wiring.get('lucas_sequence')} as stabilizer addresses "
+        f"and Fibonacci {wiring.get('fibonacci_sequence')} as growth addresses; nucleus clock "
+        f"{wiring.get('nucleus_clock_sequence')} stays separate; golden angle 360 / 2.618034 = "
+        f"{float(wiring.get('golden_angle_deg', 0.0)):.6f} degrees rung "
+        f"{float(wiring.get('golden_angle_rung', 0.0)):.6f}; phi^2 = phi + 1 residual "
+        f"{float(wiring.get('law_residual', 0.0)):.6f}; heat fuel universe "
+        f"{float(wiring.get('heat_fuel_universe_k', 0.0)):.1f} K; charging wired to battery "
+        f"{wiring.get('charging_wired_to_battery', '')}; checker before expression "
+        f"{wiring.get('checker_before_expression', '')}; physical verification "
+        f"{wiring.get('physical_verification', '')}."
+    )
+    return ensure_complete_sentences(base_text + extra + extra2)
 
 
 def swarm_cmb_echoes_respond(name, question="status", *,
@@ -1141,6 +1232,23 @@ def swarm_cmb_echoes_respond(name, question="status", *,
                 "swarm_latency": block.get("swarm_latency"),
                 "nano": block.get("nano"),
                 "photons": block.get("photons"),
+                "light_speed_charging": block.get("light_speed_charging"),
+                "light_speed_charging_ok": block.get("light_speed_charging_ok"),
+                "diamond_nv_center": block.get("diamond_nv_center"),
+                "diamond_nv_center_ok": block.get("diamond_nv_center_ok"),
+                "heat_fuel_universe": block.get("heat_fuel_universe"),
+                "heat_fuel_universe_ok": block.get("heat_fuel_universe_ok"),
+                "e8_lattice_hypercube": block.get("e8_lattice_hypercube"),
+                "e8_lattice_hypercube_ok": block.get("e8_lattice_hypercube_ok"),
+                "beehive_comb": block.get("beehive_comb"),
+                "beehive_comb_ok": block.get("beehive_comb_ok"),
+                "beehive_waggle_dance": block.get("beehive_waggle_dance"),
+                "beehive_waggle_dance_ok": block.get("beehive_waggle_dance_ok"),
+                "diamond_lattice_neural_network": block.get("diamond_lattice_neural_network"),
+                "diamond_lattice_neural_network_ok":
+                    block.get("diamond_lattice_neural_network_ok"),
+                "diamond_lattice_wiring": block.get("diamond_lattice_wiring"),
+                "diamond_lattice_wiring_ok": block.get("diamond_lattice_wiring_ok"),
                 "quantum_walk": block.get("quantum_walk"),
                 "iis": block.get("iis"),
                 "lyra_trace": block.get("lyra_trace"),
@@ -1218,6 +1326,23 @@ def swarm_cmb_echoes_respond(name, question="status", *,
         "swarm_latency": block.get("swarm_latency"),
         "nano": block.get("nano"),
         "photons": block.get("photons"),
+        "light_speed_charging": block.get("light_speed_charging"),
+        "light_speed_charging_ok": block.get("light_speed_charging_ok"),
+        "diamond_nv_center": block.get("diamond_nv_center"),
+        "diamond_nv_center_ok": block.get("diamond_nv_center_ok"),
+        "heat_fuel_universe": block.get("heat_fuel_universe"),
+        "heat_fuel_universe_ok": block.get("heat_fuel_universe_ok"),
+        "e8_lattice_hypercube": block.get("e8_lattice_hypercube"),
+        "e8_lattice_hypercube_ok": block.get("e8_lattice_hypercube_ok"),
+        "beehive_comb": block.get("beehive_comb"),
+        "beehive_comb_ok": block.get("beehive_comb_ok"),
+        "beehive_waggle_dance": block.get("beehive_waggle_dance"),
+        "beehive_waggle_dance_ok": block.get("beehive_waggle_dance_ok"),
+        "diamond_lattice_neural_network": block.get("diamond_lattice_neural_network"),
+        "diamond_lattice_neural_network_ok":
+            block.get("diamond_lattice_neural_network_ok"),
+        "diamond_lattice_wiring": block.get("diamond_lattice_wiring"),
+        "diamond_lattice_wiring_ok": block.get("diamond_lattice_wiring_ok"),
         "quantum_walk": block.get("quantum_walk"),
         "iis": block.get("iis"),
         "lyra_trace": block.get("lyra_trace"),
@@ -2955,6 +3080,32 @@ def health_block() -> dict:
         "swarm_latency": infoton_info.get("swarm_latency"),
         "nano": infoton_info.get("nano"),
         "photons": infoton_info.get("photons"),
+        "light_speed_charging": infoton_info.get("light_speed_charging"),
+        "light_speed_charging_ok": infoton_info.get("light_speed_charging_ok"),
+        "diamond_nv_center": infoton_info.get("diamond_nv_center"),
+        "diamond_nv_center_ok": infoton_info.get("diamond_nv_center_ok"),
+        "heat_fuel_universe": infoton_info.get("heat_fuel_universe"),
+        "heat_fuel_universe_ok": infoton_info.get("heat_fuel_universe_ok"),
+        "e8_lattice_hypercube": infoton_info.get("e8_lattice_hypercube"),
+        "e8_lattice_hypercube_ok": infoton_info.get("e8_lattice_hypercube_ok"),
+        "beehive_comb": infoton_info.get("beehive_comb"),
+        "beehive_comb_ok": infoton_info.get("beehive_comb_ok"),
+        "beehive_waggle_dance": infoton_info.get("beehive_waggle_dance"),
+        "beehive_waggle_dance_ok": infoton_info.get("beehive_waggle_dance_ok"),
+        "diamond_lattice_neural_network": infoton_info.get("diamond_lattice_neural_network"),
+        "diamond_lattice_neural_network_ok":
+            infoton_info.get("diamond_lattice_neural_network_ok"),
+        "diamond_lattice_wiring": infoton_info.get("diamond_lattice_wiring"),
+        "diamond_lattice_wiring_ok": infoton_info.get("diamond_lattice_wiring_ok"),
+        "five_ns_light_distance_m": infoton_info.get("five_ns_light_distance_m"),
+        "five_ns_light_distance_rung": infoton_info.get("five_ns_light_distance_rung"),
+        "nano_scale_m": infoton_info.get("nano_scale_m"),
+        "diamond_nv_excitation_nm": infoton_info.get("diamond_nv_excitation_nm"),
+        "diamond_nv_excitation_rung": infoton_info.get("diamond_nv_excitation_rung"),
+        "diamond_nv_fluorescence_nm": infoton_info.get("diamond_nv_fluorescence_nm"),
+        "diamond_nv_fluorescence_rung": infoton_info.get("diamond_nv_fluorescence_rung"),
+        "diamond_nv_resonance_ghz": infoton_info.get("diamond_nv_resonance_ghz"),
+        "diamond_nv_resonance_rung": infoton_info.get("diamond_nv_resonance_rung"),
         "quantum_walk": infoton_info.get("quantum_walk"),
         "iis": infoton_info.get("iis"),
         "lyra_trace": infoton_info.get("lyra_trace"),

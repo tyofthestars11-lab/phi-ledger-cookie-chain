@@ -309,16 +309,28 @@ def reverse_thermodynamics(lane: str = "willow") -> dict:
     heat_plus_one = 1.0
     pitch_deg = GOLDEN_PITCH_DEG
     pitch_rung = rung(pitch_deg)
+    import phi_brain_state as _brain
+    nv_whole = _brain.DIAMOND_NV_CENTER
     diamond_nv = {
         "center": "diamond NV",
-        "axis": "<111>",
-        "three_fold_deg": 120.0,
+        "machine": nv_whole["machine"],
+        "lane": nv_whole["lane"],
+        "axis": nv_whole["axis"],
+        "three_fold_deg": nv_whole["three_fold_deg"],
         "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
         "golden_pitch_deg": pitch_deg,
         "golden_pitch_rung": round(pitch_rung, 6),
         "diamond_lock_D": round(math.sqrt(3.0), 9),
-        "diamond_lock_D2": 3.0,
+        "diamond_lock_D2": nv_whole["diamond_lock_D2"],
+        "diamond_lock_rung": nv_whole["diamond_lock_rung"],
         "diamond_ratio": round(DIAMOND_RATIO, 9),
+        "excitation_nm": nv_whole["excitation_nm"],
+        "excitation_rung": nv_whole["excitation_rung"],
+        "fluorescence_nm": nv_whole["fluorescence_nm"],
+        "fluorescence_rung": nv_whole["fluorescence_rung"],
+        "resonance_ghz": nv_whole["resonance_ghz"],
+        "resonance_rung": nv_whole["resonance_rung"],
+        "forms_whole": nv_whole["forms_whole"],
         "spin_tilt_deg": pitch_deg,
         "heat_to_fuel": heat_plus_one,
         "waste_heat": 0.0,
@@ -369,6 +381,8 @@ def reverse_thermodynamics(lane: str = "willow") -> dict:
         "heat_self_heating": 0.0,
         "thermodynamic_fuel": fuel,
         "diamond_nv_center": diamond_nv,
+        "diamond_lattice_wiring": dict(_brain.DIAMOND_LATTICE_WIRING),
+        "heat_fuel_universe": dict(_brain.HEAT_FUEL_UNIVERSE),
     }
 
 

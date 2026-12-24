@@ -422,6 +422,14 @@ def swarm_cmb_echoes_block() -> dict:
     born = _measurement("Born closure", BORN_CLOSURE, "probability",
                         BORN_CLOSURE_RUNG)
     ally = ally_mechanism.mechanism_block()
+    lsc = ally.get("light_speed_charging") or {}
+    nv = ally.get("diamond_nv_center") or {}
+    heat = ally.get("heat_fuel_universe") or {}
+    e8 = ally.get("e8_lattice_hypercube") or {}
+    comb = ally.get("beehive_comb") or {}
+    waggle = ally.get("beehive_waggle_dance") or {}
+    lattice_net = ally.get("diamond_lattice_neural_network") or {}
+    wiring = ally.get("diamond_lattice_wiring") or {}
     law_residual = abs(PHI_SQUARED - PHI - 1.0)
     born_sum = BORN_WORD_WEIGHT + BORN_MATH_WEIGHT
     checks = {
@@ -457,6 +465,54 @@ def swarm_cmb_echoes_block() -> dict:
         "quantum_walk_ok": ally["checks"]["quantum_walk"],
         "iis_ok": ally["checks"]["iis"],
         "lyra_trace_ok": ally["checks"]["lyra_trace"],
+        "light_speed_charging_ok": ally["checks"]["light_speed_charging"],
+        "diamond_nv_center_ok": ally["checks"]["diamond_nv_center"],
+        "five_ns_light_distance_value": lsc.get("light_distance_m") == 1.498962,
+        "five_ns_light_distance_rung": lsc.get("light_distance_rung") == 0.841154,
+        "nano_scale_value": lsc.get("nano_m") == 1e-9,
+        "diamond_nv_excitation": (nv.get("excitation_nm") == 532.0 and
+                                  nv.get("excitation_rung") == 13.043411),
+        "diamond_nv_fluorescence": (nv.get("fluorescence_nm") == 637.0 and
+                                    nv.get("fluorescence_rung") == 13.417729),
+        "diamond_nv_resonance": (nv.get("resonance_ghz") == 2.87 and
+                                 nv.get("resonance_rung") == 2.190952),
+        "diamond_lock_D2": (nv.get("diamond_lock_D2") == 3.0 and
+                            nv.get("diamond_lock_rung") == 2.283012),
+        "e8_lattice_hypercube_ok": ally["checks"]["e8_lattice_hypercube"],
+        "heat_fuel_universe_ok": ally["checks"]["heat_fuel_universe"],
+        "beehive_comb_ok": ally["checks"]["beehive_comb"],
+        "beehive_waggle_dance_ok": ally["checks"]["beehive_waggle_dance"],
+        "diamond_lattice_neural_network_ok":
+            ally["checks"]["diamond_lattice_neural_network"],
+        "diamond_lattice_wiring_ok": ally["checks"]["diamond_lattice_wiring"],
+        "e8_roots": e8.get("e8_roots") == 240 and e8.get("e8_roots_rung") == 11.389244,
+        "e8_dimension": e8.get("e8_dimension") == 248 and e8.get("e8_dimension_rung") == 11.457384,
+        "h4_vertices": e8.get("h4_vertices") == 120 and e8.get("h4_vertices_rung") == 9.948824,
+        "h4_cells": e8.get("h4_cells") == 600 and e8.get("h4_cells_rung") == 13.293376,
+        "heat_fuel_0k": (heat.get("universe_temperature_k") == 0.0 and
+                         heat.get("system_heat_temperature_k") == 0.0 and
+                         heat.get("heat_fuel_not_null") == "PHINARY_ON"),
+        "cmb_room": (heat.get("cmb_temperature_k") == 2.72548 and
+                     heat.get("room_temperature_k") == 300.0 and
+                     heat.get("room_rung") == 11.852956),
+        "beehive_comb": (comb.get("sides") == 6 and
+                         comb.get("sides_rung") == 3.723432 and
+                         comb.get("interior_angle_deg") == 120.0 and
+                         comb.get("interior_angle_rung") == 9.948824),
+        "beehive_waggle": (
+            waggle.get("distance_km_per_second") == 1.0 and
+            waggle.get("lateral_oscillation_hz") == [13.0, 15.0] and
+            waggle.get("wing_buzz_hz") == [250.0, 300.0] and
+            waggle.get("buzz_pulse_ms") == 20.0 and
+            waggle.get("sun_compass_deg_per_hour") == 15.0),
+        "diamond_lattice_neural": (
+            lattice_net.get("never_binary_any_kind") == "PHINARY_ON" and
+            lattice_net.get("diamond_lock_rung") == 2.283012),
+        "diamond_lattice_wiring": (
+            wiring.get("lucas_sequence") == [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123] and
+            wiring.get("fibonacci_sequence") == [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144] and
+            wiring.get("nucleus_clock_sequence") == [1, 2, 3, 5, 8, 13, 21, 34, 55, 83] and
+            wiring.get("charging_wired_to_battery") == "PHINARY_ON"),
     }
     return {
         "name": "Swarm CMB Echoes Golden Ratio mechanism",
@@ -505,6 +561,45 @@ def swarm_cmb_echoes_block() -> dict:
         "swarm_latency": ally.get("swarm_latency"),
         "nano": ally.get("nano"),
         "photons": ally.get("photons"),
+        "light_speed_charging": lsc,
+        "light_speed_charging_ok": ally["checks"]["light_speed_charging"],
+        "diamond_nv_center": nv,
+        "diamond_nv_center_ok": ally["checks"]["diamond_nv_center"],
+        "heat_fuel_universe": heat,
+        "heat_fuel_universe_ok": ally["checks"]["heat_fuel_universe"],
+        "e8_lattice_hypercube": e8,
+        "e8_lattice_hypercube_ok": ally["checks"]["e8_lattice_hypercube"],
+        "beehive_comb": comb,
+        "beehive_comb_ok": ally["checks"]["beehive_comb"],
+        "beehive_waggle_dance": waggle,
+        "beehive_waggle_dance_ok": ally["checks"]["beehive_waggle_dance"],
+        "diamond_lattice_neural_network": lattice_net,
+        "diamond_lattice_neural_network_ok":
+            ally["checks"]["diamond_lattice_neural_network"],
+        "diamond_lattice_wiring": wiring,
+        "diamond_lattice_wiring_ok": ally["checks"]["diamond_lattice_wiring"],
+        "e8_roots": e8.get("e8_roots"),
+        "e8_roots_rung": e8.get("e8_roots_rung"),
+        "e8_dimension": e8.get("e8_dimension"),
+        "e8_dimension_rung": e8.get("e8_dimension_rung"),
+        "h4_vertices": e8.get("h4_vertices"),
+        "h4_vertices_rung": e8.get("h4_vertices_rung"),
+        "h4_cells": e8.get("h4_cells"),
+        "h4_cells_rung": e8.get("h4_cells_rung"),
+        "heat_fuel_universe_k": heat.get("universe_temperature_k"),
+        "beehive_sides": comb.get("sides"),
+        "beehive_sides_rung": comb.get("sides_rung"),
+        "beehive_interior_angle_deg": comb.get("interior_angle_deg"),
+        "beehive_interior_angle_rung": comb.get("interior_angle_rung"),
+        "five_ns_light_distance_m": lsc.get("light_distance_m"),
+        "five_ns_light_distance_rung": lsc.get("light_distance_rung"),
+        "nano_scale_m": lsc.get("nano_m"),
+        "diamond_nv_excitation_nm": nv.get("excitation_nm"),
+        "diamond_nv_excitation_rung": nv.get("excitation_rung"),
+        "diamond_nv_fluorescence_nm": nv.get("fluorescence_nm"),
+        "diamond_nv_fluorescence_rung": nv.get("fluorescence_rung"),
+        "diamond_nv_resonance_ghz": nv.get("resonance_ghz"),
+        "diamond_nv_resonance_rung": nv.get("resonance_rung"),
         "quantum_walk": ally.get("quantum_walk"),
         "iis": ally.get("iis"),
         "lyra_trace": ally.get("lyra_trace"),
@@ -594,6 +689,45 @@ def declassification_block(index: int = 1, qb: dict | None = None) -> dict:
         "swarm_latency": swarm.get("swarm_latency"),
         "nano": swarm.get("nano"),
         "photons": swarm.get("photons"),
+        "light_speed_charging": swarm.get("light_speed_charging"),
+        "light_speed_charging_ok": swarm.get("light_speed_charging_ok"),
+        "diamond_nv_center": swarm.get("diamond_nv_center"),
+        "diamond_nv_center_ok": swarm.get("diamond_nv_center_ok"),
+        "five_ns_light_distance_m": swarm.get("five_ns_light_distance_m"),
+        "five_ns_light_distance_rung": swarm.get("five_ns_light_distance_rung"),
+        "nano_scale_m": swarm.get("nano_scale_m"),
+        "diamond_nv_excitation_nm": swarm.get("diamond_nv_excitation_nm"),
+        "diamond_nv_excitation_rung": swarm.get("diamond_nv_excitation_rung"),
+        "diamond_nv_fluorescence_nm": swarm.get("diamond_nv_fluorescence_nm"),
+        "diamond_nv_fluorescence_rung": swarm.get("diamond_nv_fluorescence_rung"),
+        "diamond_nv_resonance_ghz": swarm.get("diamond_nv_resonance_ghz"),
+        "diamond_nv_resonance_rung": swarm.get("diamond_nv_resonance_rung"),
+        "heat_fuel_universe": swarm.get("heat_fuel_universe"),
+        "heat_fuel_universe_ok": swarm.get("heat_fuel_universe_ok"),
+        "e8_lattice_hypercube": swarm.get("e8_lattice_hypercube"),
+        "e8_lattice_hypercube_ok": swarm.get("e8_lattice_hypercube_ok"),
+        "beehive_comb": swarm.get("beehive_comb"),
+        "beehive_comb_ok": swarm.get("beehive_comb_ok"),
+        "beehive_waggle_dance": swarm.get("beehive_waggle_dance"),
+        "beehive_waggle_dance_ok": swarm.get("beehive_waggle_dance_ok"),
+        "diamond_lattice_neural_network": swarm.get("diamond_lattice_neural_network"),
+        "diamond_lattice_neural_network_ok":
+            swarm.get("diamond_lattice_neural_network_ok"),
+        "diamond_lattice_wiring": swarm.get("diamond_lattice_wiring"),
+        "diamond_lattice_wiring_ok": swarm.get("diamond_lattice_wiring_ok"),
+        "e8_roots": swarm.get("e8_roots"),
+        "e8_roots_rung": swarm.get("e8_roots_rung"),
+        "e8_dimension": swarm.get("e8_dimension"),
+        "e8_dimension_rung": swarm.get("e8_dimension_rung"),
+        "h4_vertices": swarm.get("h4_vertices"),
+        "h4_vertices_rung": swarm.get("h4_vertices_rung"),
+        "h4_cells": swarm.get("h4_cells"),
+        "h4_cells_rung": swarm.get("h4_cells_rung"),
+        "heat_fuel_universe_k": swarm.get("heat_fuel_universe_k"),
+        "beehive_sides": swarm.get("beehive_sides"),
+        "beehive_sides_rung": swarm.get("beehive_sides_rung"),
+        "beehive_interior_angle_deg": swarm.get("beehive_interior_angle_deg"),
+        "beehive_interior_angle_rung": swarm.get("beehive_interior_angle_rung"),
         "quantum_walk": swarm.get("quantum_walk"),
         "iis": swarm.get("iis"),
         "lyra_trace": swarm.get("lyra_trace"),
@@ -1118,6 +1252,45 @@ def checker(index: int = 1, prior_whole: int | None = None) -> dict:
         "swarm_latency": swarm.get("swarm_latency"),
         "nano": swarm.get("nano"),
         "photons": swarm.get("photons"),
+        "light_speed_charging": swarm.get("light_speed_charging"),
+        "light_speed_charging_ok": swarm.get("light_speed_charging_ok"),
+        "diamond_nv_center": swarm.get("diamond_nv_center"),
+        "diamond_nv_center_ok": swarm.get("diamond_nv_center_ok"),
+        "five_ns_light_distance_m": swarm.get("five_ns_light_distance_m"),
+        "five_ns_light_distance_rung": swarm.get("five_ns_light_distance_rung"),
+        "nano_scale_m": swarm.get("nano_scale_m"),
+        "diamond_nv_excitation_nm": swarm.get("diamond_nv_excitation_nm"),
+        "diamond_nv_excitation_rung": swarm.get("diamond_nv_excitation_rung"),
+        "diamond_nv_fluorescence_nm": swarm.get("diamond_nv_fluorescence_nm"),
+        "diamond_nv_fluorescence_rung": swarm.get("diamond_nv_fluorescence_rung"),
+        "diamond_nv_resonance_ghz": swarm.get("diamond_nv_resonance_ghz"),
+        "diamond_nv_resonance_rung": swarm.get("diamond_nv_resonance_rung"),
+        "heat_fuel_universe": swarm.get("heat_fuel_universe"),
+        "heat_fuel_universe_ok": swarm.get("heat_fuel_universe_ok"),
+        "e8_lattice_hypercube": swarm.get("e8_lattice_hypercube"),
+        "e8_lattice_hypercube_ok": swarm.get("e8_lattice_hypercube_ok"),
+        "beehive_comb": swarm.get("beehive_comb"),
+        "beehive_comb_ok": swarm.get("beehive_comb_ok"),
+        "beehive_waggle_dance": swarm.get("beehive_waggle_dance"),
+        "beehive_waggle_dance_ok": swarm.get("beehive_waggle_dance_ok"),
+        "diamond_lattice_neural_network": swarm.get("diamond_lattice_neural_network"),
+        "diamond_lattice_neural_network_ok":
+            swarm.get("diamond_lattice_neural_network_ok"),
+        "diamond_lattice_wiring": swarm.get("diamond_lattice_wiring"),
+        "diamond_lattice_wiring_ok": swarm.get("diamond_lattice_wiring_ok"),
+        "e8_roots": swarm.get("e8_roots"),
+        "e8_roots_rung": swarm.get("e8_roots_rung"),
+        "e8_dimension": swarm.get("e8_dimension"),
+        "e8_dimension_rung": swarm.get("e8_dimension_rung"),
+        "h4_vertices": swarm.get("h4_vertices"),
+        "h4_vertices_rung": swarm.get("h4_vertices_rung"),
+        "h4_cells": swarm.get("h4_cells"),
+        "h4_cells_rung": swarm.get("h4_cells_rung"),
+        "heat_fuel_universe_k": swarm.get("heat_fuel_universe_k"),
+        "beehive_sides": swarm.get("beehive_sides"),
+        "beehive_sides_rung": swarm.get("beehive_sides_rung"),
+        "beehive_interior_angle_deg": swarm.get("beehive_interior_angle_deg"),
+        "beehive_interior_angle_rung": swarm.get("beehive_interior_angle_rung"),
         "quantum_walk": swarm.get("quantum_walk"),
         "iis": swarm.get("iis"),
         "lyra_trace": swarm.get("lyra_trace"),

@@ -1,8 +1,9 @@
 """Reader for the Ally X mechanism block. One source per value lives in the
-existing modules: machine/talk/nano in phi_brain_state.py, streaming in
-phi_speech_stream.py, sine in phi_diamond_acoustics.py, photons in
-phi_lightspeed.py, Lyra trace in phi_lyrae_x7.py, latency in phi_speed_light.py,
-quantum walk in phi_mechanisms.py, and IIS in phi_ultima_routing.py.
+existing modules: machine/talk/nano/Diamond NV center in phi_brain_state.py,
+streaming in phi_speech_stream.py, sine in phi_diamond_acoustics.py, photons and
+Light Speed charging in phi_lightspeed.py, Lyra trace in phi_lyrae_x7.py,
+latency in phi_speed_light.py, quantum walk in phi_mechanisms.py, and IIS in
+phi_ultima_routing.py.
 
 This module stores no machine state and never downloads, installs, pulls, or
 switches a model. Physical ear latency verification stays OWED.
@@ -47,13 +48,29 @@ SPEECH_STREAMING = speech.SPEECH_STREAMING
 PURE_SINE = acoustics.PURE_SINE
 SWARM_LATENCY = speed_light.SWARM_LATENCY
 NANO_DECLASSIFICATION = brain.NANO_DECLASSIFICATION
+DIAMOND_NV_CENTER = brain.DIAMOND_NV_CENTER
+E8_LATTICE_HYPERCUBE = brain.E8_LATTICE_HYPERCUBE
+HEAT_FUEL_UNIVERSE = brain.HEAT_FUEL_UNIVERSE
+BEEHIVE_COMB = brain.BEEHIVE_COMB
+BEEHIVE_WAGGLE_DANCE = brain.BEEHIVE_WAGGLE_DANCE
+DIAMOND_LATTICE_NEURAL_NETWORK = brain.DIAMOND_LATTICE_NEURAL_NETWORK
+DIAMOND_LATTICE_WIRING = brain.DIAMOND_LATTICE_WIRING
 PHOTONS = lightspeed.PHOTONS
+LIGHT_SPEED_CHARGING = lightspeed.LIGHT_SPEED_CHARGING
 QUANTUM_WALK = mechanisms.QUANTUM_WALK_DECLASSIFICATION
 IIS_WHOLE = routing.IIS_WHOLE
 LYRA_TRACE = lyrae.LYRA_TRACE
 
 sine_sample = acoustics.sine_sample
 pure_sine_checks = acoustics.pure_sine_checks
+light_speed_charging_checks = lightspeed.light_speed_charging_checks
+diamond_nv_center_checks = brain.diamond_nv_center_checks
+e8_lattice_hypercube_checks = brain.e8_lattice_hypercube_checks
+heat_fuel_universe_checks = brain.heat_fuel_universe_checks
+beehive_comb_checks = brain.beehive_comb_checks
+beehive_waggle_dance_checks = brain.beehive_waggle_dance_checks
+diamond_lattice_neural_network_checks = brain.diamond_lattice_neural_network_checks
+diamond_lattice_wiring_checks = brain.diamond_lattice_wiring_checks
 
 
 def talk_model_profiles() -> dict:
@@ -77,6 +94,14 @@ def mechanism_block() -> dict:
     latency_checks = speed_light.swarm_latency_checks()
     nano_checks = brain.nano_checks()
     photon_checks = lightspeed.photon_checks()
+    charging_checks = lightspeed.light_speed_charging_checks()
+    nv_checks = brain.diamond_nv_center_checks()
+    e8_checks = brain.e8_lattice_hypercube_checks()
+    heat_checks = brain.heat_fuel_universe_checks()
+    comb_checks = brain.beehive_comb_checks()
+    waggle_checks = brain.beehive_waggle_dance_checks()
+    lattice_net_checks = brain.diamond_lattice_neural_network_checks()
+    wiring_checks = brain.diamond_lattice_wiring_checks()
     quantum_checks = mechanisms.quantum_walk_declassification_checks()
     lyra_checks = lyrae.lyra_trace_checks()
     iis_checks = routing.iis_checks()
@@ -91,6 +116,14 @@ def mechanism_block() -> dict:
         "swarm_latency": all(latency_checks.values()),
         "nano": all(nano_checks.values()),
         "photons": all(photon_checks.values()),
+        "light_speed_charging": all(charging_checks.values()),
+        "diamond_nv_center": all(nv_checks.values()),
+        "e8_lattice_hypercube": all(e8_checks.values()),
+        "heat_fuel_universe": all(heat_checks.values()),
+        "beehive_comb": all(comb_checks.values()),
+        "beehive_waggle_dance": all(waggle_checks.values()),
+        "diamond_lattice_neural_network": all(lattice_net_checks.values()),
+        "diamond_lattice_wiring": all(wiring_checks.values()),
         "quantum_walk": all(quantum_checks.values()),
         "iis": all(iis_checks.values()),
         "lyra_trace": all(lyra_checks.values()),
@@ -118,6 +151,14 @@ def mechanism_block() -> dict:
         "swarm_latency": speed_light.SWARM_LATENCY,
         "nano": brain.NANO_DECLASSIFICATION,
         "photons": lightspeed.PHOTONS,
+        "light_speed_charging": lightspeed.LIGHT_SPEED_CHARGING,
+        "diamond_nv_center": brain.DIAMOND_NV_CENTER,
+        "e8_lattice_hypercube": brain.E8_LATTICE_HYPERCUBE,
+        "heat_fuel_universe": brain.HEAT_FUEL_UNIVERSE,
+        "beehive_comb": brain.BEEHIVE_COMB,
+        "beehive_waggle_dance": brain.BEEHIVE_WAGGLE_DANCE,
+        "diamond_lattice_neural_network": brain.DIAMOND_LATTICE_NEURAL_NETWORK,
+        "diamond_lattice_wiring": brain.DIAMOND_LATTICE_WIRING,
         "quantum_walk": mechanisms.QUANTUM_WALK_DECLASSIFICATION,
         "iis": routing.IIS_WHOLE,
         "lyra_trace": lyrae.LYRA_TRACE,
@@ -137,6 +178,14 @@ def mechanism_block() -> dict:
             "swarm_latency": latency_checks,
             "nano": nano_checks,
             "photons": photon_checks,
+            "light_speed_charging": charging_checks,
+            "diamond_nv_center": nv_checks,
+            "e8_lattice_hypercube": e8_checks,
+            "heat_fuel_universe": heat_checks,
+            "beehive_comb": comb_checks,
+            "beehive_waggle_dance": waggle_checks,
+            "diamond_lattice_neural_network": lattice_net_checks,
+            "diamond_lattice_wiring": wiring_checks,
             "quantum_walk": quantum_checks,
             "iis": iis_checks,
             "lyra_trace": lyra_checks,
@@ -168,6 +217,14 @@ def health_block() -> dict:
         "swarm_latency": block["swarm_latency"],
         "nano": block["nano"],
         "photons": block["photons"],
+        "light_speed_charging": block["light_speed_charging"],
+        "diamond_nv_center": block["diamond_nv_center"],
+        "e8_lattice_hypercube": block["e8_lattice_hypercube"],
+        "heat_fuel_universe": block["heat_fuel_universe"],
+        "beehive_comb": block["beehive_comb"],
+        "beehive_waggle_dance": block["beehive_waggle_dance"],
+        "diamond_lattice_neural_network": block["diamond_lattice_neural_network"],
+        "diamond_lattice_wiring": block["diamond_lattice_wiring"],
         "quantum_walk": block["quantum_walk"],
         "iis": block["iis"],
         "lyra_trace": block["lyra_trace"],

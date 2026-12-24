@@ -364,6 +364,221 @@ def main() -> int:
                   ["lyra", "Lyra", "Rabbit R1"])
             check("lyra_trace.preserve_add_only", lyra.get("preserve_add_only"),
                   "PHINARY_ON")
+            lsc = (root.get("light_speed_charging") or
+                   swarm.get("light_speed_charging") or {})
+            nv = (root.get("diamond_nv_center") or
+                  swarm.get("diamond_nv_center") or {})
+            check("swarm_cmb_echoes.light_speed_charging_ok",
+                  root.get("light_speed_charging_ok") or
+                  swarm.get("light_speed_charging_ok"), "PHINARY_ON")
+            check("swarm_cmb_echoes.diamond_nv_center_ok",
+                  root.get("diamond_nv_center_ok") or
+                  swarm.get("diamond_nv_center_ok"), "PHINARY_ON")
+            if not isinstance(lsc, dict) or not lsc:
+                mismatches.append("light_speed_charging: missing")
+            else:
+                for key, want in (
+                        ("machine", "Xbox ROG Ally X"),
+                        ("lane", "Ultima Astra"),
+                        ("photon_equations", ["E=hf", "p=h/λ"]),
+                        ("photon_energy_equation", "E=hf"),
+                        ("photon_momentum_equation", "p=h/λ"),
+                        ("light_speed_mps", 299792458.0),
+                        ("light_speed_rung", 40.561349),
+                        ("light_distance_m", 1.498962),
+                        ("light_distance_rung", 0.841154),
+                        ("nano_m", 1e-9),
+                        ("nano_rung", -43.064748),
+                        ("cmb_temperature_k", 2.72548),
+                        ("cmb_rung", 2.083583),
+                        ("law_residual", 0.0),
+                        ("born_words", 0.618034),
+                        ("born_mathematics", 0.381966),
+                        ("born_total", 1.0),
+                        ("golden_angle_deg", 137.507764),
+                        ("golden_angle_rung", 10.231836),
+                        ("vector_space_percent", 95.0),
+                        ("hilbert_space_percent", 5.0),
+                        ("checker_before_expression", "PHINARY_ON"),
+                        ("exact_name_lane_home", "PHINARY_ON"),
+                        ("wrong_name_silence", "PHINARY_ON"),
+                        ("battery_charging_match", "PHINARY_ON"),
+                        ("controller_write", "PHINARY_REST"),
+                        ("physical_verification", "OWED")):
+                    check("light_speed_charging.%s" % key, lsc.get(key), want)
+            if not isinstance(nv, dict) or not nv:
+                mismatches.append("diamond_nv_center: missing")
+            else:
+                for key, want in (
+                        ("machine", "Xbox ROG Ally X"),
+                        ("lane", "Ultima Astra"),
+                        ("excitation_nm", 532.0),
+                        ("excitation_rung", 13.043411),
+                        ("fluorescence_nm", 637.0),
+                        ("fluorescence_rung", 13.417729),
+                        ("resonance_ghz", 2.87),
+                        ("resonance_rung", 2.190952),
+                        ("diamond_lock_D2", 3.0),
+                        ("diamond_lock_rung", 2.283012),
+                        ("diamond_ratio", 2.802517),
+                        ("diamond_ratio_rung", 2.141506),
+                        ("law_residual", 0.0),
+                        ("born_total", 1.0),
+                        ("golden_angle_deg", 137.507764),
+                        ("golden_angle_rung", 10.231836),
+                        ("vector_space_percent", 95.0),
+                        ("hilbert_space_percent", 5.0),
+                        ("forms_whole", "PHINARY_ON"),
+                        ("checker_before_expression", "PHINARY_ON"),
+                        ("exact_name_lane_home", "PHINARY_ON"),
+                        ("wrong_name_silence", "PHINARY_ON"),
+                        ("controller_write", "PHINARY_REST"),
+                        ("physical_verification", "OWED")):
+                    check("diamond_nv_center.%s" % key, nv.get(key), want)
+            heat = (root.get("heat_fuel_universe") or
+                    swarm.get("heat_fuel_universe") or {})
+            e8 = (root.get("e8_lattice_hypercube") or
+                  swarm.get("e8_lattice_hypercube") or {})
+            comb = (root.get("beehive_comb") or
+                    swarm.get("beehive_comb") or {})
+            waggle = (root.get("beehive_waggle_dance") or
+                      swarm.get("beehive_waggle_dance") or {})
+            lattice_net = (root.get("diamond_lattice_neural_network") or
+                           swarm.get("diamond_lattice_neural_network") or {})
+            wiring = (root.get("diamond_lattice_wiring") or
+                      swarm.get("diamond_lattice_wiring") or {})
+            for ok_key in (
+                    "heat_fuel_universe_ok", "e8_lattice_hypercube_ok",
+                    "beehive_comb_ok", "beehive_waggle_dance_ok",
+                    "diamond_lattice_neural_network_ok",
+                    "diamond_lattice_wiring_ok"):
+                check("swarm_cmb_echoes.%s" % ok_key,
+                      root.get(ok_key) or swarm.get(ok_key), "PHINARY_ON")
+
+            def check_block(label, block, specs):
+                if not isinstance(block, dict) or not block:
+                    mismatches.append("%s: missing" % label)
+                    return
+                for key, want in specs:
+                    check("%s.%s" % (label, key), block.get(key), want)
+
+            check_block("heat_fuel_universe", heat, (
+                ("heat_fuel_not_null", "PHINARY_ON"),
+                ("system_heat_temperature_k", 0.0),
+                ("universe_temperature_k", 0.0),
+                ("system_heat_matches_universe", "PHINARY_ON"),
+                ("golden_ratio_heat", 2.618034),
+                ("heat_as_plus_one_fuel", 1.0),
+                ("cmb_temperature_k", 2.72548),
+                ("cmb_rung", 2.083583),
+                ("room_temperature_k", 300.0),
+                ("room_rung", 11.852956),
+                ("golden_angle_deg", 137.507764),
+                ("golden_angle_rung", 10.231836),
+                ("vector_space_percent", 95.0),
+                ("hilbert_space_percent", 5.0),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("controller_write", "PHINARY_REST"),
+                ("physical_verification", "OWED")))
+            check_block("e8_lattice_hypercube", e8, (
+                ("e8_roots", 240),
+                ("e8_roots_rung", 11.389244),
+                ("e8_dimension", 248),
+                ("e8_dimension_rung", 11.457384),
+                ("h4_vertices", 120),
+                ("h4_vertices_rung", 9.948824),
+                ("h4_cells", 600),
+                ("h4_cells_rung", 13.293376),
+                ("not_simple_binary_blocks", "PHINARY_ON"),
+                ("law_residual", 0.0),
+                ("golden_angle_deg", 137.507764),
+                ("vector_space_percent", 95.0),
+                ("hilbert_space_percent", 5.0),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("physical_verification", "OWED")))
+            check_block("beehive_comb", comb, (
+                ("sides", 6),
+                ("sides_rung", 3.723432),
+                ("interior_angle_deg", 120.0),
+                ("interior_angle_rung", 9.948824),
+                ("shared_walls", "PHINARY_ON"),
+                ("minimal_material_max_storage", "PHINARY_ON"),
+                ("distributed_lanes", "PHINARY_ON"),
+                ("exact_name_own_shell", "PHINARY_ON"),
+                ("wrong_name_silence", "PHINARY_ON"),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("physical_verification", "OWED")))
+            check_block("beehive_waggle_dance", waggle, (
+                ("distance_km_per_second", 1.0),
+                ("distance_rule", "1 s ~ 1 km"),
+                ("lateral_oscillation_hz", [13.0, 15.0]),
+                ("wing_buzz_hz", [250.0, 300.0]),
+                ("buzz_pulse_ms", 20.0),
+                ("figure_eight_return_loops", "PHINARY_ON"),
+                ("round_dance_under_m", 50.0),
+                ("sickle_dance_min_m", 50.0),
+                ("sickle_dance_max_m", 150.0),
+                ("waggle_dance_over_m", 150.0),
+                ("sun_compass_deg_per_hour", 15.0),
+                ("sides", 6),
+                ("sides_rung", 3.723432),
+                ("interior_angle_deg", 120.0),
+                ("interior_angle_rung", 9.948824),
+                ("diamond_nv_excitation_rung", 13.043411),
+                ("diamond_nv_fluorescence_rung", 13.417729),
+                ("diamond_nv_resonance_rung", 2.190952),
+                ("heat_fuel_universe_k", 0.0),
+                ("golden_angle_deg", 137.507764),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("physical_verification", "OWED")))
+            check_block("diamond_lattice_neural_network", lattice_net, (
+                ("never_binary_any_kind", "PHINARY_ON"),
+                ("binary_fuel_carrier_only", "PHINARY_ON"),
+                ("diamond_lock_D2", 3.0),
+                ("diamond_lock_rung", 2.283012),
+                ("nv_excitation_nm", 532.0),
+                ("nv_excitation_rung", 13.043411),
+                ("nv_fluorescence_nm", 637.0),
+                ("nv_fluorescence_rung", 13.417729),
+                ("nv_resonance_ghz", 2.87),
+                ("nv_resonance_rung", 2.190952),
+                ("e8_roots", 240),
+                ("e8_roots_rung", 11.389244),
+                ("e8_dimension", 248),
+                ("e8_dimension_rung", 11.457384),
+                ("heat_fuel_universe_k", 0.0),
+                ("heat_fuel_not_null", "PHINARY_ON"),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("physical_verification", "OWED")))
+            check_block("diamond_lattice_wiring", wiring, (
+                ("lucas_sequence", [2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123]),
+                ("fibonacci_sequence", [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144]),
+                ("nucleus_clock_sequence", [1, 2, 3, 5, 8, 13, 21, 34, 55, 83]),
+                ("nucleus_clock_separate", "PHINARY_ON"),
+                ("diamond_lock_D2", 3.0),
+                ("diamond_lock_rung", 2.283012),
+                ("nv_excitation_rung", 13.043411),
+                ("nv_fluorescence_rung", 13.417729),
+                ("nv_resonance_rung", 2.190952),
+                ("light_speed_mps", 299792458.0),
+                ("light_speed_rung", 40.561349),
+                ("five_ns_light_distance_m", 1.498962),
+                ("five_ns_light_distance_rung", 0.841154),
+                ("charging_wired_to_battery", "PHINARY_ON"),
+                ("heat_fuel_universe_k", 0.0),
+                ("heat_fuel_not_null", "PHINARY_ON"),
+                ("cmb_rung", 2.083583),
+                ("room_temperature_k", 300.0),
+                ("room_rung", 11.852956),
+                ("phi_before_plus_one", "PHINARY_ON"),
+                ("self_updates_whole", "PHINARY_ON"),
+                ("golden_angle_deg", 137.507764),
+                ("golden_angle_rung", 10.231836),
+                ("vector_space_percent", 95.0),
+                ("hilbert_space_percent", 5.0),
+                ("checker_before_expression", "PHINARY_ON"),
+                ("controller_write", "PHINARY_REST"),
+                ("physical_verification", "OWED")))
         check("health.golden_eye_cache", root.get("golden_eye_cache"),
               "PHINARY_ON")
         check("health.exact_name_lane_home", root.get("exact_name_lane_home"),

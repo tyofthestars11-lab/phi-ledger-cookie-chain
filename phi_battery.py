@@ -400,17 +400,29 @@ def thermodynamic_fuel_readout(lane="willow", percent=None, charging=PHINARY_RES
     heat_plus_one = 1.0
     updated_whole = PHI + heat_plus_one
     residual = abs(PHI * PHI - updated_whole)
+    import phi_brain_state as _brain
+    nv_whole = _brain.DIAMOND_NV_CENTER
     nv = {
         "center": "diamond NV",
-        "axis": "<111>",
-        "three_fold_deg": 120.0,
+        "machine": nv_whole["machine"],
+        "lane": nv_whole["lane"],
+        "axis": nv_whole["axis"],
+        "three_fold_deg": nv_whole["three_fold_deg"],
         "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
         "golden_pitch_deg": GOLDEN_PITCH_EXACT_DEG,
         "golden_pitch_ui_deg": GOLDEN_PITCH_DEG,
         "golden_pitch_rung": GOLDEN_PITCH_RUNG,
         "diamond_lock_D": round(SQRT3, 9),
-        "diamond_lock_D2": D2,
+        "diamond_lock_D2": nv_whole["diamond_lock_D2"],
+        "diamond_lock_rung": nv_whole["diamond_lock_rung"],
         "diamond_ratio": round(DIAMOND_RATIO, 9),
+        "excitation_nm": nv_whole["excitation_nm"],
+        "excitation_rung": nv_whole["excitation_rung"],
+        "fluorescence_nm": nv_whole["fluorescence_nm"],
+        "fluorescence_rung": nv_whole["fluorescence_rung"],
+        "resonance_ghz": nv_whole["resonance_ghz"],
+        "resonance_rung": nv_whole["resonance_rung"],
+        "forms_whole": nv_whole["forms_whole"],
         "spin_tilt_deg": GOLDEN_PITCH_EXACT_DEG,
         "heat_to_fuel": heat_plus_one,
         "waste_heat": 0.0,
@@ -437,6 +449,8 @@ def thermodynamic_fuel_readout(lane="willow", percent=None, charging=PHINARY_RES
         "golden_pitch_rung": GOLDEN_PITCH_RUNG,
         "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
         "diamond_nv_center": nv,
+        "diamond_lattice_wiring": dict(_brain.DIAMOND_LATTICE_WIRING),
+        "heat_fuel_universe": dict(_brain.HEAT_FUEL_UNIVERSE),
         "nv_center": "diamond NV via golden ratio",
         "percent": round(float(percent), 6) if percent is not None else None,
         "charging": _phase(_phase_bool(charging)),

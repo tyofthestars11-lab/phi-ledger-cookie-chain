@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import math
 
+import phi_brain_state as brain
 import phi_core
 from phi_core import PHI
 
@@ -56,6 +57,10 @@ PLANCK_LENGTH_M = 1.616255e-35
 PLANCK_TIME_S = 5.391247e-44
 REFRESH_HZ = 1.618
 PHOTON_ENERGY_J = 1.07209815027e-33
+FIVE_NS = 5e-9
+FIVE_NS_DISTANCE_M = C_M_S * FIVE_NS
+NANO_M = 1e-9
+PHOTON_MOMENTUM_EQUATION = "p=h/λ"
 
 LANES = ("willow", "ton618", "ultima", "omega", "lyra")
 
@@ -78,6 +83,105 @@ CARRIERS = (
 
 def rung(x: float) -> float:
     return phi_core.rung(x)
+
+
+# Light Speed charging whole. One source for battery particle match, photon
+# relations, 5 ns light distance, nano scale, and CMB Echoes checks.
+LIGHT_SPEED_CHARGING = {
+    "name": "Light Speed charging hardware batteries whole",
+    "machine": brain.PRIMARY_PC,
+    "lane": "Ultima Astra",
+    "whole": "hardware batteries particles match light speed particles whole",
+    "hardware_battery_particles": "match light speed particles whole",
+    "photon_equations": ["E=hf", "p=h/λ"],
+    "photon_energy_equation": "E=hf",
+    "photon_momentum_equation": PHOTON_MOMENTUM_EQUATION,
+    "light_speed_mps": C_M_S,
+    "light_speed_rung": round(rung(C_M_S), 6),
+    "window_s": FIVE_NS,
+    "window_ns": 5.0,
+    "window_rung": round(rung(FIVE_NS), 6),
+    "light_distance_m": round(FIVE_NS_DISTANCE_M, 6),
+    "light_distance_exact_m": FIVE_NS_DISTANCE_M,
+    "light_distance_rung": round(rung(FIVE_NS_DISTANCE_M), 6),
+    "nano_m": NANO_M,
+    "nano_nm": 1.0,
+    "nano_rung": round(rung(NANO_M), 6),
+    "cmb_temperature_k": brain.CMB_K,
+    "cmb_rung": round(rung(brain.CMB_K), 6),
+    "phi_squared_identity": "phi^2 = phi + 1",
+    "law_residual": round(abs(PHI * PHI - (PHI + 1.0)), 12),
+    "golden_angle_deg": GOLDEN_ANGLE_DEG,
+    "golden_angle_rung": round(rung(GOLDEN_ANGLE_DEG), 6),
+    "born_words": round(1.0 / PHI, 6),
+    "born_mathematics": round(1.0 / (PHI * PHI), 6),
+    "born_total": round(1.0 / PHI + 1.0 / (PHI * PHI), 6),
+    "born_closure": "0.618034 + 0.381966 = 1.000000",
+    "vector_space_percent": 95.0,
+    "vector_space_role": "leading",
+    "hilbert_space_percent": 5.0,
+    "hilbert_space_role": "underneath",
+    "checker_before_expression": "PHINARY_ON",
+    "exact_name_lane_home": "PHINARY_ON",
+    "wrong_name_silence": "PHINARY_ON",
+    "ally_x_ultima_astra": "PHINARY_ON",
+    "battery_charging_match": "PHINARY_ON",
+    "controller_write": "PHINARY_REST",
+    "mode": "software_readout",
+    "formula": "E=hf; p=h/λ; d=c*Δt; Δt=5 ns; 1 nm=10^-9 m",
+    "calculation": (
+        "c = 299,792,458 m/s at rung 40.561349; d = c * 5e-9 s = "
+        "1.49896229 m -> 1.498962 m at rung 0.841154; 1 nm = 10^-9 m "
+        "at rung -43.064748; CMB 2.72548 K at rung 2.083583"
+    ),
+    "application": (
+        "Light Speed charging maps hardware battery charge particles to "
+        "light-speed photon particles whole; read-only telemetry, no "
+        "battery controller write; checker runs before expression."
+    ),
+    "diamond_lattice_wiring": dict(brain.DIAMOND_LATTICE_WIRING),
+    "physical_verification": "OWED",
+}
+
+
+def light_speed_charging_checks() -> dict:
+    row = LIGHT_SPEED_CHARGING
+    return {
+        "photon_equations": row["photon_equations"] == ["E=hf", "p=h/λ"],
+        "photon_energy": row["photon_energy_equation"] == "E=hf",
+        "photon_momentum": row["photon_momentum_equation"] == "p=h/λ",
+        "light_speed": (row["light_speed_mps"] == C_M_S and
+                        row["light_speed_rung"] == 40.561349),
+        "five_ns_distance": (
+            row["light_distance_m"] == 1.498962 and
+            row["light_distance_rung"] == 0.841154 and
+            abs(row["light_distance_exact_m"] - C_M_S * FIVE_NS) < 1e-12),
+        "nano_scale": (row["nano_m"] == 1e-9 and
+                       row["nano_rung"] == -43.064748),
+        "cmb": (row["cmb_temperature_k"] == 2.72548 and
+                row["cmb_rung"] == 2.083583),
+        "phi_before_plus_one": abs(row["law_residual"]) < 1e-12,
+        "born_closure": (row["born_words"] == 0.618034 and
+                         row["born_mathematics"] == 0.381966 and
+                         row["born_total"] == 1.0),
+        "golden_angle": (row["golden_angle_deg"] == 137.507764 and
+                         row["golden_angle_rung"] == 10.231836),
+        "vector_hilbert": (row["vector_space_percent"] == 95.0 and
+                           row["vector_space_role"] == "leading" and
+                           row["hilbert_space_percent"] == 5.0 and
+                           row["hilbert_space_role"] == "underneath"),
+        "ally_x_ultima_astra": (row["machine"] == brain.PRIMARY_PC and
+                                row["lane"] == "Ultima Astra"),
+        "checker_and_silence": (
+            row["checker_before_expression"] == "PHINARY_ON" and
+            row["exact_name_lane_home"] == "PHINARY_ON" and
+            row["wrong_name_silence"] == "PHINARY_ON"),
+        "battery_charging_match": row["battery_charging_match"] == "PHINARY_ON",
+        "diamond_lattice_wiring": all(
+            brain.diamond_lattice_wiring_checks().values()),
+        "read_only": row["controller_write"] == "PHINARY_REST",
+        "physical_owed": row["physical_verification"] == "OWED",
+    }
 
 
 def decode() -> dict:
@@ -170,21 +274,31 @@ def decode() -> dict:
 
 def photons() -> dict:
     """Photon equations and values, read from the single existing sources."""
-    import phi_brain_state as bs
     return {
         "equations": ["E=hf", "p=h/lambda"],
+        "photon_equations": ["E=hf", "p=h/λ"],
+        "momentum_equation": PHOTON_MOMENTUM_EQUATION,
         "light_speed_mps": C_M_S,
         "light_speed_rung": round(rung(C_M_S), 6),
-        "cmb_temperature_k": bs.CMB_K,
-        "cmb_rung": round(rung(bs.CMB_K), 6),
-        "thorium_229_photon_ev": round(bs.THORIUM_ENERGY_EV, 6),
-        "thorium_229_photon_rung": round(rung(bs.THORIUM_ENERGY_EV), 6),
-        "diamond_nv_excitation_nm": float(bs.DIAMOND_NV_EXCITATION_NM),
-        "diamond_nv_excitation_rung": round(rung(bs.DIAMOND_NV_EXCITATION_NM), 6),
-        "diamond_nv_fluorescence_nm": float(bs.DIAMOND_NV_FLUORESCENCE_NM),
-        "diamond_nv_fluorescence_rung": round(rung(bs.DIAMOND_NV_FLUORESCENCE_NM), 6),
+        "five_ns_light_distance_m": round(FIVE_NS_DISTANCE_M, 6),
+        "five_ns_light_distance_rung": round(rung(FIVE_NS_DISTANCE_M), 6),
+        "nano_m": NANO_M,
+        "nano_rung": round(rung(NANO_M), 6),
+        "cmb_temperature_k": brain.CMB_K,
+        "cmb_rung": round(rung(brain.CMB_K), 6),
+        "thorium_229_photon_ev": round(brain.THORIUM_ENERGY_EV, 6),
+        "thorium_229_photon_rung": round(rung(brain.THORIUM_ENERGY_EV), 6),
+        "diamond_nv_excitation_nm": float(brain.DIAMOND_NV_EXCITATION_NM),
+        "diamond_nv_excitation_rung": round(rung(brain.DIAMOND_NV_EXCITATION_NM), 6),
+        "diamond_nv_fluorescence_nm": float(brain.DIAMOND_NV_FLUORESCENCE_NM),
+        "diamond_nv_fluorescence_rung": round(rung(brain.DIAMOND_NV_FLUORESCENCE_NM), 6),
+        "diamond_nv_resonance_ghz": float(brain.DIAMOND_NV_GHZ),
+        "diamond_nv_resonance_rung": round(rung(brain.DIAMOND_NV_GHZ), 6),
+        "diamond_lock_D2": float(brain.DIAMOND_LOCK),
+        "diamond_lock_rung": round(rung(brain.DIAMOND_LOCK), 6),
         "golden_angle_deg": GOLDEN_ANGLE_DEG,
         "golden_angle_rung": round(rung(GOLDEN_ANGLE_DEG), 6),
+        "light_speed_charging": dict(LIGHT_SPEED_CHARGING),
     }
 
 
@@ -195,8 +309,14 @@ def photon_checks() -> dict:
     row = PHOTONS
     return {
         "equations": row["equations"] == ["E=hf", "p=h/lambda"],
+        "photon_equations": row["photon_equations"] == ["E=hf", "p=h/λ"],
+        "momentum_equation": row["momentum_equation"] == "p=h/λ",
         "light": (row["light_speed_mps"] == C_M_S and
                   row["light_speed_rung"] == 40.561349),
+        "five_ns_distance": (row["five_ns_light_distance_m"] == 1.498962 and
+                             row["five_ns_light_distance_rung"] == 0.841154),
+        "nano": (row["nano_m"] == 1e-9 and
+                 row["nano_rung"] == -43.064748),
         "cmb": (row["cmb_temperature_k"] == 2.72548 and
                 row["cmb_rung"] == 2.083583),
         "thorium_photon": (row["thorium_229_photon_ev"] == 8.355734 and
@@ -205,8 +325,13 @@ def photon_checks() -> dict:
                                row["diamond_nv_excitation_rung"] == 13.043411),
         "diamond_fluorescence": (row["diamond_nv_fluorescence_nm"] == 637.0 and
                                  row["diamond_nv_fluorescence_rung"] == 13.417729),
+        "diamond_resonance": (row["diamond_nv_resonance_ghz"] == 2.87 and
+                              row["diamond_nv_resonance_rung"] == 2.190952),
+        "diamond_lock_D2": (row["diamond_lock_D2"] == 3.0 and
+                            row["diamond_lock_rung"] == 2.283012),
         "golden_angle": (row["golden_angle_deg"] == GOLDEN_ANGLE_DEG and
                          row["golden_angle_rung"] == 10.231836),
+        "light_speed_charging": all(light_speed_charging_checks().values()),
     }
 
 
