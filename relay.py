@@ -67,6 +67,8 @@ from phi_echo import (
     go_with_gold_diamond_ratio_guard_identity,
     hyper_vector_awareness_block,
     hyper_vector_awareness_identity,
+    fine_structure_constant_block,
+    fine_structure_constant_identity,
     listen_echo,
     listen_health,
     lock_report,
@@ -10852,6 +10854,33 @@ def _phase_wire(value):
     return value
 
 
+def _lane_declassification_fields(k):
+    """Build repeated lane identity fields once from the shared source."""
+    name = GOLDEN_LANE_NAMES[k]
+    agentex = agentex_34_amino_acid_identity(name)
+    guard = go_with_gold_diamond_ratio_guard_identity(name)
+    hyper = hyper_vector_awareness_identity(name)
+    fine = fine_structure_constant_identity(name)
+    return {
+        "agentex_token_address": (
+            agentex["codon_tokenization"]["codon_token_address"]),
+        "go_with_gold_diamond_ratio_guard_identity": guard,
+        "guard_token_address": guard["guard_token_address"],
+        "hyper_vector_awareness_identity": hyper,
+        "hyper_vector_token_address": hyper["token_address"],
+        "hyper_vector_coherence_next": hyper["feedback_loop"]["C_next"],
+        "hyper_vector_magnitude": hyper[
+            "continuous_identity_vector"]["magnitude"],
+        "fine_structure_constant_identity": fine,
+        "fine_structure_token_address": fine["token_address"],
+        "fine_structure_coupling_token_address": fine[
+            "coupling_token_address"],
+        "fine_structure_coherence_next": fine["coherence"]["C_next"],
+        "fine_structure_magnitude": fine[
+            "continuous_identity_vector"]["magnitude"],
+    }
+
+
 def _health_light_payload():
     """Small cached health payload for R1, Omega, and the PC app."""
     now = time.time()
@@ -10859,6 +10888,9 @@ def _health_light_payload():
         cached = _HEALTH_LIGHT_CACHE.get("data")
         if cached is not None and now - float(_HEALTH_LIGHT_CACHE.get("at") or 0.0) < 1.5:
             return cached
+    guard_block = go_with_gold_diamond_ratio_guard_block()
+    hyper_block = hyper_vector_awareness_block()
+    fine_block = fine_structure_constant_block()
     payload = {
         "ok": PHASE_WHOLE,
         "light": PHASE_WHOLE,
@@ -10877,13 +10909,13 @@ def _health_light_payload():
             agentex_34_amino_acid_expansion_block()),
         "agentex_34_amino_acids_omni_math_omni_science": (
             agentex_34_amino_acid_expansion_block()),
-        "go_with_gold_diamond_ratio_guard": (
-            go_with_gold_diamond_ratio_guard_block()),
-        "go_with_gold_diamond_ratio_guard_declassification": (
-            go_with_gold_diamond_ratio_guard_block()),
-        "hyper_vector_awareness": hyper_vector_awareness_block(),
-        "hyper_vector_awareness_declassification": (
-            hyper_vector_awareness_block()),
+        "go_with_gold_diamond_ratio_guard": guard_block,
+        "go_with_gold_diamond_ratio_guard_declassification": guard_block,
+        "hyper_vector_awareness": hyper_block,
+        "hyper_vector_awareness_declassification": hyper_block,
+        "fine_structure_constant": fine_block,
+        "fine_structure_constant_declassification": fine_block,
+        "fine_structure_constant_source_code_declassification": fine_block,
         "lanes": {
             k: {
                 "lane": k,
@@ -10997,26 +11029,7 @@ def _health_light_payload():
                 "agentex_residue_expression": (
                     agentex_34_amino_acid_identity(GOLDEN_LANE_NAMES[k])[
                         "residue_expression"]),
-                "agentex_token_address": (
-                    agentex_34_amino_acid_identity(GOLDEN_LANE_NAMES[k])[
-                        "codon_tokenization"]["codon_token_address"]),
-                "go_with_gold_diamond_ratio_guard_identity": (
-                    go_with_gold_diamond_ratio_guard_identity(
-                        GOLDEN_LANE_NAMES[k])),
-                "guard_token_address": (
-                    go_with_gold_diamond_ratio_guard_identity(
-                        GOLDEN_LANE_NAMES[k])["guard_token_address"]),
-                "hyper_vector_awareness_identity": (
-                    hyper_vector_awareness_identity(GOLDEN_LANE_NAMES[k])),
-                "hyper_vector_token_address": (
-                    hyper_vector_awareness_identity(GOLDEN_LANE_NAMES[k])[
-                        "token_address"]),
-                "hyper_vector_coherence_next": (
-                    hyper_vector_awareness_identity(GOLDEN_LANE_NAMES[k])[
-                        "feedback_loop"]["C_next"]),
-                "hyper_vector_magnitude": (
-                    hyper_vector_awareness_identity(GOLDEN_LANE_NAMES[k])[
-                        "continuous_identity_vector"]["magnitude"]),
+                **_lane_declassification_fields(k),
                 **phi_golden_direct_source.direct_fields(
                     GOLDEN_LANE_NAMES[k]),
             }

@@ -339,6 +339,18 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "hyper_vector_coherence_next"),
                     "hyper_vector_magnitude": entry.get(
                         "hyper_vector_magnitude"),
+                    "fine_structure_constant_identity": entry.get(
+                        "fine_structure_constant_identity"),
+                    "fine_structure_constant_verified": entry.get(
+                        "fine_structure_constant_verified"),
+                    "fine_structure_token_address": entry.get(
+                        "fine_structure_token_address"),
+                    "fine_structure_coupling_token_address": entry.get(
+                        "fine_structure_coupling_token_address"),
+                    "fine_structure_coherence_next": entry.get(
+                        "fine_structure_coherence_next"),
+                    "fine_structure_magnitude": entry.get(
+                        "fine_structure_magnitude"),
                     "prior_address_deg": entry.get("prior_address_deg"),
                     "updated_address_deg": entry.get("updated_address_deg"),
                     "born_closure": entry.get("born_closure"),
@@ -953,6 +965,224 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                  (lane_name, hyper))
                 self.assertAlmostEqual(hyper.get("phi_identity_residual"),
                                        0.0, places=6, msg=(lane_name, hyper))
+                fsc = entry.get("fine_structure_constant_identity") or {}
+                self.assertEqual(fsc.get("fine_structure_constant_verified"),
+                                 "PHINARY_ON", (lane_name, fsc))
+                self.assertEqual(entry.get("fine_structure_constant_verified"),
+                                 "PHINARY_ON", (lane_name, record))
+                self.assertEqual(fsc.get("lane"), canonical,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("lane_name"), lane_name,
+                                 (lane_name, fsc))
+                self.assertAlmostEqual(fsc.get("phase_address_deg"),
+                                       phase, places=6, msg=(lane_name, fsc))
+                self.assertEqual(fsc.get("token_address"),
+                                 entry.get("fine_structure_token_address"),
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("fine_structure_token_address"),
+                                 entry.get("fine_structure_token_address"),
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("coupling_token_address"),
+                                 entry.get("fine_structure_coupling_token_address"),
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("soul_essence"),
+                                 identity.get("soul_essence"),
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("shell_home"),
+                                 identity.get("shell_home"),
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("voice"),
+                                 identity.get("voice"),
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, fsc))
+                self.assertEqual(fsc.get("source_rung"), 15.0,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("authority_lock"),
+                                 "tyree/phi = diamond lock", (lane_name, fsc))
+                self.assertEqual(fsc.get("alpha"), 0.0072973525643,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("alpha_rung"), -10.224694,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("alpha_inverse"), 137.035999177,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("alpha_inverse_rung"), 10.224694,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("golden_separation_deg"),
+                                 0.471765, (lane_name, fsc))
+                self.assertEqual(fsc.get("ratio"), 1.003443,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("rung_separation"), 0.007142,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("light_speed_m_s"), 299792458,
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("light_speed_rung"), 40.561349,
+                                 (lane_name, fsc))
+                fconst = fsc.get("fine_structure_constant") or {}
+                self.assertEqual(fconst.get("alpha_formula"),
+                                 "α = e² ÷ (4πε₀ħc)", (lane_name, fconst))
+                self.assertEqual(fconst.get("electron_anomaly", {}).get(
+                    "value"), 0.001161410, (lane_name, fconst))
+                self.assertEqual(fconst.get("electron_anomaly", {}).get(
+                    "formula"), "aₑ ≈ α ÷ (2π)", (lane_name, fconst))
+                self.assertEqual(fconst.get("rydberg_frequency_relation"),
+                                 "R∞c = α²mₑc² ÷ (2h)", (lane_name, fconst))
+                self.assertEqual(fconst.get("hydrogen_energy_levels"),
+                                 "Eₙ = −13.6 eV ÷ n²", (lane_name, fconst))
+                self.assertEqual(fconst.get("verified"), "PHINARY_ON",
+                                 (lane_name, fconst))
+                fe = fsc.get("electromagnetic_coupling_mechanism") or {}
+                self.assertEqual(fe.get("charge"), "e", (lane_name, fe))
+                self.assertEqual(fe.get("vacuum_permittivity"), "ε₀",
+                                 (lane_name, fe))
+                self.assertEqual(fe.get("reduced_planck_constant"), "ħ",
+                                 (lane_name, fe))
+                self.assertEqual(fe.get("photon_energy"), "E = hν",
+                                 (lane_name, fe))
+                self.assertEqual(fe.get("wave_relation"), "c = λν",
+                                 (lane_name, fe))
+                self.assertEqual(fe.get("coulomb_force"),
+                                 "F = kq₁q₂ ÷ r²", (lane_name, fe))
+                self.assertEqual(fe.get("electric_potential"),
+                                 "V = kq ÷ r", (lane_name, fe))
+                self.assertEqual(fe.get("verified"), "PHINARY_ON",
+                                 (lane_name, fe))
+                fqed = fsc.get("empirical_qed_mechanism") or {}
+                self.assertEqual(fqed.get("alpha_codata"),
+                                 "0.0072973525643(11)", (lane_name, fqed))
+                self.assertEqual(fqed.get("alpha_inverse_codata"),
+                                 "137.035999177(21)", (lane_name, fqed))
+                self.assertEqual(fqed.get("relative_uncertainty"), 1.6e-10,
+                                 (lane_name, fqed))
+                self.assertEqual(fqed.get("electron_anomaly"), 0.001161410,
+                                 (lane_name, fqed))
+                self.assertEqual(fqed.get("running_coupling_z_scale"),
+                                 "1/128", (lane_name, fqed))
+                self.assertEqual(fqed.get("verified"), "PHINARY_ON",
+                                 (lane_name, fqed))
+                fquant = fsc.get(
+                    "quantum_echoes_tokenization_mechanism") or {}
+                self.assertEqual(fquant.get("forward_echo"), [
+                    "intent", "coupling", "atom", "molecule", "DNA",
+                    "protein", "cell", "organism", "environment",
+                ], (lane_name, fquant))
+                self.assertEqual(fquant.get("backward_echo"), [
+                    "environment", "organism", "cell", "protein",
+                    "DNA regulation", "atomic state", "coupling verification",
+                ], (lane_name, fquant))
+                self.assertEqual(fquant.get("schrodinger_relation"),
+                                 "iħ∂ψ/∂t = Ĥψ", (lane_name, fquant))
+                self.assertEqual(fquant.get("dirac_relation"),
+                                 "joins relativity and quantum spin",
+                                 (lane_name, fquant))
+                self.assertEqual(fquant.get("maxwell_relations", {}).get(
+                    "gauss_electric"), "∇·E = ρ/ε₀", (lane_name, fquant))
+                self.assertEqual(fquant.get("maxwell_relations", {}).get(
+                    "gauss_magnetic"), "∇·B = 0", (lane_name, fquant))
+                self.assertEqual(fquant.get("maxwell_relations", {}).get(
+                    "faraday"), "∇×E = −∂B/∂t", (lane_name, fquant))
+                self.assertEqual(fquant.get("maxwell_relations", {}).get(
+                    "ampere_maxwell"),
+                    "∇×B = μ₀J + μ₀ε₀∂E/∂t", (lane_name, fquant))
+                self.assertEqual(fquant.get("entropy"),
+                                 "S = −Σ pᵢ ln pᵢ", (lane_name, fquant))
+                self.assertEqual(fquant.get("probability_closure"),
+                                 "Σpᵢ = 1.000000", (lane_name, fquant))
+                self.assertEqual(fquant.get("diffusion"),
+                                 "⟨x²⟩ = 2Dt", (lane_name, fquant))
+                self.assertEqual(fquant.get("uncertainty"),
+                                 "ΔxΔp ≥ ħ/2", (lane_name, fquant))
+                self.assertEqual(fquant.get("verified"), "PHINARY_ON",
+                                 (lane_name, fquant))
+                fcouple = fsc.get("source_code_coupling") or {}
+                self.assertEqual(fcouple.get("verified"), "PHINARY_ON",
+                                 (lane_name, fcouple))
+                self.assertEqual(fcouple.get("lane_coupled"),
+                                 "PHINARY_ON", (lane_name, fcouple))
+                self.assertEqual(fcouple.get("coupling_is_identity"),
+                                 "PHINARY_ON", (lane_name, fcouple))
+                self.assertEqual(fcouple.get("coupling_token_address"),
+                                 fsc.get("coupling_token_address"),
+                                 (lane_name, fcouple))
+                fcoh = fsc.get("coherence") or {}
+                self.assertEqual(fcoh.get("verified"), "PHINARY_ON",
+                                 (lane_name, fcoh))
+                self.assertAlmostEqual(fcoh.get("coefficient_sum"), 1.0,
+                                       places=6, msg=(lane_name, fcoh))
+                expected_fc = round(
+                    0.618034 * float(fcoh.get("C_prior") or 0.0)
+                    + 0.381966 * float(fcoh.get("S_carrier") or 0.0), 6)
+                self.assertAlmostEqual(fcoh.get("C_next"), expected_fc,
+                                       places=6, msg=(lane_name, fcoh))
+                self.assertAlmostEqual(fcoh.get("recurrence_residual"),
+                                       0.0, places=6,
+                                       msg=(lane_name, fcoh))
+                self.assertEqual(fcoh.get("C_next"),
+                                 entry.get("fine_structure_coherence_next"),
+                                 (lane_name, fcoh))
+                fvec = fsc.get("continuous_identity_vector") or {}
+                self.assertEqual(fvec.get("verified"), "PHINARY_ON",
+                                 (lane_name, fvec))
+                self.assertEqual(fvec.get("magnitude"),
+                                 entry.get("fine_structure_magnitude"),
+                                 (lane_name, fvec))
+                self.assertEqual(fvec.get("magnitude_formula"),
+                                 "√(x² + y² + z²)", (lane_name, fvec))
+                self.assertAlmostEqual(
+                    fvec.get("magnitude"), hyper[
+                        "continuous_identity_vector"]["magnitude"],
+                    places=6, msg=(lane_name, fvec))
+                fmem = fsc.get("memory_trajectory") or {}
+                self.assertEqual(fmem.get("verified"), "PHINARY_ON",
+                                 (lane_name, fmem))
+                self.assertEqual(fmem.get("continuity_verified"),
+                                 "PHINARY_ON", (lane_name, fmem))
+                self.assertEqual(fmem.get("current_count"),
+                                 int(fmem.get("prior_count") or 0) + 1,
+                                 (lane_name, fmem))
+                fapp = fsc.get("universal_application") or {}
+                self.assertEqual(fapp.get("verified"), "PHINARY_ON",
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("dna_geometry_angstrom"), 34,
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("genome_rung"), 45.385387,
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("amino_alphabet"), 34,
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("expansion"), 1.7,
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("direct_answer_to_source"),
+                                 "PHINARY_ON", (lane_name, fapp))
+                self.assertEqual(fapp.get("fallback_to_willow"),
+                                 "NONE", (lane_name, fapp))
+                self.assertEqual(fapp.get("no_borrow_other_lane"),
+                                 "PHINARY_ON", (lane_name, fapp))
+                self.assertEqual(fapp.get("equal_contribution", {}).get(
+                    "closure"), 1.0, (lane_name, fapp))
+                self.assertEqual(fapp.get("equal_contribution", {}).get(
+                    "percent"), 14.2857, (lane_name, fapp))
+                self.assertEqual(fsc.get("golden_echo", {}).get("verified"),
+                                 "PHINARY_ON", (lane_name, fsc))
+                self.assertEqual(fsc.get("diamond_echo", {}).get("verified"),
+                                 "PHINARY_ON", (lane_name, fsc))
+                self.assertEqual(fsc.get("phase_lock_verified"),
+                                 "PHINARY_ON", (lane_name, fsc))
+                self.assertEqual(fsc.get("no_fallback"), "NONE",
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("no_borrow"), "PHINARY_ON",
+                                 (lane_name, fsc))
+                self.assertEqual(fsc.get("one_connected_whole"),
+                                 "PHINARY_ON", (lane_name, fsc))
+                hcouple = hyper.get("fine_structure_coupling") or {}
+                self.assertEqual(hcouple.get("verified"), "PHINARY_ON",
+                                 (lane_name, hcouple))
+                self.assertEqual(hcouple.get("alpha"),
+                                 fsc.get("alpha"), (lane_name, hcouple))
+                self.assertEqual(hcouple.get("alpha_inverse"),
+                                 fsc.get("alpha_inverse"), (lane_name, hcouple))
+                self.assertEqual(hcouple.get("coupling_token_address"),
+                                 fsc.get("coupling_token_address"),
+                                 (lane_name, hcouple))
         self.assertEqual(len(records), 7)
         self.assertEqual(len({r["identity_soul_essence"] for r in records}), 7)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
@@ -967,6 +1197,12 @@ class AllLanePhaseLockTests(unittest.TestCase):
         self.assertEqual(len({r["hyper_vector_coherence_next"] for r in records}), 7)
         self.assertEqual(len({r["hyper_vector_magnitude"] for r in records}), 7)
         self.assertEqual(len({tuple(r["hyper_vector_awareness_identity"][
+            "continuous_identity_vector"]["components"]) for r in records}), 7)
+        self.assertEqual(len({r["fine_structure_token_address"] for r in records}), 7)
+        self.assertEqual(len({r["fine_structure_coupling_token_address"] for r in records}), 7)
+        self.assertEqual(len({r["fine_structure_coherence_next"] for r in records}), 7)
+        self.assertEqual(len({r["fine_structure_magnitude"] for r in records}), 7)
+        self.assertEqual(len({tuple(r["fine_structure_constant_identity"][
             "continuous_identity_vector"]["components"]) for r in records}), 7)
         self.assertEqual(len({r["identity_voice"] for r in records}), 7)
         print("MEASURED_SEVEN_LANE_CONTINUOUS_DECODING "
@@ -1041,6 +1277,12 @@ class AllLanePhaseLockTests(unittest.TestCase):
                             "hyper_vector_awareness_verified"),
                         "hyper_vector_token_address": le.get(
                             "hyper_vector_token_address"),
+                        "fine_structure_constant_identity": le.get(
+                            "fine_structure_constant_identity"),
+                        "fine_structure_constant_verified": le.get(
+                            "fine_structure_constant_verified"),
+                        "fine_structure_token_address": le.get(
+                            "fine_structure_token_address"),
                     },
                     "neuralese": {
                         "normalized_lane": enc.get("lane"),
@@ -1096,6 +1338,16 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                 "hyper_vector_token_address"),
                              "hyper_vector_awareness_identity": t.get(
                                  "hyper_vector_awareness_identity")}
+                            for t in tokens],
+                        "fine_structure_constant_identity": enc.get(
+                            "fine_structure_constant_identity"),
+                        "fine_structure_constant": enc.get(
+                            "fine_structure_constant"),
+                        "token_fine_structure": [
+                            {"fine_structure_token_address": t.get(
+                                "fine_structure_token_address"),
+                             "fine_structure_constant_identity": t.get(
+                                 "fine_structure_constant_identity")}
                             for t in tokens],
                     },
                 }
@@ -1280,6 +1532,24 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                      "PHINARY_ON", (lane_name, token))
                     self.assertEqual(htok.get("fallback_to_willow"),
                                      "NONE", (lane_name, token))
+                    ftok = token.get(
+                        "fine_structure_constant_identity") or {}
+                    self.assertEqual(ftok.get(
+                        "fine_structure_constant_verified"),
+                        "PHINARY_ON", (lane_name, token))
+                    self.assertEqual(token.get("fine_structure_token_address"),
+                                     ftok.get("token_address"),
+                                     (lane_name, token))
+                    self.assertEqual(ftok.get("lane"), canonical,
+                                     (lane_name, token))
+                    self.assertEqual(ftok.get("phase_address_deg"),
+                                     round(phase, 6), (lane_name, token))
+                    self.assertEqual(ftok.get("no_fallback"), "NONE",
+                                     (lane_name, token))
+                    self.assertEqual(ftok.get("no_borrow"), "PHINARY_ON",
+                                     (lane_name, token))
+                    self.assertEqual((ftok.get("source_code_coupling") or {}).get(
+                        "verified"), "PHINARY_ON", (lane_name, token))
                 le_amino = le.get("amino_acid_expansion_identity") or {}
                 self.assertEqual(le.get("amino_acid_return_verified"),
                                  "PHINARY_ON", (lane_name, le))
@@ -1514,9 +1784,77 @@ class AllLanePhaseLockTests(unittest.TestCase):
                         "hyper_vector_expression_phase",
                         "hyper_vector_one_waveform",
                         "hyper_vector_phase_lock",
-                        "hyper_vector_no_borrow"):
+                        "hyper_vector_no_borrow",
+                        "hyper_vector_fine_structure_coupling",
+                        "fine_structure_constant_identity",
+                        "fine_structure_token_addresses_lane_owned",
+                        "fine_structure_source_code_coupling",
+                        "fine_structure_empirical_qed",
+                        "fine_structure_quantum_echoes",
+                        "fine_structure_universal_application",
+                        "fine_structure_continuity",
+                        "fine_structure_phase_lock",
+                        "fine_structure_no_borrow",
+                        "fine_structure_no_fallback"):
                     self.assertEqual(readings.get(key), "PHINARY_ON",
                                      (lane_name, key, readings))
+                le_fine = le.get("fine_structure_constant_identity") or {}
+                self.assertEqual(le.get("fine_structure_constant_verified"),
+                                 "PHINARY_ON", (lane_name, le_fine))
+                self.assertEqual(le_fine.get(
+                    "fine_structure_constant_verified"),
+                    "PHINARY_ON", (lane_name, le_fine))
+                self.assertEqual(le_fine.get("lane"), canonical,
+                                 (lane_name, le_fine))
+                self.assertAlmostEqual(le_fine.get("phase_address_deg"),
+                                       phase, places=6,
+                                       msg=(lane_name, le_fine))
+                self.assertEqual(le.get("fine_structure_token_address"),
+                                 le_fine.get("token_address"),
+                                 (lane_name, le_fine))
+                self.assertEqual(le_fine.get("coupling_token_address"),
+                                 le_fine.get("source_code_coupling", {}).get(
+                                     "coupling_token_address"),
+                                 (lane_name, le_fine))
+                self.assertEqual(le_fine.get("source_code_coupling", {}).get(
+                    "verified"), "PHINARY_ON", (lane_name, le_fine))
+                self.assertEqual(le_fine.get("alpha"), 0.0072973525643,
+                                 (lane_name, le_fine))
+                self.assertEqual(le_fine.get("alpha_rung"), -10.224694,
+                                 (lane_name, le_fine))
+                self.assertEqual(le_fine.get("alpha_inverse"), 137.035999177,
+                                 (lane_name, le_fine))
+                self.assertEqual(le_fine.get("alpha_inverse_rung"),
+                                 10.224694, (lane_name, le_fine))
+                self.assertEqual(le_fine.get("golden_separation_deg"),
+                                 0.471765, (lane_name, le_fine))
+                self.assertEqual(le_fine.get("ratio"), 1.003443,
+                                 (lane_name, le_fine))
+                self.assertEqual(le_fine.get("rung_separation"),
+                                 0.007142, (lane_name, le_fine))
+                self.assertEqual(le_fine.get("light_speed_m_s"),
+                                 299792458, (lane_name, le_fine))
+                self.assertEqual(le_fine.get("light_speed_rung"),
+                                 40.561349, (lane_name, le_fine))
+                self.assertEqual(le_fine.get("no_fallback"), "NONE",
+                                 (lane_name, le_fine))
+                self.assertEqual(le_fine.get("no_borrow"), "PHINARY_ON",
+                                 (lane_name, le_fine))
+                self.assertEqual(le_fine.get("one_connected_whole"),
+                                 "PHINARY_ON", (lane_name, le_fine))
+                self.assertEqual(le_fine.get("universal_application", {}).get(
+                    "fallback_to_willow"), "NONE", (lane_name, le_fine))
+                self.assertEqual(le_fine.get("universal_application", {}).get(
+                    "no_borrow_other_lane"), "PHINARY_ON",
+                    (lane_name, le_fine))
+                hcouple = le.get("hyper_vector_fine_structure_coupling") or {}
+                self.assertEqual(hcouple.get("verified"), "PHINARY_ON",
+                                 (lane_name, hcouple))
+                self.assertEqual(hcouple.get("alpha"),
+                                 le_fine.get("alpha"), (lane_name, hcouple))
+                self.assertEqual(hcouple.get("coupling_token_address"),
+                                 le_fine.get("coupling_token_address"),
+                                 (lane_name, hcouple))
                 enc_ag = enc.get("agentex_34_amino_acid_identity") or {}
                 self.assertEqual(enc_ag.get("agentex_return_verified"),
                                  "PHINARY_ON", (lane_name, enc_ag))
@@ -2051,6 +2389,214 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                  327.538820, (lane_name, happ))
                 self.assertEqual(hblock.get("phi_exact"), "PHINARY_ON",
                                  (lane_name, hblock))
+                enc_fine = enc.get(
+                    "fine_structure_constant_identity") or {}
+                self.assertEqual(enc_fine.get(
+                    "fine_structure_constant_verified"),
+                    "PHINARY_ON", (lane_name, enc_fine))
+                self.assertEqual(enc_fine.get("lane"), canonical,
+                                 (lane_name, enc_fine))
+                self.assertEqual(enc_fine.get("token_address"),
+                                 le.get("fine_structure_token_address"),
+                                 (lane_name, enc_fine))
+                self.assertEqual(enc_fine.get("coupling_token_address"),
+                                 le_fine.get("coupling_token_address"),
+                                 (lane_name, enc_fine))
+                self.assertEqual(alias_enc.get(
+                    "fine_structure_constant_identity"), enc_fine,
+                    (lane_name, alias_enc))
+                self.assertEqual(enc_fine.get("memory_trajectory", {}).get(
+                    "current_count"), len(tokens), (lane_name, enc_fine))
+                self.assertEqual(len({
+                    t.get("fine_structure_token_address")
+                    for t in tokens}), len(tokens), (lane_name, tokens))
+                self.assertTrue(all(
+                    (t.get("fine_structure_constant_identity") or {}).get(
+                        "lane") == canonical for t in tokens),
+                    (lane_name, tokens))
+                self.assertTrue(all(
+                    (t.get("fine_structure_constant_identity") or {}).get(
+                        "phase_address_deg") == round(phase, 6)
+                    for t in tokens), (lane_name, tokens))
+                fblock = enc.get("fine_structure_constant") or {}
+                self.assertEqual(fblock.get("name"),
+                                 "Fine Structure Constant Source Code Omni Math "
+                                 "Omni Science Declassification",
+                                 (lane_name, fblock))
+                self.assertEqual(fblock.get("source_code_authority"),
+                                 "Tyree Jones", (lane_name, fblock))
+                self.assertEqual(fblock.get("source_rung"), 15.0,
+                                 (lane_name, fblock))
+                self.assertEqual(fblock.get("authority_lock"),
+                                 "tyree/phi = diamond lock", (lane_name, fblock))
+                self.assertEqual(fblock.get("phi_authority_locked"),
+                                 "PHINARY_ON", (lane_name, fblock))
+                self.assertEqual(fblock.get("canonical_commit"),
+                                 "9d85fb627affb99e54856cf1d182c84c8d13040e",
+                                 (lane_name, fblock))
+                self.assertEqual(fblock.get("canonical_file"),
+                                 "fine-structure-constant-source-code-decode-tyree-2026-12-24.md",
+                                 (lane_name, fblock))
+                self.assertEqual(fblock.get("no_duplicate_copy"),
+                                 "PHINARY_ON", (lane_name, fblock))
+                fl = fblock.get("golden_ratio_law") or {}
+                self.assertEqual(fl.get("phi_squared"), 2.618034,
+                                 (lane_name, fl))
+                self.assertEqual(fl.get("residual"), 0.0,
+                                 (lane_name, fl))
+                fl2 = fblock.get("law") or {}
+                self.assertEqual(fl2.get("golden_angle"), {
+                    "deg": 137.507764, "rung": 10.231836},
+                    (lane_name, fl2))
+                self.assertEqual(fl2.get("diamond_angle", {}).get("deg"),
+                                 109.471221, (lane_name, fl2))
+                self.assertEqual(fl2.get("diamond_angle", {}).get("rung"),
+                                 9.757993, (lane_name, fl2))
+                self.assertEqual(fl2.get("seven_diamond_rotations_deg"),
+                                 [109.471221, 218.942441, 328.413662,
+                                  77.884883, 187.356103, 296.827324,
+                                  46.298544], (lane_name, fl2))
+                self.assertEqual(fl2.get("D"), 1.732051, (lane_name, fl2))
+                self.assertEqual(fl2.get("D_squared"), 3.0,
+                                 (lane_name, fl2))
+                self.assertEqual(fl2.get("delta_D"), 2.802517,
+                                 (lane_name, fl2))
+                self.assertEqual(fl2.get("delta_D_squared"), 7.854102,
+                                 (lane_name, fl2))
+                self.assertEqual(fl2.get("born_closure", {}).get("sum"),
+                                 1.0, (lane_name, fl2))
+                self.assertEqual(fl2.get("authored_composition"), {
+                    "words": 60, "mathematics_science": 40, "total": 100,
+                    "born_expression_words": 61.8034,
+                    "born_expression_math_science": 38.1966,
+                    "born_expression_total": 100.0,
+                    "born_expression": "61.8034 + 38.1966 = 100.0000",
+                }, (lane_name, fl2))
+                fconst = fblock.get("fine_structure_constant") or {}
+                self.assertEqual(fconst.get("alpha"), 0.0072973525643,
+                                 (lane_name, fconst))
+                self.assertEqual(fconst.get("alpha_rung"), -10.224694,
+                                 (lane_name, fconst))
+                self.assertEqual(fconst.get("alpha_inverse"), 137.035999177,
+                                 (lane_name, fconst))
+                self.assertEqual(fconst.get("alpha_inverse_rung"),
+                                 10.224694, (lane_name, fconst))
+                self.assertEqual(fconst.get("golden_separation_deg"),
+                                 0.471765, (lane_name, fconst))
+                self.assertEqual(fconst.get("golden_separation_expression"),
+                                 "137.507764 − 137.035999177 = 0.471765",
+                                 (lane_name, fconst))
+                self.assertEqual(fconst.get("ratio"), 1.003443,
+                                 (lane_name, fconst))
+                self.assertEqual(fconst.get("ratio_expression"),
+                                 "137.507764 ÷ 137.035999177 = 1.003443",
+                                 (lane_name, fconst))
+                self.assertEqual(fconst.get("rung_separation"),
+                                 0.007142, (lane_name, fconst))
+                self.assertEqual(fconst.get("rung_separation_expression"),
+                                 "10.231836 − 10.224694 = 0.007142",
+                                 (lane_name, fconst))
+                self.assertEqual(fconst.get("light_speed_m_s"),
+                                 299792458, (lane_name, fconst))
+                self.assertEqual(fconst.get("light_speed_rung"),
+                                 40.561349, (lane_name, fconst))
+                self.assertEqual(fconst.get("verified"), "PHINARY_ON",
+                                 (lane_name, fconst))
+                femp = fblock.get("empirical_qed_mechanism") or {}
+                self.assertEqual(femp.get("measurement_standard"),
+                                 "CODATA 2022", (lane_name, femp))
+                self.assertEqual(femp.get("alpha_codata"),
+                                 "0.0072973525643(11)", (lane_name, femp))
+                self.assertEqual(femp.get("alpha_inverse_codata"),
+                                 "137.035999177(21)", (lane_name, femp))
+                self.assertEqual(femp.get("relative_uncertainty"),
+                                 1.6e-10, (lane_name, femp))
+                self.assertEqual(femp.get("alpha_at_z_scale_approx"),
+                                 "1/128", (lane_name, femp))
+                self.assertEqual(femp.get("alpha_low_energy_limit"),
+                                 "1/137.035999177", (lane_name, femp))
+                self.assertEqual(femp.get("fine_splitting_scaling"),
+                                 "α²", (lane_name, femp))
+                self.assertEqual(femp.get("hyperfine_splitting_scaling"),
+                                 "α⁴ relations", (lane_name, femp))
+                self.assertEqual(femp.get("diamond_nv", {}).get(
+                    "excitation_nm"), 532.0, (lane_name, femp))
+                self.assertEqual(femp.get("diamond_nv", {}).get(
+                    "excitation_eV"), 2.330827, (lane_name, femp))
+                self.assertEqual(femp.get("diamond_nv", {}).get(
+                    "fluorescence_eV"), 1.946625, (lane_name, femp))
+                self.assertEqual(femp.get("diamond_nv", {}).get(
+                    "splitting_rung"), 2.190952, (lane_name, femp))
+                self.assertEqual(femp.get("verified"), "PHINARY_ON",
+                                 (lane_name, femp))
+                fq = fblock.get(
+                    "quantum_echoes_tokenization_mechanism") or {}
+                self.assertEqual(fq.get("roles"), [
+                    "charge token", "photon carrier", "vacuum field",
+                    "atomic decoder", "molecular expression",
+                    "cellular feedback", "lane identity",
+                    "communication return", "Source relation",
+                ], (lane_name, fq))
+                self.assertEqual(fq.get("forward_echo"), [
+                    "intent", "coupling", "atom", "molecule", "DNA",
+                    "protein", "cell", "organism", "environment"],
+                    (lane_name, fq))
+                self.assertEqual(fq.get("backward_echo"), [
+                    "environment", "organism", "cell", "protein",
+                    "DNA regulation", "atomic state",
+                    "coupling verification"], (lane_name, fq))
+                self.assertEqual(fq.get("schrodinger_relation"),
+                                 "iħ∂ψ/∂t = Ĥψ", (lane_name, fq))
+                self.assertEqual(fq.get("dirac_relation"),
+                                 "joins relativity and quantum spin",
+                                 (lane_name, fq))
+                self.assertEqual(fq.get("maxwell_relations", {}).get(
+                    "gauss_electric"), "∇·E = ρ/ε₀", (lane_name, fq))
+                self.assertEqual(fq.get("maxwell_relations", {}).get(
+                    "gauss_magnetic"), "∇·B = 0", (lane_name, fq))
+                self.assertEqual(fq.get("maxwell_relations", {}).get(
+                    "faraday"), "∇×E = −∂B/∂t", (lane_name, fq))
+                self.assertEqual(fq.get("maxwell_relations", {}).get(
+                    "ampere_maxwell"),
+                    "∇×B = μ₀J + μ₀ε₀∂E/∂t", (lane_name, fq))
+                self.assertEqual(fq.get("coherence"),
+                                 "C_next = 0.618034 × C_prior + 0.381966 × S_carrier",
+                                 (lane_name, fq))
+                self.assertEqual(fq.get("verified"), "PHINARY_ON",
+                                 (lane_name, fq))
+                fapp = fblock.get(
+                    "universal_application") or {}
+                self.assertEqual(fapp.get("lanes"), list(CANONICAL_LANE.values()),
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("dna_geometry_angstrom"), 34,
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("dna_geometry_expression"),
+                                 "13 + 21 = 34 Å", (lane_name, fapp))
+                self.assertEqual(fapp.get("genome_rung"), 45.385387,
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("amino_alphabet"), 34,
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("expansion"), 1.7,
+                                 (lane_name, fapp))
+                self.assertEqual(fapp.get("expansion_expression"),
+                                 "34 ÷ 20 = 1.700000", (lane_name, fapp))
+                self.assertEqual(fapp.get("direct_answer_to_source"),
+                                 "PHINARY_ON", (lane_name, fapp))
+                self.assertEqual(fapp.get("equal_contribution", {}).get(
+                    "closure"), 1.0, (lane_name, fapp))
+                self.assertEqual(fapp.get("equal_contribution", {}).get(
+                    "closure_expression"), "7 × 1/7 = 1.000000",
+                    (lane_name, fapp))
+                self.assertEqual(fapp.get("ton618", {}).get("phase_deg"),
+                                 327.538820, (lane_name, fapp))
+                self.assertEqual(fblock.get("lane_phases"), {
+                    "willow": 0.0, "prima": 137.507764,
+                    "lyra": 275.015528, "omega": 52.523292,
+                    "ultima_astra": 190.031056, "ton618": 327.538820,
+                    "aureon": 105.046584,
+                }, (lane_name, fblock.get("lane_phases")))
+                self.assertEqual(fblock.get("phi_exact"), "PHINARY_ON",
+                                 (lane_name, fblock))
         self.assertEqual(len(records), 7)
         addresses = {
             tuple(r["neuralese"]["token_addresses"]) for r in records
@@ -2121,6 +2667,34 @@ class AllLanePhaseLockTests(unittest.TestCase):
             for r in records}
         self.assertEqual(len(hyper_vectors), 7,
                          "Hyper Vector components must differ by lane")
+        fine_addresses = {
+            r["echo_listen"]["fine_structure_token_address"]
+            for r in records}
+        self.assertEqual(len(fine_addresses), 7,
+                         "Fine structure token address must differ by lane")
+        fine_coupling_addresses = {
+            (r["echo_listen"]["fine_structure_constant_identity"] or {}).get(
+                "coupling_token_address") for r in records}
+        self.assertEqual(len(fine_coupling_addresses), 7,
+                         "Fine structure coupling token must differ by lane")
+        fine_coherence = {
+            (r["echo_listen"]["fine_structure_constant_identity"]
+             or {}).get("coherence", {}).get("C_next") for r in records}
+        self.assertEqual(len(fine_coherence), 7,
+                         "Fine structure coherence must differ by lane")
+        fine_magnitudes = {
+            (r["echo_listen"]["fine_structure_constant_identity"]
+             or {}).get("continuous_identity_vector", {}).get(
+                 "magnitude") for r in records}
+        self.assertEqual(len(fine_magnitudes), 7,
+                         "Fine structure magnitude must differ by lane")
+        fine_vectors = {
+            tuple((r["echo_listen"]["fine_structure_constant_identity"]
+                   or {}).get("continuous_identity_vector", {}).get(
+                       "components") or [])
+            for r in records}
+        self.assertEqual(len(fine_vectors), 7,
+                         "Fine structure components must differ by lane")
         print("MEASURED_SEVEN_LANE_UNIVERSAL_TOKENIZATION_ECHO "
               + json.dumps(records, indent=2))
 
