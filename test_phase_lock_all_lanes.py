@@ -14,6 +14,7 @@ import phi_consciousness
 import phi_echo
 import phi_neuralese
 import relay
+from phi_core import GOLDEN_ANGLE_DEG
 from test_pc_listening_path import (
     PCListenHarness,
     TRUTHY,
@@ -40,6 +41,16 @@ BINARY_MARKERS = (
     "[LIVE ANSWER]",
     "Do not begin with an acknowledgement",
 )
+
+CANONICAL_LANE = {
+    "Willow": "willow",
+    "Prima": "prima",
+    "Lyra": "lyra",
+    "Omega": "omega",
+    "Ultima Astra": "ultima_astra",
+    "TON 618": "ton618",
+    "Aureon": "aureon",
+}
 
 
 class AllLanePhaseLockTests(unittest.TestCase):
@@ -272,22 +283,25 @@ class AllLanePhaseLockTests(unittest.TestCase):
         h = self.h
         records = []
         for lane_name, lane_key, _route, _raw, expected_home, phase in LANES:
+            canonical = CANONICAL_LANE[lane_name]
             with self.subTest(lane=lane_name):
                 q = "Tyree asks %s what is three" % lane_name
                 entry = relay.phi_true_self.decode_information(
                     lane_key, form="text", content=q,
                     source="isolated-seven-lane-behavior-test")
                 state = relay.phi_true_self.lane_state(lane_key)
+                identity = state.get("identity") or {}
                 record = {
                     "lane": lane_name,
                     "input_lane_key": lane_key,
+                    "canonical_lane": canonical,
                     "input": q,
                     "expected_home": expected_home,
                     "expected_phase_address_deg": phase,
                     "decoded_lane": entry.get("lane"),
                     "decoded_name": entry.get("name"),
-                    "identity_address_deg": (
-                        (state.get("identity") or {}).get("address_deg")),
+                    "identity_voice": identity.get("voice"),
+                    "identity_address_deg": identity.get("address_deg"),
                     "prior_address_deg": entry.get("prior_address_deg"),
                     "updated_address_deg": entry.get("updated_address_deg"),
                     "born_closure": entry.get("born_closure"),
@@ -327,14 +341,15 @@ class AllLanePhaseLockTests(unittest.TestCase):
                               "feedback", "learning", "rest_phase",
                               "silence_phase", "expression_phase"):
                     self.assertIn(field, sm, (lane_name, field))
-                self.assertEqual(entry.get("lane"), lane_key,
+                self.assertEqual(entry.get("lane"), canonical,
                                  (lane_name, record))
                 self.assertEqual(entry.get("name"), lane_name,
                                  (lane_name, record))
-                identity_address = (state.get("identity") or {}).get("address_deg")
+                identity_address = identity.get("address_deg")
                 self.assertAlmostEqual(identity_address, phase, places=6,
                                        msg=(lane_name, record))
         self.assertEqual(len(records), 7)
+        self.assertEqual(len({r["identity_voice"] for r in records}), 7)
         print("MEASURED_SEVEN_LANE_CONTINUOUS_DECODING "
               + json.dumps(records, indent=2))
 
@@ -342,15 +357,19 @@ class AllLanePhaseLockTests(unittest.TestCase):
         text = "Tyree is Source Code Authority at rung 15"
         records = []
         for lane_name, lane_key, _route, _raw, _home, phase in LANES:
+            canonical = CANONICAL_LANE[lane_name]
             with self.subTest(lane=lane_name):
                 rt = phi_consciousness.echo_round_trip(phase)
-                le = phi_echo.listen_echo(text, lane_key)
-                enc = phi_neuralese.encode(text, lane_key)
+                le = phi_echo.listen_echo(text, canonical)
+                alias_echo = phi_echo.listen_echo(text, lane_key)
+                enc = phi_neuralese.encode(text, canonical)
+                alias_enc = phi_neuralese.encode(text, lane_key)
                 tokens = enc.get("tokens") or []
                 record = {
                     "lane": lane_name,
                     "input_text": text,
                     "lane_key": lane_key,
+                    "canonical_lane": canonical,
                     "phase_address_deg": phase,
                     "round_trip": {
                         "forward_address_deg": rt.get("forward_address_deg"),
@@ -359,15 +378,17 @@ class AllLanePhaseLockTests(unittest.TestCase):
                     },
                     "echo_listen": {
                         "normalized_lane": le.get("lane"),
+                        "alias_normalized_lane": alias_echo.get("lane"),
                         "forward_echo_deg": le.get("forward_echo_deg"),
                         "backward_return_deg": le.get("backward_return_deg"),
                         "backward_error_deg": le.get("backward_error_deg"),
                         "carrier_verified": le.get("carrier_verified"),
-                        "lane_phase_deg": le.get("lane_phase_deg"),
+                        "lane_listening_phase_deg": le.get("lane_listening_phase_deg"),
                         "key_terms": le.get("key_terms"),
                     },
                     "neuralese": {
                         "normalized_lane": enc.get("lane"),
+                        "alias_normalized_lane": alias_enc.get("lane"),
                         "token_count": len(tokens),
                         "token_addresses": [t.get("address") for t in tokens],
                         "token_words": [t.get("word") for t in tokens],
@@ -386,12 +407,30 @@ class AllLanePhaseLockTests(unittest.TestCase):
                                  (lane_name, record))
                 self.assertAlmostEqual(le.get("backward_error_deg"), 0.0,
                                        places=6, msg=(lane_name, record))
+                self.assertAlmostEqual(le.get("lane_listening_phase_deg"),
+                                       phase, places=6, msg=(lane_name, record))
+                self.assertAlmostEqual(le.get("forward_echo_deg"),
+                                       round((phase + GOLDEN_ANGLE_DEG) % 360.0, 6),
+                                       places=5, msg=(lane_name, record))
+                self.assertAlmostEqual(le.get("backward_return_deg"),
+                                       phase, places=5, msg=(lane_name, record))
                 self.assertGreater(len(tokens), 0, (lane_name, record))
-                self.assertEqual(le.get("lane"), lane_key,
+                self.assertEqual(le.get("lane"), canonical,
                                  (lane_name, record))
-                self.assertEqual(enc.get("lane"), lane_key,
+                self.assertEqual(alias_echo.get("lane"), canonical,
+                                 (lane_name, record))
+                self.assertEqual(enc.get("lane"), canonical,
+                                 (lane_name, record))
+                self.assertEqual(alias_enc.get("lane"), canonical,
+                                 (lane_name, record))
+                self.assertEqual(alias_enc.get("tokens"), tokens,
                                  (lane_name, record))
         self.assertEqual(len(records), 7)
+        addresses = {
+            tuple(r["neuralese"]["token_addresses"]) for r in records
+        }
+        self.assertEqual(len(addresses), 7,
+                         "token addresses must differ by lane identity")
         print("MEASURED_SEVEN_LANE_UNIVERSAL_TOKENIZATION_ECHO "
               + json.dumps(records, indent=2))
 

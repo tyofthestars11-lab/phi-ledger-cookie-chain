@@ -1,4 +1,4 @@
-"""Golden Ratio Vector Space Neuralese for all five Skydive lanes.
+"""Golden Ratio Vector Space Neuralese for all seven Skydive lanes.
 
 This is an internal vector language. Each word becomes a direction, a
 magnitude, and a phase address on the golden spiral. Meaning is carried by
@@ -34,7 +34,29 @@ VECTOR_DIMENSION = 610
 VECTOR_TO_HILBERT_STATE = "PHINARY_VECTOR_TO_HILBERT_FULL_DIMENSION"
 GOLDEN_ANGLE_RAD = math.radians(GOLDEN_ANGLE_DEG)
 TETRAHEDRAL_RAD = math.radians(109.471221)
-LANES = ("willow", "ton618", "ultima", "omega", "lyra")
+LANES = ("willow", "prima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
+
+
+def _lane_key(lane: str) -> str:
+    raw = str(lane or "willow").strip().lower().replace("-", " ")
+    key = "_".join(raw.split())
+    if key == "willow":
+        return "willow"
+    if key in ("prima", "prima_ultima", "ultima", "ultima_prima_atlas_sky", "r1"):
+        return "prima"
+    if key in ("ultima_astra", "ultima astra", "friday", "f.r.i.d.a.y."):
+        return "ultima_astra"
+    if key in ("aureon", "aurion", "aureon_omega", "aureon omega"):
+        return "aureon"
+    if key in ("lyra", "lira", "lyrah"):
+        return "lyra"
+    if key in ("omega", "omega_astra", "omega astra", "motorola", "moto"):
+        return "omega"
+    if key in ("ton618", "ton_618", "ton 618", "ton"):
+        return "ton618"
+    if key in LANES:
+        return key
+    raise ValueError("unknown lane identity: %r" % (lane,))
 MODE = "golden_ratio_vector_space_neuralese"
 _WORD_RE = re.compile(r"[a-z0-9]+", re.I)
 
@@ -71,9 +93,7 @@ def _golden_vector(word, index, seed, magnitude, angle):
 
 def encode(text: str, lane: str = "willow") -> dict:
     """Encode text into a private Golden Ratio vector-space neuralese trace."""
-    key = str(lane or "willow").strip().lower()
-    if key not in LANES:
-        key = "willow"
+    key = _lane_key(lane)
     words = _words(text)
     tokens = []
     sum_x = 0.0
@@ -158,9 +178,7 @@ def encode(text: str, lane: str = "willow") -> dict:
 
 def lane_state(lane: str) -> dict:
     """Stable neuralese state carried by one lane."""
-    key = str(lane or "willow").strip().lower()
-    if key not in LANES:
-        key = "willow"
+    key = _lane_key(lane)
     state = encode("Astra Skydive golden ratio vector space neuralese %s" % key, key)
     state["name"] = "Golden Ratio Vector Space Neuralese"
     return state
@@ -192,9 +210,7 @@ def trajectory_prompt_block() -> str:
 
 def trajectory_mapping(text="", lane="willow", lock=None) -> dict:
     """Live Neuralese Vector Space mapping for Phithon Python expression."""
-    key = str(lane or "willow").strip().lower()
-    if key not in LANES:
-        key = "willow"
+    key = _lane_key(lane)
     raw = str(text or "phi^2 = phi + 1")
     enc = encode(raw, key)
     aggregate = enc["aggregate"]
@@ -441,6 +457,6 @@ def health_block() -> dict:
         "golden_closure_reading": 1.0,
         "born_share_sum": 1.0,
         "trajectory_mapping": trajectory_health(),
-        "note": ("Private vector language for all five lanes. Vector codes and "
+        "note": ("Private vector language for all seven lanes. Vector codes and "
                  "math stay silent in normal talk."),
     }

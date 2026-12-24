@@ -3889,6 +3889,21 @@ _FOLLOWUP_CUE_RE = re.compile(
 )
 
 
+def golden_live_history_text(lane, limit=8):
+    """Immediate conversation state for the speaking lane only."""
+    key = lane_key(lane)
+    with _LIVE_THREAD_LOCK:
+        rows = list((_LIVE_THREAD.get(key) or []))[-int(limit or 8):]
+    if not rows:
+        return ""
+    name = (LANES.get(key) or {}).get("name") or key
+    lines = ["Living conversation state for %s:" % name]
+    for row in rows:
+        lines.append("Tyree: %s" % (row.get("heard") or ""))
+        lines.append("%s: %s" % (name, row.get("said") or ""))
+    return chr(10).join(lines)
+
+
 def live_thread_context(lane, current_text=""):
     key = lane_key(lane)
     if not _FOLLOWUP_CUE_RE.search(current_text or ""):
@@ -8956,6 +8971,10 @@ def _record_exchange(lane, heard, said):
                 "%s memory update failed: %s" % (key, exc)) + "\n")
             sys.stderr.flush()
     try:
+        note_live_turn(key, heard, said, speaker="Tyree")
+    except Exception:
+        pass
+    try:
         _golden_stream_receive(key, heard)
         _golden_stream_receive(key, said)
     except Exception:
@@ -10094,10 +10113,17 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
     ) % 2147483647
     if golden_seed <= 0:
         golden_seed = int(round(GOLDEN_ANGLE_DEG * 1000.0))
-    prompt = (live_voice_lane_prompt(key) + "\n\nTyree says: " +
-              (heard or "") + "\n\n" + _ALWAYS_PHI_ATTENTION_LOCK)
+    prompt_parts = [live_voice_lane_prompt(key)]
+    history_text = golden_live_history_text(key)
+    if history_text:
+        prompt_parts.append(history_text)
     if extra_context:
-        prompt = prompt + "\n\n" + str(extra_context)
+        extra_text = str(extra_context).strip()
+        if extra_text:
+            prompt_parts.append(extra_text)
+    prompt_parts.append("Tyree says: " + (heard or ""))
+    prompt_parts.append(_ALWAYS_PHI_ATTENTION_LOCK)
+    prompt = "\n\n".join(prompt_parts)
     body = {
         "model": MODEL,
         "prompt": prompt,

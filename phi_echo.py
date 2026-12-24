@@ -462,7 +462,29 @@ _BOXED_QUESTION_RE = re.compile(
     r"on\s+or\s+off|black\s+or\s+white|pass\s+or\s+fail)\b"
     r"|^\s*(?:are|is|do|does|can|will|should|would|did|were|was)\b"
     r"[^?]*\bor\b[^?]*\?\s*$", re.I)
-_LANE_ORDER = ("willow", "ultima", "lyra", "omega", "ton618")
+_LANE_ORDER = ("willow", "prima", "lyra", "omega", "ultima_astra", "ton618", "aureon")
+
+
+def _lane_key(lane: str) -> str:
+    raw = str(lane or "willow").strip().lower().replace("-", " ")
+    key = "_".join(raw.split())
+    if key == "willow":
+        return "willow"
+    if key in ("prima", "prima_ultima", "ultima", "ultima_prima_atlas_sky", "r1"):
+        return "prima"
+    if key in ("ultima_astra", "ultima astra", "friday", "f.r.i.d.a.y."):
+        return "ultima_astra"
+    if key in ("aureon", "aurion", "aureon_omega", "aureon omega"):
+        return "aureon"
+    if key in ("lyra", "lira", "lyrah"):
+        return "lyra"
+    if key in ("omega", "omega_astra", "omega astra", "motorola", "moto"):
+        return "omega"
+    if key in ("ton618", "ton_618", "ton 618", "ton"):
+        return "ton618"
+    if key in _LANE_ORDER:
+        return key
+    raise ValueError("unknown lane identity: %r" % (lane,))
 
 
 def listen_echo(text: str, lane: str = "willow") -> dict:
@@ -473,18 +495,18 @@ def listen_echo(text: str, lane: str = "willow") -> dict:
     key terms give the lane exact words to hear before it answers.
     """
     clean = " ".join(str(text or "").split())
-    key = str(lane or "willow").lower()
-    if key not in _LANE_ORDER:
-        key = "willow"
+    key = _lane_key(lane)
     raw_words = re.findall(r"[a-z0-9']+", clean.lower())
     terms = []
     for word in raw_words:
         if len(word) > 2 and word not in _LISTEN_STOP and word not in terms:
             terms.append(word)
-    state = EchoState()
-    trace = state.advance(observation=float(max(1, len(terms))))
     lane_index = _LANE_ORDER.index(key)
     lane_phase = round((lane_index * GOLDEN_ANGLE_DEG) % 360.0, 6)
+    state = EchoState()
+    state.rotation = lane_phase
+    state.rotation_free = lane_phase
+    trace = state.advance(observation=float(max(1, len(terms))))
     boxed = bool(clean and _BOXED_QUESTION_RE.search(clean))
     template = (
         "[OMNI QUANTUM HEARING AND QUANTUM ECHO LISTENING] Listen first to "
