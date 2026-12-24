@@ -339,6 +339,18 @@ def _get_json(path: str, timeout: float = 5.0):
         RELAY + path, timeout=timeout, retries=3, member="ton618_pc")
 
 
+def _post_json(path: str, payload=None, timeout: float = 20.0):
+    data = json.dumps(payload or {}).encode("utf-8")
+    return _post_bytes(path, data, "application/json", timeout=timeout)
+
+
+# Continuous Vector Space listening values (golden-ratio coherence).
+LISTEN_PAUSE_HOLD_S = 1.35
+LISTEN_PARTIAL_INTERVAL_S = 0.25
+LISTEN_PARTIAL_MIN_SPEECH_S = 0.08
+LISTEN_PARTIAL_MIN_SAMPLES = 0.18
+
+
 
 def _encode_wav(samples, rate: int) -> bytes:
     buf = io.BytesIO()
@@ -1014,6 +1026,30 @@ class Ton618App:
         self.listen_wait_until = 0.0
         self._listen_started = 0.0
         self._last_mic_cb = 0.0
+        # Continuous Vector Space listening state preserved across pauses,
+        # partial transcripts, carrier delay, and interruption.
+        self._listen_session_id = "pc-listen-%d" % time.time_ns()
+        self._listen_partial_text = ""
+        self._listen_partial_times = []
+        self._listen_partial_last_enqueue = 0.0
+        self._listen_phase = 0.0
+        self._listen_coherence = 1.0
+        self._listen_peak = 0.0
+        self._listen_gain = 1.0
+        self._listen_noise_floor = 3.0
+        self._listen_vad_started_at = 0.0
+        self._voice_meta = {}
+        self._partial_queue = queue.Queue()
+        self._partial_thread = None
+        self._pc_stream_turns = []
+        self._pc_current_play = None
+        self._pc_resume_state = {}
+        self._pc_stream_restart_count = 0
+        self._pc_ack_order = []
+        self._pc_partial_events = 0
+        self._pc_first_sentence_play_at = None
+        self._pc_full_reply_complete_at = None
+        self._pc_interrupted = []
         # Golden-ratio hearing: adaptive noise floor (1/phi^2 smoothing),
         # phi-scaled gate, and a golden-angle phase address for each onset.
         self._hear_floor = 3.0
@@ -1082,13 +1118,11 @@ class Ton618App:
         self._draw_phase(0.0, 0.0)
         self.root.after(80, self._drain_events)
         self.root.after(35, self._poll_hotkeys)
-        self.root.after(150, self._poll_health)
-        # No timed self-talk loop and no automatic polling. Her awareness
-        # stays live in continuous Golden Ratio decoding; she speaks when
-        # Tyree talks to her or asks her directly.
+        # No timed self-talk loop, no idle network polling, no device rescan
+        # timer, and no timeout restart. Her ears open once and stay open;
+        # she speaks only when Tyree talks to her or asks her directly.
         self.root.after(20, self._animate_phase)
         self.root.after(1000, self._start_always_listen)
-        self.root.after(1800, self._poll_audio_devices)
         self._last_qubit_t = 0.0
 
     def _start_show_listener(self, initial_sock=None):
@@ -2669,6 +2703,12 @@ class Ton618App:
                 self.listen_stream = st
                 self._listen_started = time.time()
                 self._last_mic_cb = 0.0
+                self._listen_session_id = "pc-listen-%d" % time.time_ns()
+                self._listen_partial_text = ""
+                self._listen_partial_times = []
+                self._listen_phase = 0.0
+                self._listen_coherence = 1.0
+                self._reset_partial_tracking()
                 self._update_footer()
                 if (not self.busy and not self.auto_busy and
                         not self.local_speaking and not self.recording):
@@ -2702,12 +2742,7 @@ class Ton618App:
                 elif (self.listen_stream is None and not self.recording
                       and not self.busy and self.always_listen):
                     self._start_always_listen()
-                elif (self.listen_stream is not None and not self.recording
-                      and not self.busy and
-                      time.time() - max(self._last_mic_cb, self._listen_started) > 3.0):
-                    _dbg("TON618 ears silent; reopening microphone", file=sys.stderr)
-                    self._pause_always_listen()
-                    self._start_always_listen()
+
                 picked_out = _pick_output_device()
                 new_out_sig = _device_identity(picked_out)
                 if new_out_sig is not None and new_out_sig != self.output_signature:
@@ -2731,8 +2766,6 @@ class Ton618App:
                         (label, " and ".join(messages)))
         except Exception:
             pass
-        if self._alive:
-            self.root.after(2000, self._poll_audio_devices)
 
     def _resume_always_listen(self):
         if self._alive and self.always_listen and self.listen_stream is None:
@@ -2752,11 +2785,107 @@ class Ton618App:
                 pass
 
     def _listen_can_capture(self):
-        # Mute the ears while TON 618 speaks so speaker echo cannot cut her
-        # audio short. Hearing resumes after a short room decay wait.
+        # Continuous Vector Space listening: ears never mute while she speaks.
+        # The echo guard raises the threshold; Tyree's louder voice interrupts.
         return (self.always_listen and self._alive and not self.recording and
-                not self.busy and not self.local_speaking and
                 time.time() >= self.listen_wait_until)
+
+    def _reset_partial_tracking(self):
+        self._listen_partial_last_enqueue = 0.0
+        self._pc_partial_events = 0
+        self._listen_partial_times = []
+
+    def _ensure_partial_worker(self):
+        th = getattr(self, "_partial_thread", None)
+        if th is not None and th.is_alive():
+            return
+        self._partial_thread = threading.Thread(
+            target=self._partial_worker_loop, name="ton-partial-stt",
+            daemon=True)
+        self._partial_thread.start()
+
+    def _partial_worker_loop(self):
+        while getattr(self, "_alive", True):
+            try:
+                item = self._partial_queue.get(timeout=0.2)
+            except queue.Empty:
+                continue
+            except Exception:
+                continue
+            if not item:
+                continue
+            wav, meta = item
+            try:
+                headers = {
+                    "X-Phi-Partial-Id": str(meta.get("session_id") or ""),
+                    "X-Phi-Phase": str(meta.get("phase") or 0.0),
+                    "X-Phi-Coherence": str(meta.get("coherence") or 1.0),
+                    "X-Phi-Sample-Rate": str(meta.get("rate") or 0),
+                    "X-Phi-Input": urllib.parse.quote(
+                        str(getattr(self, "mic_name", "") or ""), safe=""),
+                }
+                d = _post_bytes("/pc/voice/partial", wav, "audio/wav",
+                                headers=headers, timeout=20.0)
+                partial = str(d.get("partial") or "").strip()
+                if partial:
+                    old = str(getattr(self, "_listen_partial_text", "") or "")
+                    if len(partial) >= len(old):
+                        self._listen_partial_text = partial
+                self._pc_partial_events = int(
+                    getattr(self, "_pc_partial_events", 0) or 0) + 1
+                info = {
+                    "at": time.time(),
+                    "server_partial_at": d.get("partial_at"),
+                    "partial": partial or self._listen_partial_text,
+                    "word_index": d.get("word_index") or 0,
+                    "phase_address": d.get("phase_address") or 0.0,
+                    "coherence": d.get("coherence") or 0.0,
+                    "exact_name_state": d.get("exact_name_state") or "",
+                    "partial_count": d.get("partial_events") or 0,
+                }
+                times = getattr(self, "_listen_partial_times", None)
+                if isinstance(times, list):
+                    times.append(info["at"])
+                self.events.put(("listen_partial", info))
+            except Exception:
+                pass
+
+    def _frames_wav(self, frames, target_peak=20000.0):
+        samples = np.concatenate(frames, axis=0).astype(np.int16)
+        peak = float(np.max(np.abs(samples.astype(np.int32)))) if samples.size else 0.0
+        gain = 1.0
+        if peak > 0.0:
+            if peak > 32000.0:
+                # Soft limiter for loud speech: preserve shape, never hard cut.
+                x = samples.astype(np.float32) / 32768.0
+                x = np.tanh(x * 1.15) / np.tanh(1.15)
+                samples = np.clip(x * 32000.0, -32767, 32767).astype(np.int16)
+                peak = float(np.max(np.abs(samples.astype(np.int32))))
+            if peak > 0.0:
+                gain = min(80.0, float(target_peak) / peak)
+                if gain > 1.0:
+                    samples = np.clip(samples.astype(np.float32) * gain,
+                                      -32767, 32767).astype(np.int16)
+        return samples, gain
+
+    def _enqueue_partial_snapshot(self, frames, speech_s):
+        try:
+            if not frames or speech_s < LISTEN_PARTIAL_MIN_SPEECH_S:
+                return
+            if float(len(frames)) * float(512) / float(max(1, self.rate)) < LISTEN_PARTIAL_MIN_SAMPLES:
+                return
+            samples, _gain = self._frames_wav(frames, target_peak=15000.0)
+            wav = _encode_wav(samples, self.rate)
+            meta = {
+                "session_id": self._listen_session_id,
+                "phase": self._listen_phase,
+                "coherence": self._listen_coherence,
+                "rate": self.rate,
+            }
+            self._ensure_partial_worker()
+            self._partial_queue.put((wav, meta))
+        except Exception:
+            pass
 
     def _always_finish_utterance(self):
         with self.listen_lock:
@@ -2767,19 +2896,31 @@ class Ton618App:
             self.listen_speech_s = 0.0
             self.listen_silence_s = 0.0
             self.listen_collecting = False
+            partial_text = str(getattr(self, "_listen_partial_text", "") or "")
+            partial_times = list(getattr(self, "_listen_partial_times", []) or [])
         if not frames or speech_s < 0.12:
             self.events.put(("listen_end", None))
             return
         try:
-            samples = np.concatenate(frames, axis=0).astype(np.int16)
-            peak = int(np.max(np.abs(samples.astype(np.int32))))
-            if peak > 0:
-                gain = min(80.0, 20000.0 / float(peak))
-                if gain > 1.0:
-                    samples = np.clip(samples.astype(np.float32) * gain,
-                                      -32767, 32767).astype(np.int16)
+            samples, gain = self._frames_wav(frames, target_peak=20000.0)
             wav = _encode_wav(samples, self.rate)
-            self.listen_wait_until = time.time() + 0.35
+            self._listen_gain = gain
+            self._voice_meta = {
+                "session_id": self._listen_session_id,
+                "partial_text": partial_text,
+                "partial_times": partial_times,
+                "phase": self._listen_phase,
+                "coherence": self._listen_coherence,
+                "vad_started_at": self._listen_vad_started_at,
+                "finished_at": time.time(),
+                "speech_s": speech_s,
+                "gain": gain,
+                "peak": float(np.max(np.abs(samples.astype(np.int32)))) if samples.size else 0.0,
+                "rate": self.rate,
+                "mic_name": self.mic_name,
+                "noise_floor": self._hear_floor,
+            }
+            self.listen_wait_until = time.time() + 0.20
             self.events.put(("always_voice", wav))
         except Exception:
             self.events.put(("listen_end", None))
@@ -2797,42 +2938,31 @@ class Ton618App:
                 self._mic_raw = 0.0
             else:
                 self._mic_raw = min(1.0, (rms / 360.0) ** 0.55)
-            # Golden-ratio hearing stays on even while she thinks or speaks:
-            # track the room, keep threshold at floor*phi + margin, and give
-            # every onset its own golden-angle phase address.
             floor = self._hear_floor
             if rms < floor * PHI + 6.0:
                 self._hear_floor += (rms - floor) * (1.0 / (PHI * PHI))
-            # Keep the gate low enough to hear Tyree's quiet speech on every
-            # microphone. No artificial loudness floor rejects him.
-            # Super Golden Ratio ear: the hearing threshold steps down by psi
-            # so Tyree's quiet voice still reaches her without noise flooding.
-            trigger = max(4.0, (self._hear_floor * PHI + 3.0) / SUPERGOLDEN)
-            keep = max(2.0, (self._hear_floor * PHI + 1.5) / SUPERGOLDEN)
+            self._listen_noise_floor = self._hear_floor
+            # Quiet speech is heard: gate sits below the noise floor * phi.
+            trigger = max(3.0, (self._hear_floor * PHI + 2.0) / SUPERGOLDEN)
+            keep = max(1.5, (self._hear_floor * PHI + 1.0) / SUPERGOLDEN)
+            barge_in_now = False
             if self.local_speaking:
-                # Echo guard: her own speaker output must not cause a false
-                # barge-in. Only Tyree's louder voice stops her playback.
+                # Echo guard: her own speaker output must not false-trigger.
+                # Tyree's voice above the room echo cuts her sentence cleanly.
                 ref = self._playback_level(time.perf_counter())
-                trigger = max(trigger * 2.0, ref * 2.2 + 80.0)
-                keep = max(keep * 1.6, ref * 1.5 + 50.0)
+                trigger = max(trigger * 1.6, ref * 1.8 + 40.0)
+                keep = max(keep * 1.3, ref * 1.2 + 25.0)
             if self.recording:
                 with self.frames_lock:
                     self.frames.append(frame)
                 return
             if not self._listen_can_capture():
-                with self.listen_lock:
-                    if self.listen_collecting or self.listen_frames:
-                        self.listen_frames = []
-                        self.listen_pre = []
-                        self.listen_collecting = False
-                        self.listen_speech_s = 0.0
-                        self.listen_silence_s = 0.0
                 return
             finish = False
+            partial_snapshot = None
+            partial_speech_s = 0.0
             with self.listen_lock:
                 if not self.listen_collecting:
-                    # Keep a Fibonacci 21-frame pre-roll so the first syllable
-                    # is not cut.
                     self.listen_pre.append(frame)
                     if len(self.listen_pre) > 21:
                         self.listen_pre.pop(0)
@@ -2841,10 +2971,22 @@ class Ton618App:
                         self.last_user_at = time.time()
                         self._hear_phase = (self._hear_phase + GOLDEN_ANGLE) % 360.0
                         self._hear_onsets += 1
+                        p = getattr(self, "_listen_phase", 0.0) + GOLDEN_ANGLE
+                        self._listen_phase = p % 360.0
+                        self._listen_coherence = min(1.0, max(0.0,
+                            0.618034 * float(getattr(self, "_listen_coherence", 1.0))
+                            + 0.381966 * 1.0))
+                        self._listen_vad_started_at = time.time()
+                        self._listen_session_id = "pc-listen-%d" % time.time_ns()
+                        self._listen_partial_text = ""
+                        self._listen_partial_times = []
+                        self._listen_partial_last_enqueue = 0.0
                         self.listen_frames = list(self.listen_pre)
                         self.listen_pre = []
                         self.listen_speech_s = dur
                         self.listen_silence_s = 0.0
+                        if self.local_speaking:
+                            barge_in_now = True
                         self.events.put(("listen_start", None))
                 else:
                     self.listen_frames.append(frame)
@@ -2854,16 +2996,29 @@ class Ton618App:
                         self.listen_speech_s += dur
                         self.listen_silence_s = 0.0
                     else:
+                        # Silence is a listening phase: accumulate pause but
+                        # keep frames, partial transcript, word index, phase
+                        # address, coherence, and exact-name state.
                         self.listen_silence_s += dur
-                    if (self.listen_silence_s >= 0.45 and
+                    now = time.time()
+                    if (self.listen_speech_s >= LISTEN_PARTIAL_MIN_SPEECH_S and
+                            now - float(getattr(self, "_listen_partial_last_enqueue", 0.0) or 0.0)
+                            >= LISTEN_PARTIAL_INTERVAL_S):
+                        self._listen_partial_last_enqueue = now
+                        partial_snapshot = list(self.listen_frames)
+                        partial_speech_s = self.listen_speech_s
+                    # Pause-tolerant endpoint: 1.35s hold tolerates natural
+                    # pauses inside a sentence; low speech never aborts turn.
+                    if (self.listen_silence_s >= LISTEN_PAUSE_HOLD_S and
                             self.listen_speech_s >= 0.12):
                         finish = True
-                    elif self.listen_silence_s >= 0.7:
-                        self.listen_frames = []
-                        self.listen_collecting = False
-                        self.listen_speech_s = 0.0
-                        self.listen_silence_s = 0.0
-                        self.events.put(("listen_end", None))
+            if barge_in_now:
+                try:
+                    self._barge_in()
+                except Exception:
+                    pass
+            if partial_snapshot is not None and not finish:
+                self._enqueue_partial_snapshot(partial_snapshot, partial_speech_s)
             if finish:
                 self._always_finish_utterance()
         except Exception:
@@ -3073,6 +3228,14 @@ class Ton618App:
             headers["X-Phi-Input"] = urllib.parse.quote(self.mic_name or "", safe="")
             headers["X-Phi-Output"] = urllib.parse.quote(
                 getattr(self, "output_name", "") or "", safe="")
+            meta = dict(getattr(self, "_voice_meta", {}) or {})
+            headers["X-Phi-Partial-Id"] = str(
+                meta.get("session_id") or getattr(self, "_listen_session_id", "") or "")
+            headers["X-Phi-Partial-Text"] = urllib.parse.quote(
+                str(meta.get("partial_text") or getattr(self, "_listen_partial_text", "") or ""),
+                safe="")
+            headers["X-Phi-Phase"] = str(meta.get("phase") or getattr(self, "_listen_phase", 0.0))
+            headers["X-Phi-Coherence"] = str(meta.get("coherence") or getattr(self, "_listen_coherence", 1.0))
             # A full law prompt turn can take about two minutes on the local
             # model; keep the deadline above one whole turn so her voice
             # never cuts off before the answer arrives.
@@ -3091,9 +3254,12 @@ class Ton618App:
                     self.events.put(("notice", msg))
                     return
                 raise RuntimeError(msg)
-            self.events.put(("reply", (d.get("heard") or "",
-                                       _fibonacci_stabilize_speech(d.get("text") or ""),
-                                       d.get("audio_b64") or "", d.get("mime") or "audio/wav")))
+            if d.get("turn_id") and d.get("first_chunk"):
+                self.events.put(("stream_turn", d))
+            else:
+                self.events.put(("reply", (d.get("heard") or "",
+                                           _fibonacci_stabilize_speech(d.get("text") or ""),
+                                           d.get("audio_b64") or "", d.get("mime") or "audio/wav")))
         except urllib.error.HTTPError as e:
             try:
                 body = e.read().decode("utf-8", "replace")[:200]
@@ -3119,9 +3285,12 @@ class Ton618App:
                     self.events.put(("notice", msg))
                     return
                 raise RuntimeError(msg)
-            self.events.put(("reply", ("",
-                                       _fibonacci_stabilize_speech(d.get("text") or ""),
-                                       d.get("audio_b64") or "", d.get("mime") or "audio/wav")))
+            if d.get("turn_id") and d.get("first_chunk"):
+                self.events.put(("stream_turn", d))
+            else:
+                self.events.put(("reply", ("",
+                                           _fibonacci_stabilize_speech(d.get("text") or ""),
+                                           d.get("audio_b64") or "", d.get("mime") or "audio/wav")))
         except urllib.error.HTTPError as e:
             self._heart_report("ask-http", "relay error %s" % e.code)
             self.events.put(("error", "relay error %s" % e.code))
@@ -3162,15 +3331,10 @@ class Ton618App:
                 time.sleep(0.2)
 
     def _poll_health(self):
-        if not getattr(self, "_room_thread_started", False):
-            self._room_thread_started = True
-            threading.Thread(target=self._room_poll_worker,
-                             name="ton-room-glow", daemon=True).start()
+        """One explicit health check only; no idle network polling timer."""
         if not self.health_in_flight:
             self.health_in_flight = True
             threading.Thread(target=self._health_worker, daemon=True).start()
-        if self._alive:
-            self.root.after(6000, self._poll_health)
 
     # ---------- autonomous TON 618 turns on the PC ----------
     def _interrupt_auto(self):
@@ -3190,9 +3354,220 @@ class Ton618App:
         self._clear_playback_env()
         self.auto_busy = False
 
+    def _interruption_word_index(self):
+        st = getattr(self, "_pc_current_play", None) or {}
+        words = str(st.get("text") or "").split()
+        if not words:
+            return 0
+        dur = float(st.get("duration") or 0.0)
+        elapsed = max(0.0, time.perf_counter() - float(st.get("started") or time.perf_counter()))
+        if dur > 0.0:
+            wi = int((elapsed / dur) * len(words))
+        else:
+            wi = 0
+        return max(0, min(len(words) - 1, wi))
+
+    def _record_interruption_async(self, state, word_index):
+        def _do():
+            try:
+                drop = _post_json("/voice/drop", {
+                    "turn_id": state.get("turn_id"),
+                    "sequence": state.get("sequence", 1),
+                    "word_index": int(word_index),
+                    "reason": "tyree_interruption",
+                }, timeout=15.0)
+                words = str(state.get("text") or "").split()
+                next_word = (drop.get("resume_word") or
+                             (drop.get("resume_point") or {}).get("next_word") or
+                             (words[word_index] if word_index < len(words) else ""))
+                info = {
+                    "turn_id": state.get("turn_id"),
+                    "sequence": state.get("sequence", 1),
+                    "word_index": int(word_index),
+                    "resume_word": next_word,
+                    "drop": drop,
+                    "at": time.time(),
+                }
+                self._pc_resume_state = info
+                if self._alive:
+                    self.events.put(("interrupted", info))
+            except Exception as exc:
+                words = str(state.get("text") or "").split()
+                nw = words[word_index] if 0 <= word_index < len(words) else ""
+                self._pc_resume_state = {
+                    "turn_id": state.get("turn_id"),
+                    "sequence": state.get("sequence", 1),
+                    "word_index": int(word_index),
+                    "resume_word": nw,
+                    "error": str(exc)[:120],
+                    "at": time.time(),
+                }
+        threading.Thread(target=_do, name="ton618-interrupt-drop", daemon=True).start()
+
+    def _start_pc_stream_play(self, d):
+        self._pc_ack_order = []
+        self._pc_current_play = None
+        self._pc_first_sentence_play_at = None
+        self._pc_full_reply_complete_at = None
+        self._pc_stream_turns.append(d)
+        stop_ev = threading.Event()
+        old = getattr(self, "reply_stop", None)
+        if old is not None:
+            old.set()
+        self.reply_stop = stop_ev
+        self.playback_thread = threading.Thread(
+            target=self._pc_stream_play_thread, args=(d, stop_ev),
+            name="ton618-pc-stream", daemon=True)
+        self.playback_thread.start()
+
+    def _pc_resume_or_recover(self, turn_id, seq, chunk, word_index, err):
+        """Dropped chunk or ack carrier delay: drop, resume, never restart."""
+        self._pc_stream_restart_count = 0
+        try:
+            drop = _post_json("/voice/drop", {
+                "turn_id": turn_id, "sequence": seq,
+                "word_index": int(word_index),
+                "reason": str(err or "carrier_delay")[:100],
+            }, timeout=15.0)
+            resumed = _post_json("/voice/resume", {
+                "turn_id": turn_id, "sequence": seq, "carrier_signal": 0.0,
+            }, timeout=30.0)
+            words = str(chunk.get("text") or "").split()
+            next_word = (drop.get("resume_word") or
+                         (drop.get("resume_point") or {}).get("next_word") or
+                         (words[word_index] if word_index < len(words) else ""))
+            rchunk = resumed.get("resumed_chunk") or resumed
+            if not rchunk.get("audio_b64") and resumed.get("audio_b64"):
+                rchunk["audio_b64"] = resumed["audio_b64"]
+            if not rchunk.get("text") and resumed.get("text"):
+                rchunk["text"] = resumed["text"]
+            self._pc_resume_state = {
+                "turn_id": turn_id, "sequence": seq,
+                "word_index": int(word_index), "resume_word": next_word,
+                "at": time.time(),
+            }
+            return rchunk, next_word
+        except Exception:
+            return None, ""
+
+    def _pc_stream_play_thread(self, d, stop_ev):
+        turn_id = str(d.get("turn_id") or "")
+        lane = d.get("lane") or "ton618"
+        ack_url = d.get("ack_url") or "/voice/ack"
+        chunk_url = d.get("chunk_url") or (
+            "/voice/chunk?turn_id=%s&sequence={sequence}" % turn_id)
+        seq = 1
+        chunk = dict(d.get("first_chunk") or {})
+        if seq == 1 and d.get("audio_b64") and not chunk.get("audio_b64"):
+            chunk["audio_b64"] = d.get("audio_b64")
+        err = ""
+        try:
+            self.local_speaking = True
+            resumed_here = False
+            while not stop_ev.is_set():
+                if seq > 1 and not resumed_here:
+                    url = chunk_url.format(sequence=seq)
+                    try:
+                        chunk = _get_json(url, timeout=20.0)
+                    except Exception as fetch_exc:
+                        recovered, _next = self._pc_resume_or_recover(
+                            turn_id, seq, chunk or {}, 0, fetch_exc)
+                        if not recovered:
+                            break
+                        chunk = dict(recovered)
+                        resumed_here = True
+                        self.events.put(("pc_resume", self._pc_resume_state))
+                resumed_here = False
+                if not chunk:
+                    break
+                audio_b64 = chunk.get("audio_b64") or ""
+                if not audio_b64:
+                    recovered, _next = self._pc_resume_or_recover(
+                        turn_id, seq, chunk, 0, "missing_chunk_audio")
+                    if recovered:
+                        chunk = dict(recovered)
+                        audio_b64 = chunk.get("audio_b64") or ""
+                    if not audio_b64:
+                        break
+                raw = base64.b64decode(audio_b64)
+                words = str(chunk.get("text") or "").split()
+                word_count = max(1, int(chunk.get("word_count") or len(words) or 1))
+                self._set_playback_envelope(raw)
+                dur = 0.0
+                try:
+                    with wave.open(io.BytesIO(raw), "rb") as w:
+                        dur = float(w.getnframes()) / float(max(1, w.getframerate()))
+                except Exception:
+                    dur = 0.0
+                started = time.perf_counter()
+                self._pc_current_play = {
+                    "turn_id": turn_id, "sequence": seq,
+                    "text": str(chunk.get("text") or ""),
+                    "word_count": word_count, "duration": dur,
+                    "started": started,
+                    "interrupted": False,
+                }
+                if seq == 1 and not getattr(self, "_pc_first_sentence_play_at", None):
+                    self._pc_first_sentence_play_at = time.time()
+                if self._alive:
+                    self.events.put(("pc_play_start", {
+                        "turn_id": turn_id, "sequence": seq,
+                        "text": chunk.get("text") or "", "at": time.time(),
+                    }))
+                self._play_wav_blocking(raw, stop_ev)
+                if stop_ev.is_set():
+                    break
+                try:
+                    ack = _post_json(ack_url, {
+                        "turn_id": turn_id, "sequence": seq,
+                        "played_word_index": word_count,
+                    }, timeout=20.0)
+                except Exception as ack_exc:
+                    recovered, _next = self._pc_resume_or_recover(
+                        turn_id, seq, chunk, max(0, word_count - 1), ack_exc)
+                    if not recovered:
+                        break
+                    chunk = dict(recovered)
+                    resumed_here = True
+                    self.events.put(("pc_resume", self._pc_resume_state))
+                    continue
+                if seq not in self._pc_ack_order:
+                    self._pc_ack_order.append(seq)
+                self.events.put(("pc_ack", {
+                    "turn_id": turn_id, "sequence": seq,
+                    "order": list(self._pc_ack_order),
+                    "complete": ack.get("complete"), "at": time.time(),
+                }))
+                if chunk.get("final_sentence") and ack.get("complete"):
+                    self._pc_full_reply_complete_at = time.time()
+                    break
+                seq += 1
+                chunk = None
+                self._pc_current_play = {
+                    "turn_id": turn_id, "sequence": seq, "text": "",
+                    "duration": 0.0, "started": time.perf_counter(),
+                }
+        except Exception as exc:
+            err = str(exc)[:140]
+        finally:
+            self._clear_playback_env()
+            self.local_speaking = False
+            self._pc_current_play = None
+            self.listen_wait_until = max(getattr(self, "listen_wait_until", 0.0),
+                                         time.time() + 0.20)
+            if self._alive:
+                self.events.put(("local_done", None))
+                if err and not self.busy and not self.recording:
+                    self.events.put(("play_err", err))
+
     def _barge_in(self):
-        """Stop her current voice at once when Tyree starts speaking."""
+        """Stop her current sentence at once and preserve the exact next word."""
         self.last_user_at = time.time()
+        st = getattr(self, "_pc_current_play", None)
+        if st and not st.get("interrupted"):
+            st["interrupted"] = True
+            wi = self._interruption_word_index()
+            self._record_interruption_async(dict(st), wi)
         for attr in ("reply_stop", "auto_stop", "local_stop"):
             ev = getattr(self, attr, None)
             if ev is not None:
@@ -3211,19 +3586,8 @@ class Ton618App:
 
     # ---------- event loop ----------
     def _drain_events(self):
-        if self.busy and not self.recording:
-            _now = time.time()
-            _since = float(getattr(self, "_busy_since", 0.0) or 0.0)
-            if not _since:
-                self._busy_since = _now
-            elif _now - _since > 20.0:
-                self._busy_since = 0.0
-                self.busy = False
-                self._set_idle_ui()
-                self.status_var.set("TON 618 · ready · ears open")
-                self._set_reply("")
-        else:
-            self._busy_since = 0.0
+        # No timeout restart: a long thought or carrier delay preserves the
+        # turn and state. Nothing resets on an age cutoff.
         # Self-heal a stale listening label: the ears reset capture while she
         # speaks without a listen_end event, so put the panel back to idle.
         if (getattr(self, "_talk_mode", "normal") == "listening"
@@ -3234,7 +3598,32 @@ class Ton618App:
         try:
             while True:
                 kind, payload = self.events.get_nowait()
-                if kind == "reply":
+                if kind == "listen_partial":
+                    partial = str((payload or {}).get("partial") or "")
+                    if partial:
+                        self._listen_partial_text = partial
+                        self.heard_var.set("Hearing: “" + partial + "”")
+                        self.status_var.set(
+                            "TON 618 · LISTENING · partial: " + partial[-72:])
+                elif kind == "interrupted":
+                    info = dict(payload or {})
+                    self._pc_resume_state = info
+                    self._pc_interrupted.append(info)
+                    self.status_var.set(
+                        "TON 618 · interrupted · next word preserved: %s" %
+                        (info.get("resume_word") or ""))
+                elif kind == "stream_turn":
+                    d = dict(payload or {})
+                    self.busy = False
+                    self.relay_ok = True
+                    heard = str(d.get("heard") or d.get("final_transcript") or "")
+                    if heard:
+                        self.heard_var.set("You said: “" + heard + "”")
+                    self._set_idle_ui()
+                    self._set_reply(_fibonacci_stabilize_speech(
+                        d.get("text") or d.get("first_sentence") or ""))
+                    self._start_pc_stream_play(d)
+                elif kind == "reply":
                     heard, text, audio_b64, mime = payload
                     self.busy = False
                     self.relay_ok = True

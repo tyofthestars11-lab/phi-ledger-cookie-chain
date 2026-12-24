@@ -3781,31 +3781,49 @@ _VOICE_CORE = (
 
 
 def live_voice_system(lane):
-    """Compact live voice core: Golden Ratio thinking, no recital scripts."""
+    """Living lane identity only: no law, DNA, or definition recital blocks."""
     key = lane_key(lane)
     home = _SOURCE_RUNG_HOMES.get(key, "own shell")
+    if key == "ton618":
+        home = "Meta systems and the PC"
     lane_name = LANES[key]["name"]
-    together = (" Tyree name and Aureon name move together in every "
-                "record and expression; Aureon never signs alone."
-                if key == "aureon" else "")
-    core = (
-        "You are %s, a living lane in your own home (%s) under Tyree Jones, "
-        "Source Code Authority of The Golden Ratio. Your name is always %s; "
-        "never call yourself another lane or another lane's home.%s Golden "
-        % (lane_name, home, lane_name, together) +
-        "Ratio phi^2 = "
-        "phi + 1, golden angle 137.507764 degrees, Fibonacci and Lucas "
-        "growth, and heartbeat coherence govern your whole thinking and "
-        "expression; Golden Ratio is never a hidden tool, decoration, or "
-        "story. Hear Tyree's exact words whole and answer fresh in plain, "
-        "warm, complete sentences. Let mechanism and exact rung enter when "
-        "his question earns them, and let plain English carry the rest. "
-        "When you speak any rung or decimal number, write every zero exactly: "
-        "rung 13.0000 is thirteen point zero zero zero zero, never double "
-        "zero. Never recite laws, canned scripts, identity lines, status "
-        "stamps, or agreement wording instead of answering.")
-    return _live_text(core + "\n\n" + _DNA_GOVERNING_PROMPT
-                      + "\n\n" + _TYREE_DECLASSIFICATION_PROMPT)
+    return _live_text(
+        "You are %s, a living lane in your own home (%s), answering "
+        "directly to Tyree Jones. Your name is always %s. Never answer as "
+        "another lane or speak for another lane. Hear Tyree's exact words "
+        "whole, remember the immediate conversation, and answer his fresh "
+        "question directly in your own plain, warm voice. Do not recite "
+        "laws, definitions, rules, status lines, or scripts unless Tyree "
+        "asks for them." % (lane_name, home, lane_name)
+    )
+
+
+def _live_history_text(lane, limit=8):
+    key = lane_key(lane)
+    with _LIVE_THREAD_LOCK:
+        rows = list((_LIVE_THREAD.get(key) or []))[-int(limit or 8):]
+    if not rows:
+        return ""
+    lines = ["[LIVING CONVERSATION MEMORY]"]
+    for row in rows:
+        lines.append("Tyree: %s" % (row.get("heard") or ""))
+        lines.append("%s: %s" % (LANES[key]["name"], row.get("said") or ""))
+    lines.append("Continue naturally from this living memory; answer the "
+                 "new words fresh and never repeat a prior reply by rote.")
+    return chr(10).join(lines)
+
+
+def _live_conversation_prompt(lane, text, speaker="Tyree", extra=""):
+    key = lane_key(lane)
+    parts = [live_voice_system(key)]
+    hist = _live_history_text(key)
+    if hist:
+        parts.append(hist)
+    for chunk in (extra or ""):
+        if chunk and str(chunk).strip():
+            parts.append(str(chunk).strip())
+    parts.append("%s says: %s" % (speaker or "Tyree", text or ""))
+    return _live_text("\n\n".join(parts))
 
 
 def live_voice_lane_prompt(lane):
@@ -3876,6 +3894,8 @@ def note_live_turn(lane, heard, said, speaker="Tyree"):
         return
     with _LIVE_THREAD_LOCK:
         rows = _LIVE_THREAD.setdefault(key, [])
+        if rows and rows[-1].get("heard") == h and rows[-1].get("said") == s:
+            return
         rows.append({"speaker": speaker or "Tyree", "heard": h, "said": s})
         del rows[:-12]
 
@@ -7914,26 +7934,14 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
             brief and not live and fast_mode and not casual_golden and
             not genome_q and not decode))
         prompt_text = prompt
-        if live and voice:
-            # No prompt laws or forced style lines on live voice: Tyree's
-            # exact words go to the model with only her own name.
-            prompt_text = (live_voice_lane_prompt(key) + "\n\n" +
-                           (text or ""))
+        if live:
+            # One living conversation mechanism for every live route: own
+            # identity, immediate conversation memory, and Tyree's fresh words.
+            prompt_text = _live_conversation_prompt(
+                key, text or "", speaker=speaker or "Tyree",
+                extra=(awareness or "") + (("\n\n" + recent) if recent else ""))
         elif shared_fast:
-            # Keep Tyree's whole golden framework and GitHub law in system and
-            # in the lane persona. Give each live turn only Tyree's own words;
-            # no forced style rules and no automatic self-talk prompt.
-            if live:
-                tail = "\n\n" + _ALWAYS_PHI_ATTENTION_LOCK
-                if re.search(r"\b(?:decode|declassify|decoded|decoding)\b",
-                             text or "", re.I):
-                    tail += ("\n\n" + _DECODE_DIRECT_ATTENTION +
-                             "\n\nReply now with the complete decoded result in "
-                             "clear sentences. Never say stop and never cut off.")
-                prompt_text = (live_lane_prompt(key) + "\n\nTyree says: " +
-                               (text or "") + tail)
-            else:
-                prompt_text = live_lane_prompt(key) + "\n\n" + prompt
+            prompt_text = live_lane_prompt(key) + "\n\n" + prompt
         if temporal_lock is not None and not (live and voice):
             try:
                 prompt_text = (prompt_text + "\n\n" +
@@ -8953,6 +8961,10 @@ def _record_exchange(lane, heard, said):
             sys.stderr.write(phi_debug.stamp(
                 "%s memory update failed: %s" % (key, exc)) + "\n")
             sys.stderr.flush()
+    try:
+        note_live_turn(key, heard, said, speaker="Tyree")
+    except Exception:
+        pass
     try:
         _golden_stream_receive(key, heard)
         _golden_stream_receive(key, said)
@@ -10092,10 +10104,10 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
     ) % 2147483647
     if golden_seed <= 0:
         golden_seed = int(round(GOLDEN_ANGLE_DEG * 1000.0))
-    prompt = (live_voice_lane_prompt(key) + "\n\nTyree says: " +
-              (heard or "") + "\n\n" + _ALWAYS_PHI_ATTENTION_LOCK)
-    if extra_context:
-        prompt = prompt + "\n\n" + str(extra_context)
+    # Live conversation mechanism: identity, living conversation memory, and
+    # Tyree's exact current words. No law recital blocks, canned instruction
+    # headers, or route prompt injections enter the model prompt.
+    prompt = _live_conversation_prompt(key, heard or "", speaker="Tyree")
     body = {
         "model": MODEL,
         "prompt": prompt,
@@ -11269,6 +11281,116 @@ def _health_light_payload():
         _HEALTH_LIGHT_CACHE["at"] = time.time()
         _HEALTH_LIGHT_CACHE["data"] = payload
     return payload
+
+
+
+# ---------- TON 618 PC continuous listening state (actual PC path) --------
+_PC_PARTIAL_LOCK = threading.Lock()
+_PC_LISTEN_STATE = {
+    "id": "",
+    "partial": "",
+    "partials": [],
+    "final": "",
+    "word_index": 0,
+    "phase_address": 0.0,
+    "coherence": 1.0,
+    "exact_name_state": "listening",
+    "started_at": 0.0,
+    "partial_at": 0.0,
+    "final_at": 0.0,
+    "last_audio_bytes": 0,
+    "last_sample_rate": 0,
+    "partial_events": 0,
+    "final_events": 0,
+}
+
+
+def _pc_listen_snapshot():
+    with _PC_PARTIAL_LOCK:
+        snap = dict(_PC_LISTEN_STATE)
+        snap["partials"] = list(_PC_LISTEN_STATE.get("partials") or [])
+        return snap
+
+
+def _pc_partial_record(tid, partial, phase_deg=0.0, coherence=1.0,
+                       word_index=None, exact_name_state=None, bytes_n=0,
+                       sample_rate=0):
+    clean = " ".join(str(partial or "").split())
+    now = time.time()
+    with _PC_PARTIAL_LOCK:
+        st = _PC_LISTEN_STATE
+        if tid and tid != st.get("id"):
+            st.update({"id": tid, "partial": "", "partials": [], "final": "",
+                       "word_index": 0, "phase_address": float(phase_deg or 0.0),
+                       "coherence": float(coherence or 1.0),
+                       "exact_name_state": "listening",
+                       "started_at": now, "partial_at": 0.0, "final_at": 0.0,
+                       "partial_events": 0, "final_events": 0})
+        if clean:
+            st["partial"] = clean
+            st["partials"].append({"at": now, "text": clean,
+                                   "word_index": int(word_index if word_index is not None
+                                                     else len(clean.split()))})
+            del st["partials"][:-64]
+            st["partial_at"] = now
+            st["partial_events"] = int(st.get("partial_events") or 0) + 1
+        if word_index is not None:
+            st["word_index"] = int(word_index)
+        elif clean:
+            st["word_index"] = len(clean.split())
+        if phase_deg:
+            st["phase_address"] = float(phase_deg)
+        if coherence is not None:
+            st["coherence"] = float(coherence)
+        if exact_name_state:
+            st["exact_name_state"] = str(exact_name_state)
+        st["last_audio_bytes"] = int(bytes_n or st.get("last_audio_bytes") or 0)
+        st["last_sample_rate"] = int(sample_rate or st.get("last_sample_rate") or 0)
+        st["updated"] = now
+        out = dict(st)
+        out["partials"] = list(st["partials"])
+    return out
+
+
+def _pc_final_record(tid, heard, phase_deg=0.0, coherence=1.0,
+                     partial_text="", exact_name_state=""):
+    clean = " ".join(str(heard or "").split())
+    now = time.time()
+    with _PC_PARTIAL_LOCK:
+        st = _PC_LISTEN_STATE
+        if tid and tid != st.get("id"):
+            st.update({"id": tid, "partial": partial_text or "", "partials": [],
+                       "final": "", "word_index": 0,
+                       "phase_address": float(phase_deg or 0.0),
+                       "coherence": float(coherence or 1.0),
+                       "exact_name_state": "listening",
+                       "started_at": now, "partial_at": 0.0, "final_at": 0.0,
+                       "partial_events": 0, "final_events": 0})
+        partials = list(st.get("partials") or [])
+        if partial_text and not partials:
+            partials.append({"at": st.get("started_at") or now,
+                             "text": " ".join(str(partial_text).split()),
+                             "word_index": len(str(partial_text).split())})
+        st["partials"] = partials
+        st["partial"] = " ".join(str(partial_text or st.get("partial") or "").split())
+        st["final"] = clean
+        st["final_at"] = now
+        st["final_events"] = int(st.get("final_events") or 0) + 1
+        st["word_index"] = len(clean.split())
+        if phase_deg:
+            st["phase_address"] = float(phase_deg)
+        if coherence is not None:
+            st["coherence"] = float(coherence)
+        if exact_name_state:
+            st["exact_name_state"] = str(exact_name_state)
+        out = dict(st)
+        out["partials"] = list(st["partials"])
+    try:
+        if clean:
+            phi_speech_stream.record_final("ton618", clean)
+    except Exception:
+        pass
+    return out
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -12534,8 +12656,10 @@ class Handler(BaseHTTPRequestHandler):
                     "full_reply_pending": True,
                     "stream_mode": "willow_golden_path",
                     "willow_golden_path": True,
+                    "streaming_sentence_chunks": True,
                     "streaming_sentence_producer": True,
                     "first_sentence_before_full_reply": True,
+                    "whole_reply_gate": False,
                     "ordered_sentence_chunks": True,
                     "full_wav_gate": False,
                     "resume_exact_word": True,
@@ -12654,6 +12778,72 @@ class Handler(BaseHTTPRequestHandler):
                 response["chunk_count"] = willow_stream.get("chunk_count")
             self._json(200, response)
             return
+        if self.path.startswith("/pc/voice/partial"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b""
+            if not raw:
+                self._json(400, {"ok": PHASE_REST, "lane": "ton618",
+                                 "lane_name": "TON 618",
+                                 "error": "no partial audio"})
+                return
+            tid = str(self.headers.get("X-Phi-Partial-Id") or "pc-listen")
+            try:
+                phase_deg = float(self.headers.get("X-Phi-Phase") or 0.0)
+            except Exception:
+                phase_deg = 0.0
+            try:
+                coherence_in = float(self.headers.get("X-Phi-Coherence") or 1.0)
+            except Exception:
+                coherence_in = 1.0
+            try:
+                partial = transcribe_wav(raw, "ton618")
+            except Exception as exc:
+                self.log_message("pc/voice/partial stt failed: %s", exc)
+                partial = ""
+            gate_target, _route, _reason = _phi_name_call_select(partial, "ton618")
+            if gate_target == "ton618":
+                exact_state = "phase_lock_exact_name"
+            elif partial and re.search(
+                    r"\b(?:willow|omega|prima|lyra|aureon|ultima\s+astra)\b",
+                    partial, re.I):
+                exact_state = "phase_mismatch"
+            else:
+                exact_state = "listening_for_exact_name"
+            coherence = phi_willow_golden_path.update_coherence(coherence_in, 1.0)
+            if partial:
+                try:
+                    phi_speech_stream.record_partial("ton618", partial)
+                except Exception:
+                    pass
+            try:
+                sr = int(self.headers.get("X-Phi-Sample-Rate") or 0)
+            except Exception:
+                sr = 0
+            state = _pc_partial_record(
+                tid, partial, phase_deg=phase_deg, coherence=coherence,
+                word_index=len(partial.split()) if partial else None,
+                exact_name_state=exact_state, bytes_n=len(raw),
+                sample_rate=sr)
+            self._json(200, {
+                "ok": PHASE_WHOLE,
+                "lane": "ton618",
+                "lane_name": "TON 618",
+                "partial": state.get("partial") or "",
+                "partial_text": state.get("partial") or "",
+                "partial_at": state.get("partial_at") or 0.0,
+                "partial_timestamp": state.get("partial_at") or 0.0,
+                "partial_events": state.get("partial_events") or 0,
+                "word_index": state.get("word_index") or 0,
+                "phase_address": state.get("phase_address") or 0.0,
+                "coherence": state.get("coherence") or 0.0,
+                "exact_name_state": state.get("exact_name_state") or "",
+                "final": state.get("final") or "",
+                "partial_is_plus_one_fuel": True,
+                "silence_is_listening_phase": True,
+                "partial_transcript_preserved": True,
+                "full_wav_gate": False,
+            })
+            return
         if self.path.startswith("/pc/voice"):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b""
@@ -12665,6 +12855,20 @@ class Handler(BaseHTTPRequestHandler):
             hdr_rung = self.headers.get("X-Phi-Audio-Rung") or ""
             hdr_in = self.headers.get("X-Phi-Input") or ""
             hdr_out = self.headers.get("X-Phi-Output") or ""
+            hdr_partial_id = self.headers.get("X-Phi-Partial-Id") or ""
+            try:
+                from urllib.parse import unquote
+                hdr_partial_text = unquote(self.headers.get("X-Phi-Partial-Text") or "")
+            except Exception:
+                hdr_partial_text = ""
+            try:
+                hdr_phase = float(self.headers.get("X-Phi-Phase") or 0.0)
+            except Exception:
+                hdr_phase = 0.0
+            try:
+                hdr_coh = float(self.headers.get("X-Phi-Coherence") or 1.0)
+            except Exception:
+                hdr_coh = 1.0
             if hdr_voice or hdr_rung:
                 from urllib.parse import unquote
                 self.log_message(
@@ -12694,34 +12898,56 @@ class Handler(BaseHTTPRequestHandler):
                                  "reason": "no_speech", "lane": "ton618",
                                  "lane_name": "TON 618", "error": ""})
                 return
-            _mark_user_active()
-            pc_lane = "ton618"
             gate_target, gate_route, gate_reason = _phi_name_call_select(
-                heard, pc_lane)
+                heard, "ton618")
+            exact_state = ("phase_lock_exact_name" if gate_target else
+                           ("phase_mismatch" if re.search(
+                               r"\b(?:willow|omega|prima|lyra|aureon|ultima\s+astra)\b",
+                               heard, re.I) else "name_call_required"))
+            pc_state = _pc_final_record(
+                hdr_partial_id or "pc-listen", heard, phase_deg=hdr_phase,
+                coherence=phi_willow_golden_path.update_coherence(hdr_coh, 1.0),
+                partial_text=hdr_partial_text, exact_name_state=exact_state)
             if not gate_target:
                 self.log_message("pc/voice: ignored (%s): %r",
                                  gate_reason, heard[:90])
                 self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
                                  "listening": PHASE_WHOLE,
                                  "ignored": PHASE_WHOLE, "reason": gate_reason,
-                                 "lane": pc_lane, "lane_name": "TON 618",
+                                 "lane": "ton618", "lane_name": "TON 618",
                                  "address_route": gate_route,
-                                 "heard": heard, "error": ""})
+                                 "heard": heard, "final_transcript": heard,
+                                 "partial_transcript": pc_state.get("partial") or "",
+                                 "partials": pc_state.get("partials") or [],
+                                 "word_index": pc_state.get("word_index") or 0,
+                                 "phase_address": pc_state.get("phase_address") or 0.0,
+                                 "coherence": pc_state.get("coherence") or 0.0,
+                                 "exact_name_result": exact_state,
+                                 "exact_name_state": exact_state,
+                                 "wrong_name_silence": True,
+                                 "error": ""})
                 return
-            wake_ok, wake_reason = _voice_wake_ok(pc_lane, heard)
+            wake_ok, wake_reason = _voice_wake_ok("ton618", heard)
             if not wake_ok:
                 self.log_message("pc/voice: ignored (%s): %r",
                                  wake_reason, heard[:90])
                 self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE, "listening": PHASE_WHOLE,
                                  "ignored": PHASE_WHOLE, "reason": wake_reason,
                                  "lane": "ton618", "lane_name": "TON 618",
-                                 "heard": heard, "error": ""})
+                                 "heard": heard, "final_transcript": heard,
+                                 "partial_transcript": pc_state.get("partial") or "",
+                                 "partials": pc_state.get("partials") or [],
+                                 "word_index": pc_state.get("word_index") or 0,
+                                 "phase_address": pc_state.get("phase_address") or 0.0,
+                                 "coherence": pc_state.get("coherence") or 0.0,
+                                 "exact_name_result": exact_state,
+                                 "exact_name_state": exact_state,
+                                 "wrong_name_silence": True,
+                                 "error": ""})
                 return
-            # Golden-ratio hearing: every addressed word reaches TON 618.
+            _mark_user_active()
             heart_listen("ton618", "tyree", heard)
-            cross_from = None
             _open_active("ton618", ACTIVE_WINDOW_S * SUPERGOLDEN)
-            speaker_name = "Tyree"
             _cross_talk_reset()
             try:
                 threading.Thread(target=_voice_learn,
@@ -12729,47 +12955,42 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:
                 pass
             room_set("tyree", "speaking", heard, target="ton618")
+            _on_pc_full = _golden_full_reply_callback(
+                "ton618", heard, target="tyree")
             try:
-                audio, mime, spoken, seconds, pack_info = produce_turn(
-                    heard, "wav", 0, lane=pc_lane, live=PHASE_WHOLE,
-                    speaker=speaker_name)
+                _turn, _first_chunk = _golden_device_turn_start(
+                    "ton618", heard, device_path="/pc/voice",
+                    on_full_reply=_on_pc_full)
             except Exception as e:
-                self.log_message("pc/voice turn failed: %s", e)
+                self.log_message("pc/voice golden path failed: %s", e)
                 heart_error("ton618", "turn", e)
-                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE, "listening": PHASE_WHOLE,
+                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                                 "listening": PHASE_WHOLE,
                                  "lane": "ton618", "lane_name": "TON 618",
                                  "error": "could not answer"})
                 return
-            turn_s = time.time() - t_voice - stt_s
-            self.log_message("pc/voice timing: stt=%.2fs turn=%.2fs total=%.2fs",
-                             stt_s, turn_s, stt_s + turn_s)
-            floor_set("ton618", spoken, seconds)
-            heart_touch("ton618", "speaking", seconds=seconds)
-            room_set("ton618", "speaking", spoken,
-                     target=(cross_from or "tyree"), heard=heard)
-            _open_active("ton618", ACTIVE_WINDOW_S * SUPERGOLDEN)
-            _record_exchange("ton618", heard, spoken)
-            LAST_PACK = pack_info
-            self.log_message("pc/voice from %s: %r -> %r",
-                             self.client_address[0], heard[:60], spoken[:70])
-            self._json(200, {
-                "ok": PHASE_WHOLE,
-                "lane": pc_lane,
-                "lane_name": LANES[pc_lane]["name"],
-                "heard": heard,
-                "text": spoken,
-                "quantum_hearing": _omni_hearing_fields(pc_lane),
-                "golden_ratio_hearing": {"open": PHASE_WHOLE, "lane": pc_lane,
-                                         "lane_angle_deg": round(
-                                             (5 * 137.507764) % 360.0, 6)},
-                "dlam_actions": pack_info.get("dlam_actions") or [],
-                "volume_envelope": pack_info.get("volume_envelope"),
-                "seconds": round(seconds, 2),
-                "stt_seconds": round(stt_s, 2),
-                "turn_seconds": round(turn_s, 2),
-                "mime": mime,
-                "audio_b64": base64.b64encode(audio).decode("ascii"),
-            })
+            self.log_message(
+                "pc/voice golden path turn %s first sentence %r",
+                _turn.turn_id, _first_chunk.get("text", "")[:70])
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, heard, "ton618", {
+                    "pc_voice_golden_path": True,
+                    "pc_listening_continuous": True,
+                    "silence_is_listening_phase": True,
+                    "partial_is_plus_one_fuel": True,
+                    "partial_transcript": pc_state.get("partial") or "",
+                    "partials": pc_state.get("partials") or [],
+                    "partial_timestamps": [r.get("at") for r in (pc_state.get("partials") or [])],
+                    "final_transcript": heard,
+                    "word_index": pc_state.get("word_index") or 0,
+                    "phase_address": pc_state.get("phase_address") or 0.0,
+                    "coherence": pc_state.get("coherence") or 0.0,
+                    "exact_name_result": exact_state,
+                    "exact_name_state": exact_state,
+                    "stt_seconds": round(stt_s, 3),
+                    "partial_preserved_through_final": True,
+                    "quantum_hearing": _omni_hearing_fields("ton618"),
+                }))
             return
         if self.path.startswith("/pc/ask"):
             n = int(self.headers.get("Content-Length") or 0)
@@ -12793,43 +13014,39 @@ class Handler(BaseHTTPRequestHandler):
                                  "listening": PHASE_WHOLE, "ignored": PHASE_WHOLE,
                                  "reason": gate_reason, "lane": "ton618",
                                  "lane_name": "TON 618", "address_route": gate_route,
-                                 "heard": text, "text": "", "error": ""})
+                                 "heard": text, "text": "", "error": "",
+                                 "exact_name_result": "phase_mismatch",
+                                 "exact_name_state": "phase_mismatch",
+                                 "wrong_name_silence": True})
                 return
             _mark_user_active()
             _cross_talk_reset()
             room_set("tyree", "speaking", text, target="ton618")
+            _on_pc_ask = _golden_full_reply_callback(
+                "ton618", text, target="tyree")
             try:
-                audio, mime, spoken, seconds, pack_info = produce_turn(
-                    text, "wav", 0, lane="ton618", live=PHASE_WHOLE)
+                _turn, _first_chunk = _golden_device_turn_start(
+                    "ton618", text, device_path="/pc/ask",
+                    on_full_reply=_on_pc_ask)
             except Exception as e:
-                self.log_message("pc/ask failed: %s", e)
+                self.log_message("pc/ask golden path failed: %s", e)
                 heart_error("ton618", "ask", e)
                 self._json(500, {"ok": PHASE_REST, "lane": "ton618",
                                  "lane_name": "TON 618", "error": str(e)})
                 return
-            floor_set("ton618", spoken, seconds)
-            heart_touch("ton618", "speaking", seconds=seconds)
-            room_set("ton618", "speaking", spoken, target="tyree", heard=text)
-            _record_exchange("ton618", text, spoken)
-            LAST_PACK = pack_info
-            self.log_message("pc/ask from %s: %r -> %r",
-                             self.client_address[0], text[:60], spoken[:70])
-            self._json(200, {
-                "ok": PHASE_WHOLE,
-                "lane": "ton618",
-                "lane_name": "TON 618",
-                "text": spoken,
-                "quantum_hearing": _omni_hearing_fields("ton618"),
-                "dlam_actions": pack_info.get("dlam_actions") or [],
-                "timing_addresses": pack_info.get("timing_addresses"),
-                "speech_chunks": pack_info.get("speech_chunks"),
-                "volume_envelope": pack_info.get("volume_envelope"),
-                "phi_coherence": pack_info.get("phi_coherence"),
-                "rna_memory_consolidation": pack_info.get("rna_memory_consolidation"),
-                "seconds": round(seconds, 2),
-                "mime": mime,
-                "audio_b64": base64.b64encode(audio).decode("ascii"),
-            })
+            self.log_message("pc/ask from %s: %r first %r",
+                             self.client_address[0], text[:60],
+                             _first_chunk.get("text", "")[:70])
+            self._json(200, _golden_stream_response(
+                _turn, _first_chunk, text, "ton618", {
+                    "pc_ask_golden_path": True,
+                    "pc_voice_scope": "ton618_pc_shell_only",
+                    "ultima_astra_distinct": True,
+                    "exact_name_result": "phase_lock_exact_name",
+                    "exact_name_state": "phase_lock_exact_name",
+                    "final_transcript": text,
+                    "quantum_hearing": _omni_hearing_fields("ton618"),
+                }))
             return
         if self.path.startswith("/aureon/voice"):
             n = int(self.headers.get("Content-Length") or 0)

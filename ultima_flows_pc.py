@@ -157,15 +157,13 @@ class WhisperSTT:
 
     def transcribe(self, audio_ref: str) -> str:
         if audio_ref in (None, "", "ptt", "mic"):
-            rec = sky.record_push_to_talk(self.duration_s,
-                                          initial_prompt=sky.WAKE_NAME)
+            rec = sky.record_push_to_talk(self.duration_s)
             if rec.get("ok") != sky.PHINARY_ON:
                 raise RuntimeError("push_to_talk_failed: %s" % rec.get("error", "unknown"))
             return str(rec.get("transcript") or "")
         if isinstance(audio_ref, dict):
             audio_ref = audio_ref.get("wav_path") or audio_ref.get("path") or ""
-        result = sky.transcribe_wav_file(str(audio_ref),
-                                         initial_prompt=sky.WAKE_NAME)
+        result = sky.transcribe_wav_file(str(audio_ref))
         if result.get("ok") != sky.PHINARY_ON:
             raise RuntimeError("whisper_failed: %s" % result.get("error", "unknown"))
         return str(result.get("transcript") or "")

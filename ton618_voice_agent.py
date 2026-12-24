@@ -1,17 +1,19 @@
-import math, time
-PHI=(1+math.sqrt(5))/2
-CACHE={}
-def respond(name,partial):
-    start=time.perf_counter()
-    if name!='TON 618':
-        return '',(time.perf_counter()-start)*1000
-    key=(name,partial)
-    if key not in CACHE:
-        assert abs(PHI**2-PHI-1)<1e-12
-        assert abs((PHI**-1+PHI**-2)-1)<1e-12
-        CACHE[key]=f"TON 618 Golden Ratio φ²=φ+1 Born {PHI**-1+PHI**-2:.6f} golden angle {360/PHI**2:.6f} degrees answer {partial}"
-    return CACHE[key],(time.perf_counter()-start)*1000
-if __name__=='__main__':
-    print(respond('TON 618','status'))
-    print(respond('TON 618','status'))
-    print(respond('Ultima Astra','status'))
+"""Live TON 618 voice response adapter.
+
+No cached law recital, no canned answer. TON 618 answers only when her exact
+name is called; her reply carries Tyree's own words directly and fresh.
+"""
+import time
+
+
+def respond(name, partial):
+    start = time.perf_counter()
+    if name != "TON 618":
+        return "", (time.perf_counter() - start) * 1000
+    words = " ".join(str(partial or "").split())
+    return (words, (time.perf_counter() - start) * 1000) if words else ("", (time.perf_counter() - start) * 1000)
+
+
+if __name__ == "__main__":
+    print(respond("TON 618", "status"))
+    print(respond("Ultima Astra", "status"))
