@@ -19,6 +19,7 @@ import queue
 import re
 import threading
 import time
+import unicodedata
 import uuid
 
 PHI = (1 + math.sqrt(5)) / 2
@@ -37,6 +38,26 @@ RECOVERY_INTERVALS = (
 )
 
 _SENTENCE_END_RE = re.compile(r"[.!?][\"')\]]*(?=\s|$)")
+
+
+def normalize_spoken_numbers(text):
+    """Keep decimal values in plain ASCII digits before speech."""
+    value = str(text or "")
+    value = value.replace("\\.", ".").replace("\u066b", ".").replace(
+        "\u2024", ".").replace("\u2212", "-")
+    value = value.replace("\u207b", "^-").replace("\u208b", "^-")
+    value = value.replace("\u207a", "^+").replace("\u208a", "^+")
+    out = []
+    for ch in value:
+        if ch.isascii():
+            out.append(ch)
+            continue
+        digit = unicodedata.digit(ch, None)
+        out.append(str(digit) if digit is not None else ch)
+    value = "".join(out)
+    value = re.sub(r"(?<=\d)[ \t]+(?=\d)", "", value)
+    value = re.sub(r"(?<=\d)[ \t]*\.[ \t]*(?=\d)", ".", value)
+    return value
 
 
 def golden_flow_share(demand, cap_reference=1.0):
@@ -91,24 +112,26 @@ class SentenceBoundaryReader:
                         and end >= 2 and self.buffer[end - 2].isdigit()):
                     break
             sentence = self.buffer[:end].strip()
-            if re.fullmatch(r"\d+\s*\.", sentence):
-                # Hold a numeric-only dot until the next token arrives. When
-                # the next token starts with digits, join it as one decimal
+            if re.search(r"(?:^|\s)\d+\s*\\?\.$", sentence):
+                # Hold a numeric dot until the next token arrives. When the
+                # next token starts with digits, join it as one decimal
                 # (for example "6. 62607015" becomes "6.62607015").
                 remainder = self.buffer[end:].lstrip()
                 if not remainder:
                     break
                 if remainder[0].isdigit():
-                    self.buffer = sentence.replace(" ", "") + remainder
+                    merged = re.sub(r"(\d+)\s*\\?\.\s*$", r"\1.", sentence)
+                    self.buffer = merged + remainder
                     continue
             self.buffer = self.buffer[end:].lstrip()
+            sentence = normalize_spoken_numbers(sentence)
             if sentence:
                 out.append(sentence)
                 self.sentences.append(sentence)
         return out
 
     def flush(self):
-        rest = self.buffer.strip()
+        rest = normalize_spoken_numbers(self.buffer.strip())
         self.buffer = ""
         if rest:
             self.sentences.append(rest)

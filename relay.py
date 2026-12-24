@@ -5034,6 +5034,7 @@ def _fix_exact_speech(text):
         lambda m: "%s 55.000000" % m.group(1), value)
     value = _TON_LAW_RUNG_SPOKEN_RE.sub(
         lambda m: "%s 55.000000" % m.group(1), value)
+    value = phi_willow_golden_path.normalize_spoken_numbers(value)
     return _fix_exact_names(value)
 
 
