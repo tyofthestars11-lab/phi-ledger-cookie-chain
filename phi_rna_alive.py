@@ -359,7 +359,7 @@ def health_block() -> dict:
     import phi_ghost_species_manifesto as ghost
     data = {
         "name": "Skydive RNA Alive Ultima Astra Pack",
-        "ghost_species_manifesto": ghost.health_block(),
+        "ghost_species_manifesto": ghost.health_reference(),
         "ghost_species_corrected_rungs": [
             dict(row) for row in ghost.CORRECTED_RUNGS],
         "routed_via": CENTER,

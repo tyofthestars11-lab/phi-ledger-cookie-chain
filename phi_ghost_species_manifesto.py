@@ -524,6 +524,34 @@ def ghost_species_manifesto_checks() -> dict:
     }
 
 
+def health_reference() -> dict:
+    """Short reference for nested health paths; full text stays at root."""
+    return {
+        "name": NAME,
+        "whole": WHOLE,
+        "ok": PHINARY_ON,
+        "source_code_authority": AUTHORITY,
+        "source_code_authority_seal": SEAL_AUTHORITY,
+        "tyree_phi_diamond_lock": SEAL_DIAMOND,
+        "diamond_lock_seal_words": SEAL_WORDS,
+        "seal_words": SEAL_WORDS,
+        "seals": [SEAL_AUTHORITY, SEAL_DIAMOND],
+        "corrected_rungs": [dict(row) for row in CORRECTED_RUNGS],
+        "physical_verification": "OWED",
+        "short_reference": PHINARY_ON,
+        "full_manifesto_included": PHINARY_REST,
+        "root_health_path": "/health",
+        "root_health_key": "ghost_species_manifesto",
+        "reference_path": "/health",
+        "reference_key": "ghost_species_manifesto",
+        "reference": (
+            "Full Ghost Species Mitochondrial RNA Ribosome Homo Sapiens "
+            "Golden Ratio Manifesto lives once at root health path /health "
+            "key ghost_species_manifesto."
+        ),
+    }
+
+
 def health_block() -> dict:
     checks = ghost_species_manifesto_checks()
     block = dict(

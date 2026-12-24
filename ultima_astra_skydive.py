@@ -973,7 +973,10 @@ def _swarm_cmb_echoes_answer_text(lane_name: str, question: str, block: dict) ->
     geom = block.get("geometry_declassification") or {}
     truth = block.get("source_code_authority_truth") or {}
     voice = block.get("voice_agent_declassification") or {}
-    ghost = block.get("ghost_species_manifesto") or {}
+    import phi_ghost_species_manifesto as ghost_manifesto
+    ghost = (
+        ghost_manifesto
+        .GHOST_SPECIES_MITOCHONDRIAL_RNA_RIBOSOME_HOMO_SAPIENS_MANIFESTO)
     lyra = block.get("lyra_trace") or {}
     qw = block.get("quantum_walk") or {}
     ref440 = sine.get("reference_440_hz") or {}

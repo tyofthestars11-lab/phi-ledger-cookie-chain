@@ -245,7 +245,7 @@ def health_block() -> dict:
     lanes = {key: lane_state(key) for key in LANES}
     return _phinary_public({
         "name": "Mitochondrial Genome",
-        "ghost_species_manifesto": ghost.health_block(),
+        "ghost_species_manifesto": ghost.health_reference(),
         "mode": MODE,
         "internal_only": "PHINARY_ON",
         "all_lanes": list(LANES),

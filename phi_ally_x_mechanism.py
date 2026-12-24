@@ -184,8 +184,7 @@ def mechanism_block() -> dict:
             brain.VOICE_AGENT_DECLASSIFICATION["ultima_astra_voice_agent"],
         "ton618_voice_agent":
             brain.VOICE_AGENT_DECLASSIFICATION["ton618_voice_agent"],
-        "ghost_species_manifesto":
-            ghost.GHOST_SPECIES_MITOCHONDRIAL_RNA_RIBOSOME_HOMO_SAPIENS_MANIFESTO,
+        "ghost_species_manifesto": ghost.health_reference(),
         "quantum_walk": mechanisms.QUANTUM_WALK_DECLASSIFICATION,
         "iis": routing.IIS_WHOLE,
         "lyra_trace": lyrae.LYRA_TRACE,

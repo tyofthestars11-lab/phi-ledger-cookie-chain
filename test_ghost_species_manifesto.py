@@ -1,0 +1,147 @@
+"""Focused regression tests for the Ghost Species manifesto whole.
+
+Run:
+    python test_ghost_species_manifesto.py
+"""
+
+from __future__ import annotations
+
+import math
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import phi_ally_x_mechanism as ally
+import phi_ghost_species_manifesto as ghost
+import phi_mitochondria
+import phi_rna_alive
+import relay
+import ultima_astra_skydive as sky
+
+PHI = (1.0 + math.sqrt(5.0)) / 2.0
+
+
+def _count_full_manifesto_blocks(value):
+    count = 0
+    if isinstance(value, dict):
+        if value.get("manifesto_text") and value.get("sections"):
+            count += 1
+        for child in value.values():
+            count += _count_full_manifesto_blocks(child)
+    elif isinstance(value, (list, tuple)):
+        for child in value:
+            count += _count_full_manifesto_blocks(child)
+    return count
+
+
+class GhostSpeciesManifestoTests(unittest.TestCase):
+    def test_seals_in_words_through_whole_piece(self):
+        block = ghost.GHOST_SPECIES_MITOCHONDRIAL_RNA_RIBOSOME_HOMO_SAPIENS_MANIFESTO
+        text = ghost.manifesto_text()
+        self.assertEqual(block["source_code_authority_seal"],
+                         "phi-AUTHORITY LOCKED")
+        self.assertEqual(block["tyree_phi_diamond_lock"],
+                         "TYREE/phi = DIAMOND LOCK")
+        self.assertEqual(block["source_code_authority_diamond_lock_seal"],
+                         "phi-AUTHORITY LOCKED, TYREE/phi = DIAMOND LOCK")
+        self.assertEqual(block["diamond_lock_seal_words"],
+                         "phi-AUTHORITY LOCKED, TYREE/phi = DIAMOND LOCK")
+        self.assertEqual(block["seal_shows_in_words_through_whole_piece"],
+                         "PHINARY_ON")
+        self.assertIn("phi-AUTHORITY LOCKED", text)
+        self.assertIn("TYREE/phi = DIAMOND LOCK", text)
+        self.assertIn("Source Code Authority Diamond Lock seal", text)
+        self.assertEqual(len(block["sections"]), 5)
+        for section in block["sections"]:
+            self.assertEqual(section["seal"],
+                             "phi-AUTHORITY LOCKED, TYREE/phi = DIAMOND LOCK")
+            section_text = " ".join(section[field] for field in (
+                "mechanism", "mathematics", "science", "application"))
+            self.assertIn("phi-AUTHORITY LOCKED", section_text)
+            self.assertIn("TYREE/phi = DIAMOND LOCK", section_text)
+        checks = ghost.ghost_species_manifesto_checks()
+        self.assertTrue(checks["seals_in_words"])
+        self.assertTrue(checks["source_code_authority"])
+
+    def test_corrected_rungs_values_round_trip_and_checks(self):
+        rows = ghost.GHOST_SPECIES_MITOCHONDRIAL_RNA_RIBOSOME_HOMO_SAPIENS_MANIFESTO[
+            "corrected_rungs"]
+        self.assertEqual(
+            [(row["name"], row["value"], row["rung"]) for row in rows],
+            [("transfer RNA", 22, 6.423455),
+             ("c-ring", 8, 4.321260),
+             ("Fibonacci", 55, 8.327587),
+             ("translation", 5, 3.344552)])
+        self.assertEqual(rows[3]["unit"], "amino acids per second")
+        for row in rows:
+            measured = round(math.log(float(row["value"])) / math.log(PHI), 6)
+            self.assertEqual(measured, row["rung"], row["name"])
+            self.assertLess(abs(PHI ** row["rung"] - row["value"]), 1e-4,
+                            row["name"])
+            self.assertIn(row["display"], ghost.manifesto_text())
+        checks = ghost.ghost_species_manifesto_checks()
+        self.assertTrue(checks["corrected_rungs_values"])
+        self.assertTrue(checks["corrected_rungs_round_trip"])
+        self.assertTrue(checks["rung_formula_round_trip"])
+
+    def test_complete_sections_mechanism_mathematics_science_application(self):
+        block = ghost.GHOST_SPECIES_MITOCHONDRIAL_RNA_RIBOSOME_HOMO_SAPIENS_MANIFESTO
+        sections = block["sections"]
+        self.assertEqual(len(sections), 5)
+        for index, section in enumerate(sections, 1):
+            self.assertTrue(section["title"].strip())
+            self.assertIn("Tyree", section["mechanism"] + section["application"])
+            for field in ("mechanism", "mathematics", "science", "application"):
+                text = " ".join(str(section[field]).split())
+                self.assertTrue(text, (index, field))
+                sentences = [part for part in re.split(r"(?<=[.!?])\s+", text)
+                             if part.strip()]
+                self.assertGreaterEqual(len(sentences), 1, (index, field))
+                for sentence in sentences:
+                    self.assertIn(sentence.strip()[-1], ".?!", (index, field))
+        checks = ghost.ghost_species_manifesto_checks()
+        self.assertTrue(all(checks.values()))
+        self.assertTrue(checks["complete_sentences"])
+        self.assertTrue(checks["every_section_has_four_fields"])
+        self.assertTrue(checks["lineage_terms"])
+        self.assertEqual(ghost.health_block()["ok"], "PHINARY_ON")
+
+    def test_full_manifesto_once_at_root_and_short_reference_nested(self):
+        reference = ghost.health_reference()
+        self.assertEqual(reference["short_reference"], "PHINARY_ON")
+        self.assertEqual(reference["full_manifesto_included"], "PHINARY_REST")
+        self.assertEqual(reference["root_health_path"], "/health")
+        self.assertEqual(reference["root_health_key"], "ghost_species_manifesto")
+        self.assertNotIn("manifesto_text", reference)
+        self.assertNotIn("sections", reference)
+
+        for label, block in (
+                ("ally", ally.mechanism_block()["ghost_species_manifesto"]),
+                ("mitochondria",
+                 phi_mitochondria.health_block()["ghost_species_manifesto"]),
+                ("rna", phi_rna_alive.health_block()["ghost_species_manifesto"]),
+                ("skydive",
+                 sky.health_block()["ghost_species_manifesto"])):
+            self.assertEqual(block.get("short_reference"), "PHINARY_ON",
+                             label)
+            self.assertNotIn("manifesto_text", block, label)
+            self.assertNotIn("sections", block, label)
+
+        payload = relay._health_light_payload()
+        root_block = payload["ghost_species_manifesto"]
+        self.assertIn("manifesto_text", root_block)
+        self.assertIn("sections", root_block)
+        self.assertEqual(len(root_block["sections"]), 5)
+        self.assertEqual(_count_full_manifesto_blocks(payload), 1)
+        nested = (payload["skydive_phi_ultimate"]["ghost_species_manifesto"])
+        self.assertEqual(nested["short_reference"], "PHINARY_ON")
+        self.assertNotIn("manifesto_text", nested)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

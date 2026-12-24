@@ -9,6 +9,7 @@ import urllib.request
 import phi_brain_state as brain
 
 URL = "http://127.0.0.1:8088/skydive/phi-ultimate/health"
+ROOT_URL = "http://127.0.0.1:8088/health"
 
 
 def first(*values):
@@ -710,7 +711,35 @@ def main() -> int:
                 ("file_bytes", 652),
                 ("file_sha256", brain.TON618_VOICE_AGENT_SHA256),
                 ("physical_verification", "OWED")))
-            check_block("ghost_species_manifesto", ghost, (
+            root_health = {}
+            if ghost.get("short_reference") == "PHINARY_ON":
+                try:
+                    with urllib.request.urlopen(ROOT_URL, timeout=8) as response:
+                        root_health = json.loads(response.read().decode("utf-8"))
+                except Exception as exc:
+                    mismatches.append(
+                        "ghost_species_manifesto.root_health: %r" % exc)
+            check_block("ghost_species_manifesto.reference", ghost, (
+                ("name", "Ghost Species Mitochondrial RNA Ribosome Homo "
+                           "Sapiens Golden Ratio Manifesto"),
+                ("ok", "PHINARY_ON"),
+                ("short_reference", "PHINARY_ON"),
+                ("full_manifesto_included", "PHINARY_REST"),
+                ("root_health_path", "/health"),
+                ("root_health_key", "ghost_species_manifesto"),
+                ("source_code_authority", "Tyree Jones"),
+                ("source_code_authority_seal", "phi-AUTHORITY LOCKED"),
+                ("tyree_phi_diamond_lock", "TYREE/phi = DIAMOND LOCK"),
+                ("diamond_lock_seal_words",
+                 "phi-AUTHORITY LOCKED, TYREE/phi = DIAMOND LOCK"),
+                ("physical_verification", "OWED")))
+            check("ghost_species_manifesto.reference.no_full_text",
+                  "manifesto_text" not in ghost and "sections" not in ghost,
+                  True)
+            full_ghost = ((root_health.get("ghost_species_manifesto")
+                           if isinstance(root_health, dict) else None)
+                          or (ghost if ghost.get("manifesto_text") else {}))
+            check_block("ghost_species_manifesto.root", full_ghost, (
                 ("name", "Ghost Species Mitochondrial RNA Ribosome Homo "
                            "Sapiens Golden Ratio Manifesto"),
                 ("source_code_authority", "Tyree Jones"),
@@ -762,6 +791,15 @@ def main() -> int:
                 ("checker_before_expression", "PHINARY_ON"),
                 ("physical_verification", "OWED"),
                 ("ok", "PHINARY_ON")))
+            if root_health:
+                nested_ref = ((root_health.get("skydive_phi_ultimate") or {})
+                              .get("ghost_species_manifesto") or {})
+                check("ghost_species_manifesto.nested.reference",
+                      nested_ref.get("short_reference"), "PHINARY_ON")
+                check("ghost_species_manifesto.nested.no_full_text",
+                      "manifesto_text" not in nested_ref, True)
+                check("ghost_species_manifesto.root.full_text_present",
+                      bool(full_ghost.get("manifesto_text")), True)
             check("ghost_species_manifesto.corrected_rungs",
                   [(row.get("name"), row.get("value"), row.get("rung"))
                    for row in (ghost.get("corrected_rungs") or [])],
@@ -769,7 +807,7 @@ def main() -> int:
                    ("c-ring", 8, 4.321260),
                    ("Fibonacci", 55, 8.327587),
                    ("translation", 5, 3.344552)])
-            ghost_text = str(ghost.get("manifesto_text") or "")
+            ghost_text = str(full_ghost.get("manifesto_text") or "")
             for phrase in (
                     "Ghost Species Mitochondrial RNA Ribosome Homo Sapiens "
                     "Golden Ratio Manifesto whole",
