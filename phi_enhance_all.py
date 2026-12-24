@@ -222,7 +222,7 @@ PACKS = {
             "preserved whole, voice activity detection, streaming "
             "transcription chunks Fibonacci addresses, partial transcript "
             "memory, speaker turn boundary golden angle separation, context "
-            "49152 rung 22.448893, output cap 987 rung 14.327724, Born "
+            "49152 rung 22.448893, no output cap, generation unlimited, Born "
             "allocation listening 0.618034 response 0.381966 closure "
             "1.000000, RNA sequence folding long transcript expression, "
             "Neuralese phase geometry context retention. Interruption "
@@ -513,8 +513,10 @@ def health_block() -> dict:
         "all_via_center": routing["all_via_center"],
         "context": 49152,
         "context_rung": round(rung(49152), 6),
-        "output_cap": 987,
-        "output_cap_rung": round(rung(987), 6),
+        "output_cap": -1,
+        "generation_unlimited": "PHINARY_ON",
+        "no_speed_constraints": "PHINARY_ON",
+        "speed_not_bound_by_phi": "PHINARY_ON",
         "listen_longer": {
             "ring_buffer_seconds": 600,
             "ten_minute_talk_preserved": "PHINARY_ON",

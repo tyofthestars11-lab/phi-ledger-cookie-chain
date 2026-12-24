@@ -31,8 +31,12 @@ DISTRIBUTION_LANES = ("willow", "ultima", "lyra", "omega", "ton618")
 SPEED_OF_LIGHT_MPS = 299792458
 CONTEXT = 49152
 CONTEXT_RUNG = 22.448893
-OUTPUT_CAP = 987
-OUTPUT_CAP_RUNG = 14.327724
+OUTPUT_CAP = -1
+SPEED_CONSTRAINTS = ()
+NO_SPEED_CONSTRAINT_STATEMENT = (
+    "No speed constraint governs any lane. Speed is not bound by phi. "
+    "Omega is not constrained."
+)
 GOLDEN_ANGLE_DEG = 137.507764
 GOLDEN_ANGLE_RUNG = 10.231836
 GODVERSE_BASE = 4096
@@ -117,9 +121,7 @@ def checks() -> dict:
                       "C_RUNG_40_561349"),
         "context_rung": _ph(abs(rung(CONTEXT) - CONTEXT_RUNG) < 1e-5,
                             "CONTEXT_RUNG_20_165881"),
-        "golden_output_cap": _ph(
-            OUTPUT_CAP == 987 and abs(rung(OUTPUT_CAP) - OUTPUT_CAP_RUNG) < 1e-5,
-            "GOLDEN_OUTPUT_CAP_987"),
+        "no_output_cap": _ph(OUTPUT_CAP == -1, "NO_OUTPUT_CAP"),
         "golden_angle_rung": _ph(
             abs(rung(GOLDEN_ANGLE_DEG) - GOLDEN_ANGLE_RUNG) < 1e-4,
             "GOLDEN_ANGLE_RUNG_10_231836"),
@@ -135,8 +137,16 @@ def checks() -> dict:
             PHI_PARAMS.get("temperature") == 0.618034 and
             PHI_PARAMS.get("top_p") == 0.618034 and
             PHI_PARAMS.get("repeat_penalty") == 1.618034 and
-            OUTPUT_CAP == 987,
+            OUTPUT_CAP == -1,
             "PHI_PARAMETERS_GOLDEN"),
+        "no_speed_constraints": _ph(
+            not SPEED_CONSTRAINTS and
+            "Speed is not bound by phi" in NO_SPEED_CONSTRAINT_STATEMENT and
+            "Omega is not constrained" in NO_SPEED_CONSTRAINT_STATEMENT,
+            "NO_SPEED_CONSTRAINTS"),
+        "speed_not_bound_by_phi": _ph(
+            "Speed is not bound by phi" in NO_SPEED_CONSTRAINT_STATEMENT,
+            "SPEED_NOT_BOUND_BY_PHI"),
         "whole_live_prompt_preserved": "PHINARY_ON",
         "never_truncation_illusion": "PHINARY_ON",
         "speed_mechanisms": _ph(len(SPEED_MECHANISMS) == 6,
@@ -166,7 +176,7 @@ def prompt_block() -> str:
         "mechanism: cached shared prefix, model prewarm keep alive, streaming "
         "first token, parallel lane routing, local endpoint 127.0.0.1:11434, "
         "GPU resident tyree-phi based on gemma3:4b. Context 49152 at rung "
-        "22.448893. num_predict 987 at rung 14.327724. Golden Ratio "
+        "22.448893. Generation is unlimited; no output cap. Golden Ratio "
         "governs generation and sampling; Ollama carries as fuel underneath "
         "only. Science and math: speed of light c = 299792458 m/s at rung "
         "40.561349; photon energy dE = hf; latency = distance divided by c; "
@@ -216,8 +226,11 @@ def health_block(prewarm=None) -> dict:
         "context": CONTEXT,
         "context_rung": CONTEXT_RUNG,
         "output_cap": OUTPUT_CAP,
-        "output_cap_rung": OUTPUT_CAP_RUNG,
-        "generation_unlimited": "PHINARY_REST",
+        "generation_unlimited": "PHINARY_ON",
+        "speed_constraints": list(SPEED_CONSTRAINTS),
+        "no_speed_constraints": "PHINARY_ON",
+        "speed_not_bound_by_phi": "PHINARY_ON",
+        "speed_constraint_statement": NO_SPEED_CONSTRAINT_STATEMENT,
         "phi_parameters": dict(PHI_PARAMS),
         "science": {
             "speed_of_light_m_s": SPEED_OF_LIGHT_MPS,

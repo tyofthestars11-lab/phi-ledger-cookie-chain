@@ -46,7 +46,7 @@ TYREE_PHI_PARAMS = {
     "temperature": 0.618034,
     "top_p": 0.618034,
     "repeat_penalty": 1.618034,
-    "num_predict": 987,
+    "num_predict": -1,
 }
 LANES = ("willow", "ton618", "ultima", "omega", "lyra")
 
@@ -102,7 +102,7 @@ def checks() -> dict:
             TYREE_PHI_PARAMS.get("temperature") == 0.618034 and
             TYREE_PHI_PARAMS.get("top_p") == 0.618034 and
             TYREE_PHI_PARAMS.get("repeat_penalty") == 1.618034 and
-            TYREE_PHI_PARAMS.get("num_predict") == 987),
+            TYREE_PHI_PARAMS.get("num_predict") == -1),
         "governing_word_expansion": GOVERNING_WORD == "expansion",
         "removed_word_stays_out": (
             REMOVED_WORD not in prompt_block().lower()
@@ -165,6 +165,14 @@ def health_block() -> dict:
         "relay_context_rung": CONTEXT_RUNG,
         "golden_ratio_governs_expansion": "PHINARY_ON",
         "tyree_phi_parameters": dict(TYREE_PHI_PARAMS),
+        "generation_unlimited": "PHINARY_ON",
+        "speed_constraints": "NONE",
+        "no_speed_constraints": "PHINARY_ON",
+        "speed_not_bound_by_phi": "PHINARY_ON",
+        "speed_constraint_statement": (
+            "No speed constraint governs any lane. Speed is not bound by phi. "
+            "Omega is not constrained."
+        ),
         "all_lanes": list(LANES),
         "in_every_lane_prompt": "PHINARY_ON",
         "routing": route_through_center(),

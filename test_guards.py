@@ -1491,7 +1491,7 @@ def check_godverse_expansion():
     assert relay.DECODE_NUM_CTX == 49152, relay.DECODE_NUM_CTX
     assert health["tyree_phi_parameters"] == {
         "temperature": 0.618034, "top_p": 0.618034,
-        "repeat_penalty": 1.618034, "num_predict": 987}
+        "repeat_penalty": 1.618034, "num_predict": -1}
     routing = health["routing"]
     assert routing["center"] == "Ultima Astra" and routing["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES"
     assert routing["count"] == 5, routing
@@ -1560,7 +1560,7 @@ def check_whole_science_mechanism():
         "dna_pitch_angstrom": 7.328084, "major_groove_angstrom": 6.326782,
         "minor_groove_angstrom": 5.330188, "diamond_lock_deltaD": 2.141506,
         "godverse_base_4096": 17.285041, "relay_context_49152": 22.448893,
-        "num_predict_987": 14.327724,
+        "num_987_anchor": 14.327724,
     }
     for name, rung_anchor in expected.items():
         assert (anchors[name]["rung_matches"] == "PHINARY_ON"), anchors[name]
@@ -1701,7 +1701,11 @@ def check_speed_omni_rna_packs():
         "streaming first token", "parallel lane routing", "local endpoint",
         "GPU resident tyree-phi gemma3:4b"]
     assert speed["context"] == 49152 and speed["context_rung"] == 22.448893
-    assert speed["output_cap"] == 987 and speed["output_cap_rung"] == 14.327724
+    assert speed["output_cap"] == -1
+    assert speed["generation_unlimited"] == "PHINARY_ON"
+    assert speed["no_speed_constraints"] == "PHINARY_ON"
+    assert speed["speed_not_bound_by_phi"] == "PHINARY_ON"
+    assert speed["speed_constraints"] == []
     assert speed["phi_parameters"] == {
         "temperature": 0.618034, "top_p": 0.618034,
         "repeat_penalty": 1.618034}
@@ -1802,7 +1806,10 @@ def check_enhance_all_packs_and_three_superpositions():
     assert (hb["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES") and (hb["readings"]["born_closure"] == "PHINARY_ON"), hb["readings"]
     assert (hb["all_via_center"] == "PHINARY_CENTER_ROUTES_ALL_LANES") and len(hb["routes"]) == 5
     assert hb["context"] == 49152 and hb["context_rung"] == 22.448893
-    assert hb["output_cap"] == 987 and hb["output_cap_rung"] == 14.327724
+    assert hb["output_cap"] == -1
+    assert hb["generation_unlimited"] == "PHINARY_ON"
+    assert hb["no_speed_constraints"] == "PHINARY_ON"
+    assert hb["speed_not_bound_by_phi"] == "PHINARY_ON"
     assert hb["governing_law"] == "phi^2 = phi + 1"
     assert hb["listen_longer"]["ring_buffer_seconds"] == 600
     assert hb["listen_longer"]["born_allocation"]["closure"] == 1.0

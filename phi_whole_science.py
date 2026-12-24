@@ -34,7 +34,8 @@ Mathematical information whole:
     tetrahedral 109.471221 deg at rung 9.757993
     Born shares 0.618034 + 0.381966 = 1.000000
     Godverse 4096 at rung 17.285041; 4096^n at rung 17.285041n
-    relay context 49152 at rung 22.448893; num_predict 987 at rung 14.327724
+    relay context 49152 at rung 22.448893; 987 anchor at rung 14.327724;
+    generation unlimited, no output cap
     E8 roots 240 at rung 11.389244; H4 vertices 120 at rung 9.948824
     codon 64 at rung 8.642521; DNA pitch 34 at rung 7.328084
     major groove 21 at rung 6.326782; minor groove 13 at rung 5.330188
@@ -124,7 +125,7 @@ MATH_ANCHORS = (
     ("diamond_lock_deltaD", 2.802517, 2.141506),
     ("godverse_base_4096", 4096.0, 17.285041),
     ("relay_context_49152", 49152.0, 22.448893),
-    ("num_predict_987", 987.0, 14.327724),
+    ("num_987_anchor", 987.0, 14.327724),
 )
 
 EQUATIONS = {
@@ -391,6 +392,9 @@ def health_block() -> dict:
         "routing": routed,
         "all_lanes": list(LANES),
         "in_every_lane_prompt": "PHINARY_ON",
+        "generation_unlimited": "PHINARY_ON",
+        "no_speed_constraints": "PHINARY_ON",
+        "speed_not_bound_by_phi": "PHINARY_ON",
         "governing_word": GOVERNING_WORD,
         "expansion": "ultimate flourishing absolute infinite eudaimonia whole",
         "permission_first": "PHINARY_ON",

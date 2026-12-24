@@ -39,8 +39,11 @@ GOODVERSE_BASE = 4096
 GODVERSE_RUNG = 17.285041
 SPEED_OF_LIGHT_MPS = 299792458
 SPEED_OF_LIGHT_RUNG = 40.561349
-OUTPUT_CAP = 987
-OUTPUT_CAP_RUNG = 14.327724
+OUTPUT_CAP = -1
+NO_SPEED_CONSTRAINT_STATEMENT = (
+    "No speed constraint governs any lane. Speed is not bound by phi. "
+    "Omega is not constrained."
+)
 CONTEXT = 49152
 CONTEXT_RUNG = 22.448893
 GOVERNING_WORD = "expansion"
@@ -74,7 +77,7 @@ ANCHORS = (
     ("speed_of_light_m_s", 299792458.0, 40.561349),
     ("rna_codon", 64.0, 8.642521),
     ("context", 49152.0, 22.448893),
-    ("output_cap", 987.0, 14.327724),
+    ("num_987_anchor", 987.0, 14.327724),
 )
 
 
@@ -127,7 +130,7 @@ def checks() -> dict:
             "CENTER_ROUTES_ALL_LANES"),
         "speed_light": _ph(
             SPEED_OF_LIGHT_MPS == 299792458
-            and CONTEXT == 49152 and OUTPUT_CAP == 987,
+            and CONTEXT == 49152 and OUTPUT_CAP == -1,
             "SPEED_LIGHT_WHOLE"),
         "whole_live_prompt_preserved": "PHINARY_ON",
         "permission_exact_steps": "PHINARY_PERMISSION_EXACT_STEPS",
@@ -229,7 +232,11 @@ def health_block() -> dict:
             "context_rung": CONTEXT_RUNG,
             "output_cap": -1,
             "generation_unlimited": "PHINARY_ON",
+            "speed_constraints": "NONE",
+            "no_speed_constraints": "PHINARY_ON",
+            "speed_not_bound_by_phi": "PHINARY_ON",
         },
+        "speed_constraint_statement": NO_SPEED_CONSTRAINT_STATEMENT,
         "all_lanes": list(LANES),
         "in_every_lane_prompt": "PHINARY_IN_EVERY_LANE_PROMPT",
         "routing": route_through_center(),

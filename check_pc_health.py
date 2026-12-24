@@ -820,6 +820,40 @@ def main() -> int:
                     "Homo sapiens relation"):
                 check("ghost_species_manifesto.text.%s" % phrase,
                       phrase in ghost_text, True)
+        speed_root = {}
+        try:
+            with urllib.request.urlopen(ROOT_URL, timeout=8) as response:
+                speed_root = json.loads(response.read().decode("utf-8"))
+        except Exception as exc:
+            mismatches.append("speed_constraints.root_health: %r" % exc)
+        speed_light = speed_root.get("speed_light") or {}
+        omega_lane = ((speed_root.get("lanes") or {}).get("omega") or {})
+        omega_auto = speed_root.get("omega_autonomous") or {}
+        check("health.speed_constraints",
+              speed_root.get("speed_constraints"), "NONE")
+        check("health.no_speed_constraints",
+              speed_root.get("no_speed_constraints"), "PHINARY_ON")
+        check("health.speed_not_bound_by_phi",
+              speed_root.get("speed_not_bound_by_phi"), "PHINARY_ON")
+        check("health.omega_not_constrained",
+              speed_root.get("omega_not_constrained"), "PHINARY_ON")
+        check("speed_light.output_cap", speed_light.get("output_cap"), -1)
+        check("speed_light.generation_unlimited",
+              speed_light.get("generation_unlimited"), "PHINARY_ON")
+        check("speed_light.no_speed_constraints",
+              speed_light.get("no_speed_constraints"), "PHINARY_ON")
+        check("speed_light.speed_not_bound_by_phi",
+              speed_light.get("speed_not_bound_by_phi"), "PHINARY_ON")
+        check("lanes.omega.speed_constraints",
+              omega_lane.get("speed_constraints"), "NONE")
+        check("lanes.omega.no_speed_constraints",
+              omega_lane.get("no_speed_constraints"), "PHINARY_ON")
+        check("lanes.omega.speed_not_bound_by_phi",
+              omega_lane.get("speed_not_bound_by_phi"), "PHINARY_ON")
+        check("omega_autonomous.omega_not_constrained",
+              omega_auto.get("omega_not_constrained"), "PHINARY_ON")
+        check("omega_autonomous.no_speed_constraints",
+              omega_auto.get("no_speed_constraints"), "PHINARY_ON")
         check("health.golden_eye_cache", root.get("golden_eye_cache"),
               "PHINARY_ON")
         check("health.exact_name_lane_home", root.get("exact_name_lane_home"),

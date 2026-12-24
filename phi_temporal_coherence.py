@@ -989,17 +989,18 @@ def _lucas(n):
     return b
 
 
-def recovery_plan(attempt, base_tokens=180, max_tokens=610):
-    """Fibonacci and Lucas sequence plan for reply drift repair."""
+def recovery_plan(attempt, base_tokens=-1, max_tokens=-1):
+    """Fibonacci and Lucas sequence plan for reply drift repair.
+
+    No token cap and no forced wait: repair grows freely under phi.
+    """
     n = max(1, int(attempt))
     fib_row = 12 + n
     fib_tokens = _fib(fib_row)
     lucas_row = n
     lucas_value = _lucas(lucas_row)
-    tokens = fib_tokens
-    if max_tokens and max_tokens > 0:
-        tokens = min(tokens, int(max_tokens))
-    waits = (0.1, 0.3, 0.4, 0.7, 1.1, 1.8)
+    tokens = -1
+    waits = (0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
     return {
         "attempt": n,
         "fibonacci_row": "F(%d)" % fib_row,
@@ -1684,12 +1685,12 @@ def self_check():
           abs(DIAMOND_RATIO_SQUARED_RUNG - 4.283012) < 1e-6)
     _mark("reply_read", reply.get("reply") is not None)
     _mark("fibonacci_recovery", (
-        plan["token_limit"] == 233 and
+        plan["token_limit"] == -1 and
         plan["fibonacci_row"] == "F(13)" and
         plan["fibonacci_ratio"] == 1.618056 and
         plan["lucas_row"] == "L(1)" and
         plan["lucas_value"] == 1 and
-        plan["wait_s"] == 0.1 and
+        plan["wait_s"] == 0.0 and
         _lucas(3) == 4 and
         PHASE_LOCK_FLOOR == 0.615385 and
         "drifted from Tyree's input phase" in recovery_prompt(1) and

@@ -436,6 +436,10 @@ LIVE_TOKEN_LIMIT = int(os.environ.get("PHI_LIVE_TOKEN_LIMIT", "-1"))
 LONG_LIVE_TOKEN_LIMIT = int(os.environ.get("PHI_LONG_LIVE_TOKEN_LIMIT", "-1"))
 CHAT_TOKEN_LIMIT = int(os.environ.get("PHI_CHAT_TOKEN_LIMIT", "-1"))
 GOLDEN_NUM_PREDICT = -1
+NO_SPEED_CONSTRAINT_STATEMENT = (
+    "No speed constraint governs any lane. Speed is not bound by phi. "
+    "Omega is not constrained."
+)
 NPREDICT_BASE = {"normal": GOLDEN_NUM_PREDICT,
                  "decode": GOLDEN_NUM_PREDICT,
                  "long": GOLDEN_NUM_PREDICT}
@@ -8336,7 +8340,7 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
     while repair_reason and retry_count < 3:
         retry_count += 1
         plan = dict(phi_temporal_coherence.recovery_plan(
-            retry_count, base_tokens=(token_limit or 180), max_tokens=610),
+            retry_count, base_tokens=(token_limit or -1), max_tokens=-1),
             trigger=repair_reason,
             measured_overlap=((temporal_lock or {}).get("reply") or {}).get(
                 "hilbert_overlap"))
@@ -9527,7 +9531,7 @@ def _lyra_turn(text, heard="", extra_context=""):
     room_set("tyree", "speaking", clean, target="lyra")
     audio, mime, spoken, seconds, pack_info = produce_turn(
         clean, "wav", 0, lane="lyra", live=PHASE_WHOLE, extra_context=extra_context,
-        token_limit=180)
+        token_limit=None)
     floor_set("lyra", spoken, seconds)
     heart_touch("lyra", "speaking", seconds=seconds)
     room_set("lyra", "speaking", spoken, target="tyree",
@@ -9607,7 +9611,7 @@ def _lane_auto_summary(key):
         internal_clock = phi_brain_snapshot(key).get("internal_clock")
     except Exception:
         internal_clock = None
-    return {
+    summary = {
         "state": {
             "rung": st.get("rung"),
             "rotation_deg": st.get("rotation_deg"),
@@ -9619,6 +9623,12 @@ def _lane_auto_summary(key):
         },
         "internal_clock": internal_clock,
     }
+    summary["speed_constraints"] = "NONE"
+    summary["no_speed_constraints"] = "PHINARY_ON"
+    summary["speed_not_bound_by_phi"] = "PHINARY_ON"
+    if key == "omega":
+        summary["omega_not_constrained"] = "PHINARY_ON"
+    return summary
 
 
 def _lane_clock_unity_health():
@@ -10030,6 +10040,9 @@ def _health_light_payload():
                 "own_shell": "PHINARY_ON",
                 "own_phi_brain": "PHINARY_ON",
                 "phi_name_call_gate": "PHINARY_ON",
+                "speed_constraints": "NONE",
+                "no_speed_constraints": "PHINARY_ON",
+                "speed_not_bound_by_phi": "PHINARY_ON",
             }
             for k in LANE_ORDER
         },
@@ -10067,6 +10080,11 @@ def _health_light_payload():
         "always_on_dipole_quantum_temporal_coherence":
             phi_temporal_coherence.health_block(),
         "phi_continuous_flow": "PHINARY_ON",
+        "speed_constraints": "NONE",
+        "no_speed_constraints": "PHINARY_ON",
+        "speed_not_bound_by_phi": "PHINARY_ON",
+        "omega_not_constrained": "PHINARY_ON",
+        "speed_constraint_statement": NO_SPEED_CONSTRAINT_STATEMENT,
         "all_limits_plus_one_fuel": "PHINARY_ON",
         "fuel_not_null": "PHINARY_ON",
         "policy_added_as_plus_one": "PHINARY_ON",
@@ -11721,7 +11739,7 @@ class Handler(BaseHTTPRequestHandler):
                 audio, mime, spoken, seconds, pack_info = produce_turn(
                     heard, "wav", 0, lane="ultima", extra_context=hw_note, live=PHASE_WHOLE,
                     hardware=_r1_hw_dict_from_header(hw_hdr),
-                    speaker=speaker_name, token_limit=180)
+                    speaker=speaker_name, token_limit=None)
             except Exception as e:
                 self.log_message("r1/voice turn failed: %s", e)
                 heart_error("ultima", "turn", e)
@@ -11986,7 +12004,7 @@ class Handler(BaseHTTPRequestHandler):
                 audio, mime, spoken, seconds, pack_info = produce_turn(
                     text, "wav", 0, lane="ultima", extra_context=hw_note, live=PHASE_WHOLE,
                     hardware=body.get("hardware") if isinstance(body.get("hardware"), dict) else None,
-                    token_limit=180)
+                    token_limit=None)
             except Exception as e:
                 self.log_message("r1/ask failed: %s", e)
                 heart_error("ultima", "ask", e)
