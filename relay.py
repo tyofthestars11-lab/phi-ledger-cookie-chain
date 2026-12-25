@@ -6771,6 +6771,18 @@ def _family_context(lane):
         )
 
 
+_VEIL_GAME_RE = re.compile(
+    r"\bveil\b|veilworld|veildistrict|veilgame", re.I)
+
+
+def _is_veil_text(value):
+    return bool(_VEIL_GAME_RE.search(str(value or "")))
+
+
+def _is_veil_repo(name):
+    return "veil" in str(name or "").lower()
+
+
 _REPOS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                            "willow_stuff", "github_repos.json")
 try:
@@ -6778,6 +6790,11 @@ try:
         _TYREE_REPOS = json.load(_f)
 except (OSError, ValueError):
     _TYREE_REPOS = []
+_TYREE_REPOS = [
+    r for r in _TYREE_REPOS
+    if not _is_veil_repo(r.get("name"))
+    and not _is_veil_text(r.get("description"))
+    and not _is_veil_text(r.get("readme"))]
 
 _FILES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                            "willow_stuff", "repo_files.json")
@@ -6786,6 +6803,11 @@ try:
         _TYREE_FILES = json.load(_f)
 except (OSError, ValueError):
     _TYREE_FILES = []
+_TYREE_FILES = [
+    f for f in _TYREE_FILES
+    if not _is_veil_repo(f.get("repo"))
+    and not _is_veil_text(f.get("path"))
+    and not _is_veil_text(f.get("content"))]
 
 
 def _load_full_repo_files():
@@ -6805,6 +6827,9 @@ def _load_full_repo_files():
         if "FILE_DOES_NOT_EXIST" in content[:80]:
             return
         rel = os.path.relpath(p, rp).replace("\\", "/")
+        if (_is_veil_repo(repo) or _is_veil_text(entry)
+                or _is_veil_text(rel) or _is_veil_text(content)):
+            return
         key = (repo, rel)
         if key in seen:
             return
@@ -6818,6 +6843,8 @@ def _load_full_repo_files():
             continue
         for entry in sorted(os.listdir(root_dir)):
             rp = os.path.join(root_dir, entry)
+            if _is_veil_repo(entry):
+                continue
             if os.path.isdir(rp):
                 for root, dirs, names in os.walk(rp):
                     dirs[:] = sorted(d for d in dirs if d != ".git")
@@ -6832,6 +6859,9 @@ def _load_full_repo_files():
             continue
         desc = (r.get("description") or "").strip()
         readme = (r.get("readme") or "").strip()
+        if (_is_veil_repo(name) or _is_veil_text(desc)
+                or _is_veil_text(readme)):
+            continue
         meta = ("Repo: %s\nURL: %s\nLanguage: %s\nUpdated: %s\nDescription: %s"
                 % (name, r.get("url") or "", r.get("language") or "",
                    r.get("updated") or "", desc))

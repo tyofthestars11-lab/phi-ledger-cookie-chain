@@ -31,6 +31,18 @@ CORRECTION_FILE = LIVE_DIR / CORRECTION_REL
 OWNER_URL = "https://github.com/" + OWNER
 RAW_BASE = "https://raw.githubusercontent.com/%s/%%s/%s/%%s" % (OWNER, BRANCH)
 API_BASE = "https://api.github.com"
+VEIL_GAME_RE = re.compile(
+    r"\bveil\b|veilworld|veildistrict|veilgame", re.I)
+
+
+def is_veil_text(text):
+    """Return True when text belongs to Tyree's separate VEIL game."""
+    return bool(VEIL_GAME_RE.search(str(text or "")))
+
+
+def is_veil_repo(name):
+    """Return True when a repo name belongs to the VEIL game."""
+    return "veil" in str(name or "").lower()
 
 CURATED = {
     "willow": [
@@ -52,16 +64,6 @@ CURATED = {
         "phi-dlam/results/018-phi-speed.result.md",
         "phi-dlam/jobs/024-ton618-lag-fix.md",
         "phi-dlam/results/024-ton618-lag-fix.result.md",
-        "phi-dlam/jobs/114-voices-sapi.md",
-        "phi-dlam/results/114-voices-sapi.result.md",
-        "phi-dlam/jobs/122-voice-wiring.md",
-        "phi-dlam/results/122-voice-wiring.result.md",
-        "phi-dlam/jobs/353-omni-voice-clips-port.md",
-        "phi-dlam/results/353-omni-voice-clips-port.result.md",
-        "phi-dlam/jobs/431-voice-boot-and-pause-sites-read.md",
-        "phi-dlam/results/431-voice-boot-and-pause-sites-read.result.md",
-        "phi-dlam/jobs/434-single-voice-fix.md",
-        "phi-dlam/results/434-single-voice-fix.result.md",
         "phi-dlam/jobs/483-key-truth-tilde-listener.md",
         "phi-dlam/results/483-key-truth-tilde-listener.result.md",
         "phi-dlam/tools/phi-voice.ps1",
@@ -179,8 +181,12 @@ def fetch_file(repo, path, ref=None, timeout=None, cache=PHASE_WHOLE):
     path = str(path or "").replace("\\", "/").strip("/")
     if not repo or not path or "/" in repo:
         raise ValueError("github fetch needs <repo> and <path>")
+    if is_veil_repo(repo) or is_veil_text(path):
+        raise ValueError("VEIL game repo is excluded from this framework")
     data = _request(raw_url(repo, path, ref), timeout=timeout)
     text = data.decode("utf-8", errors="replace")
+    if is_veil_text(text):
+        raise ValueError("VEIL game content is excluded from this framework")
     if cache:
         try:
             out = _cache_path(repo, path)
@@ -199,13 +205,15 @@ def _api_json(path, timeout=None):
 
 
 def list_repo(repo, ref=None, recursive=PHASE_WHOLE):
+    if is_veil_repo(repo):
+        raise ValueError("VEIL game repo is excluded from this framework")
     ref = ref or BRANCH
     q = "?recursive=1" if recursive else ""
     data = _api_json("/repos/%s/%s/git/trees/%s%s" %
                      (OWNER, str(repo).strip("/"), ref, q))
     rows = []
     for item in data.get("tree") or []:
-        if item.get("type") == "blob":
+        if item.get("type") == "blob" and not is_veil_text(item.get("path")):
             rows.append("%s (%s bytes)" % (item.get("path"), item.get("size")))
     return rows
 
@@ -215,7 +223,7 @@ def repo_names():
         rows = json.loads((HERE / "willow_stuff" / "github_repos.json")
                           .read_text(encoding="utf-8"))
         names = [(r.get("full_name") or r.get("name") or "") for r in rows]
-        names = [n for n in names if n]
+        names = [n for n in names if n and not is_veil_repo(n)]
         if names:
             return names
     except Exception:
@@ -223,7 +231,8 @@ def repo_names():
     try:
         rows = json.loads(REPOS_LIVE_FILE.read_text(encoding="utf-8"))
         return [r.get("full_name") or r.get("name") for r in rows
-                if r.get("full_name") or r.get("name")]
+                if (r.get("full_name") or r.get("name"))
+                and not is_veil_repo(r.get("full_name") or r.get("name"))]
     except Exception:
         return []
 
@@ -238,7 +247,10 @@ def framework_file_list():
             if p.suffix.lower() not in (".md", ".txt", ".py", ".ps1") and \
                     not name.startswith("Modelfile"):
                 continue
-            rows.append(str(p.relative_to(LIVE_DIR)).replace("\\", "/"))
+            rel = str(p.relative_to(LIVE_DIR)).replace("\\", "/")
+            if is_veil_text(rel):
+                continue
+            rows.append(rel)
     rows.sort()
     # Put the correction and full framework at the top.
     def rank(rel):
@@ -266,7 +278,7 @@ def framework_docs():
                                               errors="replace").strip()
         except OSError:
             continue
-        if text:
+        if text and not is_veil_text(rel) and not is_veil_text(text):
             docs.append((rel, text))
     return docs
 
@@ -300,6 +312,8 @@ def _dynamic_docs():
             if row.get("type") != "file":
                 continue
             name = row.get("name") or ""
+            if is_veil_text(name):
+                continue
             if (name.lower().endswith((".md", ".txt")) or
                     name.startswith("Modelfile")):
                 extra.append(name)
@@ -328,12 +342,18 @@ def sync_framework(timeout=None):
         repo, path = pair
         try:
             fetch_file(repo, path, timeout=timeout, cache=PHASE_WHOLE)
-            return (repo, path, None)
+            return (repo, path, None, PHASE_REST)
+        except ValueError as exc:
+            if "veil" in str(exc).lower():
+                return (repo, path, None, PHASE_WHOLE)
+            return (repo, path, str(exc)[:180], PHASE_REST)
         except Exception as exc:
-            return (repo, path, str(exc)[:180])
+            return (repo, path, str(exc)[:180], PHASE_REST)
 
     with ThreadPoolExecutor(max_workers=8) as ex:
-        for repo, path, err in ex.map(pull, jobs):
+        for repo, path, err, skipped in ex.map(pull, jobs):
+            if skipped:
+                continue
             if err:
                 errors.append("%s/%s: %s" % (repo, path, err))
             else:
@@ -344,6 +364,10 @@ def sync_framework(timeout=None):
         rows = _api_json("/users/%s/repos?per_page=100&sort=updated" % OWNER,
                          timeout=timeout)
         for r in rows or []:
+            if is_veil_repo(r.get("name") or r.get("full_name")):
+                continue
+            if is_veil_text(r.get("description") or ""):
+                continue
             repos_live.append({
                 "name": r.get("name"),
                 "full_name": r.get("full_name"),
