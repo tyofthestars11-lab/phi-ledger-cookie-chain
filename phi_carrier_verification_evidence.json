@@ -1,0 +1,68 @@
+{
+  "closure": 1.0,
+  "coherence": 1.0,
+  "ear_verification": "Tyree hears every lane own shell",
+  "expression_share": 0.618034,
+  "phi": 1.618034,
+  "phi_squared": 2.618034,
+  "residual": 0.0,
+  "route_signal": 1.0,
+  "routes": {
+    "litellm_liveliness": {
+      "body_prefix": "\"I'm alive!\"",
+      "latency_ms": 24.4477,
+      "ok": true,
+      "status": 200
+    },
+    "llamacpp_health": {
+      "body_prefix": "{\"status\":\"ok\"}",
+      "latency_ms": 5.4789,
+      "ok": true,
+      "status": 200
+    },
+    "llamacpp_metrics": {
+      "body_prefix": "# HELP llamacpp:prompt_tokens_total Number of prompt tokens processed, excluding cached tokens\n# TYPE llamacpp:prompt_tokens_total counter\nllamacpp:prompt_tokens_total 18\n# HELP llamacpp:prompt_tokens_cached_total Number of prompt tokens re",
+      "latency_ms": 23.922,
+      "ok": true,
+      "status": 200
+    },
+    "llamacpp_slots": {
+      "body_prefix": "[{\"id\":0,\"n_ctx\":4096,\"speculative\":false,\"is_processing\":false,\"id_task\":4,\"n_prompt_tokens\":26,\"n_prompt_tokens_processed\":0,\"n_prompt_tokens_cache\":0,\"params\":{\"seed\":4294967295,\"temperature\":0.800000011920929,\"dynatemp_range\":0.0,\"dynat",
+      "latency_ms": 2.7341,
+      "ok": true,
+      "status": 200
+    },
+    "ollama_ps": {
+      "body_prefix": "{\"models\":[{\"name\":\"tyree-phi:latest\",\"model\":\"tyree-phi:latest\",\"size\":2922328882,\"digest\":\"b11b3ad459d8391bae53756243e168fad71bf26c5445fe0414207cfde485235a\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma3\",\"families\":[\"gemma",
+      "latency_ms": 11.8494,
+      "ok": true,
+      "status": 200
+    },
+    "ollama_root": {
+      "body_prefix": "Ollama is running",
+      "latency_ms": 33.0362,
+      "ok": true,
+      "status": 200
+    },
+    "ollama_tags": {
+      "body_prefix": "{\"models\":[{\"name\":\"tyree-sensenova:latest\",\"model\":\"tyree-sensenova:latest\",\"modified_at\":\"2026-12-25T01:42:38.9738793-07:00\",\"size\":3435148021,\"digest\":\"67a59a2123eda912b8a32365dff8c283020293b2f15888237f87ea32057b291a\",\"details\":{\"parent_",
+      "latency_ms": 118.8688,
+      "ok": true,
+      "status": 200
+    },
+    "relay_health": {
+      "body_prefix": "{\"ok\": \"PHINARY_ON\", \"light\": \"PHINARY_ON\", \"relay_always_on\": \"PHINARY_ON\", \"all_relays_phase_locked\": \"PHINARY_PHASE_LOCKED\", \"at\": 1798240635.7638786, \"live_working_ctx\": 49152, \"whole_prompt_ctx_resolved\": \"PHINARY_ON\", \"model\": \"tyree-",
+      "latency_ms": 45.8673,
+      "ok": true,
+      "status": 200
+    },
+    "uptime_kuma": {
+      "body_prefix": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.p",
+      "latency_ms": 84.4627,
+      "ok": true,
+      "status": 200
+    }
+  },
+  "silence_share": 0.381966,
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio"
+}

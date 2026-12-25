@@ -50,35 +50,35 @@
   "probes": [
     {
       "detail": "{'text': 'Ollama is running'}",
-      "latency_ms": 37.38799999700859,
+      "latency_ms": 1.6867000376805663,
       "name": "ollama_root",
       "ok": true,
       "weight": 0.4198212717045359
     },
     {
       "detail": "tyree-phi:latest",
-      "latency_ms": 113.0295000039041,
+      "latency_ms": 100.17719998722896,
       "name": "ollama_tags_model",
       "ok": true,
       "weight": 0.25946381511360767
     },
     {
-      "detail": "{\"context_length\": 49152, \"expires_at\": \"2319-04-06T15:47:31.861286207-07:00\", \"name\": \"tyree-phi:latest\", \"size_vram\": 2922328882}",
-      "latency_ms": 1.3396000140346587,
+      "detail": "{\"context_length\": 49152, \"expires_at\": \"2319-04-06T16:04:23.317663407-07:00\", \"name\": \"tyree-phi:latest\", \"size_vram\": 2922328882}",
+      "latency_ms": 1.5206000534817576,
       "name": "ollama_ps_resident",
       "ok": true,
       "weight": 0.1603574565909282
     },
     {
       "detail": "eval_count=1 done=True",
-      "latency_ms": 5560.323499958031,
+      "latency_ms": 354.64149998733774,
       "name": "ollama_generate_one_token",
       "ok": true,
       "weight": 0.09910635852267946
     },
     {
-      "detail": "{'ok': 'PHINARY_ON', 'light': 'PHINARY_ON', 'relay_always_on': 'PHINARY_ON', 'all_relays_phase_locked': 'PHINARY_PHASE_LOCKED', 'at': 1798239634.5164075, 'live_working_ctx': 49152, 'whole_prompt_ctx_resolved': 'PHINARY_ON', 'model': 'tyree-",
-      "latency_ms": 133.0292000202462,
+      "detail": "{'ok': 'PHINARY_ON', 'light': 'PHINARY_ON', 'relay_always_on': 'PHINARY_ON', 'all_relays_phase_locked': 'PHINARY_PHASE_LOCKED', 'at': 1798240626.9303954, 'live_working_ctx': 49152, 'whole_prompt_ctx_resolved': 'PHINARY_ON', 'model': 'tyree-",
+      "latency_ms": 793.1397000211291,
       "name": "relay_health",
       "ok": true,
       "weight": 0.06125109806824872

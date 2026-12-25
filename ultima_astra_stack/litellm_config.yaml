@@ -1,0 +1,30 @@
+model_list:
+  - model_name: tyree-phi
+    litellm_params:
+      model: ollama_chat/tyree-phi:latest
+      api_base: http://127.0.0.1:11434
+      timeout: 120
+      max_retries: 2
+      keep_alive: -1
+      num_ctx: 49152
+  - model_name: tyree-phi-local-fallback
+    litellm_params:
+      model: openai/tyree-phi-local-fallback
+      api_base: http://127.0.0.1:8080/v1
+      api_key: os.environ/LOCAL_LLAMA_API_KEY
+      timeout: 120
+      max_retries: 1
+
+router_settings:
+  routing_strategy: simple-shuffle
+  allowed_fails: 2
+  cooldown_time: 34
+  fallbacks: [{"tyree-phi": ["tyree-phi-local-fallback"]}]
+
+litellm_settings:
+  drop_params: true
+  num_retries: 2
+  request_timeout: 120
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

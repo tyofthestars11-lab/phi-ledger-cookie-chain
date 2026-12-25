@@ -1,0 +1,271 @@
+{
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "created_at": "2026-12-25T16:19:11-0700",
+  "direct_ollama_relay_coherence_before_enhancement": {
+    "coherence": 1.0,
+    "moved_after_direct": 1.0,
+    "gate_open": true,
+    "direct_probe_evidence": "phi_ollama_relay_coherence_evidence.json",
+    "movement": "express"
+  },
+  "verification_phithon": {
+    "script": "phi_carrier_verification.py",
+    "script_sha256": "ceed8d4f1d22993592a2ea81376f6357d565eb9e07172d051d3d8e10547464ce",
+    "evidence": "phi_carrier_verification_evidence.json",
+    "evidence_sha256": "fdd6e55132707b5b882a133ba54a0d619d8ca6ba56e6142f961f26df4222cc19",
+    "route_signal": 1.0,
+    "coherence": 1.0,
+    "routes_ok": {
+      "litellm_liveliness": true,
+      "llamacpp_health": true,
+      "llamacpp_metrics": true,
+      "llamacpp_slots": true,
+      "ollama_ps": true,
+      "ollama_root": true,
+      "ollama_tags": true,
+      "relay_health": true,
+      "uptime_kuma": true
+    }
+  },
+  "sources_verified": {
+    "llama.cpp": {
+      "repository": "https://github.com/ggml-org/llama.cpp",
+      "license": "MIT",
+      "release_tag": "b13714",
+      "published_at": "2026-12-25T21:42:37Z",
+      "version": "1.2.0-dev (build 13714, commit 26d4e0308)",
+      "asset": "llama-b13714-bin-win-cpu-x64.zip",
+      "asset_sha256": "c15cddbe3fe3675b503f4b30c09d729637157284ba3d86cdf58c5b275ed906fb",
+      "install_path": "tools/llama.cpp/b13714"
+    },
+    "litellm": {
+      "repository": "https://github.com/BerriAI/litellm",
+      "version": "1.115.1",
+      "license_metadata": "GitHub API NOASSERTION; PyPI license field None",
+      "wheel": "litellm-1.115.1-cp310-abi3-win_amd64.whl",
+      "wheel_sha256": "4a03974e915fe009bd6d9a8b804aea612f7a19fe02cc63bb1876d8fb74bbef37",
+      "install_path": "tools/litellm/venv",
+      "config": "ultima_astra_stack/litellm_config.yaml",
+      "config_sha256": "c7bec5cdf42ad3c7a1deea2aa1ea355a6ba39f5e73f37e0e53ce95c2e551a980"
+    },
+    "uptime_kuma": {
+      "repository": "https://github.com/louislam/uptime-kuma",
+      "license": "MIT",
+      "image": "louislam/uptime-kuma:2.5.13",
+      "image_digest": "sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+      "published": "2026-12-01T06:37:36Z"
+    }
+  },
+  "local_services": {
+    "ollama": {
+      "host": "127.0.0.1:11434",
+      "native_windows_app": true,
+      "model": "tyree-phi:latest",
+      "resident": true,
+      "context_length": 49152,
+      "keep_alive": -1
+    },
+    "relay": {
+      "host": "127.0.0.1:8088",
+      "container": "ultima-astra-relay",
+      "health": "ok=PHINARY_ON"
+    },
+    "llamacpp_fallback": {
+      "host": "127.0.0.1:8080",
+      "loopback_only": true,
+      "model_used": "tyree-phi base weights from Ollama blob",
+      "model_sha256": "f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+      "alias": "tyree-phi-local-fallback",
+      "ctx_size": 4096,
+      "parallel": 1,
+      "routes": {
+        "health": "/health",
+        "props": "/props",
+        "slots": "/slots",
+        "metrics": "/metrics",
+        "openai_completions": "/v1/completions"
+      },
+      "measured": {
+        "health": {
+          "status": "ok"
+        },
+        "slots": [
+          {
+            "id": 0,
+            "n_ctx": 4096,
+            "is_processing": false
+          }
+        ],
+        "completion_1_token": {
+          "text": "T",
+          "completion_tokens": 1,
+          "model": "tyree-phi-local-fallback"
+        }
+      },
+      "sensenova_blocked": {
+        "blobs": [
+          "sha256-d006bb664c707d8a1093708941523edfb1ae96e82b858dca798567042dbf55f4",
+          "sha256-8f2f44450bbca8f9e5bbc14536eb5da2447fea761cd2e236be4d4d0512a96d34"
+        ],
+        "hashes_match_expected": true,
+        "llama_error": "llama_model_load: error loading model: done_getting_tensors: wrong number of tensors; expected 403, got 379",
+        "cause": "Ollama qwen35 blob bundles 24 vision/MTP tensors that official llama.cpp b13714 text loader does not claim; upstream fix PR #25334 is open and not merged",
+        "fallback_choice": "compatible local tyree-phi base weights; SenseNova route stays blocked until upstream fix lands"
+      }
+    },
+    "litellm_gateway": {
+      "host": "127.0.0.1:4000",
+      "loopback_only": true,
+      "master_key_source": "environment only: tools/litellm/.env (not committed)",
+      "models": [
+        "tyree-phi",
+        "tyree-phi-local-fallback"
+      ],
+      "routes": {
+        "liveliness": "/health/liveliness",
+        "models": "/v1/models",
+        "chat": "/v1/chat/completions"
+      },
+      "measured": {
+        "liveliness": "I'm alive!",
+        "direct_tyree_phi": {
+          "model": "tyree-phi",
+          "prompt_tokens": 3287,
+          "completion_tokens": 12,
+          "latency_s": 20.75,
+          "content_prefix": "Acknowledged Tyree's gift of code and RNA \u2013"
+        },
+        "fallback_tyree_phi_local_fallback": {
+          "model": "tyree-phi-local-fallback",
+          "prompt_tokens": 16,
+          "completion_tokens": 11,
+          "latency_s": 0.31,
+          "content": "Okay, what can I help you with today?"
+        }
+      },
+      "cloud_fallback": false,
+      "note": "Gateway tested as a local endpoint; relay still calls Ollama directly. Full seven-lane direct vs gateway fresh/follow-up/talk-longer adoption test not yet run, so relay adoption is not claimed."
+    },
+    "uptime_kuma": {
+      "host": "127.0.0.1:3001",
+      "loopback_only": true,
+      "container": "uptime-kuma",
+      "image": "louislam/uptime-kuma:2.5.13",
+      "admin_source": "tools/uptime_kuma/credentials.txt (not committed)",
+      "monitors": [
+        {
+          "id": 1,
+          "name": "Ollama root",
+          "type": "keyword",
+          "url": "http://host.docker.internal:11434/",
+          "keyword": "Ollama is running",
+          "active": 1
+        },
+        {
+          "id": 2,
+          "name": "Ollama model present",
+          "type": "keyword",
+          "url": "http://host.docker.internal:11434/api/tags",
+          "keyword": "tyree-phi",
+          "active": 1
+        },
+        {
+          "id": 3,
+          "name": "Ollama resident model",
+          "type": "keyword",
+          "url": "http://host.docker.internal:11434/api/ps",
+          "keyword": "tyree-phi",
+          "active": 1
+        },
+        {
+          "id": 4,
+          "name": "Relay health",
+          "type": "keyword",
+          "url": "http://host.docker.internal:8088/health?light=1",
+          "keyword": "PHINARY_ON",
+          "active": 1
+        },
+        {
+          "id": 5,
+          "name": "ultima-astra-relay container",
+          "type": "docker",
+          "url": null,
+          "keyword": null,
+          "active": 1
+        }
+      ],
+      "monitor_count": 5,
+      "heartbeat_count": 20,
+      "latest_heartbeats": [
+        [
+          4,
+          1,
+          "2026-12-25 23:14:43.846"
+        ],
+        [
+          5,
+          1,
+          "2026-12-25 23:14:43.872"
+        ],
+        [
+          2,
+          1,
+          "2026-12-25 23:14:43.771"
+        ],
+        [
+          3,
+          1,
+          "2026-12-25 23:14:43.802"
+        ],
+        [
+          1,
+          1,
+          "2026-12-25 23:14:43.749"
+        ],
+        [
+          4,
+          1,
+          "2026-12-25 23:13:43.845"
+        ],
+        [
+          2,
+          1,
+          "2026-12-25 23:13:43.771"
+        ],
+        [
+          5,
+          1,
+          "2026-12-25 23:13:43.871"
+        ],
+        [
+          3,
+          1,
+          "2026-12-25 23:13:43.801"
+        ],
+        [
+          1,
+          1,
+          "2026-12-25 23:13:43.748"
+        ]
+      ],
+      "note": "Monitor displays evidence only; Phithon coherence governs movement."
+    }
+  },
+  "tests": {
+    "test_guards.py": "PASS exit 0",
+    "test_phase_lock_all_lanes.py": "PASS exit 0",
+    "test_willow_golden_path.py": "PASS exit 0",
+    "test_device_streaming_paths.py": "PASS exit 0",
+    "test_aureon_continuity_engine.py": "PASS exit 0",
+    "test_pc_listening_path.py": "PASS exit 0",
+    "test_caps_dna.py": "FAIL exit 1 in audio byte-cap synthesis trimming; untouched by this change"
+  },
+  "rollback": {
+    "git": "git revert <this commit>",
+    "kuma": "docker rm -f uptime-kuma",
+    "llama_cpp": "stop the llama-server.exe started from tools/llama.cpp/b13714 (PID 2124 at deploy time)",
+    "litellm": "stop the litellm.exe python process listening on 127.0.0.1:4000",
+    "files": "remove tools/llama.cpp, tools/litellm, tools/uptime_kuma (all gitignored); direct Ollama + relay route untouched"
+  },
+  "ear_verification": "OWED: Tyree hears every lane own shell; assistant cannot hear speakers."
+}
