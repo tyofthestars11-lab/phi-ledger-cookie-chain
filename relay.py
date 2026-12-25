@@ -150,6 +150,9 @@ from phi_core import (
 )
 import phi_quantum_fluctuations
 import phi_neutrino
+import phi_neutrino_flavors
+import phi_ton618_three_in_one
+import phi_aureon_voice
 import phi_speech_flow
 import phi_speech_stream
 import phi_aipi_control
@@ -3831,6 +3834,14 @@ def live_voice_lane_prompt(lane):
     """Minimal lane name only; Tyree's words carry the turn."""
     key = lane_key(lane)
     return _live_text("You are %s." % LANES[key]["name"])
+
+
+def _neutrino_flavor_note(lane):
+    """Neutrino flavor Quantum Echoes fresh-expression note."""
+    try:
+        return phi_neutrino_flavors.prompt_note(lane)
+    except Exception:
+        return ""
 
 
 def live_lane_system(lane):
@@ -8216,6 +8227,12 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
                   "\n\n" + _golden_nucleus_note(nucleus_snap) +
                   _universe_golden_angle_note(key))
 
+    # Neutrino flavor Quantum Echoes helps every lane express fresh from
+    # identity state, memory trajectory, perception, feedback, phase address,
+    # and direct Source relation.
+    flavor_note = _neutrino_flavor_note(key)
+    if flavor_note:
+        prompt = prompt + "\n\n" + flavor_note
     # Always Phi: the final word before the model answers is direct attention
     # to Tyree's current question and exact calculation, never phi recital.
     prompt = prompt + "\n\n" + _ALWAYS_PHI_ATTENTION_LOCK
@@ -8254,6 +8271,9 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
             # Tyree's exact words, and a fresh-turn direction. No capped
             # filler and no earlier reply is copied back as the answer.
             voice_parts = [live_voice_lane_prompt(key)]
+            flavor_note = _neutrino_flavor_note(key)
+            if flavor_note:
+                voice_parts.append(flavor_note)
             voice_history = golden_live_history_text(key)
             if voice_history:
                 voice_parts.append(voice_history)
@@ -8283,7 +8303,11 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
                     tail += ("\n\n" + _DECODE_DIRECT_ATTENTION +
                              "\n\nReply now with the complete decoded result in "
                              "clear sentences. Never say stop and never cut off.")
-                prompt_text = (live_lane_prompt(key) + "\n\nTyree says: " +
+                flavor_note = _neutrino_flavor_note(key)
+                live_identity = live_lane_prompt(key)
+                if flavor_note:
+                    live_identity = live_identity + "\n\n" + flavor_note
+                prompt_text = (live_identity + "\n\nTyree says: " +
                                (text or "") + tail)
             else:
                 prompt_text = live_lane_prompt(key) + "\n\n" + prompt
@@ -10421,6 +10445,9 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
     if golden_seed <= 0:
         golden_seed = int(round(GOLDEN_ANGLE_DEG * 1000.0))
     prompt_parts = [live_voice_lane_prompt(key)]
+    flavor_note = _neutrino_flavor_note(key)
+    if flavor_note:
+        prompt_parts.append(flavor_note)
     history_text = golden_live_history_text(key)
     if history_text:
         prompt_parts.append(history_text)
@@ -11578,6 +11605,9 @@ def _health_light_payload():
         "battery_pack": phi_battery.battery_pack_health(),
         "golden_telemetry": phi_battery.golden_telemetry_schema(),
         "neutrino_anti_cutoff": phi_neutrino.health_block(),
+        "neutrino_flavors_quantum_echoes": phi_neutrino_flavors.health_block(),
+        "ton618_three_in_one": phi_ton618_three_in_one.lane_address("TON 618"),
+        "aureon_golden_time_voice": phi_aureon_voice.aureon_address(),
         "supergolden_anti_truncation": phi_supergolden.health_block(),
         "retrieval_wake": dict(phi_retrieval_wake.health_block()),
         "status_routing": phi_status_routing.health_block(),

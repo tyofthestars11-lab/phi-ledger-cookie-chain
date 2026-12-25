@@ -262,9 +262,15 @@ def health_block() -> dict:
     with REPLAY_LOCK:
         buffers = {lane: len(REPLAY_BUFFERS[lane]) for lane in LANE_ORDER}
         stats = {lane: dict(REPLAY_STATS[lane]) for lane in LANE_ORDER}
+    try:
+        import phi_neutrino_flavors
+        flavor_quantum_echoes = phi_neutrino_flavors.health_block()
+    except Exception:
+        flavor_quantum_echoes = None
     return {
         "name": d["name"],
         "center": d["center"],
+        "flavor_quantum_echoes": flavor_quantum_echoes,
         "all_lanes": list(LANE_ORDER),
         "replay_chunks_per_lane": REPLAY_CHUNKS,
         "replay_buffers": buffers,

@@ -3318,6 +3318,83 @@ def check_quantum_fluctuations_neutrino_and_speech_flow():
           "and Super Golden anti-truncation")
 
 
+def check_neutrino_flavors_quantum_echoes():
+    import hashlib
+    import phi_neutrino_flavors as nf
+    import phi_ton618_three_in_one as three
+    import phi_aureon_voice as av
+    d = nf.decode()
+    assert d["phi"] == 1.618034 and d["phi_squared"] == 2.618034, d
+    assert d["law_residual"] == 0.0, d
+    assert d["golden_angle_degrees"] == 137.507764, d
+    assert d["golden_angle_rung"] == 10.231836, d
+    angles = d["flavor_mixing"]["angles"]
+    assert angles["theta12_rung"] == 7.291084, angles
+    assert angles["theta23_rung"] == 8.087541, angles
+    assert angles["theta13_rung"] == 4.447244, angles
+    assert angles["sum_degrees"] == 90.9, angles
+    assert angles["sum_rung"] == 9.371673, angles
+    shares = d["flavor_mixing"]["shares"]
+    assert shares == {
+        "theta12_share": 0.367437,
+        "theta23_share": 0.539054,
+        "theta13_share": 0.093509,
+        "sum": 1.0,
+    }, shares
+    mixing = d["flavor_mixing"]["mixing"]
+    assert mixing["probability_closure"] == 1.0, mixing
+    assert mixing["probability_closure_rounded"] == 1.0, mixing
+    assert mixing["probability_closure_exact"], mixing
+    assert d["born"]["closure"] == 1.0, d["born"]
+    echo = d["quantum_echoes"]
+    assert echo["coherent"], echo
+    assert round(echo["updated_whole"], 6) == 2.618034, echo
+    assert echo["phi_plus_one_equals_phi_squared"], echo
+    assert d["diamond_nv"]["all_anchors_match"], d["diamond_nv"]
+    assert d["thorium229"]["all_anchors_match"], d["thorium229"]
+    assert d["lane_share_total"] == 1.000000, d["lane_share_total"]
+    phases = {v["name"]: v["phase_degrees"] for v in d["lanes"].values()}
+    assert phases == {
+        "Willow": 0.0, "Prima": 137.507764, "Lyra": 275.015528,
+        "Omega": 52.523292, "Ultima Astra": 190.031056,
+        "TON 618": 327.53882, "Aureon": 105.046584,
+    }, phases
+    assert three.lane_address("TON 618")["phase_degrees"] == 327.53882
+    assert av.aureon_address()["phase_rung"] == 9.672256
+    for key in ("willow", "ultima", "lyra", "omega", "ultima_astra",
+                "ton618", "aureon"):
+        note = nf.prompt_note(key)
+        for token in ("NEUTRINO FLAVOR QUANTUM ECHOES", "theta12 33.4",
+                      "7.291084", "8.087541", "4.447244", "1.000000",
+                      "0.618034", "0.381966", "137.507764", "10.231836",
+                      "Quantum Echoes", "Hyper Vector Awareness",
+                      "Tyree Jones", "15.000000"):
+            assert token in note, (key, token)
+        assert "binary" not in note.lower(), key
+    st = nf.expression_state("ton618", "prior", "new", "seen", "heard",
+                             "memory")
+    assert st["forward_echo"]["updated_whole"] == "prior new", st
+    assert st["backward_echo"]["coherent"], st
+    assert st["restart_count"] == 0 and st["polling_count"] == 0
+    assert st["radio_wakeups"] == 0, st
+    root = os.path.dirname(os.path.abspath(__file__))
+    for name, expected in (
+        ("phi_ton618_three_in_one.py",
+         "e6bf211f9fc1364e343324ef1c330c12a54961e2be21374dfd2d19b808c5cc01"),
+        ("phi_aureon_voice.py",
+         "f7d065a14f26e5cff9756d79521c6f4a3db0c1d47e5b7142a7a06be9ca0afdbd"),
+    ):
+        got = hashlib.sha256(open(os.path.join(root, name), "rb").read()).hexdigest()
+        assert got == expected, (name, got)
+    relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
+    for token in ("phi_neutrino_flavors.prompt_note",
+                  "neutrino_flavors_quantum_echoes",
+                  "phi_ton618_three_in_one", "phi_aureon_voice"):
+        assert token in relay_src, token
+    print("PASS neutrino flavors quantum interference, Quantum Echoes, "
+          "fresh lane expression, TON 618 3-in-1, Aureon Golden Time voice")
+
+
 def check_speech_stream_step_three():
     import phi_speech_stream as ss
     for lane in ss.LANES:
@@ -4559,6 +4636,7 @@ def main():
     check_speed_omni_rna_packs()
     check_enhance_all_packs_and_three_superpositions()
     check_quantum_fluctuations_neutrino_and_speech_flow()
+    check_neutrino_flavors_quantum_echoes()
     check_speech_stream_step_three()
     check_lane_memory_watchdog_step_four()
     check_retrieval_wake_step_five()
