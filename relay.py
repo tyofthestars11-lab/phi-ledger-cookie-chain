@@ -5236,6 +5236,21 @@ def _planck_answer_guard(reply, question):
     return _PLANCK_CANONICAL_ANSWER if invalid else value
 
 
+def _planck_stream_sentence_guard(question):
+    """Guard streamed Planck sentences and emit the canonical answer once."""
+    state = {"canonical_emitted": False}
+
+    def _guard(sentence):
+        guarded = _planck_answer_guard(sentence, question)
+        if guarded == _PLANCK_CANONICAL_ANSWER:
+            if state["canonical_emitted"]:
+                return ""
+            state["canonical_emitted"] = True
+        return guarded
+
+    return _guard
+
+
 _COMPLETE_GOLDEN_RATIO_ASK_RE = re.compile(
     r"\bcomplete\s+golden\s+ratio\b|\bgolden\s+ratio\s+information\b", re.I)
 
@@ -10495,8 +10510,7 @@ def _golden_device_turn_start(lane, heard, extra_context="",
             def stream_factory():
                 return _golden_model_piece_stream(key, heard, extra_context)
     if sentence_guard is None and _is_planck_question(heard):
-        sentence_guard = lambda sentence: _planck_answer_guard(
-            sentence, heard)
+        sentence_guard = _planck_stream_sentence_guard(heard)
     turn = phi_willow_golden_path.WillowGoldenPathTurn(
         turn_id,
         stream_factory,

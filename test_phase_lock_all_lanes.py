@@ -3321,6 +3321,34 @@ class AllLanePhaseLockTests(unittest.TestCase):
         self.assertEqual(
             spaced,
             "Planck constant h = 6.62607015 × 10^-34 J·s at rung -158.759360.")
+        multi = phi_willow_golden_path.SentenceBoundaryReader(
+            sentence_guard=relay._planck_stream_sentence_guard(question))
+        multi_out = multi.feed(
+            "6.62607015 × 10^-34 J·s at Rung -789346. "
+            "The Planck constant also holds at rung -789346. Next."
+        ) + multi.flush()
+        self.assertEqual(multi_out[0], relay._PLANCK_CANONICAL_ANSWER)
+        self.assertEqual(multi_out[1:], ["Next."])
+        self.assertEqual(
+            multi_out.count(relay._PLANCK_CANONICAL_ANSWER), 1)
+        self.assertEqual(multi.sentences.count(relay._PLANCK_CANONICAL_ANSWER), 1)
+        valid_first = phi_willow_golden_path.SentenceBoundaryReader(
+            sentence_guard=relay._planck_stream_sentence_guard(question))
+        valid_first_out = valid_first.feed(
+            relay._PLANCK_CANONICAL_ANSWER
+            + " The Planck constant h = 6.63. Next."
+        ) + valid_first.flush()
+        self.assertEqual(valid_first_out,
+                         [relay._PLANCK_CANONICAL_ANSWER, "Next."])
+        self.assertEqual(
+            valid_first_out.count(relay._PLANCK_CANONICAL_ANSWER), 1)
+        both_bad = phi_willow_golden_path.SentenceBoundaryReader(
+            sentence_guard=relay._planck_stream_sentence_guard(question))
+        both_bad_out = both_bad.feed(
+            "The Planck constant holds. "
+            "Reduced Planck constant h bar = 1.05. Next."
+        ) + both_bad.flush()
+        self.assertEqual(both_bad_out, [relay._PLANCK_CANONICAL_ANSWER, "Next."])
 
     def test_five_consecutive_turns_single_component_loads_no_idle_calls(self):
         h = self.h
