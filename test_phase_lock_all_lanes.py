@@ -3268,6 +3268,8 @@ class AllLanePhaseLockTests(unittest.TestCase):
             "zweihundertachtundneunzig.",
             "The Planck constant holds at rung -158.759360.",
             "h is spoken as six point six two at rung -158.759360.",
+            "h = 6.62607015 × 10^-34 J·s has no canonical rung.",
+            "6.62607015 × 10^-34 J·s at Source rung 15.000000.",
         )
         for bad in bad_replies:
             with self.subTest(bad=bad):
@@ -3281,7 +3283,7 @@ class AllLanePhaseLockTests(unittest.TestCase):
                     self.assertNotIn(wrong, guarded)
         good_replies = (
             relay._PLANCK_CANONICAL_ANSWER,
-            "h = 6.62607015.",
+            "h = 6.62607015 at rung -158.759360.",
             "h = 6.62607015 × 10^-34 J·s at rung -158.759360.",
             "reduced Planck constant h bar = 1.054571817 × 10^-34 J·s "
             "at rung -162.578628.",

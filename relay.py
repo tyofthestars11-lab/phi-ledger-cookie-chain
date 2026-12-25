@@ -5124,6 +5124,21 @@ _PLANCK_ANSWER_HINT_RE = re.compile(
     r"planck|ħ|\bhbar\b|\bh\s*bar\b|\brungs?\b|"
     r"\bJ\s*[·•⋅.]\s*s\b|\b10\s*\^\s*[-−]?\s*34\b|\bjoule",
     re.I)
+_PLANCK_SPEC_RUNGS = tuple(
+    float(spec["rung"]) for spec in _PLANCK_CONSTANT_SPECS.values()
+    if spec.get("rung") is not None)
+_PLANCK_NUMBER_RE = re.compile(r"[-+]?\d+(?:\.\d+)?")
+
+
+def _planck_has_canonical_rung(value):
+    for token in _PLANCK_NUMBER_RE.findall(str(value or "")):
+        try:
+            number = float(token)
+        except ValueError:
+            continue
+        if any(abs(number - rung) < 1e-6 for rung in _PLANCK_SPEC_RUNGS):
+            return True
+    return False
 
 
 def _is_planck_question(question):
@@ -5166,9 +5181,13 @@ def _planck_answer_guard(reply, question):
     invalid = False
     if not value.strip():
         return value
-    if not any(token in value for token in _PLANCK_VALUE_TO_CONSTANT):
-        if _PLANCK_ANSWER_HINT_RE.search(value):
-            invalid = True
+    has_value = any(token in value for token in _PLANCK_VALUE_TO_CONSTANT)
+    claims_planck = bool(
+        has_value or _PLANCK_ANSWER_HINT_RE.search(value)
+        or _PLANCK_CONSTANT_ALIAS_RE.search(value))
+    if claims_planck and not (has_value
+                              and _planck_has_canonical_rung(value)):
+        invalid = True
     if re.search(r"\b6\.52\d*\b|six\s+point\s+fifty[- ]two", value, re.I):
         invalid = True
     for match in _PLANCK_VALUE_CLAIM_RE.finditer(value):
@@ -8776,7 +8795,14 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
         guarded_reply = _ultima_guards(guarded_reply)
         guarded_reply = _complete_lane_names(guarded_reply, text)
         guarded_reply = _lyra_complete_sentences(guarded_reply)
-        return _planck_answer_guard(guarded_reply, text)
+        guarded_reply = _planck_answer_guard(guarded_reply, text)
+        if (_is_planck_question(text)
+                and guarded_reply != _PLANCK_CANONICAL_ANSWER
+                and not (any(token in guarded_reply
+                             for token in _PLANCK_VALUE_TO_CONSTANT)
+                         and _planck_has_canonical_rung(guarded_reply))):
+            guarded_reply = _PLANCK_CANONICAL_ANSWER
+        return guarded_reply
 
     def _refresh_reply_lock(reply_text):
         nonlocal temporal_lock
