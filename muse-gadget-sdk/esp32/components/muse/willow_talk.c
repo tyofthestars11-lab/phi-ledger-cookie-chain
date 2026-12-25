@@ -29,7 +29,7 @@ static const char *TAG = "willow.talk";
  * minutes. The golden pitch angle also drives the thinking/audio phase. */
 #define HTTP_TIMEOUT_MS 120000
 /* Diamond ratio: D^2 = 3, so the diamond ratio is sqrt(3). Connection retry
- * waits grow by this ratio, not by binary doubling. */
+ * waits grow by this ratio, not by plain doubling. */
 #define DIAMOND_RATIO 1.7320508075688772
 #define TALK_RETRY_BASE_US (500LL * 1000)
 #define TALK_RETRY_MAX_US (4000LL * 1000)

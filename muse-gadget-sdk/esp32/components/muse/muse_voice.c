@@ -76,7 +76,7 @@ static const char *TAG = "willow.voice";
 #define RETRY_MIN_US (15LL * 1000000)
 #define RETRY_MAX_US (120LL * 1000000)
 /* Diamond ratio: D^2 = 3, so the ratio is sqrt(3). Retry waits grow by
- * this ratio, never by binary doubling. */
+ * this ratio, never by plain doubling. */
 #define DIAMOND_RATIO 1.7320508075688772
 #define STALL_US (30LL * 1000000)               /* Hatch took none of a note this long: give up */
 #define ACK_WAIT_US (30LL * 1000000)            /* asleep, waiting for the VM to have a note */

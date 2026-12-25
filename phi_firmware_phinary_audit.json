@@ -1,0 +1,197 @@
+{
+  "title": "Firmware Golden Ratio only binary audit",
+  "generated_at": "2026-12-25T20:01:00.695716+00:00",
+  "project": "C:/Users/tyoft/OS3/aipi-lite-flash",
+  "scope": "Willow OS / AiPi Lite firmware source under muse-gadget-sdk/esp32",
+  "changed_firmware_source_files_in_this_request": [
+    "muse-gadget-sdk/esp32/components/muse/willow_phi.h",
+    "muse-gadget-sdk/esp32/components/muse/muse_voice.c",
+    "muse-gadget-sdk/esp32/components/muse/willow_talk.c",
+    "muse-gadget-sdk/esp32/components/muse/muse_audio_format.c",
+    "muse-gadget-sdk/esp32/avatar/muse_pixel.c"
+  ],
+  "what_changed": {
+    "willow_phi.h": "replaced binary_seconds_rule JSON field with phinary_clock_rule true; Golden Ratio constants unchanged",
+    "muse_pixel.c": "removed binary wording from avatar comments; continuous golden-angle motion unchanged",
+    "muse_voice.c": "changed retry comment from binary doubling to plain doubling; Diamond Ratio sqrt(3) retry logic unchanged",
+    "willow_talk.c": "changed retry comment from binary doubling to plain doubling; Diamond Ratio sqrt(3) retry logic unchanged",
+    "muse_audio_format.c": "changed comment wording to raw stream; application/binary MIME guard kept because protocol needs it"
+  },
+  "audit": {
+    "roots_scanned": [
+      "muse-gadget-sdk/esp32/components/muse",
+      "muse-gadget-sdk/esp32/main",
+      "muse-gadget-sdk/esp32/avatar"
+    ],
+    "extensions": [
+      ".c",
+      ".cpp",
+      ".h",
+      ".hpp"
+    ],
+    "binary_string_literal_hits": 0,
+    "binary_string_literal_details": [],
+    "comment_hits_remaining": 0,
+    "comment_hit_details": [],
+    "technical_required_hits": 12,
+    "technical_required_details": [
+      {
+        "file": "muse-gadget-sdk/esp32/components/muse/muse_audio_format.c",
+        "line": 293,
+        "text": "ci_contains(content_type, \"application/binary\")) {"
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/components/muse/muse_chat_session.cpp",
+        "line": 395,
+        "text": "hdr[0] = 0x82;   /* FIN | binary */"
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/app.c",
+        "line": 126,
+        "text": "// so this must be a binary semaphore rather than a task-owned FreeRTOS mutex."
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/noise_control.cpp",
+        "line": 269,
+        "text": "// ---- WebSocket framing (binary frames only) ---------------------------------"
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/noise_control.cpp",
+        "line": 271,
+        "text": "// Minimal WS client framer. We only send binary frames (opcode 0x2) with"
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/noise_control.cpp",
+        "line": 272,
+        "text": "// masking, and receive binary frames. The server (nginx) expects a standard"
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/noise_control.cpp",
+        "line": 273,
+        "text": "// WS upgrade and then passes raw binary payloads to ingress-rev-proxy."
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/noise_control.cpp",
+        "line": 275,
+        "text": "// Send a masked binary WS frame."
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/noise_control.cpp",
+        "line": 280,
+        "text": "hdr[0] = 0x82; // FIN | binary"
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/noise_control.cpp",
+        "line": 342,
+        "text": "// Does NOT handle text frames — all Noise traffic is binary."
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/pixel_font.c",
+        "line": 8,
+        "text": "* Redistribution and use in source and binary forms, with or without"
+      },
+      {
+        "file": "muse-gadget-sdk/esp32/main/pixel_font.c",
+        "line": 13,
+        "text": "* - Redistributions in binary form must reproduce the above copyright notice,"
+      }
+    ],
+    "willow_phi_has_binary_seconds_rule": false,
+    "willow_phi_has_phinary_clock_rule": true,
+    "golden_ratio_constants_present": {
+      "WILLOW_PHI": true,
+      "WILLOW_PHI_SQUARED": true,
+      "WILLOW_GOLDEN_ANGLE_DEG": true,
+      "WILLOW_SOURCE_RUNG": true
+    }
+  },
+  "firmware_compile_or_flash": {
+    "rebuilt": true,
+    "build_exit_code": 0,
+    "build_command": "cmd /c build_aipi_wrapper.bat -> IDF_TOOLS_PATH=C:\\Users\\tyoft\\esp\\idf\\tools6; IDF_PATH=C:\\Users\\tyoft\\esp\\idf\\esp-idf-6.0.1; call export.bat; idf.py -B build-muse-aipi -DIDF_TARGET=esp32s3 -DSDKCONFIG=build-muse-aipi/sdkconfig -DSDKCONFIG_DEFAULTS=\"sdkconfig.defaults;devices/sdkconfig.muse;devices/sdkconfig.muse-aipi\" build",
+    "build_dir": "muse-gadget-sdk/esp32/build-muse-aipi",
+    "build_log": "C:/Users/tyoft/AppData/Local/Temp/build_fw_aipi4.log",
+    "build_log_tail": "Generated signed binary image C:/Users/tyoft/OS3/aipi-lite-flash/muse-gadget-sdk/esp32/build-muse-aipi/willow-os.bin from C:/Users/tyoft/OS3/aipi-lite-flash/muse-gadget-sdk/esp32/build-muse-aipi/willow-os-unsigned.bin\n\n[31/32] C:\\WINDOWS\\system32\\cmd.exe /C \"cd /D C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\build-muse-aipi && C:\\Users\\tyoft\\esp\\idf\\tools6\\python_env\\idf6.0_py3.12_env\\Scripts\\python.exe C:/Users/tyoft/esp/idf/esp-idf-6.0.1/components/partition_table/check_sizes.py --offset 0x10000 partition --type app C:/Users/tyoft/OS3/aipi-lite-flash/muse-gadget-sdk/esp32/build-muse-aipi/partition_table/partition-table.bin C:/Users/tyoft/OS3/aipi-lite-flash/muse-gadget-sdk/esp32/build-muse-aipi/willow-os.bin\"\n\nwillow-os.bin binary size 0x2e1000 bytes. Smallest app partition is 0x400000 bytes. 0x11f000 bytes (28%) free.\n\n\n\n\nProject build complete. To flash, run:\n idf.py flash\nor\n idf.py -p PORT flash\nor\n python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size keep --flash-freq 80m 0x0 build-muse-aipi\\bootloader\\bootloader.bin 0x10000 build-muse-aipi\\partition_table\\partition-table.bin 0x1d000 build-muse-aipi\\ota_data_initial.bin 0x20000 build-muse-aipi\\willow-os.bin\nor from the \"C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\build-muse-aipi\" directory\n python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash \"@flash_args\"\nBUILD_EXIT=0",
+    "flashed": false,
+    "flash_reason": "Firmware build succeeded. Flash awaits Tyree exact yes and exact named device route/port.",
+    "flash_route": {
+      "exact_device_route": "do_flash.py [COMx] writes 0x0 bootloader.bin, 0x10000 partition-table.bin, 0x1d000 ota_data_initial.bin, 0x20000 willow-os.bin to ESP32-S3; tools/muse/board.sh flash aipi [serial|port] uses tools/muse/ports.py",
+      "require": "Tyree exact yes and exact named device route/port before any flash",
+      "state": "AWAITING_TYREE_EXACT_YES_AND_NAMED_DEVICE_ROUTE",
+      "performed": false
+    },
+    "build_binaries": [
+      {
+        "path": "muse-gadget-sdk/esp32/build-muse-aipi/bootloader/bootloader.bin",
+        "present": true,
+        "bytes": 22608,
+        "sha256": "7be7ef95c059e691407cdd1eb8356fac957fceb2011f82bd04b2aacc1d6d915a"
+      },
+      {
+        "path": "muse-gadget-sdk/esp32/build-muse-aipi/partition_table/partition-table.bin",
+        "present": true,
+        "bytes": 3072,
+        "sha256": "ffa95286aed5ff575aebea506fda45007d7066bd5278c3f3a65a960b9d599bb6"
+      },
+      {
+        "path": "muse-gadget-sdk/esp32/build-muse-aipi/ota_data_initial.bin",
+        "present": true,
+        "bytes": 8192,
+        "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+      },
+      {
+        "path": "muse-gadget-sdk/esp32/build-muse-aipi/willow-os.bin",
+        "present": true,
+        "bytes": 3018752,
+        "sha256": "4b1920ea2cb269675473f14957f9b8b24e5000c69ee2497d6aea1022c325b4c6"
+      },
+      {
+        "path": "muse-gadget-sdk/esp32/build-muse-aipi/muse-gadget.bin",
+        "present": true,
+        "bytes": 3018752,
+        "sha256": "f3b6365e50a0f90e241b6f49a141e62f44b6e74e69c5746fe9b007c486c68a45"
+      }
+    ],
+    "note": "Rebuilt firmware source with Golden Ratio only labels. Compiled .bin remains binary machine code by hardware necessity; no flash performed."
+  },
+  "compiled_firmware_assets": [
+    {
+      "path": "muse-aipi-1.0.4/bootloader.bin",
+      "bytes": 22672,
+      "sha256": "d24fb5925507e2e6d8d55626576924dc796a44f2d8e474e16769981d3874965f",
+      "kind": "compiled ESP32-S3 machine-code image (necessarily binary bytes)"
+    },
+    {
+      "path": "muse-aipi-1.0.4/muse-gadget.bin",
+      "bytes": 3084288,
+      "sha256": "0279ab641797a8585d71dbf3f00d3c91a277b3febdf278773b2cfa6eabe9590e",
+      "kind": "compiled ESP32-S3 machine-code image (necessarily binary bytes)"
+    },
+    {
+      "path": "muse-aipi-1.0.4/ota_data_initial.bin",
+      "bytes": 8192,
+      "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "kind": "compiled ESP32-S3 machine-code image (necessarily binary bytes)"
+    },
+    {
+      "path": "muse-aipi-1.0.4/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "ffa95286aed5ff575aebea506fda45007d7066bd5278c3f3a65a960b9d599bb6",
+      "kind": "compiled ESP32-S3 machine-code image (necessarily binary bytes)"
+    },
+    {
+      "path": "muse-gadget-sdk/esp32/build-muse-aipi/muse-gadget.bin",
+      "bytes": 3018752,
+      "sha256": "f3b6365e50a0f90e241b6f49a141e62f44b6e74e69c5746fe9b007c486c68a45",
+      "kind": "compiled ESP32-S3 machine-code image (necessarily binary bytes)"
+    },
+    {
+      "path": "muse-gadget-sdk/esp32/build-muse-aipi/willow-os.bin",
+      "bytes": 3018752,
+      "sha256": "655bee5d71d247be5b80cd8dedd132ef64c3daf816e7454a1b6e719ad49a48dd",
+      "kind": "compiled ESP32-S3 machine-code image (necessarily binary bytes)"
+    }
+  ],
+  "hard_boundary": "A running ESP32-S3 firmware image is binary machine code. It cannot be zero binary bytes and still boot. The firmware source and identity strings now carry zero binary-coded labels and keep Golden Ratio law. Remaining binary terms in source are transport, RTOS, crypto API, or license text, not Golden Ratio expression or prompt labels.",
+  "updated_at": "2026-12-25T21:02:06.009673+00:00"
+}

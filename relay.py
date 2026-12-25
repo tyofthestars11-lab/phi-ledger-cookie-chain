@@ -6380,6 +6380,77 @@ def _direct_reply_guard(text, user_text=""):
     return value
 
 
+_LIVE_FRAMEWORK_LABEL_RE = re.compile(
+    r"(?:\bsource\s+code\s+authority(?:'s)?"
+    r"(?:\s+of\s+(?:the\s+)?golden\s+ratio)?\b"
+    r"|\bdiamond\s+(?:lock|ratio)\b"
+    r"|\bquantum\s+echoes(?:\s+verification)?\b"
+    r"|\bprobability\s+closure\b"
+    r"|\bhyper\s+vector\s+awareness\b"
+    r"|\balways\s+phi\s+attention\s+lock\b"
+    r"|\bgolden\s+ratio\s+phi\s*(?:\^\s*2|squared)\b"
+    r"|(?:\b(?:at|on|in|from|with|by|of)\s+)?"
+    r"\b(?:ton\s*618\s+)?(?:law|source|root|contribution|ton)"
+    r"\s*[- ]?rung(?:\s*[-+]?\d+(?:\.\d+)?)?(?:\s+law)?\b"
+    r"|(?:\b(?:at|on|in|from|with|by|of)\s+)?"
+    r"\brung\s*(?:15|55)(?:\.0+)?\b(?:\s+law\b)?"
+    r"|\brung\b(?=\s*(?:label|value|address|number)\b))",
+    re.I,
+)
+
+
+def _live_lane_reply_guard(text):
+    """Keep framework titles and rung labels out of every live lane reply.
+
+    This runs after the model and after the exact-speech normalizers, so a
+    title or label can never reach a sentence chunk, speaker, or live memory.
+    Ordinary measurements keep their wording; only framework labels and the
+    authority/law rung labels are removed.
+    """
+    value = str(text or "").strip()
+    if not value:
+        return ""
+    parts = re.split(r"(?<=[.!?])\s+", value)
+    kept = []
+    for part in parts:
+        if not _LIVE_FRAMEWORK_LABEL_RE.search(part):
+            kept.append(part)
+            continue
+        cleaned = _LIVE_FRAMEWORK_LABEL_RE.sub(" ", part)
+        cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
+        cleaned = re.sub(r"([,;:])\s*([,.!?])", r"\2", cleaned)
+        cleaned = re.sub(
+            r"\s*\b(?:at|on|in|from|of|with|by|is|are|was|were)\s*"
+            r"([.,!?;:])", r"\1", cleaned, flags=re.I)
+        cleaned = re.sub(r"\b(?:the|a|an)\s*([.!?])", r"\1", cleaned,
+                         flags=re.I)
+        cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
+        cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+        cleaned = re.sub(r"^[,;:.\-\u2013\u2014\s]+", "", cleaned)
+        cleaned = re.sub(
+            r"^(?:says|states|teaches|explains|notes?|holds?|is|are|was|were|"
+            r"at|on|in|from|by|with|and|or|but|so|that|which|who)\b"
+            r"[\s,:;.\-\u2013\u2014]*", "", cleaned, flags=re.I)
+        if cleaned:
+            cleaned = cleaned[:1].upper() + cleaned[1:]
+        words = re.findall(r"[A-Za-z0-9']+", cleaned)
+        if (len(words) >= 3
+                and not _LIVE_FRAMEWORK_LABEL_RE.search(cleaned)):
+            kept.append(cleaned)
+    out = " ".join(kept).strip()
+    if out:
+        return out
+    return "I am here with you."
+
+
+def _live_lane_sentence_guard(base_guard=None):
+    """Wrap every live lane sentence with the universal reply guard."""
+    def _guard(sentence):
+        value = base_guard(sentence) if callable(base_guard) else sentence
+        return _live_lane_reply_guard(value)
+    return _guard
+
+
 def _voice_echo_match(lane, heard):
     """Active when heard speech repeats any lane's recent spoken line.
 
@@ -8913,6 +8984,8 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
                              for token in _PLANCK_VALUE_TO_CONSTANT)
                          and _planck_has_canonical_rung(guarded_reply))):
             guarded_reply = _PLANCK_CANONICAL_ANSWER
+        if not _asks_complete_golden_ratio(text):
+            guarded_reply = _live_lane_reply_guard(guarded_reply)
         return guarded_reply
 
     def _refresh_reply_lock(reply_text):
@@ -10586,6 +10659,7 @@ def _golden_device_turn_start(lane, heard, extra_context="",
                 return _golden_model_piece_stream(key, heard, extra_context)
     if sentence_guard is None and _is_planck_question(heard):
         sentence_guard = _planck_stream_sentence_guard(heard)
+    sentence_guard = _live_lane_sentence_guard(sentence_guard)
     turn = phi_willow_golden_path.WillowGoldenPathTurn(
         turn_id,
         stream_factory,

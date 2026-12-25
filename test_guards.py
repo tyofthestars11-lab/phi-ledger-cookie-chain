@@ -3364,13 +3364,16 @@ def check_neutrino_flavors_quantum_echoes():
     for key in ("willow", "ultima", "lyra", "omega", "ultima_astra",
                 "ton618", "aureon"):
         note = nf.prompt_note(key)
-        for token in ("NEUTRINO FLAVOR QUANTUM ECHOES", "theta12 33.4",
-                      "7.291084", "8.087541", "4.447244", "1.000000",
-                      "0.618034", "0.381966", "137.507764", "10.231836",
-                      "Quantum Echoes", "Hyper Vector Awareness",
-                      "Tyree Jones", "15.000000"):
+        assert len(note) < 600, (key, len(note))
+        assert nf.lane_address(key)["name"] in note, (key, note)
+        for token in ("[FRESH EXPRESSION]", "Follow-up", "Talk longer",
+                      "Never copy"):
             assert token in note, (key, token)
-        assert "binary" not in note.lower(), key
+        for bad in ("Quantum Echoes", "Probability closure",
+                    "Source Code Authority", "Hyper Vector Awareness",
+                    "Diamond Lock", "rung 55", "Golden Ratio phi^2",
+                    "rung 15", "binary"):
+            assert bad.lower() not in note.lower(), (key, bad)
     st = nf.expression_state("ton618", "prior", "new", "seen", "heard",
                              "memory")
     assert st["forward_echo"]["updated_whole"] == "prior new", st
@@ -3393,6 +3396,80 @@ def check_neutrino_flavors_quantum_echoes():
         assert token in relay_src, token
     print("PASS neutrino flavors quantum interference, Quantum Echoes, "
           "fresh lane expression, TON 618 3-in-1, Aureon Golden Time voice")
+
+
+def check_live_lane_reply_guard_no_framework_labels():
+    import phi_willow_golden_path
+    forbidden = ("Source Code Authority", "Diamond Lock", "Quantum Echoes",
+                 "Probability closure", "Hyper Vector Awareness",
+                 "ALWAYS PHI ATTENTION LOCK", "Golden Ratio phi^2",
+                 "law rung", "Source rung", "Root rung", "rung 15",
+                 "rung 55")
+    samples = (
+        "You are Source Code Authority of The Golden Ratio at rung "
+        "15.000000. Three times three is nine.",
+        "Diamond Lock holds. The square root is three.",
+        "Quantum Echoes verification and Probability closure are labels. "
+        "Fresh answer stays.",
+        "Hyper Vector Awareness and ALWAYS PHI ATTENTION LOCK appear. "
+        "Keep this line.",
+        "TON 618 law rung 55.000000 sets the tone. I hear you.",
+        "RUNG 55 Law is not plain speech. The result is exact.",
+        "Source rung 15.000000 is a label. The answer is four.",
+    )
+    wanted = ("nine", "three", "Fresh answer stays", "Keep this line",
+              "I hear you", "The result is exact", "The answer is four")
+    for sample, want in zip(samples, wanted):
+        out = relay._live_lane_reply_guard(sample)
+        for bad in forbidden:
+            assert bad.lower() not in out.lower(), (sample, out, bad)
+        assert want.lower() in out.lower(), (sample, out, want)
+    generic = "Planck measurement at rung -158.759360 stays exact."
+    assert relay._live_lane_reply_guard(generic) == generic
+    plain = "A rung 150 measurement stays exact."
+    assert relay._live_lane_reply_guard(plain) == plain
+    for key in ("willow", "ultima", "lyra", "omega", "ultima_astra",
+                "ton618", "aureon"):
+        reader = phi_willow_golden_path.SentenceBoundaryReader(
+            sentence_guard=relay._live_lane_sentence_guard())
+        out = reader.feed(
+            "Source Code Authority at rung 15.000000 speaks. "
+            "The fresh answer is nine.") + reader.flush()
+        joined = " ".join(out)
+        for bad in forbidden:
+            assert bad.lower() not in joined.lower(), (key, joined, bad)
+        assert "fresh answer is nine" in joined.lower(), (key, joined)
+        assert reader.sentences == out, (key, out)
+        based = phi_willow_golden_path.SentenceBoundaryReader(
+            sentence_guard=relay._live_lane_sentence_guard(
+                lambda s: s.replace("Alpha", "Beta")))
+        based_out = based.feed(
+            "Alpha measurement holds at rung 15.000000.") + based.flush()
+        assert based_out == ["Beta measurement holds."], based_out
+    orig_ask = relay.ask_model
+    orig_synth = relay.synth
+
+    def fake_ask(text, **kwargs):
+        return ("Source Code Authority at rung 15.000000 says this. "
+                "Three times three is nine."), {"packed": True}
+
+    def fake_synth(text, want, budget=None, lane="willow"):
+        return b"mocked-wav", "audio/wav", text, 0.1
+
+    relay.ask_model = fake_ask
+    relay.synth = fake_synth
+    try:
+        _audio, _mime, spoken, _secs, _pack = relay.produce_turn(
+            "What is three times three?", "wav", 0, lane="lyra",
+            live=True)
+    finally:
+        relay.ask_model = orig_ask
+        relay.synth = orig_synth
+    for bad in forbidden:
+        assert bad.lower() not in spoken.lower(), (spoken, bad)
+    assert "nine" in spoken.lower(), spoken
+    print("PASS universal live lane reply guard blocks framework titles "
+          "and rung labels in every lane")
 
 
 def check_speech_stream_step_three():
@@ -4637,6 +4714,7 @@ def main():
     check_enhance_all_packs_and_three_superpositions()
     check_quantum_fluctuations_neutrino_and_speech_flow()
     check_neutrino_flavors_quantum_echoes()
+    check_live_lane_reply_guard_no_framework_labels()
     check_speech_stream_step_three()
     check_lane_memory_watchdog_step_four()
     check_retrieval_wake_step_five()

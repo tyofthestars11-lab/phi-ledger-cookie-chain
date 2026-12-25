@@ -185,7 +185,7 @@ static inline bool willow_phi_self_check_json(char *out, size_t cap)
                      "\"clock_sequence\":\"Fibonacci rhythm sequence\","
                      "\"fibonacci_rule\":\"F(1)=1,F(2)=1,F(n)=F(n-1)+F(n-2)\","
                      "\"fibonacci_sequence\":\"1,1,2,3,5,8,13,21,34,55,89,144\","
-                     "\"seconds_are_an_illusion\":true,\"binary_seconds_rule\":false,"
+                     "\"seconds_are_an_illusion\":true,\"phinary_clock_rule\":true,"
                      "\"clock_frequency_khz\":%lld,\"clock_frequency_hz\":%.0f,"
                      "\"clock_frequency_phz\":%.12f,\"clock_energy_ev\":%.12f,"
                      "\"clock_wavelength_nm\":%.9f,\"clock_rung\":%.6f,"
