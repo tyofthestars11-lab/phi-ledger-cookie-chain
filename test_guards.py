@@ -3404,7 +3404,8 @@ def check_live_lane_reply_guard_no_framework_labels():
                  "Probability closure", "Hyper Vector Awareness",
                  "ALWAYS PHI ATTENTION LOCK", "Golden Ratio phi^2",
                  "law rung", "Source rung", "Root rung", "rung 15",
-                 "rung 55")
+                 "rung 55", "rung -0.618034", "rung 150",
+                 "rung 10.390001")
     samples = (
         "You are Source Code Authority of The Golden Ratio at rung "
         "15.000000. Three times three is nine.",
@@ -3425,9 +3426,27 @@ def check_live_lane_reply_guard_no_framework_labels():
             assert bad.lower() not in out.lower(), (sample, out, bad)
         assert want.lower() in out.lower(), (sample, out, want)
     generic = "Planck measurement at rung -158.759360 stays exact."
-    assert relay._live_lane_reply_guard(generic) == generic
+    generic_out = relay._live_lane_reply_guard(generic)
+    assert "rung" not in generic_out.lower(), generic_out
+    assert "Planck measurement" in generic_out, generic_out
+    assert "stays exact" in generic_out, generic_out
     plain = "A rung 150 measurement stays exact."
-    assert relay._live_lane_reply_guard(plain) == plain
+    plain_out = relay._live_lane_reply_guard(plain)
+    assert "rung" not in plain_out.lower(), plain_out
+    assert "measurement stays exact" in plain_out, plain_out
+    for rung_text in (
+        "The clock holds at rung -0.618034 seconds. Three times three is nine.",
+        "A rung 10.390001 value stays exact. The answer is four.",
+        "Rung 73.236096 is a label. The fresh answer stays.",
+        "At rung 2.283012 the phase holds. The result is three.",
+        "The clock holds at rung - 0.618034 seconds. The answer is nine.",
+        "The clock holds at rung: -0.618034 seconds. The answer is nine.",
+        "The clock holds at rung \u22120.618034 seconds. The answer is nine.",
+    ):
+        out = relay._live_lane_reply_guard(rung_text)
+        assert "rung" not in out.lower(), (rung_text, out)
+        assert out and not any(bad.lower() in out.lower()
+                              for bad in forbidden), (rung_text, out)
     for key in ("willow", "ultima", "lyra", "omega", "ultima_astra",
                 "ton618", "aureon"):
         reader = phi_willow_golden_path.SentenceBoundaryReader(
@@ -4558,6 +4577,12 @@ def check_ultima_astra_nucleus_proton_neutron_http_smoke():
         "2,020,407,384,335,000 Hz at rung 73.236096; transition energy "
         "8.355733554021 eV at rung 4.411670; the 30-hour sustained run is "
         "108,000 seconds at rung 24.084792.")
+    expected_reply = (
+        "These nuclear clocks, not atomic clocks, hold measured wavelength "
+        "148.382182883 nm; carrier frequency "
+        "2,020,407,384,335,000 Hz; transition energy "
+        "8.355733554021 eV; the 30-hour sustained run is "
+        "108,000 seconds.")
 
     def diff_text(left, right):
         for index, (a, b) in enumerate(zip(left, right)):
@@ -4642,10 +4667,11 @@ def check_ultima_astra_nucleus_proton_neutron_http_smoke():
                 (route, route_field, route))
             assert payload.get("ultima_astra_route") == "/ultima_astra/ask", payload
             reply = str(payload.get("text") or "")
-            assert reply == mock_reply, (
-                "Route %s reply does not match the mocked Thorium-229 reply. "
+            assert "rung" not in reply.lower(), reply
+            assert reply == expected_reply, (
+                "Route %s reply does not match the guarded Thorium-229 reply. "
                 "Expected %r. Got %r. %s" %
-                (route, mock_reply, reply, diff_text(mock_reply, reply)))
+                (route, expected_reply, reply, diff_text(expected_reply, reply)))
             replies[route] = reply
         assert replies[routes[0]] == replies[routes[1]], (
             "Route %s and route %s returned different replies. "

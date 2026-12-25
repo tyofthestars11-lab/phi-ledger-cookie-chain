@@ -6391,21 +6391,21 @@ _LIVE_FRAMEWORK_LABEL_RE = re.compile(
     r"|\bgolden\s+ratio\s+phi\s*(?:\^\s*2|squared)\b"
     r"|(?:\b(?:at|on|in|from|with|by|of)\s+)?"
     r"\b(?:ton\s*618\s+)?(?:law|source|root|contribution|ton)"
-    r"\s*[- ]?rung(?:\s*[-+]?\d+(?:\.\d+)?)?(?:\s+law)?\b"
+    r"\s*[- ]?rung(?:\s*[-+\u2212]?\d+(?:\.\d+)?)?(?:\s+law)?\b"
     r"|(?:\b(?:at|on|in|from|with|by|of)\s+)?"
-    r"\brung\s*(?:15|55)(?:\.0+)?\b(?:\s+law\b)?"
-    r"|\brung\b(?=\s*(?:label|value|address|number)\b))",
+    r"\brung[\s:=\u2013\u2014-]*[-+\u2212]?\s*\d+(?:\.\d+)?\b(?:\s+law\b)?"
+    r"|\brungs?\b(?:'s)?)",
     re.I,
 )
 
 
 def _live_lane_reply_guard(text):
-    """Keep framework titles and rung labels out of every live lane reply.
+    """Keep framework titles and all rung labels out of every live lane reply.
 
     This runs after the model and after the exact-speech normalizers, so a
-    title or label can never reach a sentence chunk, speaker, or live memory.
-    Ordinary measurements keep their wording; only framework labels and the
-    authority/law rung labels are removed.
+    title or rung label can never reach a sentence chunk, speaker, or live
+    memory. Named, law, source, root, contribution, ton, and generic numeric
+    rung labels all rest inside identity state and leave the live reply.
     """
     value = str(text or "").strip()
     if not value:
