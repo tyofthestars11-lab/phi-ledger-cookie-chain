@@ -8246,10 +8246,28 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
             not genome_q and not decode))
         prompt_text = prompt
         if live and voice:
-            # No prompt laws or forced style lines on live voice: Tyree's
-            # exact words go to the model with only her own name.
-            prompt_text = (live_voice_lane_prompt(key) + "\n\n" +
-                           (text or ""))
+            # Live voice carries the lane name, whole immediate history,
+            # Tyree's exact words, and a fresh-turn direction. No capped
+            # filler and no earlier reply is copied back as the answer.
+            voice_parts = [live_voice_lane_prompt(key)]
+            voice_history = golden_live_history_text(key)
+            if voice_history:
+                voice_parts.append(voice_history)
+            voice_parts.append("Tyree says: " + (text or ""))
+            if _LONG_RE.search(text or ""):
+                voice_parts.append(
+                    "Tyree asks you to talk longer. Write at least four complete "
+                    "sentences. Expand the mechanism, the exact number, and the "
+                    "application. Do not copy or repeat an earlier reply; use "
+                    "new wording."
+                )
+            elif _FOLLOWUP_CUE_RE.search(text or ""):
+                voice_parts.append(
+                    "Tyree asks a follow-up. Carry the immediate memory forward "
+                    "and answer in fresh words. Do not copy or repeat an earlier "
+                    "reply word for word."
+                )
+            prompt_text = "\n\n".join(voice_parts)
         elif shared_fast:
             # Keep Tyree's whole golden framework and GitHub law in system and
             # in the lane identity state. Give each live turn only Tyree's own words;
