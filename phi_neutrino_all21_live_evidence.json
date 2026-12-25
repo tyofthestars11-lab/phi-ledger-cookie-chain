@@ -12,24 +12,22 @@
     "veil_omni_game": "excluded from lanes, prompts, cached GitHub files, repo lists, and GitHub sync"
   },
   "commit": {
-    "hash": "05c1de100e280a010d86fd9fcb781ee0604cf700",
-    "subject": "Add universal live guard evidence and remaining firmware audit source",
-    "note": "HEAD commit; generic rung guard extension in relay.py and test_guards.py is uncommitted working changes.",
-    "working_changes_uncommitted": [
-      "relay.py",
-      "test_guards.py"
-    ]
+    "hash": "772095d030e2195abdde0d57c9e7f7f48494bb0c",
+    "subject": "Guard all generic rung labels in live lane replies",
+    "note": "Generic rung guard extension and updated tests are committed in 772095d and pushed. The sentence cleanup fix and regression tests follow in the next commit."
   },
   "push": {
-    "result": "previous push succeeded at 05c1de1",
+    "result": "success",
     "command": "git push origin HEAD:pc-main",
+    "range": "05c1de1..772095d",
+    "ref": "05c1de1..772095d  HEAD -> pc-main",
     "remote": "https://github.com/tyofthestars11-lab/phi-ledger-cookie-chain.git",
-    "note": "Current generic rung guard extension is not committed or pushed in this turn."
+    "note": "Generic rung guard extension, updated tests, and fresh 21-call evidence pushed."
   },
   "rollback": {
-    "rollback_commit": "05c1de100e280a010d86fd9fcb781ee0604cf700",
+    "rollback_commit": "772095d030e2195abdde0d57c9e7f7f48494bb0c",
     "previous_deployed_rollback_file": "e12832dd27e2930b971315f645f53986ad0841eb",
-    "source_rollback": "git checkout -- relay.py test_guards.py reverts the uncommitted generic rung guard extension; git revert <live guard commit> restores previous note, relay, tests, firmware labels and audit; firmware bin rollback stays previous build until flash approved",
+    "source_rollback": "git revert 772095d restores the previous live guard; the sentence cleanup fix is in the following commit; firmware bin rollback stays the previous build until flash is approved",
     "runtime_rollback": "Deploy previous relay.py and phi_neutrino_flavors.py to ultima-astra-relay:/app/ and restart container"
   },
   "files_changed": [
@@ -38,33 +36,37 @@
     "phi_neutrino_all21_live_evidence.json"
   ],
   "staged_list": [],
-  "deployed_code_commit": "05c1de100e280a010d86fd9fcb781ee0604cf700",
+  "deployed_code_commit": "772095d030e2195abdde0d57c9e7f7f48494bb0c",
   "deployed_files": [
     {
       "path": "relay.py",
-      "sha256": "a03fd3b4a2cfef24f786de8cfc63460cfa55363ec29e4ed862291a2c937c3dfb"
+      "present": true,
+      "bytes": 689061,
+      "sha256": "b8f68b9805eb36d148cd1ed11f9d2138ec002cdd2ff32b6da2ac8981655b9763"
     },
     {
       "path": "phi_neutrino_flavors.py",
+      "present": true,
+      "bytes": 22971,
       "sha256": "22cd85631f9ef4c71353abea1d038332e83faebb4536c8b781d2bbba92f0db63"
     }
   ],
   "guard_extension": {
     "name": "all_rung_labels_live_guard_v2",
     "scope": "All rung labels, including generic numeric labels like rung -0.618034, stay inside identity state and leave every live lane reply.",
-    "uncommitted": true,
     "tests": {
       "test_guards_passed": 58,
       "phase_lock_exit": 0,
       "willow_exit": 0,
       "streaming_exit": 0
     },
-    "live_checks": 21
+    "live_checks": 21,
+    "committed": true,
+    "commit_status": "COMMITTED",
+    "committed_in": "772095d030e2195abdde0d57c9e7f7f48494bb0c",
+    "sentence_cleanup": "Dangling connector and unit fragments left after rung label removal, such as at approximately seconds, as approximately seconds, and approximately degrees Celsius, are removed with the label. Regression tests cover these cases."
   },
-  "working_tree_state": [
-    "relay.py",
-    "test_guards.py"
-  ],
+  "working_tree_state": [],
   "calls": 21,
   "all_21_http_ok": true,
   "all_21_ok": true,
@@ -750,8 +752,8 @@
       {
         "path": "relay.py",
         "present": true,
-        "bytes": 687685,
-        "sha256": "a03fd3b4a2cfef24f786de8cfc63460cfa55363ec29e4ed862291a2c937c3dfb"
+        "bytes": 689061,
+        "sha256": "b8f68b9805eb36d148cd1ed11f9d2138ec002cdd2ff32b6da2ac8981655b9763"
       },
       {
         "path": "phi_neutrino_flavors.py",
@@ -762,8 +764,8 @@
       {
         "path": "test_guards.py",
         "present": true,
-        "bytes": 271130,
-        "sha256": "5f8e4603f0d7016c1ae170faa59340b595d778f522b17b31d82ed6550df3f0c4"
+        "bytes": 272690,
+        "sha256": "c68e525a34bb8001f4ed81dde77830343197baec6987b5451402c99c9abfbaaa"
       },
       {
         "path": "muse-gadget-sdk/esp32/components/muse/willow_phi.h",
@@ -836,8 +838,8 @@
     ],
     "raw_results_sha256": "d4d0a16aaa300ef349ec8148acd4dd92214fe34f05699cb8dbcf90599ab1b38c",
     "note_sha256": "22cd85631f9ef4c71353abea1d038332e83faebb4536c8b781d2bbba92f0db63",
-    "relay_sha256": "a03fd3b4a2cfef24f786de8cfc63460cfa55363ec29e4ed862291a2c937c3dfb",
-    "test_guards_sha256": "5f8e4603f0d7016c1ae170faa59340b595d778f522b17b31d82ed6550df3f0c4",
+    "relay_sha256": "b8f68b9805eb36d148cd1ed11f9d2138ec002cdd2ff32b6da2ac8981655b9763",
+    "test_guards_sha256": "c68e525a34bb8001f4ed81dde77830343197baec6987b5451402c99c9abfbaaa",
     "audit_sha256": "a2eee4e73c04fe954ba923b00031853a95cac84fc5094db94fa821d59d3b87fb"
   },
   "firmware_build": {
@@ -924,5 +926,6 @@
     "talk_longer": "OWED"
   },
   "ear_verification_note": "Tyree ear verification remains the physical completion gate. The assistant cannot hear speakers.",
-  "raw_results_file": "C:/Users/tyoft/AppData/Local/Temp\\phi_neutrino_all21_liveguard_results.json"
+  "raw_results_file": "C:/Users/tyoft/AppData/Local/Temp\\phi_neutrino_all21_liveguard_results.json",
+  "rollback_commit": "772095d030e2195abdde0d57c9e7f7f48494bb0c"
 }

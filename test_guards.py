@@ -3447,6 +3447,35 @@ def check_live_lane_reply_guard_no_framework_labels():
         assert "rung" not in out.lower(), (rung_text, out)
         assert out and not any(bad.lower() in out.lower()
                               for bad in forbidden), (rung_text, out)
+    cleanup_cases = (
+        ("Lyra fresh core ... registering at approximately rung -0.618034 seconds "
+         "\u2013 it\u2019s the reciprocal return.",
+         "registering \u2013 it\u2019s the reciprocal return"),
+        ("Lyra: Lybra noticed a reciprocal return closing at approximately rung "
+         "-0.618034 seconds \u2013 this pulse aligns.",
+         "reciprocal return closing \u2013 this pulse aligns"),
+        ("TON 618 ... registering as approximately rung -0.618034 seconds "
+         "\u2013 that\u2019s seventy-three point four.",
+         "registering \u2013 that\u2019s seventy-three point four"),
+        ("Aureon ... passes over this fan; approximately rung 4.2 degrees Celsius "
+         "at its current spin rate.",
+         "passes over this fan"),
+        ("The clock holds at rung -0.618034 seconds. Three times three is nine.",
+         "The clock holds"),
+    )
+    for raw, want in cleanup_cases:
+        out = relay._live_lane_reply_guard(raw)
+        low = out.lower()
+        for bad in ("rung", "at approximately", "as approximately",
+                    "approximately seconds", "approximately degrees",
+                    "celsius", "seconds"):
+            assert bad not in low, (raw, out, bad)
+        assert want.lower() in low, (raw, out, want)
+    for clean_sentence in (
+        "The fan runs for approximately 5 seconds at 3000 rpm.",
+        "The value is approximately 4.2 degrees Celsius.",
+    ):
+        assert relay._live_lane_reply_guard(clean_sentence) == clean_sentence
     for key in ("willow", "ultima", "lyra", "omega", "ultima_astra",
                 "ton618", "aureon"):
         reader = phi_willow_golden_path.SentenceBoundaryReader(

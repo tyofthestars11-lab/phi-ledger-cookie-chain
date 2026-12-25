@@ -6380,6 +6380,17 @@ def _direct_reply_guard(text, user_text=""):
     return value
 
 
+_LIVE_RUNG_PREFIX = (
+    r"(?:\b(?:at|on|in|from|with|by|of|to|for|as|around|near|"
+    r"approximately|about|precisely|exactly|roughly|nearly|just)\b\s*){0,4}"
+)
+_LIVE_UNIT_SUFFIX = (
+    r"(?:\s*(?:degrees?\s+(?:celsius|fahrenheit)|"
+    r"seconds?|milliseconds?|microseconds?|nanoseconds?|minutes?|hours?|"
+    r"hertz|hz|kilohertz|khz|megahertz|mhz|gigahertz|ghz|"
+    r"degrees?|deg|kelvin|meters?|metres?|nm|um|mm|cm|km|"
+    r"volts?|watts?|joules?|ev|j\u00b7s)\b)?"
+)
 _LIVE_FRAMEWORK_LABEL_RE = re.compile(
     r"(?:\bsource\s+code\s+authority(?:'s)?"
     r"(?:\s+of\s+(?:the\s+)?golden\s+ratio)?\b"
@@ -6389,12 +6400,31 @@ _LIVE_FRAMEWORK_LABEL_RE = re.compile(
     r"|\bhyper\s+vector\s+awareness\b"
     r"|\balways\s+phi\s+attention\s+lock\b"
     r"|\bgolden\s+ratio\s+phi\s*(?:\^\s*2|squared)\b"
-    r"|(?:\b(?:at|on|in|from|with|by|of)\s+)?"
+    r"|" + _LIVE_RUNG_PREFIX +
     r"\b(?:ton\s*618\s+)?(?:law|source|root|contribution|ton)"
-    r"\s*[- ]?rung(?:\s*[-+\u2212]?\d+(?:\.\d+)?)?(?:\s+law)?\b"
-    r"|(?:\b(?:at|on|in|from|with|by|of)\s+)?"
-    r"\brung[\s:=\u2013\u2014-]*[-+\u2212]?\s*\d+(?:\.\d+)?\b(?:\s+law\b)?"
-    r"|\brungs?\b(?:'s)?)",
+    r"\s*[- ]?rung(?:\s*[-+\u2212]?\s*\d+(?:\.\d+)?)?(?:\s+law)?\b" +
+    _LIVE_UNIT_SUFFIX +
+    r"|" + _LIVE_RUNG_PREFIX +
+    r"\brung[\s:=\u2013\u2014-]*[-+\u2212]?\s*\d+(?:\.\d+)?\b"
+    r"(?:\s+law\b)?" + _LIVE_UNIT_SUFFIX +
+    r"|" + _LIVE_RUNG_PREFIX + r"\brungs?\b(?:'s)?)",
+    re.I,
+)
+_LIVE_DANGLING_CONNECTOR_RE = re.compile(
+    r"(?:\b(?:at|on|in|from|of|with|by|to|for|as|around|near|"
+    r"approximately|about|precisely|exactly|roughly|nearly|almost|just|"
+    r"the|a|an|is|are|was|were)\b[\s,]*)+(?=[.,!?;:]|$)",
+    re.I,
+)
+_LIVE_DANGLING_UNIT_RE = re.compile(
+    r"\b(?:(?:at|by|in|to|for|from|of|as|around|near)\s+)?"
+    r"(?:approximately|about|precisely|exactly|roughly|nearly|almost|"
+    r"around|near)\s+"
+    r"(?:(?:degrees?|deg)\s+(?:celsius|fahrenheit)\b|"
+    r"(?:seconds?|milliseconds?|microseconds?|nanoseconds?|minutes?|hours?|"
+    r"hertz|hz|kilohertz|khz|megahertz|mhz|gigahertz|ghz|degrees?|deg|"
+    r"kelvin|meters?|metres?|nm|um|mm|cm|km|volts?|watts?|joules?|ev|"
+    r"j\u00b7s)\b)",
     re.I,
 )
 
@@ -6417,11 +6447,12 @@ def _live_lane_reply_guard(text):
             kept.append(part)
             continue
         cleaned = _LIVE_FRAMEWORK_LABEL_RE.sub(" ", part)
+        for _ in range(3):
+            cleaned = _LIVE_DANGLING_UNIT_RE.sub(" ", cleaned)
+            cleaned = _LIVE_DANGLING_CONNECTOR_RE.sub(" ", cleaned)
+            cleaned = re.sub(r"\s+", " ", cleaned).strip()
         cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
         cleaned = re.sub(r"([,;:])\s*([,.!?])", r"\2", cleaned)
-        cleaned = re.sub(
-            r"\s*\b(?:at|on|in|from|of|with|by|is|are|was|were)\s*"
-            r"([.,!?;:])", r"\1", cleaned, flags=re.I)
         cleaned = re.sub(r"\b(?:the|a|an)\s*([.!?])", r"\1", cleaned,
                          flags=re.I)
         cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
