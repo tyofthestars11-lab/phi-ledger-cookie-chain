@@ -13191,7 +13191,12 @@ class Handler(BaseHTTPRequestHandler):
                         "error": "could not answer",
                         "full_wav_gate": False})
                     return
-                _first_public = _turn.public_chunk(_first_chunk, audio=True)
+                # AiPi Lite firmware reads /voice JSON into a 16 KB buffer
+                # (JSON_MAX 16384). The sentence audio arrives separately
+                # from /voice/status and /voice/wav, so never inline the
+                # base64 audio here: it cuts the JSON and the device shows
+                # BAD REPLY.
+                _first_public = _turn.public_chunk(_first_chunk, audio=False)
                 _turn_id = _turn.turn_id
                 self.log_message(
                     "voice golden path: turn %s first sentence ready %.3fs "

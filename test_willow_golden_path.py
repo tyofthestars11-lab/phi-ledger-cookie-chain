@@ -204,9 +204,22 @@ class WillowGoldenPathVoiceTests(unittest.TestCase):
         self.assertEqual(
             first["text_hash"],
             hashlib.sha256(first["text"].encode("utf-8")).hexdigest())
-        self.assertEqual(
-            first["audio_byte_length"],
-            len(base64.b64decode(first["audio_b64"])))
+        # AiPi Lite reads /voice JSON into a 16 KB buffer (JSON_MAX 16384).
+        # The reply must stay compact and carry no inline audio, or the
+        # device cuts the JSON short and shows BAD REPLY. Audio comes from
+        # /voice/wav for the matching sequence instead.
+        self.assertNotIn("audio_b64", first)
+        self.assertNotIn("audio_b64", payload)
+        self.assertLess(
+            len(json.dumps(payload, ensure_ascii=False).encode("utf-8")),
+            16384)
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({}))
+        with opener.open(
+                "http://127.0.0.1:%d/voice/wav?id=%s&sequence=1"
+                % (port, turn_id), timeout=15) as wav_resp:
+            chunk_audio = wav_resp.read()
+        self.assertEqual(first["audio_byte_length"], len(chunk_audio))
 
         # Sentence one is already TTS-ready while the model is still held
         # before sentence two; the full reply has not completed yet.
