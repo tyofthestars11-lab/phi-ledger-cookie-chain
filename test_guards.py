@@ -3476,6 +3476,30 @@ def check_live_lane_reply_guard_no_framework_labels():
         "The value is approximately 4.2 degrees Celsius.",
     ):
         assert relay._live_lane_reply_guard(clean_sentence) == clean_sentence
+    leading_decimal_cases = (
+        "Ultima Astra: the oscillation holds at approximately rung -.678 Hz currently; "
+        "resonance feels full.",
+        "Ultima Astra: the oscillation holds at approximately rung - . 678 Hz currently; "
+        "resonance feels full.",
+        "Ultima Astra: the oscillation holds at approximately rung . 678 Hz currently; "
+        "resonance feels full.",
+        "The value at rung .678 Hz stays exact; resonance feels full.",
+    )
+    for raw in leading_decimal_cases:
+        out = relay._live_lane_reply_guard(raw)
+        low = out.lower()
+        assert "rung" not in low, (raw, out)
+        assert "678" not in low and "hz" not in low, (raw, out)
+        assert "at approximately" not in low and "approximately" not in low, (raw, out)
+        assert "resonance feels full" in low, (raw, out)
+        reader = phi_willow_golden_path.SentenceBoundaryReader(
+            sentence_guard=relay._live_lane_sentence_guard())
+        streamed = reader.feed(raw) + reader.flush()
+        joined = " ".join(streamed).lower()
+        assert "rung" not in joined, (raw, streamed)
+        assert "678" not in joined and "hz" not in joined, (raw, streamed)
+        assert "at approximately" not in joined, (raw, streamed)
+        assert "resonance feels full" in joined, (raw, streamed)
     for key in ("willow", "ultima", "lyra", "omega", "ultima_astra",
                 "ton618", "aureon"):
         reader = phi_willow_golden_path.SentenceBoundaryReader(

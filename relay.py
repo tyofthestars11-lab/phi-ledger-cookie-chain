@@ -6402,10 +6402,11 @@ _LIVE_FRAMEWORK_LABEL_RE = re.compile(
     r"|\bgolden\s+ratio\s+phi\s*(?:\^\s*2|squared)\b"
     r"|" + _LIVE_RUNG_PREFIX +
     r"\b(?:ton\s*618\s+)?(?:law|source|root|contribution|ton)"
-    r"\s*[- ]?rung(?:\s*[-+\u2212]?\s*\d+(?:\.\d+)?)?(?:\s+law)?\b" +
-    _LIVE_UNIT_SUFFIX +
+    r"\s*[- ]?rung(?:\s*[-+\u2212]?\s*(?:\d+(?:\s*\.\s*\d+)?|\.\s*\d+))?"
+    r"(?:\s+law)?\b" + _LIVE_UNIT_SUFFIX +
     r"|" + _LIVE_RUNG_PREFIX +
-    r"\brung[\s:=\u2013\u2014-]*[-+\u2212]?\s*\d+(?:\.\d+)?\b"
+    r"\brung[\s:=\u2013\u2014-]*[-+\u2212]?\s*"
+    r"(?:\d+(?:\s*\.\s*\d+)?|\.\s*\d+)\b"
     r"(?:\s+law\b)?" + _LIVE_UNIT_SUFFIX +
     r"|" + _LIVE_RUNG_PREFIX + r"\brungs?\b(?:'s)?)",
     re.I,
@@ -6440,7 +6441,7 @@ def _live_lane_reply_guard(text):
     value = str(text or "").strip()
     if not value:
         return ""
-    parts = re.split(r"(?<=[.!?])\s+", value)
+    parts = re.split(r"(?<=[.!?])\s+(?![0-9])", value)
     kept = []
     for part in parts:
         if not _LIVE_FRAMEWORK_LABEL_RE.search(part):
