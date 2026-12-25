@@ -405,21 +405,33 @@ def prompt_note(lane: str, turns=None, limit=None, max_chars=None) -> str:
         kept_rows.append((row, heard, said))
     if not kept_rows:
         return ""
-    lines = [
+    header = [
         "[TON KRAKEN MEMORY HARMONY]",
         "path of least resistance: phi^2 = phi + 1; prior whole phi plus "
         "one updated whole phi^2 | shared framework whole once through "
         "Direct source; lane delta only | golden angle %.6f deg | "
         "phinary addresses only" % GOLDEN_ANGLE_DEG,
-        "%s lane delta memory: %d turns kept whole | no truncation; "
-        "repeated replies rest outside prompt" % (LANE_DISPLAY[key], len(kept_rows)),
     ]
-    for row, heard, said in kept_rows:
-        lines.append(
-            "- cache %.6f deg rung %.6f tile %s phinary %s | Tyree: %s | %s: %s"
-            % (float(row.get("cache_address_deg") or 0.0),
-               float(row.get("cache_rung") or 0.0),
-               row.get("fibonacci_tile") or "-",
-               row.get("phinary") or "-",
-               heard or "-", LANE_DISPLAY[key], said or "-"))
-    return "\n".join(lines)
+    row_lines = [
+        "- cache %.6f deg rung %.6f tile %s phinary %s | Tyree: %s | %s: %s"
+        % (float(row.get("cache_address_deg") or 0.0),
+           float(row.get("cache_rung") or 0.0),
+           row.get("fibonacci_tile") or "-",
+           row.get("phinary") or "-",
+           heard or "-", LANE_DISPLAY[key], said or "-")
+        for row, heard, said in kept_rows
+    ]
+    if max_chars:
+        budget = max(0, int(max_chars) - len("\n".join(header)) - 64)
+        chosen = []
+        for line in reversed(row_lines):
+            if chosen and len(line) + 1 > budget:
+                break
+            chosen.append(line)
+            budget -= len(line) + 1
+        row_lines = list(reversed(chosen))
+    header.append(
+        "%s lane delta memory: %d turns stored whole | newest %d turns "
+        "inside prompt window | repeated replies rest outside prompt"
+        % (LANE_DISPLAY[key], len(kept_rows), len(row_lines)))
+    return "\n".join(header + row_lines)

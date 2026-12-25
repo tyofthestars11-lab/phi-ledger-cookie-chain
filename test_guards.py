@@ -2777,7 +2777,7 @@ def check_speed_omni_rna_packs():
         shared += 1
     assert shared >= 1500, shared
     assert callable(relay._prewarm_model)
-    assert relay.PREWARM_STATUS.get("keep_alive") == "30m"
+    assert relay.PREWARM_STATUS.get("keep_alive") == -1
     assert hasattr(relay, "_STREAM_TIMING_TLS")
     assert "first_token_s" in relay._read_model_stream.__code__.co_names
     root = os.path.dirname(os.path.abspath(__file__))

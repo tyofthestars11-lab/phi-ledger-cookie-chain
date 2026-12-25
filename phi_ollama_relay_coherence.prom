@@ -1,0 +1,19 @@
+# TYPE phi_carrier_coherence gauge
+phi_carrier_coherence 1.000000
+# TYPE phi_carrier_signal gauge
+phi_carrier_signal 1.000000
+phi_probe_ok{probe="ollama_root"} 1
+phi_probe_latency_ms{probe="ollama_root"} 37.388000
+phi_probe_weight{probe="ollama_root"} 0.419821
+phi_probe_ok{probe="ollama_tags_model"} 1
+phi_probe_latency_ms{probe="ollama_tags_model"} 113.029500
+phi_probe_weight{probe="ollama_tags_model"} 0.259464
+phi_probe_ok{probe="ollama_ps_resident"} 1
+phi_probe_latency_ms{probe="ollama_ps_resident"} 1.339600
+phi_probe_weight{probe="ollama_ps_resident"} 0.160357
+phi_probe_ok{probe="ollama_generate_one_token"} 1
+phi_probe_latency_ms{probe="ollama_generate_one_token"} 5560.323500
+phi_probe_weight{probe="ollama_generate_one_token"} 0.099106
+phi_probe_ok{probe="relay_health"} 1
+phi_probe_latency_ms{probe="relay_health"} 133.029200
+phi_probe_weight{probe="relay_health"} 0.061251

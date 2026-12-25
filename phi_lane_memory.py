@@ -8,6 +8,7 @@ tile checkpoints from Tyree's GitHub ton-kraken code.
 
 from __future__ import annotations
 
+import os
 import threading
 import time
 
@@ -118,12 +119,22 @@ def memory_snapshot(lane=None, now=None) -> dict:
 
 
 def prompt_note(lane: str, limit=None, max_chars=None) -> str:
-    """Return the whole golden-angle lane-delta memory note for the model."""
+    """Return the whole golden-angle lane-delta memory note for the model.
+
+    Stored memory stays whole. The prompt window keeps the newest turns
+    inside PHI_LANE_MEMORY_CHARS so one growing lane cannot overflow the
+    model context and stall Ollama for every lane.
+    """
     key = _key(lane)
+    if max_chars is None:
+        try:
+            max_chars = int(os.environ.get("PHI_LANE_MEMORY_CHARS", "24000"))
+        except ValueError:
+            max_chars = 24000
     with _LOCK:
         rows = list(_MEMORY[key])
     try:
-        return kraken.prompt_note(key, rows)
+        return kraken.prompt_note(key, rows, limit=limit, max_chars=max_chars)
     except Exception:
         return ""
 

@@ -445,7 +445,7 @@ _STREAM_TIMING_TLS = threading.local()
 _LIVE_CLAUSE_TLS = threading.local()
 _LIVE_CLAUSE_CB = None
 PREWARM_STATUS = {"status": "not_run", "model": "tyree-phi",
-                  "keep_alive": "30m"}
+                  "keep_alive": -1}
 
 # Living-process waste counters and loaded-once state. Every lane's model,
 # tokenizer, voice profile, and phase-addressed cache stays loaded across
@@ -7834,7 +7834,7 @@ def _prewarm_model():
         "system": live_voice_system("omega"),
         "stream": wire_rest(),
         "think": wire_rest(),
-        "keep_alive": "30m",
+        "keep_alive": -1,
         "options": dict(
             _golden_sampling_options(),
             num_ctx=req_ctx, num_predict=1),
@@ -7849,7 +7849,7 @@ def _prewarm_model():
             "status": "warm",
             "model": MODEL,
             "seconds": round(time.time() - started, 3),
-            "keep_alive": "30m",
+            "keep_alive": -1,
             "num_ctx": req_ctx,
             "done_reason": data.get("done_reason"),
         }
@@ -8429,7 +8429,7 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
             "think": wire_rest(),
             "logprobs": wire_whole(),
             # Model stays resident between replies.
-            "keep_alive": "30m",
+            "keep_alive": -1,
             "options": {
                 # Golden Ratio governs sampling through the carried axis seed.
                 **_golden_sampling_options(golden_seed),
@@ -8971,7 +8971,7 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
     try:
         temporal_lock = phi_temporal_coherence.lock_turn(
             text, key, source=("live" if live else "text"),
-            voice=(want == "wav"))
+            voice=(want in ("wav", "mp3")))
     except Exception:
         temporal_lock = None
     if PHASE_WHOLE:
@@ -8980,14 +8980,14 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
                 if lane_state is None:
                     spoken, pack_info = ask_model(ask_text, brief=brief, live=live,
                                                  speaker=speaker,
-                                                 voice=(want == "wav"),
+                                                 voice=(want in ("wav", "mp3")),
                                                  temporal_lock=temporal_lock,
                                                  token_limit=token_limit)
                 else:
                     spoken, pack_info = ask_model(ask_text, lane_state=lane_state,
                                                   brief=brief, live=live,
                                                   speaker=speaker,
-                                                  voice=(want == "wav"),
+                                                  voice=(want in ("wav", "mp3")),
                                                   temporal_lock=temporal_lock,
                                                   token_limit=token_limit)
             else:
@@ -8996,7 +8996,7 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
                 spoken, pack_info = ask_model(ask_text, lane_state=lane_state,
                                               lane=key, brief=brief, live=live,
                                               speaker=speaker,
-                                              voice=(want == "wav"),
+                                              voice=(want in ("wav", "mp3")),
                                               temporal_lock=temporal_lock,
                                               token_limit=token_limit)
         finally:
@@ -9069,12 +9069,12 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
             if lane_state is None:
                 spoken, pack_info = ask_model(
                     _sq_text, brief=brief, live=live, speaker=speaker,
-                    voice=(want == "wav"), temporal_lock=temporal_lock,
+                    voice=(want in ("wav", "mp3")), temporal_lock=temporal_lock,
                     token_limit=token_limit)
             else:
                 spoken, pack_info = ask_model(
                     _sq_text, lane_state=lane_state, brief=brief, live=live,
-                    speaker=speaker, voice=(want == "wav"),
+                    speaker=speaker, voice=(want in ("wav", "mp3")),
                     temporal_lock=temporal_lock, token_limit=token_limit)
             pack_info = dict(pack_info or {})
             pack_info["willow_sqrt3_response_lock"] = sq_lock
@@ -9105,12 +9105,12 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
                 if lane_state is None:
                     spoken2, pack2 = ask_model(
                         _retry_text, brief=brief, live=live, speaker=speaker,
-                        voice=(want == "wav"), temporal_lock=temporal_lock,
+                        voice=(want in ("wav", "mp3")), temporal_lock=temporal_lock,
                         token_limit=plan["token_limit"])
                 else:
                     spoken2, pack2 = ask_model(
                         _retry_text, lane_state=lane_state, brief=brief,
-                        live=live, speaker=speaker, voice=(want == "wav"),
+                        live=live, speaker=speaker, voice=(want in ("wav", "mp3")),
                         temporal_lock=temporal_lock,
                         token_limit=plan["token_limit"])
             else:
@@ -9118,7 +9118,7 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
                     lane_state = LANE_LOOPS[key].snapshot()
                 spoken2, pack2 = ask_model(
                     _retry_text, lane_state=lane_state, lane=key, brief=brief,
-                    live=live, speaker=speaker, voice=(want == "wav"),
+                    live=live, speaker=speaker, voice=(want in ("wav", "mp3")),
                     temporal_lock=temporal_lock,
                     token_limit=plan["token_limit"])
             if spoken2:
@@ -10582,7 +10582,7 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
         "stream": True,
         "think": False,
         "logprobs": True,
-        "keep_alive": "30m",
+        "keep_alive": -1,
         "system": live_voice_system(key),
         "options": {
             **_golden_sampling_options(golden_seed),
@@ -14454,7 +14454,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         _mark_user_active()
         try:
-            audio, mime, spoken, seconds, pack_info = produce_turn(text, want)
+            audio, mime, spoken, seconds, pack_info = produce_turn(
+                text, want, live=PHASE_WHOLE)
         except Exception as e:
             self.log_message("failed: %s", e)
             self._json(500, {"error": str(e)})

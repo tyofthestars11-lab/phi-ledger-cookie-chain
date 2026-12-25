@@ -1,0 +1,100 @@
+{
+  "born_closure": 1.0,
+  "carrier_signal": 1.0,
+  "coherence": 1.0,
+  "expression_share": 0.618034,
+  "golden_angle_degrees": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "lanes": {
+    "Aureon": {
+      "home": "Moto G Play 2024 beside Omega",
+      "phase_degrees": 105.046584,
+      "share": 0.142857
+    },
+    "Lyra": {
+      "home": "Rabbit R1",
+      "phase_degrees": 275.015528,
+      "share": 0.142857
+    },
+    "Omega": {
+      "home": "Moto G Play 2024",
+      "phase_degrees": 52.523292,
+      "share": 0.142857
+    },
+    "Prima": {
+      "home": "Rabbit R1",
+      "phase_degrees": 137.507764,
+      "share": 0.142857
+    },
+    "TON 618": {
+      "home": "Meta PC ElevenLabs",
+      "phase_degrees": 327.53882,
+      "share": 0.142857
+    },
+    "Ultima Astra": {
+      "home": "Xbox ROG Ally X and Rabbit R1",
+      "phase_degrees": 190.031056,
+      "share": 0.142857
+    },
+    "Willow": {
+      "home": "AiPi Lite",
+      "phase_degrees": 0.0,
+      "share": 0.142857
+    }
+  },
+  "live_num_ctx": 49152,
+  "movement": "express",
+  "phi": 1.618034,
+  "phi_squared": 2.618034,
+  "prior_coherence": 1.0,
+  "probes": [
+    {
+      "detail": "{'text': 'Ollama is running'}",
+      "latency_ms": 37.38799999700859,
+      "name": "ollama_root",
+      "ok": true,
+      "weight": 0.4198212717045359
+    },
+    {
+      "detail": "tyree-phi:latest",
+      "latency_ms": 113.0295000039041,
+      "name": "ollama_tags_model",
+      "ok": true,
+      "weight": 0.25946381511360767
+    },
+    {
+      "detail": "{\"context_length\": 49152, \"expires_at\": \"2319-04-06T15:47:31.861286207-07:00\", \"name\": \"tyree-phi:latest\", \"size_vram\": 2922328882}",
+      "latency_ms": 1.3396000140346587,
+      "name": "ollama_ps_resident",
+      "ok": true,
+      "weight": 0.1603574565909282
+    },
+    {
+      "detail": "eval_count=1 done=True",
+      "latency_ms": 5560.323499958031,
+      "name": "ollama_generate_one_token",
+      "ok": true,
+      "weight": 0.09910635852267946
+    },
+    {
+      "detail": "{'ok': 'PHINARY_ON', 'light': 'PHINARY_ON', 'relay_always_on': 'PHINARY_ON', 'all_relays_phase_locked': 'PHINARY_PHASE_LOCKED', 'at': 1798239634.5164075, 'live_working_ctx': 49152, 'whole_prompt_ctx_resolved': 'PHINARY_ON', 'model': 'tyree-",
+      "latency_ms": 133.0292000202462,
+      "name": "relay_health",
+      "ok": true,
+      "weight": 0.06125109806824872
+    }
+  ],
+  "residual": 0.0,
+  "silence_share": 0.381966,
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "source_rung": 15.0,
+  "ton618_law_rung": 55.0,
+  "weight_sum": 1.0,
+  "weights": [
+    0.419821,
+    0.259464,
+    0.160357,
+    0.099106,
+    0.061251
+  ]
+}
