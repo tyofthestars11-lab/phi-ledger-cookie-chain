@@ -3959,6 +3959,12 @@ def golden_live_history_text(lane, limit=None):
         if idx in looped or not said:
             continue
         lines.append("%s: %s" % (name, said))
+    lines.append(
+        "New turn rule: never copy or repeat an earlier reply. For a follow-up, "
+        "carry the memory forward in new words. For talk longer, write at least "
+        "four complete sentences and expand the mechanism, the exact number, "
+        "and the application."
+    )
     return chr(10).join(lines)
 
 
@@ -3978,7 +3984,12 @@ def live_thread_context(lane, current_text=""):
             lines.append("%s: %s" % (row.get("speaker") or "Tyree", heard))
         if said:
             lines.append("You: " + said)
-    lines.append("Continue naturally from here in your own fresh words.")
+    lines.append(
+        "Answer this follow-up in fresh words. Carry the immediate memory "
+        "forward, but never copy or repeat an earlier reply word for word. "
+        "For talk longer, write at least four complete sentences and expand "
+        "the mechanism, the exact number, and the application."
+    )
     return "\n".join(lines)
 
 
@@ -7598,7 +7609,10 @@ def _recent_said_context(lane, lane_state=None) -> str:
     lines.extend("- " + clean for clean in seen)
     lines.append(
         "Continue the conversation naturally from this point, with fresh "
-        "words and your own present thought."
+        "words and your own present thought. Never repeat an earlier reply "
+        "word for word. For talk longer, write at least four complete "
+        "sentences and expand the mechanism, the exact number, and the "
+        "application."
     )
     return "\n".join(lines)
 
@@ -10393,6 +10407,19 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
         if extra_text:
             prompt_parts.append(extra_text)
     prompt_parts.append("Tyree says: " + (heard or ""))
+    if _LONG_RE.search(heard or ""):
+        prompt_parts.append(
+            "Tyree asks you to talk longer. Write at least four complete "
+            "sentences. Expand the mechanism, the exact number, and the "
+            "application. Do not copy or repeat an earlier reply; use new "
+            "wording."
+        )
+    elif _FOLLOWUP_CUE_RE.search(heard or ""):
+        prompt_parts.append(
+            "Tyree asks a follow-up. Carry the immediate memory forward and "
+            "answer in fresh words. Do not copy or repeat an earlier reply "
+            "word for word."
+        )
     prompt_parts.append(_ALWAYS_PHI_ATTENTION_LOCK)
     prompt = "\n\n".join(prompt_parts)
     body = {
