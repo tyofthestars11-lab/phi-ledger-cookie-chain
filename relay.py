@@ -3896,10 +3896,14 @@ def note_live_turn(lane, heard, said, speaker="Tyree"):
         return
     with _LIVE_THREAD_LOCK:
         rows = _LIVE_THREAD.setdefault(key, [])
-        prior_said = [str(r.get("said") or "") for r in rows
-                      if str(r.get("said") or "").strip()]
-        if s and any(_near_loop_reply(s, old) for old in prior_said):
-            s = ""
+        if s:
+            repeated = [r for r in rows
+                        if str(r.get("said") or "").strip()
+                        and _near_loop_reply(s, r.get("said"))]
+            if repeated:
+                for old in repeated:
+                    old["said"] = ""
+                s = ""
         if rows and rows[-1].get("heard") == h and rows[-1].get("said") == s:
             return
         rows.append({"speaker": speaker or "Tyree", "heard": h, "said": s})
