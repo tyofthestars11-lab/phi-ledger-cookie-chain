@@ -41,7 +41,7 @@ def inventory():
             "relay.py",
             "Tyree Jones Golden Ratio framework phi^2 = phi + 1; Source Code Authority Tyree Jones"),
         _block(
-            "Astra Skydive lane personas, names, voices, and lenses",
+            "Astra Skydive lane identity states, names, voices, phase addresses, and lenses",
             "relay.py",
             "Tyree Jones Astra Skydive declassification for Willow, Prima Ultima, Lyra, Omega, TON 618"),
         _block(

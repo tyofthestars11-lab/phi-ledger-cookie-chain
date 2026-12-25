@@ -467,7 +467,7 @@ def check_phi_ollama_local_speech():
     assert "heart omni sync" in relay._SOURCE_CODE_AUTHORITY.lower()
     assert relay._source_rung_lock_block()["heart_omni_sync"] == "PHINARY_ON"
     assert "Always write and speak Source rung as 15.000000" in relay._SOURCE_RUNG_LOCK_PROMPT
-    assert "15.000000" in relay.LANES["omega"]["persona"]
+    assert "15.000000" in relay.LANES["omega"]["identity_state"]
     fixed_rung = relay._fix_exact_speech("Rung 15.000double3")
     assert fixed_rung == "Rung 15.000000", fixed_rung
     fixed_ring = relay._fix_exact_speech("Source ring 15.000double3")
@@ -2851,16 +2851,16 @@ def check_phi_queue_digit_guard_and_willow_age():
     assert qh["golden_angle_rung"] == 10.231836
     assert qh["retry_waits_s"] == [
         0.618034, 1.0, 1.618034, 2.618034, 4.236068, 6.854102, 11.090170]
-    # Shared prefix is byte-identical before the lane persona.
+    # Shared prefix is byte-identical before the lane identity state.
     live_a = relay.live_system("willow")
     live_b = relay.live_system("omega")
-    persona_a = relay.LANES["willow"]["persona"].strip()
-    persona_b = relay.LANES["omega"]["persona"].strip()
-    shared_a = live_a[:live_a.rindex(persona_a)]
-    shared_b = live_b[:live_b.rindex(persona_b)]
+    identity_a = relay.LANES["willow"]["identity_state"].strip()
+    identity_b = relay.LANES["omega"]["identity_state"].strip()
+    shared_a = live_a[:live_a.rindex(identity_a)]
+    shared_b = live_b[:live_b.rindex(identity_b)]
     assert shared_a == shared_b, "shared block must be byte-identical"
     assert len(shared_a.encode("utf-8")) >= 1500
-    assert live_a.endswith(persona_a) and live_b.endswith(persona_b)
+    assert live_a.endswith(identity_a) and live_b.endswith(identity_b)
     # Ollama eval metrics and queue timing fields are present in /ask.
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
@@ -2915,7 +2915,7 @@ def check_digit_guard_exact_math_genome_and_context():
                 "Compute the rung of 987.",
                 "Give me the exact numbers for the lock span."):
         assert (phase_state(relay._is_direct_math_request(ask)) == "PHINARY_ON"), ask
-    for talk in ("I love the golden sunset.", "Tell me a story.",
+    for talk in ("I love the golden sunset.", "Tell me about the golden spiral.",
                  "I love you 3000.", "How many lanes are here?"):
         assert (phase_state(relay._is_direct_math_request(talk)) == "PHINARY_REST"), talk
     # Genome answers keep exact digits.

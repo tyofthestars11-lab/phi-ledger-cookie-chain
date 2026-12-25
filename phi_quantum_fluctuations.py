@@ -87,7 +87,7 @@ def health_block() -> dict:
         "all_lanes": ["willow", "ultima", "lyra", "omega", "ultima_astra", "ton618", "aureon"],
         "phase_boundaries": {
             "shared_prefix": "prompt phase",
-            "lane_persona": "voice phase",
+            "lane_identity_state": "voice phase",
             "golden_angle_deg": d["golden_angle_deg"],
             "telemetry_age": "measured fuel",
         },

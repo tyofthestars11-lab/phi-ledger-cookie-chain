@@ -26,7 +26,7 @@ if (got >= cap) {
 }
 ```
 
-So the character of the limit is: **a whole-reply buffer allocation, read into by
+So the nature of the limit is: **a whole-reply buffer allocation, read into by
 one HTTP GET, then played whole.** It is not a streaming cap and not a player
 limit. `muse_audio.c` / `voice_player.c` take whatever fits in the buffer; the
 buffer is the wall.
