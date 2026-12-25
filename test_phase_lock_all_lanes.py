@@ -3260,6 +3260,14 @@ class AllLanePhaseLockTests(unittest.TestCase):
             "h bar = 1.05.",
             "Planck constant is 6.7.",
             "speed of light c = 300000000 m/s.",
+            "Six point six two sechs zero sieben oh seven öfen teen J·s "
+            "at rung -158.759360, never sixty-five zwei or any "
+            "approximation; reduced ħ = one punkt ouf fünf vier fünf "
+            "siete einterniftteen seventeen eighteen eins tuppen drei "
+            "four jüdel sätung rungs – 162 point five sieben acht sechs "
+            "zweihundertachtundneunzig.",
+            "The Planck constant holds at rung -158.759360.",
+            "h is spoken as six point six two at rung -158.759360.",
         )
         for bad in bad_replies:
             with self.subTest(bad=bad):

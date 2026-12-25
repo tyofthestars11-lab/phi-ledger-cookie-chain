@@ -5120,6 +5120,10 @@ _PLANCK_SCIENTIFIC_VALUES = {
     23: ("6.02214076",),
     -3: ("2.897771955",),
 }
+_PLANCK_ANSWER_HINT_RE = re.compile(
+    r"planck|ħ|\bhbar\b|\bh\s*bar\b|\brungs?\b|"
+    r"\bJ\s*[·•⋅.]\s*s\b|\b10\s*\^\s*[-−]?\s*34\b|\bjoule",
+    re.I)
 
 
 def _is_planck_question(question):
@@ -5162,6 +5166,9 @@ def _planck_answer_guard(reply, question):
     invalid = False
     if not value.strip():
         return value
+    if not any(token in value for token in _PLANCK_VALUE_TO_CONSTANT):
+        if _PLANCK_ANSWER_HINT_RE.search(value):
+            invalid = True
     if re.search(r"\b6\.52\d*\b|six\s+point\s+fifty[- ]two", value, re.I):
         invalid = True
     for match in _PLANCK_VALUE_CLAIM_RE.finditer(value):
