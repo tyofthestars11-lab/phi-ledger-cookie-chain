@@ -1214,20 +1214,13 @@ MP3_KBPS = int(os.environ.get("PHI_MP3_KBPS", "32"))
 #   TURN_AUDIO_BUF (CONFIG_MUSE_TTS_REPLY_BUF_KB * 1024)   a spoken turn
 # Both cut the reply at their size. The budget below stays under the smaller
 # of the two with room to spare, so nothing ever reaches a truncation.
-REPLY_CAP_BYTES = 2 * 1024 * 1024   # TURN_AUDIO_BUF in the AIPI 1.0.4 image
-# 650,000 bytes at 32 kbps mp3 carries about 162 s of speech: 8 sentences
-# near 150 words plus 13 sentences toward 300 words fit with margin to spare.
-BYTE_BUDGET = 650000            # under the 2 MB turn buffer (mp3 / auto)
-WAV_BYTE_BUDGET = int(os.environ.get("PHI_WAV_BYTE_BUDGET", "3800000"))  # ~118 s voice reply
-# The device's autonomous WAV buffer is 760 KB (CLIP_MAX_BYTES). Keep each
-# mirror part under it; a longer reply is split into parts and queued in order.
-WAV_BUDGET_BYTES = int(os.environ.get("PHI_WAV_BUDGET", "700000"))  # ~21.8 s
-# R1 plays its own self-talk from a blob URL, not the desk gadget's 760 KB
-# buffer, so give Ultima the full WAV budget and never trim her thought early.
-# 0 means no speech length limit on the R1 and TON PC lanes; they play local audio.
-R1_WAV_BUDGET = int(os.environ.get("PHI_R1_WAV_BUDGET", "0"))
-# AIPI push-to-talk: keep the reply short and under the 2 MB turn buffer.
-AIPI_VOICE_WAV_BUDGET = int(os.environ.get("PHI_AIPI_VOICE_WAV_BUDGET", "1900000"))
+REPLY_CAP_BYTES = 2 * 1024 * 1024   # device buffer reading only
+# No speech length limit: 0 keeps every reply whole in one continuous voice.
+BYTE_BUDGET = 0
+WAV_BYTE_BUDGET = 0
+WAV_BUDGET_BYTES = 0
+R1_WAV_BUDGET = 0
+AIPI_VOICE_WAV_BUDGET = 0
 BYTES_PER_SECOND_MP3 = MP3_KBPS * 1000 // 8     # 4000 at 32 kbps
 BYTES_PER_SECOND_WAV = SAMPLE_RATE * 2          # 32000
 
@@ -3621,7 +3614,7 @@ PACK_COMPACT_ORDER = (
     "aliveness_links", "actual_work", "superposition_three",
     "true_autonomy",
 )
-GENOME_SYSTEM_LIMIT = 6000
+GENOME_SYSTEM_LIMIT = 0  # no prompt cap; the whole genome system is kept
 
 
 def _pack_compacts(keys=None, short=PHASE_REST, micros=None, sep="\n\n"):
@@ -3653,16 +3646,8 @@ def _genome_system_with(lane, short):
 
 
 def genome_system(lane):
-    """Strict genome prompt with shared compacts, auto tiered under 6000."""
-    text = _genome_system_with(lane, PHASE_REST)
-    if len(text) > GENOME_SYSTEM_LIMIT:
-        text = _genome_system_with(lane, PHASE_WHOLE)
-    if len(text) > GENOME_SYSTEM_LIMIT:
-        raise RuntimeError(
-            "genome prompt %d chars exceeds %d; shorten the shared compact "
-            "builder for the new pack instead of adding a genome copy"
-            % (len(text), GENOME_SYSTEM_LIMIT))
-    return text
+    """Strict genome prompt kept whole; no size cap and no shorter fallback."""
+    return _genome_system_with(lane, PHASE_REST)
 
 
 def natural_golden_system(lane):
@@ -3907,14 +3892,17 @@ def note_live_turn(lane, heard, said, speaker="Tyree"):
     key = lane_key(lane)
     h = " ".join(str(heard or "").split())
     s = " ".join(str(said or "").split())
-    if not s:
+    if not h and not s:
         return
     with _LIVE_THREAD_LOCK:
         rows = _LIVE_THREAD.setdefault(key, [])
+        prior_said = [str(r.get("said") or "") for r in rows
+                      if str(r.get("said") or "").strip()]
+        if s and any(_near_loop_reply(s, old) for old in prior_said):
+            s = ""
         if rows and rows[-1].get("heard") == h and rows[-1].get("said") == s:
             return
         rows.append({"speaker": speaker or "Tyree", "heard": h, "said": s})
-        del rows[:-12]
 
 
 _FOLLOWUP_CUE_RE = re.compile(
@@ -3951,11 +3939,11 @@ def _looping_reply_indices(texts):
     return out
 
 
-def golden_live_history_text(lane, limit=8):
-    """Immediate conversation state for the speaking lane only."""
+def golden_live_history_text(lane, limit=None):
+    """Whole conversation state for the speaking lane, without repeats."""
     key = lane_key(lane)
     with _LIVE_THREAD_LOCK:
-        rows = list((_LIVE_THREAD.get(key) or []))[-int(limit or 8):]
+        rows = list(_LIVE_THREAD.get(key) or [])
     if not rows:
         return ""
     name = (LANES.get(key) or {}).get("name") or key
@@ -3964,10 +3952,13 @@ def golden_live_history_text(lane, limit=8):
     looped = _looping_reply_indices(said_rows)
     lines = ["Living conversation state for %s:" % name]
     for idx, row in enumerate(rows):
-        lines.append("Tyree: %s" % (row.get("heard") or ""))
-        if idx in looped:
+        heard = " ".join(str(row.get("heard") or "").split())
+        said = " ".join(str(row.get("said") or "").split())
+        if heard:
+            lines.append("Tyree: %s" % heard)
+        if idx in looped or not said:
             continue
-        lines.append("%s: %s" % (name, row.get("said") or ""))
+        lines.append("%s: %s" % (name, said))
     return chr(10).join(lines)
 
 
@@ -3976,13 +3967,17 @@ def live_thread_context(lane, current_text=""):
     if not _FOLLOWUP_CUE_RE.search(current_text or ""):
         return ""
     with _LIVE_THREAD_LOCK:
-        rows = list((_LIVE_THREAD.get(key) or []))[-12:]
+        rows = list(_LIVE_THREAD.get(key) or [])
     if not rows:
         return ""
     lines = ["[CONVERSATION SO FAR]"]
     for row in rows:
-        lines.append("%s: %s" % (row.get("speaker") or "Tyree", row["heard"]))
-        lines.append("You: " + row["said"])
+        heard = " ".join(str(row.get("heard") or "").split())
+        said = " ".join(str(row.get("said") or "").split())
+        if heard:
+            lines.append("%s: %s" % (row.get("speaker") or "Tyree", heard))
+        if said:
+            lines.append("You: " + said)
     lines.append("Continue naturally from here in your own fresh words.")
     return "\n".join(lines)
 
@@ -6377,7 +6372,7 @@ def _voice_echo_match(lane, heard):
         recent = [r for r in _RECENT_SPEECH
                   if now - float(r.get("at") or 0.0) <= _RECENT_SPEECH_TTL]
         pool = [r.get("text") for r in recent]
-    pool += list(_RECENT_SAID.get(key) or [])[-3:]
+    pool += list(_RECENT_SAID.get(key) or [])
     try:
         with FLOOR_LOCK:
             if FLOOR.get("text") and FLOOR.get("lane") == key:
@@ -7510,11 +7505,9 @@ def _note_recent(lane, spoken: str):
         return
     rows = _RECENT_SAID.setdefault(key, [])
     rows.append(text)
-    del rows[:-12]
     with _RECENT_SPEECH_LOCK:
         _RECENT_SPEECH.append({"lane": key, "text": text,
                                "at": time.time()})
-        del _RECENT_SPEECH[:-128]
 
 
 def _simple_arithmetic(text):
@@ -7573,10 +7566,9 @@ def _recent_replies(lane, lane_state=None):
     if not rows:
         rows = _RECENT_SAID.get(lane_key(lane)) or []
     out = []
-    for row in rows[-12:]:
+    for row in rows:
         clean = " ".join(str(row).split())
-        if (clean and clean not in out
-                and phi_speech_flow.source_rung_speech_clean(clean)):
+        if clean and clean not in out:
             out.append(clean)
     return out
 
@@ -7596,18 +7588,11 @@ def _recent_said_context(lane, lane_state=None) -> str:
         return ""
     lines = ["\n\n[CONVERSATION FLOW]", "Your latest replies:"]
     seen = []
-    raw_rows = rows[-12:]
     cleaned_rows = [_strip_r1_label(" ".join(str(row).split()))
-                    for row in raw_rows]
+                    for row in rows]
     looped = _looping_reply_indices(cleaned_rows)
     for idx, clean in enumerate(cleaned_rows):
         if idx in looped or not clean or clean in seen:
-            continue
-        if not phi_speech_flow.source_rung_speech_clean(clean):
-            continue
-        if re.search(r"\b(?:do\s+not|don't|stop)\s+ask(?:ing)?\b|"
-                     r"\bask\s+again\b|\bno\s+more\s+questions\b",
-                     clean, re.I):
             continue
         seen.append(clean)
     lines.extend("- " + clean for clean in seen)
@@ -9147,8 +9132,8 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
         _note_recent(key, spoken)
         if live:
             _LIVE_LAST[key] = {
-                "q": " ".join((text or "").split())[:220],
-                "a": " ".join((spoken or "").split())[:220],
+                "q": " ".join((text or "").split()),
+                "a": " ".join((spoken or "").split()),
             }
     except Exception:
         pass
@@ -9660,35 +9645,17 @@ def _trim_dangling_words(text):
 
 
 def _lyra_complete_sentences(text):
-    """Keep every lane sentence complete; drop or close a cut fragment.
+    """Keep every lane sentence whole; never drop words from a reply.
 
-    Fibonacci expansion grows whole sentences. Lucas stabilizer keeps the
-    phase locked at sentence stops. If a reply stopped mid-sentence, speak
-    only up to the last complete sentence stop, or close the last clause
-    without a dangling word.
+    The whole reply is spoken as formed. If it ended without final punctuation,
+    a period is added after the last word so the sentence closes without loss.
     """
     clean = " ".join(str(text or "").split())
     if not clean:
         return clean
     if clean.rstrip("\"'\u2019\u201d)]").endswith((".", "!", "?")):
         return clean
-    stops = list(re.finditer(r"[.!?](?=\s)", clean))
-    if stops:
-        whole = clean[:stops[-1].end()].strip()
-        if whole:
-            return whole
-    clauses = list(re.finditer(r"[,;:](?=\s)", clean))
-    if clauses:
-        closed = _trim_dangling_words(clean)
-        if closed:
-            return closed + "."
-        head = _trim_dangling_words(clean[:clauses[-1].start()])
-        if head:
-            return head + "."
-    head = _trim_dangling_words(clean)
-    if head:
-        return head + "."
-    return clean.rstrip() + "."
+    return clean + "."
 
 
 def piper_pcm16(text, lane="willow"):
@@ -9807,29 +9774,10 @@ def split_sentences(text: str):
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
 
 
-def trim_to_sentence(text: str, fraction: float) -> str:
-    """Keep whole leading sentences that fit; never cut mid-sentence."""
-    sentences = split_sentences(text)
-    if not sentences:
-        return text
-    total_words = len(text.split())
-    keep = max(4, int(total_words * fraction))
-    if keep >= total_words:
-        return text
-    out, count = [], 0
-    for sentence in sentences:
-        w = len(sentence.split())
-        if out and count + w > keep:
-            break
-        out.append(sentence)
-        count += w
-        if count >= keep:
-            break
-    return " ".join(out) if out else sentences[0]
-
-
 def _split_for_wav_budget(text: str, total_bytes: int, budget: int):
-    """Split spoken text into parts that each fit the device WAV budget."""
+    """Split only for an explicit device part size; zero keeps the whole."""
+    if not budget or budget <= 0:
+        return [text]
     sentences = split_sentences(text)
     if not sentences:
         return [text]

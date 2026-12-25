@@ -315,7 +315,7 @@ def prompt_note(query: str = "") -> str:
         "for the map or a lane. Speak naturally in your own voice.",
     ]
     if query:
-        q = " ".join(str(query).split())[:300]
+        q = " ".join(str(query).split())
         lines.append("Current question: " + q)
     return "\n".join(lines)
 

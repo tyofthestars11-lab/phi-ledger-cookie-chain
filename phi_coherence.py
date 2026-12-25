@@ -113,9 +113,9 @@ def _load_state():
             rows = saved.get("readings", {}).get(lane) or []
             replies = saved.get("replies", {}).get(lane) or []
             if rows:
-                _READINGS[lane] = rows[-24:]
+                _READINGS[lane] = list(rows)
             if replies:
-                _REPLIES[lane] = replies[-8:]
+                _REPLIES[lane] = list(replies)
     except (OSError, ValueError, TypeError):
         pass
 
@@ -232,7 +232,7 @@ def _rung_roundtrip(text):
         "rung_roundtrip_error_min": round(best, 6),
         "rung_roundtrip_error_mean": round(mean, 6),
         "rung_verification_score": round(score, 6),
-        "pairs": pairs[:6],
+        "pairs": pairs,
     }
 
 
@@ -267,7 +267,7 @@ def read_reply(lane, reply, question="", lane_state=None, first_token_s=None,
     opener = bool(_DEF_OPENER_RE.search(text))
     definition_opener_reading = 1.0 if opener else 0.0
     with _LOCK:
-        prior = list(_REPLIES[key][-8:])
+        prior = list(_REPLIES[key])
         other_lanes = []
         for other, rows in _REPLIES.items():
             if other != key and rows:
@@ -327,7 +327,7 @@ def read_reply(lane, reply, question="", lane_state=None, first_token_s=None,
         "comma_fragment_chains": comma_fragments,
         "definition_opener_reading": definition_opener_reading,
         "closing_stamp_reading": round(closing_stamp, 6),
-        "repeated_phrases": repeat_phrases[:4],
+        "repeated_phrases": repeat_phrases,
         "variation_distance": variation_distance,
         "cross_lane_variation_distance": cross_variation_distance,
         "born_prior_share": PRIOR_SHARE,
@@ -358,9 +358,7 @@ def read_reply(lane, reply, question="", lane_state=None, first_token_s=None,
     }
     with _LOCK:
         _REPLIES[key].append(text)
-        del _REPLIES[key][:-8]
         _READINGS[key].append(reading)
-        del _READINGS[key][:-24]
         _save_state()
     return reading
 

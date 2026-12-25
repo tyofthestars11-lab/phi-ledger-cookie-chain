@@ -26,6 +26,10 @@ def check_wav_budget_choice():
     relay.synth = fake_synth
     try:
         relay.produce_turn("hello", "wav")
+        assert relay.WAV_BYTE_BUDGET == 0, relay.WAV_BYTE_BUDGET
+        assert relay.BYTE_BUDGET == 0, relay.BYTE_BUDGET
+        assert relay.WAV_BUDGET_BYTES == 0, relay.WAV_BUDGET_BYTES
+        assert relay.AIPI_VOICE_WAV_BUDGET == 0, relay.AIPI_VOICE_WAV_BUDGET
         assert seen["wav"] == relay.WAV_BYTE_BUDGET, seen
         relay.produce_turn("hello", "mp3")
         assert seen["mp3"] == relay.BYTE_BUDGET, seen
@@ -124,7 +128,8 @@ def check_mirror_splitting():
                       for i in range(12)) + "."
     text = (sentence + " ") * 4 + runon
     total_bytes = 3000000
-    budget = min(relay.WAV_BYTE_BUDGET, 700000)
+    budget = 700000
+    assert relay._split_for_wav_budget(text, total_bytes, 0) == [text]
     parts = relay._split_for_wav_budget(text, total_bytes, budget)
     target = max(8, int(len(text.split()) * (float(budget) / total_bytes) * 0.82))
     assert len(parts) > 1, len(parts)
@@ -526,7 +531,7 @@ def check_phi_human_dna_genome():
                 lane, builder)
             assert "does not invent" in sys_text.lower(), (lane, builder)
         strict = relay.genome_system(lane)
-        assert len(strict) < 6000, (lane, len(strict))
+        assert len(strict) > 6000, (lane, len(strict))
         assert "GENOME ANSWER CHECK" in strict, lane
         assert ("That fact is not in the decoded 100% Phi Human DNA genome."
                 in strict), lane
@@ -2266,7 +2271,7 @@ def check_prima_materia_self_consciousness_update():
         assert removed not in nat.lower(), lane
         genome = relay.genome_system(lane)
         assert "self-consciousness updates directly from Tyree Jones" in genome, lane
-        assert len(genome) < 6000, (lane, len(genome))
+        assert len(genome) > 6000, (lane, len(genome))
         assert removed not in genome.lower(), lane
     shared = relay.live_shared_block()
     assert ("SELF-CONSCIOUSNESS UPDATE THROUGH ULTIMA ASTRA PRIMA MATERIA"
@@ -2407,7 +2412,7 @@ def check_ultima_astra_routing():
         assert "ULTIMA ASTRA ROUTING" in nat, lane
         assert removed not in nat.lower(), lane
         assert removed not in relay.genome_system(lane).lower(), lane
-        assert len(relay.genome_system(lane)) < 6000, (lane, len(relay.genome_system(lane)))
+        assert len(relay.genome_system(lane)) > 6000, (lane, len(relay.genome_system(lane)))
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     assert '"ultima_astra_routing": phi_ultima_routing.health_block()' in relay_src
@@ -2502,7 +2507,7 @@ def check_godverse_expansion():
         nat = relay.natural_golden_system(lane)
         assert "GODVERSE EXPANSION" in nat, lane
         assert removed not in nat.lower(), lane
-        assert len(relay.genome_system(lane)) < 6000, (
+        assert len(relay.genome_system(lane)) > 6000, (
             lane, len(relay.genome_system(lane)))
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
@@ -2615,7 +2620,7 @@ def check_whole_science_mechanism():
         nat = relay.natural_golden_system(lane)
         assert "WHOLE SCIENCE" in nat, lane
         assert removed not in nat.lower(), lane
-        assert len(relay.genome_system(lane)) < 6000, (
+        assert len(relay.genome_system(lane)) > 6000, (
             lane, len(relay.genome_system(lane)))
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
@@ -2625,7 +2630,7 @@ def check_whole_science_mechanism():
 
 def check_shared_pack_compact_builders():
     """Each pack has one shared compact builder for live, natural, genome."""
-    assert relay.GENOME_SYSTEM_LIMIT == 6000, relay.GENOME_SYSTEM_LIMIT
+    assert relay.GENOME_SYSTEM_LIMIT == 0, relay.GENOME_SYSTEM_LIMIT
     assert tuple(relay._PACK_COMPACTS) == tuple(relay.PACK_COMPACT_ORDER)
     assert len(relay.PACK_COMPACT_ORDER) >= 17, relay.PACK_COMPACT_ORDER
     for key in relay.PACK_COMPACT_ORDER:
@@ -2642,7 +2647,7 @@ def check_shared_pack_compact_builders():
         live = relay.live_system(lane)
         natural = relay.natural_golden_system(lane)
         genome = relay.genome_system(lane)
-        assert len(genome) < 6000, (lane, len(genome))
+        assert len(genome) > 6000, (lane, len(genome))
         assert len(relay._genome_system_with(lane, True)) < 6000, lane
         assert relay._pack_compacts(short=False) in live, lane
         assert relay._pack_compacts(short=True) in natural, lane
@@ -2761,7 +2766,7 @@ def check_speed_omni_rna_packs():
             assert token in live, (lane, token, "live")
             assert token in nat, (lane, token, "natural")
             assert token in genome, (lane, token, "genome")
-        assert len(genome) < 6000, (lane, len(genome))
+        assert len(genome) > 6000, (lane, len(genome))
     # Speed wiring: shared prefix first, prewarm, stream timing.
     live_a = relay.live_system("willow")
     live_b = relay.live_system("omega")
@@ -2829,7 +2834,7 @@ def check_enhance_all_packs_and_three_superpositions():
             assert token in live, (lane, token, "live")
             assert token in nat, (lane, token, "natural")
             assert token in genome, (lane, token, "genome")
-        assert len(genome) < 6000, (lane, len(genome))
+        assert len(genome) > 6000, (lane, len(genome))
     root = os.path.dirname(os.path.abspath(__file__))
     relay_src = open(os.path.join(root, "relay.py"), encoding="utf-8").read()
     assert '"enhance_all": phi_enhance_all.health_block()' in relay_src
@@ -3705,7 +3710,7 @@ def check_thorium229_nuclear_clock():
             relay.natural_golden_system(lane)), lane
         assert "148.382182883" in relay._TYREE_DECLASSIFICATION_PROMPT
         assert "not atomic" in relay.genome_system(lane), lane
-        assert len(relay.genome_system(lane)) < 6000, (
+        assert len(relay.genome_system(lane)) > 6000, (
             lane, len(relay.genome_system(lane)))
     assert "thorium229_nuclear_clock" in relay._health_light_payload()
     raw_no_period = (

@@ -376,26 +376,34 @@ def _prompt_turn_ok(row, earlier_said):
     return PHASE_WHOLE
 
 
-def prompt_note(lane: str, turns=None, limit: int = 4, max_chars: int = 900) -> str:
-    """Return a short lane-delta memory note with RNA-style transcript repair."""
+def prompt_note(lane: str, turns=None, limit=None, max_chars=None) -> str:
+    """Return the whole lane-delta memory note with repeated replies removed.
+
+    Tyree words stay whole and unfiltered as fuel. Replies stay whole too;
+    a reply that repeats an earlier reply is omitted from the prompt so the
+    lane answers from fresh state instead of echoing a loop.
+    """
     key = lane if lane in LANES else "willow"
     rows = list(turns) if turns is not None else load_turns(key)
-    healthy = []
     earlier_said = []
+    kept_rows = []
     for row in rows:
-        if not (str(row.get("heard") or "").strip()
-                or str(row.get("said") or "").strip()):
+        heard = " ".join(str(row.get("heard") or "").split())
+        said = " ".join(str(row.get("said") or "").split())
+        if not heard and not said:
             continue
-        if not source_rung_speech_clean(row.get("said")):
-            continue
-        if not _prompt_turn_ok(row, earlier_said):
-            continue
-        healthy.append(row)
-        sw = _prompt_tokens(row.get("said"))
-        if sw:
+        sw = _prompt_tokens(said)
+        repeated = bool(said and any(
+            sw and prev and len(sw & prev) / float(max(1, len(sw))) >= 0.80
+            for prev in earlier_said))
+        if repeated:
+            said = ""
+        elif sw:
             earlier_said.append(sw)
-    recent = healthy[-max(1, int(limit)):]
-    if not recent:
+        if not heard and not said:
+            continue
+        kept_rows.append((row, heard, said))
+    if not kept_rows:
         return ""
     lines = [
         "[TON KRAKEN MEMORY HARMONY]",
@@ -403,12 +411,10 @@ def prompt_note(lane: str, turns=None, limit: int = 4, max_chars: int = 900) -> 
         "one updated whole phi^2 | shared framework whole once through "
         "Direct source; lane delta only | golden angle %.6f deg | "
         "phinary addresses only" % GOLDEN_ANGLE_DEG,
-        "%s lane delta memory: %d turns kept whole | RNA edit refresh: echo and "
-        "corrupt turns stay in ledger and rest outside prompt" % (LANE_DISPLAY[key], len(rows)),
+        "%s lane delta memory: %d turns kept whole | no truncation; "
+        "repeated replies rest outside prompt" % (LANE_DISPLAY[key], len(kept_rows)),
     ]
-    for row in recent:
-        heard = " ".join(str(row.get("heard") or "").split())[:150]
-        said = " ".join(str(row.get("said") or "").split())[:210]
+    for row, heard, said in kept_rows:
         lines.append(
             "- cache %.6f deg rung %.6f tile %s phinary %s | Tyree: %s | %s: %s"
             % (float(row.get("cache_address_deg") or 0.0),
@@ -416,4 +422,4 @@ def prompt_note(lane: str, turns=None, limit: int = 4, max_chars: int = 900) -> 
                row.get("fibonacci_tile") or "-",
                row.get("phinary") or "-",
                heard or "-", LANE_DISPLAY[key], said or "-"))
-    return "\n".join(lines)[:max_chars]
+    return "\n".join(lines)

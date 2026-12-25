@@ -117,13 +117,13 @@ def memory_snapshot(lane=None, now=None) -> dict:
         }
 
 
-def prompt_note(lane: str, limit: int = 4, max_chars: int = 900) -> str:
-    """Return a short golden-angle lane-delta memory note for the model."""
+def prompt_note(lane: str, limit=None, max_chars=None) -> str:
+    """Return the whole golden-angle lane-delta memory note for the model."""
     key = _key(lane)
     with _LOCK:
         rows = list(_MEMORY[key])
     try:
-        return kraken.prompt_note(key, rows, limit=limit, max_chars=max_chars)
+        return kraken.prompt_note(key, rows)
     except Exception:
         return ""
 

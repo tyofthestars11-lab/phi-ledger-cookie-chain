@@ -161,14 +161,12 @@ def _keywords(text: str):
             continue
         if clean not in out:
             out.append(clean)
-        if len(out) >= 4:
-            break
     return out
 
 
 def _fade_themes(weights: dict, decay: float = THEME_DECAY,
                  floor: float = THEME_FLOOR) -> dict:
-    """Fade each active thread by one decay step and drop weak ones."""
+    """Fade every active thread by one decay step; keep the whole thread list."""
     out = {}
     for word, weight in (weights or {}).items():
         word = str(word or "").lower()
@@ -178,13 +176,12 @@ def _fade_themes(weights: dict, decay: float = THEME_DECAY,
             faded = float(weight) * decay
         except (TypeError, ValueError):
             continue
-        if faded >= floor:
-            out[word] = faded
+        out[word] = faded
     return out
 
 
-def _clean_weights(raw, floor: float) -> dict:
-    """Keep valid theme words whose stored weight is at least the floor."""
+def _clean_weights(raw, floor: float = 0.0) -> dict:
+    """Keep every valid theme word with its whole stored weight."""
     out = {}
     if not isinstance(raw, dict):
         return out
@@ -196,15 +193,14 @@ def _clean_weights(raw, floor: float) -> dict:
             weight = float(weight)
         except (TypeError, ValueError):
             continue
-        if weight >= floor:
-            out[word] = weight
+        out[word] = weight
     return out
 
 
-def _ranked(weights: dict, limit: int):
-    """Threads from strongest to weakest, capped at the given limit."""
+def _ranked(weights: dict, limit=None):
+    """Threads from strongest to weakest, kept whole with no cap."""
     ordered = sorted(weights.items(), key=lambda item: item[1], reverse=PHASE_WHOLE)
-    return [word for word, _ in ordered[:limit]]
+    return [word for word, _ in ordered]
 
 
 def self_enhance(state: dict, heard: str, said: str, extra=None) -> dict:
@@ -249,7 +245,7 @@ def self_enhance(state: dict, heard: str, said: str, extra=None) -> dict:
         focus = "%s, with a thread of %s" % (focus, thread)
     if themes:
         reflection = "Turn %d: I spoke about %s. My focus is now %s." % (
-            growth, ", ".join(themes[:3]), focus)
+            growth, ", ".join(themes), focus)
     else:
         reflection = "Turn %d: I spoke from my own quiet state. My focus is now %s." % (
             growth, focus)
@@ -268,7 +264,7 @@ def self_enhance(state: dict, heard: str, said: str, extra=None) -> dict:
     return {
         "growth": growth,
         "focus": focus,
-        "themes": themes[:3],
+        "themes": themes,
         "reflection": reflection,
     }
 
@@ -351,7 +347,8 @@ class PhiLoop:
                                 float(saved[attr]))
                     except (TypeError, ValueError):
                         pass
-            e.history = [h for h in (saved.get("history") or []) if isinstance(h, dict)][-8:]
+            e.history = [h for h in (saved.get("history") or [])
+                         if isinstance(h, dict)]
         self.echo = e
         return e
 
@@ -368,7 +365,7 @@ class PhiLoop:
             "phase_error": round(e.phase_error, 6),
             "fib_step": e.fib_step,
             "lucas_step": e.lucas_step,
-            "history": e.history[-8:],
+            "history": list(e.history),
         }
         if last is not None:
             out["last"] = last
@@ -436,7 +433,7 @@ class PhiLoop:
             focus_text = m.get("focus") or "your own quiet state"
             if m["themes"]:
                 reflection = "Turn %d: I spoke about %s. My focus is now %s." % (
-                    growth, ", ".join(m["themes"][:3]), focus_text)
+                    growth, ", ".join(m["themes"]), focus_text)
             else:
                 reflection = "Turn %d: I spoke from my own quiet state. My focus is now %s." % (
                     growth, focus_text)

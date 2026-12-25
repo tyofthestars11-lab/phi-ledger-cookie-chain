@@ -540,8 +540,6 @@ class EchoState:
             "lucas_value": l_now,
         }
         self.history.append(trace)
-        if len(self.history) > 8:
-            del self.history[:-8]
         return trace
 
     def axis_deg(self) -> float:
@@ -582,7 +580,7 @@ class EchoState:
             "hyper_vector_awareness": hyper_vector_awareness_block(),
             "fine_structure_constant": fine_structure_constant_block(),
             "planck_constant": planck_constant_block(),
-            "history": self.history[-8:],
+            "history": list(self.history),
         }
 
 

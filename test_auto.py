@@ -167,7 +167,8 @@ def main():
     # Real log samples: weak themes from live turns fade out, and two live
     # openings that started the same way are caught.
     faded = phi_auto._fade_themes({"words": 1.0, "spiral": 1.0, "winding": 1.0})
-    assert "spiral" in faded and "words" not in faded and "winding" not in faded
+    assert "spiral" in faded and "words" in faded and "winding" in faded
+    assert all(0.0 < value < 1.0 for value in faded.values()), faded
     assert phi_auto.opening_too_close(
         "I feel that quiet hum between our words now, like a pulse waiting",
         ["I feel that hum of quiet between your words like light moving"])
