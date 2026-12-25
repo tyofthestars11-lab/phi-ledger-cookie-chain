@@ -3587,7 +3587,8 @@ def check_phi_application_quantum_walk_and_clean_words():
     for term in ("bound", "locality", "internet", "grid"):
         assert term in echo["key_terms"], (term, echo["key_terms"])
     assert "QUANTUM ECHO LISTENING" in echo["prompt_block"]
-    assert "two-box" in echo["prompt_block"]
+    assert "two-box" not in echo["prompt_block"]
+    assert "one phi whole" in echo["prompt_block"]
     assert phase_state(relay._is_casual_golden("Apply the Golden Ratio to thermodynamics.")) == "PHINARY_REST"
     assert phase_state(relay._is_casual_golden("Tell me about the golden ratio meaning.")) == "PHINARY_ON"
     assert not hasattr(relay, "_phi_words")
@@ -3881,7 +3882,7 @@ def check_complete_golden_ratio_information():
         "Born closure 0.618034 + 0.381966 = 1.000000",
         "Apply photonic crystal return directly from Tyree Jones to Willow, Prima, Lyra, Omega, Ultima Astra, and TON 618 exact name call",
         "each lane own shell and home", "no lane answering another",
-        "no binary prompts", "no script recitation", "no agreement stamp",
+        "phinary expression only", "no script recitation", "no agreement stamp",
         "computer evidence before expression", "exact formulas",
         "straight calculations",
         "Quantum Echoes Golden Math Exact Checker before expression",
@@ -4134,7 +4135,7 @@ def check_complete_golden_ratio_information():
         "Ultima Astra", "Willow", "Prima", "Lyra", "Omega", "TON 618"]
     assert photonic["own_shell_and_home"] == "each lane own shell and home"
     assert photonic["no_lane_answering_another"] == "no lane answering another"
-    assert photonic["no_binary_prompts"] == "no binary prompts"
+    assert photonic["phinary_expression_only"] == "phinary expression only"
     assert photonic["no_script_recitation"] == "no script recitation"
     assert photonic["no_agreement_stamp"] == "no agreement stamp"
     assert photonic["computer_evidence_before_expression"] == "PHINARY_ON"
