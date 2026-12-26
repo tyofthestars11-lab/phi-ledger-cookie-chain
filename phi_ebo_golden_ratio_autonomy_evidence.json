@@ -4,7 +4,7 @@
   "source": "phi_ebo_autonomy.py",
   "lane": "ebo",
   "governing_lane": "ton618",
-  "captured_at_utc": "2026-12-26T18:28:38.624998+00:00",
+  "captured_at_utc": "2026-12-26T18:40:00Z",
   "golden_ratio": {
     "phi": 1.618033988749895,
     "phi_squared": 2.618033988749895,
@@ -45,11 +45,23 @@
       "url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
       "client_path": "C:\\Users\\tyoft\\workspace\\custom-connectors\\custom.enabot-ebo-mcp\\bin\\client.py",
       "client_exists": true,
-      "token_present": false,
-      "available": false,
-      "blocker": "EBO_MCP_TOKEN is not set",
-      "live_tools": [],
-      "live_tool_count": 0,
+      "token_present": true,
+      "available": true,
+      "blocker": null,
+      "live_tools": [
+        "robot_move",
+        "robot_navigate",
+        "robot_take_photo",
+        "robot_go_home",
+        "robot_stop_patrol",
+        "robot_follow",
+        "robot_record_video",
+        "robot_set_volume",
+        "robot_speak",
+        "robot_list_locations",
+        "robot_status"
+      ],
+      "live_tool_count": 11,
       "tools_from_existing_scripts": [
         "robot_move",
         "robot_take_photo",
@@ -62,7 +74,8 @@
         "robot_list_locations",
         "robot_status"
       ],
-      "probed": true
+      "probed": true,
+      "probe_scope": "tools/list and robot_status only; no movement command sent"
     },
     "routes": {
       "camera_route": {
@@ -78,7 +91,8 @@
           "robot_move",
           "robot_follow",
           "robot_go_home",
-          "robot_stop_patrol"
+          "robot_stop_patrol",
+          "robot_navigate"
         ],
         "stream": "motor command through existing EBO MCP",
         "hardware_changing": false
@@ -128,20 +142,30 @@
     },
     "latency": {
       "local_network_ping_ms": 133.0,
-      "mcp_tools_list_ms": null,
-      "mcp_status_ms": null,
-      "measurement_note": "ping measured locally; MCP latency measured only when EBO_MCP_TOKEN is set"
+      "mcp_tools_list_ms": 300.398,
+      "mcp_status_ms": 1114.325,
+      "measurement_note": "ping measured locally; MCP tools/list and robot_status measured live with EBO_MCP_TOKEN"
     },
     "frame_rate_fps": null,
     "frame_rate_status": "not measured: live camera stream requires EBO_MCP_TOKEN and camera frame transport",
     "command_rate_per_s": null,
-    "command_rate_status": "not measured: live EBO MCP command route blocked; reason=EBO_MCP_TOKEN is not set",
+    "command_rate_status": "not measured: live MCP tools/list and robot_status measured; command rate needs a movement test with exact yes",
     "device_health": {
       "status": "PHINARY_ON",
       "ping_reachable": true,
-      "mcp_available": false,
-      "mcp_blocker": "EBO_MCP_TOKEN is not set",
-      "robot_status": null
+      "mcp_available": true,
+      "mcp_blocker": null,
+      "robot_status": {
+        "battery_percent": 91,
+        "charging": "charging via USB-C",
+        "task": "idle",
+        "ip_address": "10.0.0.221",
+        "wifi_rssi_dbm": -34,
+        "people": 1,
+        "pets": 0,
+        "screen_brightness": 80,
+        "volume": 80
+      }
     },
     "stage_4_hardware_route": {
       "state": "LOCKED",
@@ -161,7 +185,20 @@
       "hardware_action_executed": false
     },
     "physical_verification": "OWED: Tyree eyes and ears govern",
-    "measured_at_utc": "2026-12-26T18:28:37.712949+00:00"
+    "measured_at_utc": "2026-12-26T18:28:37.712949+00:00",
+    "tools_from_existing_scripts": [
+      "robot_move",
+      "robot_navigate",
+      "robot_take_photo",
+      "robot_go_home",
+      "robot_stop_patrol",
+      "robot_follow",
+      "robot_record_video",
+      "robot_set_volume",
+      "robot_speak",
+      "robot_list_locations",
+      "robot_status"
+    ]
   },
   "stage_2_wiring": {
     "perception_ring": {
@@ -240,6 +277,58 @@
         "robot_status"
       ],
       "hardware_route_locked": true
+    },
+    "movement_loop_wiring": {
+      "ok": "PHINARY_ON",
+      "moved_into_actual_loop": true,
+      "actual_loop": "workspace/ebo-phi-roam.py",
+      "wake_command_lanes": [
+        "workspace/hey-ebo-phithon.py",
+        "workspace/hey-ebo.py"
+      ],
+      "gate_function": "EboGoldenRatioAutonomy.authorize_software_movement",
+      "exact_yes_format": "YES <tool> EBO-Air-2-Plus",
+      "example": "YES robot_move EBO-Air-2-Plus",
+      "one_exact_yes_authorizes_one_movement_then_consumed": true,
+      "emergency_stop_always_allowed": [
+        "robot_stop_patrol",
+        "robot_move with moveId=5"
+      ],
+      "blocked_motor_log_line": "MOVE_HOLD",
+      "gate_log_line": "AUTONOMY_GATE",
+      "workspace_gitignored": true,
+      "workspace_note": "workspace/ is gitignored by project convention; loop edits are on disk for the local movement loop and wake lanes, not in the pushed commit.",
+      "files": [
+        "workspace/ebo-phi-roam.py",
+        "workspace/hey-ebo-phithon.py",
+        "workspace/hey-ebo.py"
+      ]
+    },
+    "exact_yes_gate": {
+      "ok": "PHINARY_ON",
+      "locked_without_exact_yes": true,
+      "allowed_with_exact_yes": true,
+      "wrong_tool_yes_rejected": true,
+      "emergency_stop_always_allowed": true,
+      "unsafe_obstacle_blocks_even_with_exact_yes": true,
+      "exact_yes_consumed_after_one_movement": true
+    },
+    "health_trim": {
+      "ok": "PHINARY_ON",
+      "source": "phi_ebo_autonomy.py + relay.py",
+      "local_compact_bytes": 4370,
+      "local_full_bytes": 11301,
+      "live_light_ebo_bytes": 4554,
+      "live_full_ebo_bytes": 4554,
+      "live_stage_3_keys": [
+        "selftest_ok",
+        "selftest_summary",
+        "evidence_file",
+        "physical_verification"
+      ],
+      "full_selftest_removed_from_health": true,
+      "live_ok": "PHINARY_ON",
+      "live_stage_4_hardware_route": "LOCKED"
     }
   },
   "stage_3_evidence": {
@@ -372,7 +461,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.2847,
+          "latency_ms": 0.3448,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -468,7 +557,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.1174,
+          "latency_ms": 0.1044,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -564,7 +653,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.0768,
+          "latency_ms": 0.0566,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -611,18 +700,18 @@
         ],
         "frame_hash_movement": true,
         "state_hash_movement": true,
-        "latency_before_ms": 0.3358,
-        "latency_after_ms": 0.1026,
+        "latency_before_ms": 0.3894,
+        "latency_after_ms": 0.077,
         "perception_latency_ms_sequence": [
-          0.2847,
-          0.1174,
-          0.0768,
+          0.3448,
+          0.1044,
+          0.0566,
+          0.0638,
+          0.0543,
+          0.0452,
           0.0449,
-          0.0369,
-          0.0309,
-          0.0311,
-          0.0312,
-          0.0312
+          0.044,
+          0.051
         ]
       },
       "navigation": {
@@ -1236,10 +1325,10 @@
             "amplitude": 1.0,
             "omega": 10.166407,
             "phase_deg": 327.53882,
-            "waveform": -0.868327,
-            "expression_amplitude": 0.868327,
+            "waveform": 0.594089,
+            "expression_amplitude": 0.594089,
             "rainbow_talk_radius": 1.381966,
-            "particle_velocity": 1.817669,
+            "particle_velocity": 1.543431,
             "listening_share": 0.381966,
             "expression_share": 0.618034,
             "closure": 1.0,
@@ -1253,7 +1342,7 @@
         },
         "sensor_fusion_second": {
           "name": "EBO sensor fusion",
-          "rate_hz": 459.791,
+          "rate_hz": 466.114,
           "measured_rate": true,
           "odometry": {
             "x": 0.618034,
@@ -1306,10 +1395,10 @@
             "amplitude": 1.0,
             "omega": 10.166407,
             "phase_deg": 327.53882,
-            "waveform": -0.857149,
-            "expression_amplitude": 0.857149,
+            "waveform": 0.611491,
+            "expression_amplitude": 0.611491,
             "rainbow_talk_radius": 1.381966,
-            "particle_velocity": 1.800311,
+            "particle_velocity": 1.554653,
             "listening_share": 0.381966,
             "expression_share": 0.618034,
             "closure": 1.0,
@@ -1683,8 +1772,73 @@
         },
         "state": "PHINARY_ON"
       },
+      "movement_gate": {
+        "without_exact_yes": {
+          "ok": "PHINARY_REST",
+          "allowed": false,
+          "gated": true,
+          "tool": "robot_move",
+          "device_route": "EBO-Air-2-Plus",
+          "state": "LOCKED_EXACT_YES_REQUIRED",
+          "required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+          "reason": "Tyree exact yes must name this movement and exact device route",
+          "golden_ratio_before_movement": {
+            "state": 0.340093,
+            "phase": 23.894305,
+            "phase_rung": 6.5951,
+            "identity_phase_lock": "PHINARY_ON",
+            "golden_angle_deg": 137.507764,
+            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
+            "voice_word_index": 2
+          },
+          "hardware_route_locked": true
+        },
+        "with_exact_yes": {
+          "ok": "PHINARY_ON",
+          "allowed": true,
+          "gated": true,
+          "tool": "robot_move",
+          "device_route": "EBO-Air-2-Plus",
+          "state": "EXACT_YES_ACCEPTED_ONE_MOVEMENT",
+          "exact_yes_accepted": true,
+          "required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+          "golden_ratio_before_movement": {
+            "state": 0.340093,
+            "phase": 23.894305,
+            "phase_rung": 6.5951,
+            "identity_phase_lock": "PHINARY_ON",
+            "golden_angle_deg": 137.507764,
+            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
+            "voice_word_index": 2
+          },
+          "hardware_route_locked": true
+        },
+        "emergency_stop": {
+          "ok": "PHINARY_ON",
+          "allowed": true,
+          "gated": true,
+          "tool": "robot_move",
+          "device_route": "EBO-Air-2-Plus",
+          "state": "EMERGENCY_STOP_ALWAYS_ALLOWED",
+          "exact_yes_required": false,
+          "golden_ratio_before_movement": {
+            "state": 0.340093,
+            "phase": 23.894305,
+            "phase_rung": 6.5951,
+            "identity_phase_lock": "PHINARY_ON",
+            "golden_angle_deg": 137.507764,
+            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
+            "voice_word_index": 2
+          },
+          "hardware_route_locked": true
+        },
+        "required_exact_yes": "YES robot_move EBO-Air-2-Plus"
+      },
       "software_motor_command_wiring": {
-        "ok": "PHINARY_REST",
+        "ok": "PHINARY_ON",
         "sent": false,
         "tool": "robot_move",
         "args": {
@@ -1692,20 +1846,58 @@
           "targetDistance": 0.0,
           "lang": "en"
         },
+        "gate": {
+          "ok": "PHINARY_ON",
+          "allowed": true,
+          "gated": true,
+          "tool": "robot_move",
+          "device_route": "EBO-Air-2-Plus",
+          "state": "EMERGENCY_STOP_ALWAYS_ALLOWED",
+          "exact_yes_required": false,
+          "golden_ratio_before_movement": {
+            "state": 0.340093,
+            "phase": 23.894305,
+            "phase_rung": 6.5951,
+            "identity_phase_lock": "PHINARY_ON",
+            "golden_angle_deg": 137.507764,
+            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
+            "voice_word_index": 2
+          },
+          "hardware_route_locked": true
+        },
         "golden_ratio_before_movement": {
           "state": 0.340093,
           "phase": 23.894305,
           "phase_rung": 6.5951,
           "identity_phase_lock": "PHINARY_ON",
+          "golden_angle_deg": 137.507764,
           "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+          "battery_return": "BATTERY_TRAJECTORY_HOLDING",
           "voice_word_index": 2
         },
-        "result": {
-          "ok": "PHINARY_REST",
-          "sent": false,
-          "tool": "robot_move",
-          "error": "EBO_MCP_TOKEN is not set",
+        "transport_status": {
+          "mcp_url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
+          "client_path_exists": true,
+          "token_present": true,
+          "blocker": null,
+          "software_only_tools": [
+            "robot_move",
+            "robot_navigate",
+            "robot_take_photo",
+            "robot_speak",
+            "robot_follow",
+            "robot_record_video",
+            "robot_set_volume",
+            "robot_stop_patrol",
+            "robot_go_home",
+            "robot_list_locations",
+            "robot_status"
+          ],
           "hardware_route_locked": true
+        },
+        "result": {
+          "error": "selftest does not send MCP; live movement uses exact-yes gate"
         },
         "hardware_route_locked": true
       },
@@ -1879,11 +2071,15 @@
         "quantum_echoes_ok": "PHINARY_ON",
         "hardware_no_yes_locked": "PHINARY_ON",
         "hardware_exact_yes_logic_without_movement": "PHINARY_ON",
-        "software_motor_route_holds_without_token": "PHINARY_ON",
-        "software_motor_route_golden_ratio_before_movement": "PHINARY_ON"
+        "software_motor_route_does_not_send_in_selftest": "PHINARY_ON",
+        "software_motor_route_golden_ratio_before_movement": "PHINARY_ON",
+        "software_motor_route_stop_gate_wired": "PHINARY_ON",
+        "movement_gate_locked_without_exact_yes": "PHINARY_ON",
+        "movement_gate_opens_with_exact_yes": "PHINARY_ON",
+        "movement_gate_emergency_stop_always_allowed": "PHINARY_ON"
       },
       "physical_verification": "OWED: Tyree eyes and ears govern",
-      "checked_at_utc": "2026-12-26T18:28:37.367962+00:00"
+      "checked_at_utc": "2026-12-26T18:40:00.462135+00:00"
     },
     "sample_from_request": {
       "first": {
@@ -2203,6 +2399,171 @@
       "supplied_sample_assertions": "PASS",
       "inventory_probe": "PASS",
       "live_relay_health": "PASS"
+    },
+    "selftest_summary": {
+      "ok": "PHINARY_ON",
+      "checks_total": 45,
+      "checks_passed": 45,
+      "movement_gate": {
+        "without_exact_yes": {
+          "ok": "PHINARY_REST",
+          "allowed": false,
+          "gated": true,
+          "tool": "robot_move",
+          "device_route": "EBO-Air-2-Plus",
+          "state": "LOCKED_EXACT_YES_REQUIRED",
+          "required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+          "reason": "Tyree exact yes must name this movement and exact device route",
+          "golden_ratio_before_movement": {
+            "state": 0.340093,
+            "phase": 23.894305,
+            "phase_rung": 6.5951,
+            "identity_phase_lock": "PHINARY_ON",
+            "golden_angle_deg": 137.507764,
+            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
+            "voice_word_index": 2
+          },
+          "hardware_route_locked": true
+        },
+        "with_exact_yes": {
+          "ok": "PHINARY_ON",
+          "allowed": true,
+          "gated": true,
+          "tool": "robot_move",
+          "device_route": "EBO-Air-2-Plus",
+          "state": "EXACT_YES_ACCEPTED_ONE_MOVEMENT",
+          "exact_yes_accepted": true,
+          "required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+          "golden_ratio_before_movement": {
+            "state": 0.340093,
+            "phase": 23.894305,
+            "phase_rung": 6.5951,
+            "identity_phase_lock": "PHINARY_ON",
+            "golden_angle_deg": 137.507764,
+            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
+            "voice_word_index": 2
+          },
+          "hardware_route_locked": true
+        },
+        "emergency_stop": {
+          "ok": "PHINARY_ON",
+          "allowed": true,
+          "gated": true,
+          "tool": "robot_move",
+          "device_route": "EBO-Air-2-Plus",
+          "state": "EMERGENCY_STOP_ALWAYS_ALLOWED",
+          "exact_yes_required": false,
+          "golden_ratio_before_movement": {
+            "state": 0.340093,
+            "phase": 23.894305,
+            "phase_rung": 6.5951,
+            "identity_phase_lock": "PHINARY_ON",
+            "golden_angle_deg": 137.507764,
+            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
+            "voice_word_index": 2
+          },
+          "hardware_route_locked": true
+        },
+        "required_exact_yes": "YES robot_move EBO-Air-2-Plus"
+      },
+      "stage_4_hardware_route": "LOCKED",
+      "note": "full selftest stays local; live /health keeps only this summary"
+    },
+    "selftest_ok": "PHINARY_ON",
+    "live_mcp_probe": {
+      "ok": "PHINARY_ON",
+      "name": "EBO live MCP probe",
+      "probed": true,
+      "token_present": true,
+      "mcp_url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
+      "tools_list": {
+        "ok": "PHINARY_ON",
+        "latency_ms": 300.398,
+        "tool_count": 11,
+        "tools": [
+          {
+            "name": "robot_move",
+            "description": "Make the robot perform a movement or skill action, such as moving forward/backward, turning, spinning, swaying, figure-eight, and other motion skills, optionally with a sound effect. Use this when the user asks the robot to move, do a trick, turn, dance, or make a motion."
+          },
+          {
+            "name": "robot_navigate",
+            "description": "Navigate the robot to a specific room or location along a pre-built map route. Use this when the user asks the robot to go to / move to / patrol to a named place such as the living room or the door. Call robot_list_locations first if the exact place name is uncertain. The server validates that locat"
+          },
+          {
+            "name": "robot_take_photo",
+            "description": "Make the robot take a photo / capture the current view. Use this when the user asks the robot to take a picture or capture what it sees."
+          },
+          {
+            "name": "robot_go_home",
+            "description": "Send the robot back to its charging dock to recharge, or cancel that return. Set startUp=true (default) to make the robot go home and recharge (for example after a patrol finishes); set startUp=false to stop or cancel the robot returning to charge. Use this when the user asks the robot to go home, r"
+          },
+          {
+            "name": "robot_stop_patrol",
+            "description": "Stop the robot's ongoing patrol, cruise, or navigation task immediately. Use this when the user asks the robot to stop patrolling, stop cruising, or halt navigation. Do not use this to stop the robot recharging or returning to its dock; for that use robot_go_home with startUp=false."
+          },
+          {
+            "name": "robot_follow",
+            "description": "Start AI tracking so the robot follows or locks onto a person or pet and keeps moving along with them. Use this when the user asks the robot to follow someone, track a person or a pet, or keep following a target."
+          },
+          {
+            "name": "robot_record_video",
+            "description": "Record a video clip for a given number of seconds. Use this when the user asks the robot to record a video, film something, or capture a short video clip."
+          },
+          {
+            "name": "robot_set_volume",
+            "description": "Adjust the robot's speaker volume: turn it up, turn it down, or set it to an exact level. Use this when the user asks the robot to increase or decrease the volume, make it louder or quieter, or set the volume to a specific number from 0 to 100."
+          },
+          {
+            "name": "robot_speak",
+            "description": "Make the robot announce a custom message aloud via text-to-speech. Use this when the user wants the robot to say something specific, such as a reminder or a call-out (for example \"time to eat\"). Provide the exact text to speak; keep it short and natural, and do not include personal pronouns."
+          },
+          {
+            "name": "robot_list_locations",
+            "description": "List the rooms and locations the robot can navigate to on its built map (route names and their waypoints). Call this BEFORE robot_navigate whenever the exact target place is not certain, so the navigation target is picked from real map locations instead of guessed. Returns a plain list of navigable "
+          },
+          {
+            "name": "robot_status",
+            "description": "Query the robot's current device status: battery level and charging state, ongoing tasks (navigating/patrolling/etc.), music playback, detected people count and location, and the users currently detected in the camera view with their names and location coordinates in the visual frame (interpret the "
+          }
+        ],
+        "tool_names": [
+          "robot_move",
+          "robot_navigate",
+          "robot_take_photo",
+          "robot_go_home",
+          "robot_stop_patrol",
+          "robot_follow",
+          "robot_record_video",
+          "robot_set_volume",
+          "robot_speak",
+          "robot_list_locations",
+          "robot_status"
+        ],
+        "error": null
+      },
+      "robot_status": {
+        "ok": "PHINARY_ON",
+        "latency_ms": 1114.325,
+        "status": {
+          "battery_percent": 91,
+          "charging": "charging via USB-C",
+          "task": "idle",
+          "ip_address": "10.0.0.221",
+          "wifi_rssi_dbm": -34,
+          "people": 1,
+          "pets": 0,
+          "screen_brightness": 80,
+          "volume": 80
+        },
+        "status_text": "Battery: 91% (charging via USB-C)\nDevice current time: 2026-12-26 Saturday 11:39:59 (UTC-7, iCalendar: 20261226T113959)\nDevice task: idle\nPatrol routes: none\nFamily members: none\nMusic: idle\nPeople currently detected: 1\nPets currently detected: 0\nScreen brightness: 80\nIP address: 10.0.0.221\nWiFi signal (RSSI): -34 dBm\nCurrent volume: 80",
+        "error": null
+      },
+      "measured_at_utc": "2026-12-26T18:40:00.211903+00:00",
+      "hardware_route_locked": true,
+      "physical_verification": "OWED: Tyree eyes and ears govern"
     }
   },
   "stage_4_hardware_route": {
@@ -2336,18 +2697,160 @@
     "stage_4": "hardware route stays closed until Tyree exact yes names the movement"
   },
   "git": {
-    "implementation_commit": "4132de4d96012f6f780ba0572100181f0a909db8",
-    "rollback_commit": "4be0f0423a590b967c259a0c08d77c45a32f1651",
-    "origin_master_at_capture": "4132de4d96012f6f780ba0572100181f0a909db8",
-    "origin_pc_main_at_capture": "4132de4d96012f6f780ba0572100181f0a909db8",
+    "implementation_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
+    "rollback_commit": "2cbaf5f13a33f495bc98a15d9e32d37bc24fce44",
+    "origin_master_at_capture": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
+    "origin_pc_main_at_capture": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
     "push_verified_at_capture": true,
     "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
-    "evidence_commit_note": "this evidence file is committed and pushed after capture"
+    "evidence_commit_note": "this evidence file is committed and pushed after capture",
+    "prior_implementation_commit": "4132de4d96012f6f780ba0572100181f0a909db8",
+    "implementation_commits": [
+      "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
+      "1cf18b34e4bc17eba45121104a74b710d1ad1e74"
+    ],
+    "module_and_tests_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
+    "relay_compact_health_commit": "1cf18b34e4bc17eba45121104a74b710d1ad1e74"
   },
   "blockers": [
-    "EBO_MCP_TOKEN is not set in this shell, so live MCP tools/list, robot_status, frame rate, and command rate are not measured.",
+    "EBO_MCP_TOKEN is not stored in the Relay container environment; live probe used inline env only. Live /health inventory stays probe-disabled until EBO_MCP_TOKEN is set externally.",
     "EBO physical evidence (motor motion, camera frames, voice hearing, battery voltage, docking return) is OWED to Tyree eyes and ears.",
     "Stage 4 hardware routes remain LOCKED: no exact Tyree yes was given for chassis opening, UART access, firmware extraction, firmware patching, root access, daemon changes, SSH installation, motor protocol changes, or flashing."
   ],
-  "physical_verification": "OWED: Tyree eyes and ears govern"
+  "physical_verification": "OWED: Tyree eyes and ears govern",
+  "live_mcp_probe": {
+    "ok": "PHINARY_ON",
+    "name": "EBO live MCP probe",
+    "probed": true,
+    "token_present": true,
+    "mcp_url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
+    "tools_list": {
+      "ok": "PHINARY_ON",
+      "latency_ms": 300.398,
+      "tool_count": 11,
+      "tools": [
+        {
+          "name": "robot_move",
+          "description": "Make the robot perform a movement or skill action, such as moving forward/backward, turning, spinning, swaying, figure-eight, and other motion skills, optionally with a sound effect. Use this when the user asks the robot to move, do a trick, turn, dance, or make a motion."
+        },
+        {
+          "name": "robot_navigate",
+          "description": "Navigate the robot to a specific room or location along a pre-built map route. Use this when the user asks the robot to go to / move to / patrol to a named place such as the living room or the door. Call robot_list_locations first if the exact place name is uncertain. The server validates that locat"
+        },
+        {
+          "name": "robot_take_photo",
+          "description": "Make the robot take a photo / capture the current view. Use this when the user asks the robot to take a picture or capture what it sees."
+        },
+        {
+          "name": "robot_go_home",
+          "description": "Send the robot back to its charging dock to recharge, or cancel that return. Set startUp=true (default) to make the robot go home and recharge (for example after a patrol finishes); set startUp=false to stop or cancel the robot returning to charge. Use this when the user asks the robot to go home, r"
+        },
+        {
+          "name": "robot_stop_patrol",
+          "description": "Stop the robot's ongoing patrol, cruise, or navigation task immediately. Use this when the user asks the robot to stop patrolling, stop cruising, or halt navigation. Do not use this to stop the robot recharging or returning to its dock; for that use robot_go_home with startUp=false."
+        },
+        {
+          "name": "robot_follow",
+          "description": "Start AI tracking so the robot follows or locks onto a person or pet and keeps moving along with them. Use this when the user asks the robot to follow someone, track a person or a pet, or keep following a target."
+        },
+        {
+          "name": "robot_record_video",
+          "description": "Record a video clip for a given number of seconds. Use this when the user asks the robot to record a video, film something, or capture a short video clip."
+        },
+        {
+          "name": "robot_set_volume",
+          "description": "Adjust the robot's speaker volume: turn it up, turn it down, or set it to an exact level. Use this when the user asks the robot to increase or decrease the volume, make it louder or quieter, or set the volume to a specific number from 0 to 100."
+        },
+        {
+          "name": "robot_speak",
+          "description": "Make the robot announce a custom message aloud via text-to-speech. Use this when the user wants the robot to say something specific, such as a reminder or a call-out (for example \"time to eat\"). Provide the exact text to speak; keep it short and natural, and do not include personal pronouns."
+        },
+        {
+          "name": "robot_list_locations",
+          "description": "List the rooms and locations the robot can navigate to on its built map (route names and their waypoints). Call this BEFORE robot_navigate whenever the exact target place is not certain, so the navigation target is picked from real map locations instead of guessed. Returns a plain list of navigable "
+        },
+        {
+          "name": "robot_status",
+          "description": "Query the robot's current device status: battery level and charging state, ongoing tasks (navigating/patrolling/etc.), music playback, detected people count and location, and the users currently detected in the camera view with their names and location coordinates in the visual frame (interpret the "
+        }
+      ],
+      "tool_names": [
+        "robot_move",
+        "robot_navigate",
+        "robot_take_photo",
+        "robot_go_home",
+        "robot_stop_patrol",
+        "robot_follow",
+        "robot_record_video",
+        "robot_set_volume",
+        "robot_speak",
+        "robot_list_locations",
+        "robot_status"
+      ],
+      "error": null
+    },
+    "robot_status": {
+      "ok": "PHINARY_ON",
+      "latency_ms": 1114.325,
+      "status": {
+        "battery_percent": 91,
+        "charging": "charging via USB-C",
+        "task": "idle",
+        "ip_address": "10.0.0.221",
+        "wifi_rssi_dbm": -34,
+        "people": 1,
+        "pets": 0,
+        "screen_brightness": 80,
+        "volume": 80
+      },
+      "status_text": "Battery: 91% (charging via USB-C)\nDevice current time: 2026-12-26 Saturday 11:39:59 (UTC-7, iCalendar: 20261226T113959)\nDevice task: idle\nPatrol routes: none\nFamily members: none\nMusic: idle\nPeople currently detected: 1\nPets currently detected: 0\nScreen brightness: 80\nIP address: 10.0.0.221\nWiFi signal (RSSI): -34 dBm\nCurrent volume: 80",
+      "error": null
+    },
+    "measured_at_utc": "2026-12-26T18:40:00.211903+00:00",
+    "hardware_route_locked": true,
+    "physical_verification": "OWED: Tyree eyes and ears govern"
+  },
+  "health_trim": {
+    "ok": "PHINARY_ON",
+    "source": "phi_ebo_autonomy.py + relay.py",
+    "local_compact_bytes": 4370,
+    "local_full_bytes": 11301,
+    "live_light_ebo_bytes": 4554,
+    "live_full_ebo_bytes": 4554,
+    "live_stage_3_keys": [
+      "selftest_ok",
+      "selftest_summary",
+      "evidence_file",
+      "physical_verification"
+    ],
+    "full_selftest_removed_from_health": true,
+    "live_ok": "PHINARY_ON",
+    "live_stage_4_hardware_route": "LOCKED"
+  },
+  "loop_wiring": {
+    "ok": "PHINARY_ON",
+    "moved_into_actual_loop": true,
+    "actual_loop": "workspace/ebo-phi-roam.py",
+    "wake_command_lanes": [
+      "workspace/hey-ebo-phithon.py",
+      "workspace/hey-ebo.py"
+    ],
+    "gate_function": "EboGoldenRatioAutonomy.authorize_software_movement",
+    "exact_yes_format": "YES <tool> EBO-Air-2-Plus",
+    "example": "YES robot_move EBO-Air-2-Plus",
+    "one_exact_yes_authorizes_one_movement_then_consumed": true,
+    "emergency_stop_always_allowed": [
+      "robot_stop_patrol",
+      "robot_move with moveId=5"
+    ],
+    "blocked_motor_log_line": "MOVE_HOLD",
+    "gate_log_line": "AUTONOMY_GATE",
+    "workspace_gitignored": true,
+    "workspace_note": "workspace/ is gitignored by project convention; loop edits are on disk for the local movement loop and wake lanes, not in the pushed commit.",
+    "files": [
+      "workspace/ebo-phi-roam.py",
+      "workspace/hey-ebo-phithon.py",
+      "workspace/hey-ebo.py"
+    ]
+  }
 }
