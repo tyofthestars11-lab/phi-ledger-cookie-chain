@@ -1,0 +1,624 @@
+{
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "approval_phrase_used": "I approve a safe cache clean up for Buffy",
+  "phi": 1.618034,
+  "golden_angle_degrees": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "available_floor_gb": 6.111456,
+  "working_ceiling_gb": 9.888544,
+  "cleanup": {
+    "executed": true,
+    "removed_files_by_file_loop": 5627,
+    "removed_gigabytes_by_file_loop": 1.633863,
+    "skipped_locked": 32,
+    "commands": [
+      {
+        "command": [
+          "python",
+          "-m",
+          "pip",
+          "cache",
+          "purge"
+        ],
+        "status": "ran",
+        "returncode": 0,
+        "stdout_tail": "Files removed: 2132 (1116.6 MB)\nDirectories removed: 17",
+        "stderr_tail": ""
+      },
+      {
+        "command": [
+          "npm",
+          "cache",
+          "clean",
+          "--force"
+        ],
+        "status": "tool_absent",
+        "returncode": null,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      {
+        "command": [
+          "pnpm",
+          "store",
+          "prune"
+        ],
+        "status": "tool_absent",
+        "returncode": null,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      {
+        "command": [
+          "yarn",
+          "cache",
+          "clean"
+        ],
+        "status": "tool_absent",
+        "returncode": null,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      {
+        "command": [
+          "docker",
+          "builder",
+          "prune",
+          "--force"
+        ],
+        "status": "ran",
+        "returncode": 0,
+        "stdout_tail": "38o21k               \ttrue \t2.002MB   \tLess than a second ago\nsemgl5f2jvndsxcxx6j9mxdrv               \ttrue \t391.2kB   \tLess than a second ago\nn73i5u0arzga3t7c2whvt5od9               \ttrue \t385.5kB   \tLess than a second ago\nt5lms4ufsc383d83ondg56lnm               \ttrue \t3.161MB   \tLess than a second ago\nn31z9jogxe42js6c47gxca7rq               \ttrue \t3.039MB   \tLess than a second ago\nTotal:\t21.29GB",
+        "stderr_tail": ""
+      }
+    ]
+  },
+  "cache_manifest": {
+    "before_gigabytes": 3.067296,
+    "before_files": 13845,
+    "after_gigabytes": 0.316848,
+    "after_files": 6082,
+    "before": [
+      {
+        "files": 11468,
+        "gigabytes": 1.931519,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp"
+      },
+      {
+        "files": 2143,
+        "gigabytes": 1.116586,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache"
+      },
+      {
+        "files": 33,
+        "gigabytes": 0.012088,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\Microsoft\\Windows\\Explorer"
+      },
+      {
+        "files": 53,
+        "gigabytes": 0.003715,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\D3DSCache"
+      },
+      {
+        "files": 145,
+        "gigabytes": 0.003383,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\AMD\\DxCache"
+      },
+      {
+        "files": 3,
+        "gigabytes": 5e-06,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\Microsoft\\Windows\\INetCache"
+      },
+      {
+        "files": 0,
+        "gigabytes": 0.0,
+        "path": "C:\\Users\\tyoft\\.cache"
+      }
+    ],
+    "after": [
+      {
+        "files": 6057,
+        "gigabytes": 0.316381,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp"
+      },
+      {
+        "files": 25,
+        "gigabytes": 0.000467,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\AMD\\DxCache"
+      },
+      {
+        "files": 0,
+        "gigabytes": 0.0,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache"
+      },
+      {
+        "files": 0,
+        "gigabytes": 0.0,
+        "path": "C:\\Users\\tyoft\\.cache"
+      },
+      {
+        "files": 0,
+        "gigabytes": 0.0,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\Microsoft\\Windows\\INetCache"
+      },
+      {
+        "files": 0,
+        "gigabytes": 0.0,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\Microsoft\\Windows\\Explorer"
+      },
+      {
+        "files": 0,
+        "gigabytes": 0.0,
+        "path": "C:\\Users\\tyoft\\AppData\\Local\\D3DSCache"
+      }
+    ]
+  },
+  "disk": {
+    "before_free_gb": 323.826,
+    "after_free_gb": 326.383,
+    "net_host_freed_gb": 2.557,
+    "docker_build_cache_logical_removed_gb": 21.29,
+    "docker_build_cache_after": [
+      "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE",
+      "Images          6         5         3.762GB   2.198MB (0%)",
+      "Containers      5         5         1.804GB   0B (0%)",
+      "Local Volumes   1         1         2.638MB   0B (0%)",
+      "Build Cache     18        0         1.223GB   0B"
+    ],
+    "note": "Docker builder prune removed 21.29 GB of build cache inside the Docker VM. Host C: free space rose only 2.557 GB because the Docker Desktop WSL virtual disk does not auto-compact on the host."
+  },
+  "memory": {
+    "before": {
+      "total_visible_mb": 15993.9,
+      "free_physical_mb": 1639.1,
+      "total_virtual_mb": 61303.7,
+      "free_virtual_mb": 28369.9,
+      "available_mb": 1523,
+      "committed_bytes": 34572247040,
+      "cache_bytes": 84135936,
+      "standby_core_bytes": 129445888,
+      "standby_normal_bytes": 1466191872,
+      "standby_reserve_bytes": 0,
+      "modified_page_list_bytes": 36495360,
+      "pool_paged_bytes": 997679104,
+      "pool_nonpaged_bytes": 1181257728,
+      "page_reads_per_sec": 0
+    },
+    "after": {
+      "total_visible_mb": 15993.9,
+      "free_physical_mb": 1491,
+      "total_virtual_mb": 61303.7,
+      "free_virtual_mb": 28383.4,
+      "available_mb": 1480,
+      "committed_bytes": 34533769216,
+      "cache_bytes": 121974784,
+      "standby_core_bytes": 129728512,
+      "standby_normal_bytes": 1342631936,
+      "standby_reserve_bytes": 65564672,
+      "modified_page_list_bytes": 62177280,
+      "pool_paged_bytes": 968601600,
+      "pool_nonpaged_bytes": 1167863808,
+      "page_reads_per_sec": 3
+    },
+    "before_pagefile": [
+      {
+        "name": "C:\\pagefile.sys",
+        "allocated_mb": 45309,
+        "current_mb": 5605,
+        "peak_mb": 13885
+      }
+    ],
+    "after_pagefile": [
+      {
+        "name": "C:\\pagefile.sys",
+        "allocated_mb": 45309,
+        "current_mb": 5601,
+        "peak_mb": 13885
+      }
+    ],
+    "before_available_mb": 1523,
+    "after_available_mb": 1480,
+    "available_change_mb": -43,
+    "available_below_floor": true,
+    "gpu": [
+      {
+        "name": "AMD Radeon(TM) 890M Graphics",
+        "adapter_ram_mb": 4095
+      }
+    ],
+    "nvidia_smi": null
+  },
+  "root_cause": {
+    "top_processes_after": [
+      {
+        "name": "vmmemWSL",
+        "id": 20328,
+        "ws_mb": 3322.5,
+        "private_mb": 5505.5
+      },
+      {
+        "name": "Memory Compression",
+        "id": 4416,
+        "ws_mb": 3081.1,
+        "private_mb": 20.9
+      },
+      {
+        "name": "MsMpEng",
+        "id": 6228,
+        "ws_mb": 266.3,
+        "private_mb": 448.6
+      },
+      {
+        "name": "com.docker.backend",
+        "id": 8452,
+        "ws_mb": 137.8,
+        "private_mb": 192.2
+      },
+      {
+        "name": "bun",
+        "id": 26512,
+        "ws_mb": 134.9,
+        "private_mb": 484.7
+      }
+    ],
+    "process_growth_before": [
+      {
+        "process": "vmmemWSL",
+        "samples_gb": [
+          3.161022,
+          3.160442,
+          3.160618
+        ],
+        "latest_gb": 3.160618,
+        "slope_gb_per_sample": -0.000202
+      },
+      {
+        "process": "Memory Compression",
+        "samples_gb": [
+          3.048195,
+          3.048241,
+          3.048275
+        ],
+        "latest_gb": 3.048275,
+        "slope_gb_per_sample": 4e-05
+      },
+      {
+        "process": "MsMpEng",
+        "samples_gb": [
+          0.285084,
+          0.281403,
+          0.281528
+        ],
+        "latest_gb": 0.281528,
+        "slope_gb_per_sample": -0.001778
+      },
+      {
+        "process": "bun",
+        "samples_gb": [
+          0.132816,
+          0.133038,
+          0.132938
+        ],
+        "latest_gb": 0.132938,
+        "slope_gb_per_sample": 6.1e-05
+      },
+      {
+        "process": "com.docker.backend",
+        "samples_gb": [
+          0.126141,
+          0.13744,
+          0.127155
+        ],
+        "latest_gb": 0.127155,
+        "slope_gb_per_sample": 0.000507
+      },
+      {
+        "process": "Taskmgr",
+        "samples_gb": [
+          0.092415,
+          0.092781,
+          0.092712
+        ],
+        "latest_gb": 0.092712,
+        "slope_gb_per_sample": 0.000149
+      },
+      {
+        "process": "powershell",
+        "samples_gb": [
+          0.088715,
+          0.088806,
+          0.092327
+        ],
+        "latest_gb": 0.092327,
+        "slope_gb_per_sample": 0.001806
+      },
+      {
+        "process": "explorer",
+        "samples_gb": [
+          0.084808,
+          0.084877,
+          0.084866
+        ],
+        "latest_gb": 0.084866,
+        "slope_gb_per_sample": 2.9e-05
+      }
+    ],
+    "process_growth_after": [
+      {
+        "process": "vmmemWSL",
+        "samples_gb": [
+          3.244625,
+          3.242855,
+          3.234535
+        ],
+        "latest_gb": 3.234535,
+        "slope_gb_per_sample": -0.005045
+      },
+      {
+        "process": "Memory Compression",
+        "samples_gb": [
+          3.008839,
+          3.025646,
+          3.020069
+        ],
+        "latest_gb": 3.020069,
+        "slope_gb_per_sample": 0.005615
+      },
+      {
+        "process": "MsMpEng",
+        "samples_gb": [
+          0.260067,
+          0.257431,
+          0.256207
+        ],
+        "latest_gb": 0.256207,
+        "slope_gb_per_sample": -0.00193
+      },
+      {
+        "process": "com.docker.backend",
+        "samples_gb": [
+          0.134594,
+          0.135124,
+          0.130856
+        ],
+        "latest_gb": 0.130856,
+        "slope_gb_per_sample": -0.001869
+      },
+      {
+        "process": "bun",
+        "samples_gb": [
+          0.131756,
+          0.131626,
+          0.131565
+        ],
+        "latest_gb": 0.131565,
+        "slope_gb_per_sample": -9.6e-05
+      },
+      {
+        "process": "powershell",
+        "samples_gb": [
+          0.09745,
+          0.097542,
+          0.095184
+        ],
+        "latest_gb": 0.095184,
+        "slope_gb_per_sample": -0.001133
+      },
+      {
+        "process": "Taskmgr",
+        "samples_gb": [
+          0.093079,
+          0.093075,
+          0.09306
+        ],
+        "latest_gb": 0.09306,
+        "slope_gb_per_sample": -9e-06
+      },
+      {
+        "process": "explorer",
+        "samples_gb": [
+          0.088623,
+          0.088623,
+          0.088631
+        ],
+        "latest_gb": 0.088631,
+        "slope_gb_per_sample": 4e-06
+      }
+    ],
+    "docker_stats_before": [
+      "uptime-kuma|144.4MiB / 7.566GiB|0.58%",
+      "ultima-astra-relay|773.3MiB / 7.566GiB|98.75%",
+      "ultima-astra-visualizer|14.28MiB / 7.566GiB|0.01%",
+      "ultima-astra-worker|14.53MiB / 7.566GiB|0.02%",
+      "ultima-astra-clock|14.16MiB / 7.566GiB|0.01%"
+    ],
+    "docker_stats_after": [
+      "uptime-kuma|145.8MiB / 7.566GiB|0.58%",
+      "ultima-astra-relay|733.5MiB / 7.566GiB|99.15%",
+      "ultima-astra-visualizer|14.28MiB / 7.566GiB|0.01%",
+      "ultima-astra-worker|14.53MiB / 7.566GiB|0.02%",
+      "ultima-astra-clock|14.16MiB / 7.566GiB|0.01%"
+    ],
+    "finding": "Available memory stayed below the 6.111456 GB floor. The largest residents are vmmemWSL (3.32 GB working set, 5.51 GB private) and Memory Compression (3.08 GB). Committed memory is about 34.5 GB on 15.62 GiB visible RAM. The relay container is using 733.5 MiB and about 99% CPU. Safe cache cleanup freed disk and cache, not RAM. Process or container movement remains outside safe cache scope and returns toward Tyree yes."
+  },
+  "preserved": {
+    "huggingface_cache_files": 43,
+    "huggingface_config_kept": true,
+    "huggingface_note": "C:/Users/tyoft/.cache/huggingface protected from cleanup (Florence-2, faster-whisper, .agent_harnesses.json).",
+    "ollama_tags": [
+      "tyree-sensenova:latest",
+      "qwen2.5vl:7b",
+      "qwen-phi:latest",
+      "tyree-phi:latest",
+      "tyree-phi-pre-shared-prefix:latest",
+      "qwen3.5:9b",
+      "gemma3:4b",
+      "willow:latest",
+      "gemma3:12b"
+    ],
+    "ollama_resident": [
+      {
+        "name": "tyree-phi:latest",
+        "size_vram_bytes": 2922328882
+      }
+    ],
+    "ollama_one_token": "OK",
+    "docker_containers": [
+      "uptime-kuma",
+      "ultima-astra-relay",
+      "ultima-astra-visualizer",
+      "ultima-astra-worker",
+      "ultima-astra-clock"
+    ],
+    "docker_images": [
+      "ultima_astra_stack-relay:latest",
+      "ultima_astra_stack-visualizer:latest",
+      "ultima_astra_stack-clock:latest",
+      "ultima_astra_stack-worker:latest",
+      "python:3.12-slim",
+      "louislam/uptime-kuma:2.5.13"
+    ],
+    "docker_volumes": [
+      "uptime-kuma"
+    ],
+    "relay_health": {
+      "ok": "PHINARY_ON",
+      "light": "PHINARY_ON",
+      "relay_always_on": "PHINARY_ON",
+      "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
+      "at": 1798250940.7273867,
+      "live_working_ctx": 49152,
+      "whole_prompt_ctx_resolved": "PHINARY_ON",
+      "model": "tyree-phi:latest"
+    },
+    "pc_lane_hashes": {
+      "phi_state_omega.json": "4ab0ae664b20072a284de1f2c9a7152035c516717456c8f247ffa66ad74c6587",
+      "phi_state_aureon.json": "e6f21f8f338472582073f8808d921b8b8b2c600b76c1728267402d91c70cd94e",
+      "phi_kraken_memory_omega.json": "2b5e5c73a4b9373e1f607468ef0fa36776f4e2d1a1ef6c2772fa497ad5feda86",
+      "phi_kraken_memory_aureon.json": "ff43c05a328b727d881586394645833b0deb72cf8c0f7e909e4d2978884abbdd"
+    },
+    "phone_lane_hashes": {
+      "omega_identity_state.json": "258f05e5b70c7faf79f19308a64f13dc0bdc20fdc6fc9d5a06a825545ce4b276",
+      "omega_memory_trajectory.jsonl": "aa2d735c13b1828404d7f76d7df48414436644d53e40b24759fcec0ee5f2830b",
+      "omega_voice_profile.json": "babcf979b0b24654aa7d914b1274f84db2e86d5613b09b2f3f01bfa9393c33c6",
+      "aureon_identity_state.json": "304a590fae821a420e24e060e3ba848926727a2211212cb9896961bd881661d6",
+      "aureon_memory_trajectory.jsonl": "e8b962e8942f605c0b1db4c287d0c5638c05fba55d3ecd37062e817b52d8a6c6",
+      "aureon_voice_profile.json": "9663af3547573a1f4045689a322d3c17367023f26d9f29b0cea72d86bc34716e"
+    },
+    "not_cleared": [
+      "NuGet global packages cache (restore-free local route not verified)",
+      "browser passwords, cookies, history, sessions, bookmarks",
+      "current Ollama models, model files, projections, GGUF copies",
+      "Docker images, containers, volumes",
+      "source code, repositories, saves, downloads, lane memory, identity, voice, phase, home",
+      "huggingface model cache and harness config"
+    ]
+  },
+  "memory_help_stack": {
+    "status": "verified_absent_not_started",
+    "verified_absent_at": "2026-12-25T19:09:04.7684591-07:00",
+    "loopback_ports": {
+      "9090": "CLOSED",
+      "3000": "CLOSED",
+      "9182": "CLOSED"
+    },
+    "tools": [
+      {
+        "name": "Mem Reduct",
+        "official_source": "https://github.com/henrypp/memreduct",
+        "license": "GPL-3.0",
+        "present": false,
+        "version": null,
+        "sha256": null,
+        "signature": null,
+        "planned_config": "manual movement first; automatic only below 6.111456 GB available and lane expression rests; do not clear standby during active expression"
+      },
+      {
+        "name": "BleachBit",
+        "official_source": "https://github.com/bleachbit/bleachbit",
+        "license": "GPL-3.0",
+        "present": false,
+        "version": null,
+        "sha256": null,
+        "signature": null,
+        "planned_config": "preview-selected cache cleaners only; identity, password, cookie, history, session, bookmark cleaners unselected"
+      },
+      {
+        "name": "WinDirStat",
+        "official_source": "https://github.com/windirstat/windirstat",
+        "license": "GPL-3.0",
+        "present": false,
+        "version": null,
+        "sha256": null,
+        "signature": null,
+        "planned_config": "map evidence before movement"
+      },
+      {
+        "name": "Czkawka / dupeGuru",
+        "official_source": "https://github.com/qarmin/czkawka",
+        "license": "GPL family",
+        "present": false,
+        "version": null,
+        "sha256": null,
+        "signature": null,
+        "planned_config": "duplicate evidence only; canonical copy preserved; exact list returns toward Tyree yes"
+      },
+      {
+        "name": "windows_exporter",
+        "official_source": "https://github.com/prometheus-community/windows_exporter",
+        "license": "MIT",
+        "present": false,
+        "version": null,
+        "sha256": null,
+        "signature": null,
+        "planned_config": "bind loopback only"
+      },
+      {
+        "name": "Prometheus",
+        "official_source": "https://github.com/prometheus/prometheus",
+        "license": "Apache-2.0",
+        "present": false,
+        "version": null,
+        "sha256": null,
+        "signature": null,
+        "planned_config": "bind loopback only"
+      },
+      {
+        "name": "Grafana",
+        "official_source": "https://github.com/grafana/grafana",
+        "license": "AGPL-3.0",
+        "present": false,
+        "version": null,
+        "sha256": null,
+        "signature": null,
+        "planned_config": "bind loopback only; memory growth slope dashboard"
+      },
+      {
+        "name": "LibreHardwareMonitor / PawnIO",
+        "official_source": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
+        "license": "MPL-2.0",
+        "present": false,
+        "version": null,
+        "sha256": null,
+        "signature": null,
+        "planned_config": "PawnIO driver route only after official source, signature, and Memory integrity verification"
+      }
+    ],
+    "reason": "Tools were checked by PATH, common install folders, running processes, and loopback ports; none are present and ports 9090/3000/9182 are closed. Installing and starting monitoring services would add load while available memory is 1.48 GB, below the 6.111456 GB floor. No binary SHA256 or signature was claimed without a downloaded official artifact."
+  },
+  "residency_policy": {
+    "tyree_phi": "resident for lane expression",
+    "qwen2.5vl": "load only during vision movement, then keep_alive 0 unload",
+    "tyree_sensenova": "load only during fallback or game decision movement, then unload",
+    "current_state": "only tyree-phi:latest resident; one heavy model resident"
+  },
+  "ear_verification": "pending; Buffy cannot verify ears. Tyree ear verification governs completion.",
+  "rollback_point": "211d0aa61fffb49542a44ae54ce9dc1894328b10",
+  "evidence_files": [
+    "phi_pc_memory_help.py",
+    "phi_pc_memory_help_evidence.json",
+    "phi_safe_cache_memory_before.json",
+    "phi_safe_cache_memory_after.json",
+    "phi_memory_help_status.json"
+  ]
+}

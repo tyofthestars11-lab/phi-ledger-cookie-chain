@@ -1,0 +1,227 @@
+{
+  "captured_at": "2026-12-25T19:07:40.3102757-07:00",
+  "ram": {
+    "total_visible_mb": 15993.9,
+    "free_physical_mb": 1639.1,
+    "total_virtual_mb": 61303.7,
+    "free_virtual_mb": 28369.9,
+    "available_mb": 1523,
+    "committed_bytes": 34572247040,
+    "cache_bytes": 84135936,
+    "standby_core_bytes": 129445888,
+    "standby_normal_bytes": 1466191872,
+    "standby_reserve_bytes": 0,
+    "modified_page_list_bytes": 36495360,
+    "pool_paged_bytes": 997679104,
+    "pool_nonpaged_bytes": 1181257728,
+    "page_reads_per_sec": 0
+  },
+  "disk": {
+    "drive": "C:",
+    "free_gb": 323.826,
+    "used_gb": 628.307
+  },
+  "pagefile": [
+    {
+      "name": "C:\\pagefile.sys",
+      "allocated_mb": 45309,
+      "current_mb": 5605,
+      "peak_mb": 13885
+    }
+  ],
+  "gpu": [
+    {
+      "name": "AMD Radeon(TM) 890M Graphics",
+      "adapter_ram_mb": 4095
+    }
+  ],
+  "nvidia_smi": null,
+  "largest_processes": [
+    {
+      "name": "vmmemWSL",
+      "id": 20328,
+      "ws_mb": 3236.9,
+      "private_mb": 5467.6
+    },
+    {
+      "name": "Memory Compression",
+      "id": 4416,
+      "ws_mb": 3121.3,
+      "private_mb": 20.9
+    },
+    {
+      "name": "MsMpEng",
+      "id": 6228,
+      "ws_mb": 291.8,
+      "private_mb": 450.9
+    },
+    {
+      "name": "com.docker.backend",
+      "id": 8452,
+      "ws_mb": 141,
+      "private_mb": 195.8
+    },
+    {
+      "name": "bun",
+      "id": 26512,
+      "ws_mb": 136,
+      "private_mb": 493.3
+    },
+    {
+      "name": "Taskmgr",
+      "id": 20900,
+      "ws_mb": 94.6,
+      "private_mb": 121.5
+    },
+    {
+      "name": "powershell",
+      "id": 15948,
+      "ws_mb": 87.5,
+      "private_mb": 70.3
+    },
+    {
+      "name": "explorer",
+      "id": 11772,
+      "ws_mb": 86.8,
+      "private_mb": 273.5
+    },
+    {
+      "name": "Freebuff",
+      "id": 27980,
+      "ws_mb": 80.3,
+      "private_mb": 86.6
+    },
+    {
+      "name": "Docker Desktop",
+      "id": 31176,
+      "ws_mb": 74.6,
+      "private_mb": 93.9
+    },
+    {
+      "name": "Secure System",
+      "id": 236,
+      "ws_mb": 72.5,
+      "private_mb": 0.2
+    },
+    {
+      "name": "msedge",
+      "id": 6268,
+      "ws_mb": 70.2,
+      "private_mb": 66.4
+    }
+  ],
+  "process_growth": [
+    {
+      "process": "vmmemWSL",
+      "samples_gb": [
+        3.161022,
+        3.160442,
+        3.160618
+      ],
+      "latest_gb": 3.160618,
+      "slope_gb_per_sample": -0.000202
+    },
+    {
+      "process": "Memory Compression",
+      "samples_gb": [
+        3.048195,
+        3.048241,
+        3.048275
+      ],
+      "latest_gb": 3.048275,
+      "slope_gb_per_sample": 4e-05
+    },
+    {
+      "process": "MsMpEng",
+      "samples_gb": [
+        0.285084,
+        0.281403,
+        0.281528
+      ],
+      "latest_gb": 0.281528,
+      "slope_gb_per_sample": -0.001778
+    },
+    {
+      "process": "bun",
+      "samples_gb": [
+        0.132816,
+        0.133038,
+        0.132938
+      ],
+      "latest_gb": 0.132938,
+      "slope_gb_per_sample": 6.1e-05
+    },
+    {
+      "process": "com.docker.backend",
+      "samples_gb": [
+        0.126141,
+        0.13744,
+        0.127155
+      ],
+      "latest_gb": 0.127155,
+      "slope_gb_per_sample": 0.000507
+    },
+    {
+      "process": "Taskmgr",
+      "samples_gb": [
+        0.092415,
+        0.092781,
+        0.092712
+      ],
+      "latest_gb": 0.092712,
+      "slope_gb_per_sample": 0.000149
+    },
+    {
+      "process": "powershell",
+      "samples_gb": [
+        0.088715,
+        0.088806,
+        0.092327
+      ],
+      "latest_gb": 0.092327,
+      "slope_gb_per_sample": 0.001806
+    },
+    {
+      "process": "explorer",
+      "samples_gb": [
+        0.084808,
+        0.084877,
+        0.084866
+      ],
+      "latest_gb": 0.084866,
+      "slope_gb_per_sample": 2.9e-05
+    }
+  ],
+  "ollama_ps": "{\"models\":[{\"name\":\"tyree-phi:latest\",\"model\":\"tyree-phi:latest\",\"size\":2922328882,\"digest\":\"b11b3ad459d8391bae53756243e168fad71bf26c5445fe0414207cfde485235a\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma3\",\"families\":[\"gemma3\",\"clip\"],\"parameter_size\":\"3.9B\",\"quantization_level\":\"Q4_K_M\"},\"expires_at\":\"2319-04-06T18:44:02.856763807-07:00\",\"size_vram\":2922328882,\"context_length\":49152,\"runner\":\"llamacpp\"}]}",
+  "relay_health": {
+    "ok": "PHINARY_ON",
+    "light": "PHINARY_ON",
+    "relay_always_on": "PHINARY_ON",
+    "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
+    "at": 1798250857.274852,
+    "live_working_ctx": 49152,
+    "whole_prompt_ctx_resolved": "PHINARY_ON",
+    "model": "tyree-phi:latest"
+  },
+  "docker_stats": [
+    "uptime-kuma|144.4MiB / 7.566GiB|0.58%",
+    "ultima-astra-relay|773.3MiB / 7.566GiB|98.75%",
+    "ultima-astra-visualizer|14.28MiB / 7.566GiB|0.01%",
+    "ultima-astra-worker|14.53MiB / 7.566GiB|0.02%",
+    "ultima-astra-clock|14.16MiB / 7.566GiB|0.01%"
+  ],
+  "docker_system_df": [
+    "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE",
+    "Images          6         5         3.762GB   2.198MB (0%)",
+    "Containers      5         5         1.774GB   0B (0%)",
+    "Local Volumes   1         1         2.638MB   0B (0%)",
+    "Build Cache     193       0         22.52GB   21.29GB"
+  ],
+  "docker_ps": [
+    "uptime-kuma|louislam/uptime-kuma:2.5.13|Up 2 hours (healthy)",
+    "ultima-astra-relay|ultima_astra_stack-relay|Up 10 minutes",
+    "ultima-astra-visualizer|ultima_astra_stack-visualizer|Up 2 hours",
+    "ultima-astra-worker|ultima_astra_stack-worker|Up 2 hours",
+    "ultima-astra-clock|ultima_astra_stack-clock|Up 2 hours"
+  ]
+}

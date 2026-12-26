@@ -1,0 +1,136 @@
+{
+  "cache_manifest_after": [
+    {
+      "files": 6057,
+      "gigabytes": 0.316381,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp"
+    },
+    {
+      "files": 25,
+      "gigabytes": 0.000467,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\AMD\\DxCache"
+    },
+    {
+      "files": 0,
+      "gigabytes": 0.0,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache"
+    },
+    {
+      "files": 0,
+      "gigabytes": 0.0,
+      "path": "C:\\Users\\tyoft\\.cache"
+    },
+    {
+      "files": 0,
+      "gigabytes": 0.0,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Microsoft\\Windows\\INetCache"
+    },
+    {
+      "files": 0,
+      "gigabytes": 0.0,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Microsoft\\Windows\\Explorer"
+    },
+    {
+      "files": 0,
+      "gigabytes": 0.0,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\D3DSCache"
+    }
+  ],
+  "cache_manifest_before": [
+    {
+      "files": 11468,
+      "gigabytes": 1.931519,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp"
+    },
+    {
+      "files": 2143,
+      "gigabytes": 1.116586,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache"
+    },
+    {
+      "files": 33,
+      "gigabytes": 0.012088,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Microsoft\\Windows\\Explorer"
+    },
+    {
+      "files": 53,
+      "gigabytes": 0.003715,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\D3DSCache"
+    },
+    {
+      "files": 145,
+      "gigabytes": 0.003383,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\AMD\\DxCache"
+    },
+    {
+      "files": 3,
+      "gigabytes": 5e-06,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Microsoft\\Windows\\INetCache"
+    },
+    {
+      "files": 0,
+      "gigabytes": 0.0,
+      "path": "C:\\Users\\tyoft\\.cache"
+    }
+  ],
+  "cleanup": {
+    "commands": [
+      {
+        "command": [
+          "python",
+          "-m",
+          "pip",
+          "cache",
+          "purge"
+        ],
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout_tail": "Files removed: 2132 (1116.6 MB)\nDirectories removed: 17\n"
+      },
+      {
+        "command": [
+          "npm",
+          "cache",
+          "clean",
+          "--force"
+        ],
+        "status": "tool_absent"
+      },
+      {
+        "command": [
+          "pnpm",
+          "store",
+          "prune"
+        ],
+        "status": "tool_absent"
+      },
+      {
+        "command": [
+          "yarn",
+          "cache",
+          "clean"
+        ],
+        "status": "tool_absent"
+      },
+      {
+        "command": [
+          "docker",
+          "builder",
+          "prune",
+          "--force"
+        ],
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout_tail": "Less than a second ago\nzh2s8z3oz9web5vlrouct1o5k               \ttrue \t3.035MB   \tLess than a second ago\nvvio2neprgs00lyq90bxcpsgg               \ttrue \t3.039MB   \tLess than a second ago\ns9tlcd4axiy0hw3uoo8cpd39g               \ttrue \t3.098MB   \tLess than a second ago\n2hauwnia1w72tt88y5coi5b10               \ttrue \t618.9MB   \t1 second ago\ntn6zd0zl7r5hoxm3h7qg4mj1u               \ttrue \t141.7MB   \tLess than a second ago\nnljuuj60y1uwvksfd0rycb44e               \ttrue \t3.054MB   \tLess than a second ago\nbx64qkjngmw7y5akh9n09sq9w               \ttrue \t3.025MB   \tLess than a second ago\nfyoti1hvdn0j73zztu738o21k               \ttrue \t2.002MB   \tLess than a second ago\nsemgl5f2jvndsxcxx6j9mxdrv               \ttrue \t391.2kB   \tLess than a second ago\nn73i5u0arzga3t7c2whvt5od9               \ttrue \t385.5kB   \tLess than a second ago\nt5lms4ufsc383d83ondg56lnm               \ttrue \t3.161MB   \tLess than a second ago\nn31z9jogxe42js6c47gxca7rq               \ttrue \t3.039MB   \tLess than a second ago\nTotal:\t21.29GB\n"
+      }
+    ],
+    "executed": true,
+    "removed_files": 5627,
+    "removed_gigabytes": 1.633863,
+    "skipped_locked": 32
+  },
+  "golden_angle_degrees": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "phi": 1.618034,
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio"
+}
