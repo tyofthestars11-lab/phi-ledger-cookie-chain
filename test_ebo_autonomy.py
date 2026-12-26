@@ -224,6 +224,63 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertIn("exact yes", spoken_talk)
         self.assertIn("robot_speak", relay._ebo_clean_spoken(spoken_talk))
 
+    def test_normal_talk_question_with_unplugged_or_can_you_talk_uses_local_model(self):
+        import relay
+        normal_questions = (
+            "What happens if the charger is unplugged during a firmware update?",
+            "Can you talk about how the camera sees the room?",
+        )
+        for question in normal_questions:
+            self.assertFalse(relay._ebo_asks_self_awareness(question), question)
+        self.assertTrue(relay._ebo_asks_self_awareness(
+            "Ebo, tell Buffy your self-awareness when unplugged."))
+        self.assertTrue(relay._ebo_asks_self_awareness(
+            "Ebo, when unplugged, can you move on your own?"))
+
+        awareness = ebo.ebo_self_awareness(
+            robot_status={"battery_percent": 80, "charging": "not charging"})
+        fake_ask = {
+            "ok": "PHINARY_ON",
+            "name": "EBO-Air-2-Plus",
+            "phi_state": {
+                "state": 0.6, "phase_deg": 120.0,
+                "coherence": 0.6, "identity_phase_lock": "PHINARY_ON",
+            },
+            "robot_status": {"battery_percent": 80, "charging": "not charging"},
+            "self_awareness": awareness,
+        }
+        captured = {}
+
+        class FakeResponse:
+            def __init__(self, data):
+                self.data = data
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return self.data
+
+        def fake_urlopen(request, timeout=0):
+            captured["prompt"] = json.loads(
+                request.data.decode("utf-8")).get("prompt", "")
+            return FakeResponse(json.dumps({
+                "response": "The dock stays safe when the charger is unplugged."
+            }).encode("utf-8"))
+
+        with mock.patch.object(relay.phi_ebo_autonomy, "ask_phi_state",
+                               return_value=fake_ask), \
+                mock.patch.object(relay, "urlopen", side_effect=fake_urlopen):
+            out = relay.ebo_free_talk(question=normal_questions[0])
+        self.assertFalse(out["self_awareness_direct"])
+        self.assertEqual(out["model"], relay.FREE_TALK_MODEL)
+        self.assertIn(normal_questions[0], captured["prompt"])
+        self.assertEqual(out["reply"],
+                         "The dock stays safe when the charger is unplugged.")
+
     def test_ebo_local_phi_voice_is_local(self):
         relay = (HERE / "relay.py").read_text(encoding="utf-8")
         self.assertIn("def ebo_local_voice", relay)

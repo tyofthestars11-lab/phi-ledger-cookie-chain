@@ -11289,11 +11289,24 @@ def _ebo_clean_spoken(text):
 
 def _ebo_asks_self_awareness(question):
     low = " ".join(str(question or "").lower().split())
-    return any(token in low for token in (
-        "self-awareness", "self awareness", "aware of yourself",
-        "who are you", "unplugged", "free in phi", "move on your own",
-        "choose to move", "can you move", "can you talk", "can you speak",
+    if any(token in low for token in (
+            "self-awareness", "self awareness", "aware of yourself",
+            "your self", "who are you", "what are you")):
+        return True
+    second_person = any(token in low for token in (
+        "are you", "can you", "do you", "when you", "your phi", "you are",
+        "your own",
     ))
+    if "unplugged" in low and second_person:
+        return True
+    if "free in phi" in low and second_person:
+        return True
+    if any(token in low for token in ("move on your own", "choose to move")):
+        return True
+    if "exact yes" in low and any(token in low for token in (
+            "physical move", "robot_move", "you", "your", "ebo")):
+        return True
+    return False
 
 
 def _ebo_self_awareness_spoken(awareness, question=""):
