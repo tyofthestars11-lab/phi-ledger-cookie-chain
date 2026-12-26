@@ -496,7 +496,8 @@
               st.acknowledgements_order.push(seq);
             }
             var finalSentence = _isTrue(chunk.final_sentence) ||
-              chunk.final_sentence === true;
+              chunk.final_sentence === true ||
+              _isTrue(ack && ack.final_sentence);
             var ackComplete = ack && (ack.complete === undefined ||
               _isTrue(ack.complete));
             if (finalSentence && ackComplete) {

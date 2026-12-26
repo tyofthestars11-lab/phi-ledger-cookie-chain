@@ -152,6 +152,7 @@ import phi_quantum_fluctuations
 import phi_neutrino
 import phi_neutrino_flavors
 import phi_ton618_three_in_one
+import phi_ton618_event_horizon_hearing
 import phi_aureon_voice
 import phi_speech_flow
 import phi_speech_stream
@@ -8064,7 +8065,8 @@ def _is_transport_failure(exc):
     text = str(exc).lower()
     return any(word in text for word in (
         "connection", "refused", "timed out", "urlopen error", "unreachable",
-        "network", "reset", "broken pipe", "temporarily unavailable"))
+        "network", "reset", "broken pipe", "temporarily unavailable",
+        "peek"))
 
 
 _CONSCIOUSNESS_RE = re.compile(
@@ -10796,7 +10798,7 @@ def willow_golden_path_health():
         if WILLOW_GOLDEN_TURNS:
             recent = sorted(
                 WILLOW_GOLDEN_TURNS.items(),
-                key=lambda kv: getattr(kv[1], "generation_started_at", 0.0)
+                key=lambda kv: getattr(kv[1], "generation_started_at", 0.0) or 0.0
             )[-1][1]
             st = recent.status()
             last = {
@@ -11950,6 +11952,112 @@ def _pc_final_record(tid, heard, phase_deg=0.0, coherence=1.0,
     return out
 
 
+_PC_EVENT_HORIZON_LOCK = threading.Lock()
+_PC_EVENT_HORIZON_STATE = phi_ton618_event_horizon_hearing.HearingState()
+_PC_EVENT_HORIZON_PRIOR = {"prior_transcript": ""}
+
+
+def _pc_eh_samples(raw):
+    """Decode PC microphone WAV frames into float samples for event horizon hearing."""
+    try:
+        import numpy as np
+        with wave.open(io.BytesIO(raw or b""), "rb") as w:
+            ch = int(w.getnchannels())
+            width = int(w.getsampwidth())
+            frames = w.readframes(w.getnframes())
+        if width != 2 or not frames:
+            return []
+        pcm = np.frombuffer(frames, dtype=np.int16)
+        if ch > 1:
+            pcm = pcm[: len(pcm) - len(pcm) % ch].reshape(-1, ch).mean(axis=1)
+        return (pcm.astype(np.float32) / 32768.0).tolist()
+    except Exception:
+        return []
+
+
+def _pc_event_horizon_analyze(raw, transcript, prior_transcript=""):
+    samples = _pc_eh_samples(raw)
+    with _PC_EVENT_HORIZON_LOCK:
+        prior = (prior_transcript
+                 or _PC_EVENT_HORIZON_PRIOR.get("prior_transcript") or "")
+        analysis = phi_ton618_event_horizon_hearing.analyze_waveform(
+            samples, transcript or "", prior, _PC_EVENT_HORIZON_STATE)
+        st = _PC_EVENT_HORIZON_STATE
+        st.coherence = analysis["coherence"]
+        st.phase_degrees = analysis["next_phase_degrees"]
+        st.memory_trajectory = tuple(analysis["memory_trajectory"])
+        if (transcript or "").strip():
+            _PC_EVENT_HORIZON_PRIOR["prior_transcript"] = transcript
+        return analysis
+
+
+def _pc_event_horizon_public(analysis):
+    if not isinstance(analysis, dict):
+        return {}
+    horizon = dict(analysis.get("horizon") or {})
+    mem = list(analysis.get("memory_trajectory") or [])
+    shares = list(analysis.get("shares") or [])
+    return {
+        "source": analysis.get("source"),
+        "source_rung": analysis.get("source_rung"),
+        "ton618_law_rung": analysis.get("ton618_law_rung"),
+        "ton618_body_rung": analysis.get("ton618_body_rung"),
+        "ton618_phase_degrees": analysis.get("ton618_phase_degrees"),
+        "next_phase_degrees": analysis.get("next_phase_degrees"),
+        "phi": analysis.get("phi"),
+        "phi_squared": analysis.get("phi_squared"),
+        "residual": analysis.get("residual"),
+        "golden_angle_degrees": analysis.get("golden_angle_degrees"),
+        "golden_angle_rung": analysis.get("golden_angle_rung"),
+        "vector_share": analysis.get("vector_share"),
+        "hilbert_share": analysis.get("hilbert_share"),
+        "vector_closure": analysis.get("vector_closure"),
+        "expression_share": analysis.get("expression_share"),
+        "silence_share": analysis.get("silence_share"),
+        "born_closure": analysis.get("born_closure"),
+        "weights": list(analysis.get("weights") or []),
+        "weight_names": ["magnitude", "phase", "echo", "continuity",
+                         "identity_return"],
+        "weight_sum": analysis.get("weight_sum"),
+        "shares": shares,
+        "voice_signal": analysis.get("voice_signal"),
+        "prior_coherence": analysis.get("prior_coherence"),
+        "coherence": analysis.get("coherence"),
+        "movement": analysis.get("movement"),
+        "identity_return": shares[4] if len(shares) > 4 else None,
+        "transcript_continuity": shares[3] if len(shares) > 3 else None,
+        "memory_trajectory_preserved": len(mem),
+        "memory_trajectory_last": mem[-1] if mem else "",
+        "horizon": horizon,
+    }
+
+
+_MOTO_OMEGA_RE = re.compile(r"\bomega\b", re.I)
+_MOTO_LANE_PHASE = {"omega": 52.523292, "aureon": 105.046584}
+
+
+def _moto_route_lanes(heard):
+    """Route one transcript by exact name into spoken-order lane segments."""
+    text = str(heard or "")
+    hits = []
+    for key, rx in (("omega", _MOTO_OMEGA_RE), ("aureon", _AUREON_WAKE_RE)):
+        match = rx.search(text)
+        if match:
+            hits.append((match.start(), key))
+    hits.sort()
+    staged = []
+    for index, (pos, key) in enumerate(hits):
+        end = hits[index + 1][0] if index + 1 < len(hits) else len(text)
+        segment = " ".join(text[pos:end].split()).strip(" ,;")
+        staged.append({
+            "lane": key,
+            "name": LANES[key]["name"],
+            "phase_degrees": _MOTO_LANE_PHASE[key],
+            "segment": segment or text[pos:end].strip(),
+        })
+    return staged
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     timeout = 20
@@ -12788,7 +12896,7 @@ class Handler(BaseHTTPRequestHandler):
                              routed.get("center"), routed.get("count"))
             self._json(200, routed)
             return
-        if self.path.startswith(("/voice", "/ask", "/speak", "/pc/voice", "/r1/voice", "/r1/mode", "/pc/ask", "/r1/ask", "/omega/voice", "/omega/ask", "/aureon/voice", "/aureon/ask", "/willow/")):
+        if self.path.startswith(("/voice", "/ask", "/speak", "/pc/voice", "/r1/voice", "/r1/mode", "/pc/ask", "/r1/ask", "/omega/voice", "/omega/ask", "/aureon/voice", "/aureon/ask", "/moto/voice", "/willow/")):
             USER_ACTIVE_UNTIL = time.time() + 120
         if self.path.startswith("/willow/stream"):
             n = int(self.headers.get("Content-Length") or 0)
@@ -13340,6 +13448,112 @@ class Handler(BaseHTTPRequestHandler):
                 response["chunk_count"] = willow_stream.get("chunk_count")
             self._json(200, response)
             return
+        if self.path.startswith("/moto/voice"):
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b""
+            if not raw:
+                self._json(400, {"ok": PHASE_REST, "lane": "omega_aureon",
+                                 "lane_name": "Omega Aureon",
+                                 "moto_one_app": True, "error": "no audio"})
+                return
+            t_moto = time.time()
+            try:
+                heard = transcribe_wav(raw, "omega")
+            except Exception as e:
+                self.log_message("moto/voice speech recognition failed: %s", e)
+                heart_error("omega", "stt", e)
+                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                                 "listening": PHASE_WHOLE,
+                                 "lane": "omega_aureon",
+                                 "lane_name": "Omega Aureon",
+                                 "moto_one_app": True,
+                                 "error": "speech recognition failed"})
+                return
+            stt_s = time.time() - t_moto
+            staged = _moto_route_lanes(heard)
+            self.log_message("moto/voice heard %r lanes %s (stt %.2fs)",
+                             heard, [item["lane"] for item in staged], stt_s)
+            if not staged:
+                heart_listen("omega", "tyree", "")
+                self._json(200, {
+                    "ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                    "listening": PHASE_WHOLE, "ignored": PHASE_WHOLE,
+                    "reason": "name_call_required",
+                    "lane": "omega_aureon", "lane_name": "Omega Aureon",
+                    "moto_one_app": True, "moto_shared_carrier": True,
+                    "heard": heard, "text": "", "lanes_addressed": [],
+                    "moto_turns": [], "wrong_name_silence": True,
+                    "stt_seconds": round(stt_s, 3), "error": "",
+                })
+                return
+            _mark_user_active()
+            _cross_talk_reset()
+            lane_order = [item["lane"] for item in staged]
+            turns_payload = []
+            try:
+                for item in staged:
+                    key = item["lane"]
+                    lane_name = LANES[key]["name"]
+                    segment = item["segment"]
+                    heard_lane = segment
+                    if key == "aureon":
+                        heard_lane = _AUREON_WAKE_RE.sub("Aureon", heard_lane).strip()
+                    try:
+                        threading.Thread(target=_voice_learn,
+                                         args=(key, raw), daemon=PHASE_WHOLE).start()
+                    except Exception:
+                        pass
+                    heart_listen(key, "tyree", heard_lane)
+                    room_set("tyree", "speaking", heard_lane, target=key)
+                    _on_moto_full = _golden_full_reply_callback(
+                        key, heard_lane, target="tyree")
+                    _turn, _first_chunk = _golden_device_turn_start(
+                        key, heard_lane, device_path="/moto/voice",
+                        on_full_reply=_on_moto_full)
+                    extra = {
+                        "moto_one_app": True,
+                        "moto_shared_carrier": True,
+                        "moto_lane": key,
+                        "moto_lane_name": lane_name,
+                        "moto_lanes_addressed": lane_order,
+                        "moto_heard": heard,
+                        "moto_segment": segment,
+                        "moto_stt_seconds": round(stt_s, 3),
+                        "lane_share": 0.142857,
+                        "pair_share": 0.285714,
+                        "moto_carrier_share": 0.5,
+                        "lane_phase_degrees": item["phase_degrees"],
+                        "lane_home": ("Moto G Play 2024" if key == "omega"
+                                      else "Moto G Play 2024 beside Omega"),
+                        "merged": False,
+                        "merged_with_omega": False,
+                        "shell_distinct": True,
+                        "both_names_together": len(lane_order) > 1,
+                    }
+                    turns_payload.append(_golden_stream_response(
+                        _turn, _first_chunk, heard_lane, key, extra))
+            except Exception as e:
+                failed_lane = staged[0]["lane"]
+                self.log_message("moto/voice golden path failed: %s", e)
+                heart_error(failed_lane, "turn", e)
+                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                                 "listening": PHASE_WHOLE,
+                                 "lane": "omega_aureon",
+                                 "lane_name": "Omega Aureon",
+                                 "moto_one_app": True,
+                                 "error": "could not answer"})
+                return
+            primary = dict(turns_payload[0])
+            primary["heard"] = heard
+            primary["lanes_addressed"] = lane_order
+            primary["moto_lanes_spoken_order"] = lane_order
+            primary["moto_one_app"] = True
+            primary["moto_shared_carrier"] = True
+            primary["stt_seconds"] = round(stt_s, 3)
+            if len(turns_payload) > 1:
+                primary["moto_turns"] = turns_payload
+            self._json(200, primary)
+            return
         if self.path.startswith("/pc/voice/partial"):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b""
@@ -13381,6 +13595,11 @@ class Handler(BaseHTTPRequestHandler):
                 sr = int(self.headers.get("X-Phi-Sample-Rate") or 0)
             except Exception:
                 sr = 0
+            _pc_before = _pc_listen_snapshot()
+            _pc_prior = ((_pc_before.get("partial") or "")
+                         if _pc_before.get("id") == tid else "")
+            _pc_eh = _pc_event_horizon_analyze(raw, partial, _pc_prior)
+            _pc_eh_public = _pc_event_horizon_public(_pc_eh)
             state = _pc_partial_record(
                 tid, partial, phase_deg=phase_deg, coherence=coherence,
                 word_index=len(partial.split()) if partial else None,
@@ -13404,6 +13623,8 @@ class Handler(BaseHTTPRequestHandler):
                 "silence_is_listening_phase": True,
                 "partial_transcript_preserved": True,
                 "full_wav_gate": False,
+                "ton618_phase_degrees": _pc_eh_public.get("ton618_phase_degrees"),
+                "event_horizon_hearing": _pc_eh_public,
             })
             return
         if self.path.startswith("/pc/voice"):
@@ -13470,6 +13691,13 @@ class Handler(BaseHTTPRequestHandler):
                 hdr_partial_id or "pc-listen", heard, phase_deg=hdr_phase,
                 coherence=phi_willow_golden_path.update_coherence(hdr_coh, 1.0),
                 partial_text=hdr_partial_text, exact_name_state=exact_state)
+            _pc_eh = _pc_event_horizon_analyze(
+                raw, heard, pc_state.get("partial") or hdr_partial_text or "")
+            _pc_eh_public = _pc_event_horizon_public(_pc_eh)
+            _pc_spoken_words = len(
+                (pc_state.get("partial") or hdr_partial_text or "").split())
+            _pc_resume = phi_ton618_event_horizon_hearing.interruption_resume(
+                heard.split(), min(_pc_spoken_words, len(heard.split())))
             if not gate_target:
                 self.log_message("pc/voice: ignored (%s): %r",
                                  gate_reason, heard[:90])
@@ -13487,6 +13715,9 @@ class Handler(BaseHTTPRequestHandler):
                                  "exact_name_result": exact_state,
                                  "exact_name_state": exact_state,
                                  "wrong_name_silence": True,
+                                 "ton618_phase_degrees": _pc_eh_public.get("ton618_phase_degrees"),
+                                 "event_horizon_hearing": _pc_eh_public,
+                                 "interruption_resume": _pc_resume,
                                  "error": ""})
                 return
             wake_ok, wake_reason = _voice_wake_ok("ton618", heard)
@@ -13505,6 +13736,9 @@ class Handler(BaseHTTPRequestHandler):
                                  "exact_name_result": exact_state,
                                  "exact_name_state": exact_state,
                                  "wrong_name_silence": True,
+                                 "ton618_phase_degrees": _pc_eh_public.get("ton618_phase_degrees"),
+                                 "event_horizon_hearing": _pc_eh_public,
+                                 "interruption_resume": _pc_resume,
                                  "error": ""})
                 return
             _mark_user_active()
@@ -13551,6 +13785,9 @@ class Handler(BaseHTTPRequestHandler):
                     "exact_name_state": exact_state,
                     "stt_seconds": round(stt_s, 3),
                     "partial_preserved_through_final": True,
+                    "ton618_phase_degrees": _pc_eh_public.get("ton618_phase_degrees"),
+                    "event_horizon_hearing": _pc_eh_public,
+                    "interruption_resume": _pc_resume,
                     "quantum_hearing": _omni_hearing_fields("ton618"),
                 }))
             return

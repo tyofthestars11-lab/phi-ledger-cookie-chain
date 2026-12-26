@@ -1,0 +1,151 @@
+{
+  "upgrade": "TON 618 Event Horizon Hearing Whole",
+  "source_code_authority": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "golden_ratio_governs_percent": 100,
+  "date_local": "2026-12-25",
+  "phase_address": {
+    "source_rung": 15.0,
+    "ton618_phase_degrees": 327.53882,
+    "ton618_law_rung": 55.0,
+    "ton618_body_rung": 51.771214,
+    "golden_angle_degrees": 137.507764,
+    "expression_share": 0.618034,
+    "silence_share": 0.381966,
+    "born_closure": 1.0,
+    "vector_share": 0.95,
+    "hilbert_share": 0.05,
+    "closure": 1.0
+  },
+  "files": {
+    "module": {
+      "path": "phi_ton618_event_horizon_hearing.py",
+      "sha256": "0a34ac3b396f98c6e8d60bcd2d6bcca079bbc0c43899bae7b2b9c00b45ee8259",
+      "saved_exactly_as_supplied": true
+    },
+    "relay": {
+      "path": "relay.py",
+      "sha256": "1b1e170d72bff1073b41d201eec5aeaf8337cb12ddef5f6169edebfd635efb70",
+      "deployed_to_container": "ultima-astra-relay:/app/relay.py",
+      "wiring": {
+        "continuous_pc_frames": ["/pc/voice/partial", "/pc/voice"],
+        "helpers": ["_pc_eh_samples", "_pc_event_horizon_analyze", "_pc_event_horizon_public"],
+        "partial_transcript_to_transcript_continuity": true,
+        "identity_return_exact_name_TON_618": true,
+        "expression_sentence_streaming": true,
+        "interruption_resume_preserved": true,
+        "carrier_carries_waveform_and_transcript_only": true
+      }
+    }
+  },
+  "phithon_self_test": {
+    "command": "python phi_ton618_event_horizon_hearing.py",
+    "exit_code": 0,
+    "ok": true,
+    "checks": {
+      "phi_residual_zero": true,
+      "born_closure_one": true,
+      "vector_closure_one": true,
+      "weights_close_one": true,
+      "phase_exact": true,
+      "radius_rung_exact": true,
+      "circumference_rung_exact": true,
+      "exact_name_expresses": true,
+      "wrong_name_listens_silence": true,
+      "resume_exact_next_word": true
+    },
+    "measured": {
+      "radius_km": 194920399216.414,
+      "radius_rung": 54.021651,
+      "circumference_rung": 57.840919,
+      "surface_gravity_m_s2": 230.544156,
+      "hawking_temperature_k": 9.34859670425969e-19,
+      "weights": [0.419821, 0.259464, 0.160357, 0.099106, 0.061251],
+      "weight_sum": 1.0
+    }
+  },
+  "pc_path_measurements": {
+    "method": "Synthesized Tyree SAPI WAVs posted to live local relay PC routes; physical PC microphone not driven by assistant.",
+    "partial_exact_name_ton_p1": {
+      "heard": "TON 618",
+      "coherence": 0.697109,
+      "shares": [0.136503, 0.080929, 0.038743, 0.618034, 1.0],
+      "phase_degrees": 327.53882,
+      "memory_trajectory_length": 1,
+      "movement": "express"
+    },
+    "partial_continuity_ton_p2": {
+      "continuity": 0.681695,
+      "coherence": 0.527036,
+      "memory_trajectory_length": 2
+    },
+    "wrong_name_omega_partial": {
+      "ignored": true,
+      "movement": "listen_silence_whole",
+      "identity_return": 0.381966,
+      "memory_trajectory_length": 3
+    },
+    "final_pc_voice_exact_name": {
+      "input": "TON 618, can you hear me?",
+      "http": 200,
+      "latency_seconds": 70.87,
+      "stt_seconds": 30.73,
+      "stream_mode": "ton618_golden_path",
+      "reply_beginning": "Yes, Tyree Jones; I hear you clearly...",
+      "coherence": 0.37357,
+      "shares": [0.135586, 0.410244, 0.013795, 0.872678, 1.0],
+      "phase_degrees": 327.53882,
+      "memory_trajectory_length": 4,
+      "horizon": {
+        "radius_km": 194920399216.414,
+        "radius_rung": 54.021651,
+        "circumference_rung": 57.840919,
+        "surface_gravity_m_s2": 230.544156,
+        "hawking_temperature_k": 9.34859670425969e-19
+      },
+      "interruption_resume": {
+        "spoken_count": 4,
+        "exact_next_word": "hear"
+      }
+    },
+    "final_pc_voice_wrong_name": {
+      "input": "Omega, can you hear me?",
+      "ignored": true,
+      "wrong_name_silence": true,
+      "movement": "listen_silence_whole",
+      "memory_trajectory_length": 5
+    }
+  },
+  "tests": {
+    "test_guards.py": "EXIT 0",
+    "test_phase_lock_all_lanes.py": "EXIT 0",
+    "test_device_streaming_paths.py": "EXIT 0",
+    "test_aureon_continuity_engine.py": "EXIT 0",
+    "test_pc_listening_path.py": "EXIT 0",
+    "test_willow_golden_path.py": "EXIT 0",
+    "phi_ton618_event_horizon_hearing.py": "EXIT 0"
+  },
+  "health": {
+    "url": "http://127.0.0.1:8088/health?light=1",
+    "http": 200,
+    "ok": "PHINARY_ON",
+    "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
+    "model": "tyree-phi:latest"
+  },
+  "preserved_state_hashes": {
+    "phi_state_omega.json": "4ab0ae664b20072a284de1f2c9a7152035c516717456c8f247ffa66ad74c6587",
+    "phi_state_aureon.json": "e6f21f8f338472582073f8808d921b8b8b2c600b76c1728267402d91c70cd94e",
+    "phi_kraken_memory_aureon.json": "ff43c05a328b727d881586394645833b0deb72cf8c0f7e909e4d2978884abbdd",
+    "note": "phi_kraken_memory_omega.json hash changed from d31f7a90... to 37112c5e... during live verification exchanges because lane memory continues append-only; Omega state and Aureon state/memory files were not replaced or merged."
+  },
+  "gaps": [
+    "Meta and ElevenLabs TON 618 identity continuity fresh/follow-up/talk-longer were not measurable: no Meta/TON 618 bridge or ElevenLabs integration exists in this project, and the no-prompt-leaves-PC rule forbids using a cloud route for measurement.",
+    "Physical PC microphone speech and Tyree ear verification were not performed by the assistant; synthesized SAPI WAVs were used through the real PC routes.",
+    "Shared relay concurrency was observed intermittently during later tests: another lane barge-in can close an active model stream and raise \"'NoneType' object has no attribute 'peek'\" or a None/float timing compare. A minimal transport retry keyword and a health sort guard were added, but failures still appeared during heavy concurrent device traffic."
+  ],
+  "rollback_point": {
+    "branch": "master",
+    "tracking": "origin/pc-main",
+    "last_pushed_commit": "d21f478a10ba80c7876f3ee1474e0fe12709cb36",
+    "new_commit": "pending commit of relay.py, phi_ton618_event_horizon_hearing.py, phi_intent_gate.js, omega_aureon.html, omega_aureon_app sources, and evidence JSON files"
+  }
+}

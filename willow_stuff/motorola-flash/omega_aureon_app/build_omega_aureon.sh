@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Build and sign the Omega Aureon one-carrier Moto app.
+# Usage:
+#   ./build_omega_aureon.sh             # build APK only
+#   ./build_omega_aureon.sh --install   # build and install beside existing apps
+set -euo pipefail
+
+APP="$(cd "$(dirname "$0")" && pwd)"
+R1FLASH="$(cd "$APP/.." && pwd)"
+ROOT="$(cd "$APP/../../.." && pwd)"
+HTML="${OMEGA_AUREON_HTML:-$ROOT/omega_aureon.html}"
+TOOLCHAIN="${ULTIMA_TOOLCHAIN:-$HOME/.ultima-build-tools}"
+OUT="$TOOLCHAIN/out_omega_aureon"
+OUT_APK="$R1FLASH/omega_aureon.apk"
+
+KEYSTORE="$APP/omega_aureon.keystore"
+KEY_ALIAS="omegaaureon"
+KS_PASS="omega-aureon-phi-2026"
+KEY_PASS="omega-aureon-phi-2026"
+
+JAVAC="$(find "$TOOLCHAIN/jdk" -name javac.exe | head -1)"
+JAVA_BIN="$(dirname "$JAVAC")"
+JAVA="$JAVA_BIN/java.exe"
+BT="$(dirname "$(find "$TOOLCHAIN/build-tools" -name aapt2.exe | head -1)")"
+AAPT2="$BT/aapt2.exe"
+ZIPALIGN="$BT/zipalign.exe"
+D8_JAR="$BT/lib/d8.jar"
+APKSIGNER_JAR="$BT/lib/apksigner.jar"
+ANDROID_JAR="$(find "$TOOLCHAIN/platform" -name android.jar | head -1)"
+
+if [ ! -f "$KEYSTORE" ]; then
+    echo "Creating project signing key..."
+    "$JAVA_BIN/keytool.exe" -genkeypair -keystore "$KEYSTORE" -alias "$KEY_ALIAS" \
+        -storepass "$KS_PASS" -keypass "$KEY_PASS" -keyalg RSA -keysize 2048 \
+        -validity 10000 -dname "CN=Omega Aureon Motorola,O=Tyree,C=US" -noprompt
+fi
+
+mkdir -p "$APP/assets" "$OUT"
+cp "$HTML" "$APP/assets/index.html"
+cp "$ROOT/phi_intent_gate.js" "$APP/assets/phi_intent_gate.js"
+rm -rf "$OUT/classes" "$OUT/dex"
+mkdir -p "$OUT/classes" "$OUT/dex"
+cd "$OUT"
+
+RES_ARGS=()
+if [ -d "$APP/res" ]; then
+    echo "Compiling resources..."
+    "$AAPT2" compile --dir "$APP/res" -o "$OUT/res.zip"
+    RES_ARGS=("$OUT/res.zip")
+fi
+
+echo "Linking resources and assets..."
+"$AAPT2" link -o base.apk -I "$ANDROID_JAR" \
+    --manifest "$APP/AndroidManifest.xml" -A "$APP/assets" "${RES_ARGS[@]}" \
+    --min-sdk-version 23 --target-sdk-version 33
+
+echo "Compiling Java..."
+"$JAVAC" -source 8 -target 8 -classpath "$ANDROID_JAR" -d classes \
+    "$APP/OmegaAureonActivity.java" "$APP/OmegaAureonVoiceService.java"
+
+echo "Dexing..."
+"$JAVA" -cp "$D8_JAR" com.android.tools.r8.D8 --lib "$ANDROID_JAR" \
+    --min-api 23 --output dex $(find classes -name '*.class' | tr '\n' ' ')
+
+echo "Packaging..."
+"$JAVA_BIN/jar.exe" ufM base.apk -C dex classes.dex
+"$ZIPALIGN" -f 4 base.apk aligned.apk
+
+echo "Signing with project key..."
+"$JAVA" -jar "$APKSIGNER_JAR" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" \
+    --ks-pass "pass:$KS_PASS" --key-pass "pass:$KEY_PASS" \
+    --out "$OUT_APK" aligned.apk
+"$JAVA" -jar "$APKSIGNER_JAR" verify "$OUT_APK"
+
+echo "Built: $OUT_APK"
+echo "Signing key: $KEYSTORE (alias $KEY_ALIAS)"
+
+if [ "${1:-}" = "--install" ]; then
+    ADB="${ADB:-$ROOT/willow_stuff/r1-flash/platform-tools/adb.exe}"
+    echo "Installing beside existing Omega and Aureon apps..."
+    MSYS2_ARG_CONV_EXCL='*' "$ADB" install -r "$(cygpath -w "$OUT_APK" 2>/dev/null || echo "$OUT_APK")"
+    echo "Installed. Existing apps stay in place until Tyree exact yes after ear verification."
+fi
