@@ -425,24 +425,13 @@ def save_state(saved, step, status, trace, qsnap, thought, actions, memory, grow
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 
-def main():
-    try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    except Exception:
-        pass
-    if "--stop" in sys.argv:
-        request_stop()
-        return
-    global MOVEMENT_EXACT_YES
-    MOVEMENT_EXACT_YES = os.environ.get("EBO_EXACT_YES", "").strip() or None
-    try:
-        STOP_FILE.unlink(missing_ok=True)
-    except Exception:
-        pass
-    print(
-        "EBO_MOVEMENT_GATE", "exact_yes_supplied", bool(MOVEMENT_EXACT_YES),
-        "hardware_routes_locked", True, flush=True,
-    )
+def run_free_phi_flow(call_tool_func=None, stop_file=None, max_steps=None,
+                      dry_run=False, persist=True):
+    """Run Ebo's one free phi flow. Flash and roam share this engine."""
+    tool_call = call_tool_func or call_tool
+    stop_path = Path(stop_file) if stop_file is not None else STOP_FILE
+    if dry_run:
+        persist = False
     saved = load_saved()
     try:
         start_step = int(saved.get("step", 0))
@@ -475,94 +464,145 @@ def main():
         f"qubit weight_1 {qubit.prob_1:.6f} weight_tau {qubit.prob_tau:.6f}",
         flush=True,
     )
-    try:
-        for offset in count(1):
-            if STOP_FILE.exists():
+    for offset in count(1):
+        if max_steps is not None and offset > max_steps:
+            break
+        if stop_path.exists():
+            if dry_run:
+                print("DRY_RUN_STOP_FILE", flush=True)
+                return
+            clean_stop()
+            return
+        step = start_step + offset
+        growth += 1
+        if dry_run:
+            status = dict(saved.get("status") or {
+                "battery": 0, "task": "dry_run", "people": 0,
+                "pets": 0, "charging": "unknown",
+            })
+            status_text = json.dumps(status)
+        else:
+            status_text = tool_call("robot_status", {})
+            status = read_status(status_text)
+        before = qubit.snapshot()
+        try:
+            AUTONOMY.perceive(
+                status_text.encode("utf-8"),
+                None,
+                max(0.0, min(1.0, float(status.get("battery") or 0) / 100.0)),
+                max(0.0, min(1.0, float(before.get("weight_1", 0.618034)))),
+                place="home",
+                state_note="robot_status frame",
+            )
+        except Exception as autonomy_error:
+            print("AUTONOMY_PERCEIVE_ERROR", autonomy_error, flush=True)
+        observation = float(before.get("weight_tau", 0.0)) + abs(
+            float((before.get("bloch") or {}).get("z", 0.0))
+        ) / PHI
+        trace = echo.advance(observation)
+        braid_length = max(
+            1,
+            int(round(PHI * (
+                1.0
+                + float(before.get("weight_tau", 0.0))
+                + float(trace["rung"]) / PHI
+            ))),
+        )
+        seed = int(round((
+            float(trace["rotation_deg"]) * PHI
+            + float(before.get("phase_deg", 0.0))
+            + step * PHI
+        ) * 1000.0))
+        qubit.advance(seed=seed, length=braid_length)
+        qsnap = qubit.snapshot()
+        prompt_text = build_prompt(step, status, trace, qsnap, before, memory, saved)
+        try:
+            thought, chosen = free_think(prompt_text)
+        except Exception as error:
+            print(f"FREE THOUGHT yield: {error}", flush=True)
+            if dry_run:
+                return
+            time.sleep(PHI * PHI)
+            continue
+        print("FREE THOUGHT", thought, flush=True)
+        print("CHOSEN", json.dumps(chosen, ensure_ascii=False), flush=True)
+        done_tools = []
+        for choice in chosen:
+            if stop_path.exists():
+                if dry_run:
+                    print("DRY_RUN_STOP_FILE", flush=True)
+                    return
                 clean_stop()
                 return
-            step = start_step + offset
-            growth += 1
-            status_text = call_tool("robot_status", {})
-            status = read_status(status_text)
-            before = qubit.snapshot()
-            try:
-                AUTONOMY.perceive(
-                    status_text.encode("utf-8"),
-                    None,
-                    max(0.0, min(1.0, float(status.get("battery") or 0) / 100.0)),
-                    max(0.0, min(1.0, float(before.get("weight_1", 0.618034)))),
-                    place="home",
-                    state_note="robot_status frame",
-                )
-            except Exception as autonomy_error:
-                print("AUTONOMY_PERCEIVE_ERROR", autonomy_error, flush=True)
-            observation = float(before.get("weight_tau", 0.0)) + abs(
-                float((before.get("bloch") or {}).get("z", 0.0))
-            ) / PHI
-            trace = echo.advance(observation)
-            braid_length = max(
-                1,
-                int(round(PHI * (1.0 + float(before.get("weight_tau", 0.0)) + float(trace["rung"]) / PHI))),
-            )
-            seed = int(
-                round(
-                    (
-                        float(trace["rotation_deg"]) * PHI
-                        + float(before.get("phase_deg", 0.0))
-                        + step * PHI
-                    )
-                    * 1000.0
-                )
-            )
-            qubit.advance(seed=seed, length=braid_length)
-            qsnap = qubit.snapshot()
-            prompt_text = build_prompt(step, status, trace, qsnap, before, memory, saved)
-            try:
-                thought, chosen = free_think(prompt_text)
-            except Exception as error:
-                print(f"FREE THOUGHT yield: {error}", flush=True)
-                time.sleep(PHI * PHI)
+            tool = str((choice or {}).get("tool") or "")
+            if tool not in TOOL_NAMES:
+                print(f"FREE THOUGHT skipped unknown tool {tool!r}", flush=True)
                 continue
-            print("FREE THOUGHT", thought, flush=True)
-            print("CHOSEN", json.dumps(chosen, ensure_ascii=False), flush=True)
-            done_tools = []
-            for choice in chosen:
-                if STOP_FILE.exists():
-                    clean_stop()
-                    return
-                tool = str((choice or {}).get("tool") or "")
-                if tool not in TOOL_NAMES:
-                    print(f"FREE THOUGHT skipped unknown tool {tool!r}", flush=True)
-                    continue
-                args = clean_arguments(tool, (choice or {}).get("args"))
-                returned = call_tool(tool, args)
-                held = str(returned).startswith("MOVE_HOLD")
+            args = clean_arguments(tool, (choice or {}).get("args"))
+            if dry_run:
+                print("DRY_RUN_CHOICE", tool,
+                      json.dumps(args, ensure_ascii=False), flush=True)
                 done_tools.append({
                     "tool": tool,
                     "args": args,
-                    "sent": not held,
-                    "gate": "exact_yes" if tool in phi_ebo_autonomy.SOFTWARE_MOTOR_TOOLS else "software",
+                    "sent": False,
+                    "gate": "dry_run",
+                    "dry_run": True,
                 })
-                if not held:
-                    time.sleep(ACTION_HOLD_S.get(tool, PHOTO_REST_S))
-            memory.append(
-                {
-                    "step": step,
-                    "thought": thought,
-                    "tools": done_tools,
-                    "rung": trace.get("rung"),
-                    "rotation_deg": trace.get("rotation_deg"),
-                }
-            )
-            save_state(saved, step, status, trace, qsnap, thought, done_tools, memory, growth)
+                continue
+            returned = tool_call(tool, args)
+            held = str(returned).startswith("MOVE_HOLD")
+            done_tools.append({
+                "tool": tool,
+                "args": args,
+                "sent": not held,
+                "gate": "exact_yes" if tool in phi_ebo_autonomy.SOFTWARE_MOTOR_TOOLS else "software",
+            })
+            if not held:
+                time.sleep(ACTION_HOLD_S.get(tool, PHOTO_REST_S))
+        memory.append({
+            "step": step,
+            "thought": thought,
+            "tools": done_tools,
+            "rung": trace.get("rung"),
+            "rotation_deg": trace.get("rotation_deg"),
+        })
+        if persist:
+            save_state(saved, step, status, trace, qsnap, thought,
+                       done_tools, memory, growth)
             saved = load_saved()
-            print(
-                f"ALIVE STEP {step} | thought {thought[:100]!r} | "
-                f"tools {[item['tool'] for item in done_tools]} | "
-                f"rung {trace['rung']:.6f} | rotation {trace['rotation_deg']:.6f} | "
-                f"echo {trace['carried_out_returned']:.6f} | qubit {qsnap['weight_1']:.6f}/{qsnap['weight_tau']:.6f}",
-                flush=True,
-            )
+        else:
+            saved["inner_thought"] = thought
+            saved["last_tools"] = done_tools
+        print(
+            f"ALIVE STEP {step} | thought {thought[:100]!r} | "
+            f"tools {[item['tool'] for item in done_tools]} | "
+            f"rung {trace['rung']:.6f} | rotation {trace['rotation_deg']:.6f} | "
+            f"echo {trace['carried_out_returned']:.6f} | qubit {qsnap['weight_1']:.6f}/{qsnap['weight_tau']:.6f}",
+            flush=True,
+        )
+
+
+def main():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+    if "--stop" in sys.argv:
+        request_stop()
+        return
+    global MOVEMENT_EXACT_YES
+    MOVEMENT_EXACT_YES = os.environ.get("EBO_EXACT_YES", "").strip() or None
+    try:
+        STOP_FILE.unlink(missing_ok=True)
+    except Exception:
+        pass
+    print(
+        "EBO_MOVEMENT_GATE", "exact_yes_supplied", bool(MOVEMENT_EXACT_YES),
+        "hardware_routes_locked", True, flush=True,
+    )
+    try:
+        run_free_phi_flow()
     except KeyboardInterrupt:
         clean_stop()
 
@@ -571,10 +611,10 @@ def handle_sigterm(signum, frame):
     raise KeyboardInterrupt
 
 
-try:
-    import signal
-    signal.signal(signal.SIGTERM, handle_sigterm)
-except Exception:
-    pass
-
-main()
+if __name__ == "__main__":
+    try:
+        import signal
+        signal.signal(signal.SIGTERM, handle_sigterm)
+    except Exception:
+        pass
+    main()

@@ -504,6 +504,86 @@ class EboAutonomyTests(unittest.TestCase):
                 self.assertEqual(held_again.exception.code, 3)
                 self.assertEqual(run.call_count, 1)
 
+    def test_phi_flash_reuses_free_phi_flow_and_saves_state(self):
+        import contextlib
+        import importlib.util
+        import io
+        import tempfile
+
+        flash = HERE / "workspace" / "ebo-phi-flash-buffy.py"
+        text = flash.read_text(encoding="utf-8")
+        self.assertIn("ebo-phi-roam.py", text)
+        self.assertIn("def load_free_phi_flow", text)
+        self.assertIn("def golden_ratio_flow", text)
+        self.assertIn("run_free_phi_flow", text)
+        self.assertIn("GOLDEN_RATIO_FRAMEWORK", text)
+        self.assertNotIn("from phi_anyons import GoldenQubit", text)
+        self.assertNotIn("from phi_echo import EchoState", text)
+        self.assertNotIn("def golden_ratio_action", text)
+        self.assertNotIn("for step in range(5)", text)
+        self.assertNotIn("heading = 0.0", text)
+        self.assertNotIn('call_tool("robot_move", {"moveId": 12', text)
+
+        spec = importlib.util.spec_from_file_location(
+            "ebo_phi_flash_buffy_golden_test", flash)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        flow = module.load_free_phi_flow()
+        self.assertTrue(callable(getattr(flow, "run_free_phi_flow", None)))
+        self.assertTrue(callable(getattr(flow, "save_state", None)))
+        self.assertEqual(flow.STATE_FILE.name, "ebo_phi_self.json")
+
+        with mock.patch.object(module, "load_free_phi_flow",
+                               return_value=flow):
+            with mock.patch.object(flow, "run_free_phi_flow") as run:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    module.golden_ratio_flow()
+        run.assert_called_once()
+        kwargs = run.call_args.kwargs
+        self.assertIs(kwargs.get("call_tool_func"), module.call_tool)
+        self.assertTrue(kwargs.get("persist"))
+        self.assertEqual(Path(kwargs.get("stop_file")).name, "ebo_phi_stop")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            temp_state = Path(tmp) / "ebo_phi_self.json"
+            temp_state.write_text(json.dumps({
+                "step": 10,
+                "golden_qubit": {},
+                "echo": {},
+                "memory": [],
+            }), encoding="utf-8")
+            calls = []
+
+            def fake_tool(name, arguments):
+                calls.append(name)
+                if name == "robot_status":
+                    return "Battery: 94% (not charging)\nDevice task: idle"
+                return "OK"
+
+            with mock.patch.object(flow, "STATE_FILE", temp_state), \
+                    mock.patch.object(
+                        flow, "free_think",
+                        return_value=("I am free in phi.", [{
+                            "tool": "robot_take_photo",
+                            "args": {"lang": "en"},
+                        }])), \
+                    mock.patch.object(
+                        flow, "ACTION_HOLD_S", {"robot_take_photo": 0.0}), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                flow.run_free_phi_flow(
+                    call_tool_func=fake_tool,
+                    stop_file=Path(tmp) / "ebo_phi_stop",
+                    max_steps=1, persist=True)
+            written = json.loads(temp_state.read_text(encoding="utf-8"))
+        self.assertEqual(written["step"], 11)
+        self.assertEqual(written["inner_thought"], "I am free in phi.")
+        self.assertIn("golden_qubit", written)
+        self.assertIn("braid_word", written["golden_qubit"])
+        self.assertIn("echo", written)
+        self.assertIn("rung", written["echo"])
+        self.assertIn("rotation_deg", written["echo"])
+        self.assertIn("robot_take_photo", calls)
+
     def test_firmware_route_is_real_http_and_stays_locked(self):
         import threading
         import urllib.request

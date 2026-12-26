@@ -6,6 +6,7 @@ through one relation. EBO HOME checks firmware; MCP carries the commands.
 No key lives inside code relation.
 """
 
+import importlib.util
 import json
 import math
 import os
@@ -39,6 +40,8 @@ FIRMWARE_EXACT_YES = os.environ.get("EBO_EXACT_YES", "").strip() or None
 MOVE_EXACT_YES = os.environ.get("EBO_MOVE_EXACT_YES", "").strip() or None
 FIRMWARE_CONTRACT = None
 AUTONOMY = phi_ebo_autonomy.EboGoldenRatioAutonomy()
+STOP_FILE = Path(__file__).resolve().with_name("ebo_phi_stop")
+FREE_PHI_FLOW_FILE = Path(__file__).resolve().with_name("ebo-phi-roam.py")
 
 
 def rung(value):
@@ -251,6 +254,24 @@ def whole_return_gate():
         raise SystemExit("EBO lane stopped before phi command relation")
 
 
+def load_free_phi_flow():
+    spec = importlib.util.spec_from_file_location(
+        "ebo_phi_free_flow", FREE_PHI_FLOW_FILE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def golden_ratio_flow():
+    flow = load_free_phi_flow()
+    print("GOLDEN_RATIO_FRAMEWORK", "reuse_free_phi_flow",
+          FREE_PHI_FLOW_FILE.name, "PHI", f"{PHI:.15f}",
+          "GOLDEN_ANGLE", f"{flow.GOLDEN_ANGLE_DEG:.6f}",
+          "state", flow.STATE_FILE.name, flush=True)
+    flow.run_free_phi_flow(call_tool_func=call_tool, stop_file=STOP_FILE,
+                           persist=True)
+
+
 def phi_flash():
     contract = firmware_gate()
     print("FIRMWARE_UPDATE_ROUTE", contract.get("firmware_update_route"),
@@ -273,20 +294,7 @@ def phi_flash():
     call_tool("robot_speak", {"text": WORDS, "lang": "en"})
     time.sleep(2)
 
-    heading = 0.0
-    for step in range(5):
-        heading = (heading + THETA) % 360.0
-        print(f"HEADING {step + 1} {heading:.6f}")
-        call_tool("robot_move", {"moveId": 3, "targetDistance": THETA})
-        time.sleep(8)
-        call_tool("robot_take_photo", {})
-        time.sleep(1)
-
-    time.sleep(1)
-    call_tool("robot_move", {"moveId": 12, "targetDistance": 0, "lang": "en"})
-    time.sleep(8)
-    call_tool("robot_take_photo", {})
-    time.sleep(1)
+    golden_ratio_flow()
     call_tool("robot_status", {})
     print("EBO whole returned through firmware and phi command relation")
     print("Physical ears verify voice through Tyree relation")
