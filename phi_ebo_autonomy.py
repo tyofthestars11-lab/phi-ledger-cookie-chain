@@ -66,6 +66,113 @@ TON618_PHASE_DEG = 327.538820
 
 DEVICE_IP_DEFAULT = "10.0.0.221"
 DEVICE_ROUTE_DEFAULT = "EBO-Air-2-Plus"
+DEVICE_FILE_CANDIDATES = (
+    Path("workspace") / "ebo-device.json",
+    Path("/workspace/workspace/ebo-device.json"),
+)
+
+
+def ebo_device_info() -> dict:
+    """Return local EBO identity and RTSP camera relation from work config."""
+    data = {
+        "model": "EBO Air 2 Plus",
+        "serial": "",
+        "fsn": "",
+        "ip": DEVICE_IP_DEFAULT,
+        "mac": "",
+        "wifi": "",
+        "ipc_version": "",
+        "firmware_version": "",
+        "rtsp_url": "",
+        "rtsp_transport": "tcp",
+        "rtsp_codec": "",
+        "rtsp_resolution": "",
+        "rtsp_fps": None,
+        "app_version": "",
+        "phone_model": "",
+        "phone_os": "",
+        "timezone": "",
+        "source": "phi_ebo_autonomy default",
+        "local_ports": {},
+    }
+    candidates = []
+    env_file = os.environ.get("EBO_DEVICE_FILE", "").strip()
+    if env_file:
+        candidates.append(Path(env_file))
+    for path in DEVICE_FILE_CANDIDATES:
+        candidates.append(path if path.is_absolute() else Path(__file__).resolve().parent / path)
+    for path in candidates:
+        try:
+            if path.is_file():
+                loaded = json.loads(path.read_text(encoding="utf-8"))
+                if isinstance(loaded, dict):
+                    data.update({k: v for k, v in loaded.items() if v not in (None, "")})
+                    data["config_file"] = str(path)
+                break
+        except Exception:
+            continue
+    env_map = {
+        "EBO_MODEL": "model", "EBO_SERIAL": "serial", "EBO_FSN": "fsn",
+        "EBO_IP": "ip", "EBO_MAC": "mac", "EBO_WIFI": "wifi",
+        "EBO_IPC_VERSION": "ipc_version",
+        "EBO_FIRMWARE_VERSION": "firmware_version",
+        "EBO_RTSP_URL": "rtsp_url", "EBO_RTSP_TRANSPORT": "rtsp_transport",
+        "EBO_RTSP_CODEC": "rtsp_codec", "EBO_RTSP_RESOLUTION": "rtsp_resolution",
+        "EBO_RTSP_FPS": "rtsp_fps", "EBO_APP_VERSION": "app_version",
+        "EBO_PHONE_MODEL": "phone_model", "EBO_PHONE_OS": "phone_os",
+        "EBO_TIMEZONE": "timezone",
+    }
+    for env_key, field in env_map.items():
+        value = os.environ.get(env_key, "").strip()
+        if value:
+            data[field] = int(value) if field == "rtsp_fps" and value.isdigit() else value
+    url = str(data.get("rtsp_url") or "").strip()
+    data["rtsp"] = {
+        "url": url,
+        "transport": data.get("rtsp_transport") or "tcp",
+        "codec": data.get("rtsp_codec") or None,
+        "resolution": data.get("rtsp_resolution") or None,
+        "fps": data.get("rtsp_fps"),
+        "state": PHINARY_ON if url else PHINARY_REST,
+        "camera_changes_eyes": False,
+        "eye_route_required": "local Agora RTM bridge opcode 104057",
+    }
+    return data
+
+
+def ebo_device_compact() -> dict:
+    data = ebo_device_info()
+    return {
+        key: data.get(key) for key in (
+            "model", "serial", "fsn", "ip", "mac", "wifi",
+            "ipc_version", "firmware_version", "rtsp_url", "rtsp",
+        ) if data.get(key) not in (None, "")
+    }
+
+
+def ebo_camera_public_device() -> dict:
+    """Diamond Ratio Guard view: leave private identity and paths out."""
+    data = ebo_device_info()
+    rtsp = data.get("rtsp") or {}
+    public_rtsp = {
+        key: rtsp.get(key) for key in (
+            "url", "transport", "codec", "resolution", "fps", "state",
+            "camera_changes_eyes", "eye_route_required",
+        ) if rtsp.get(key) not in (None, "")
+    }
+    public = {
+        "model": data.get("model"),
+        "ip": data.get("ip"),
+        "firmware_version": data.get("firmware_version"),
+        "ipc_version": data.get("ipc_version"),
+        "rtsp_url": data.get("rtsp_url"),
+        "rtsp": public_rtsp,
+        "privacy_guard": "DIAMOND_RATIO_GUARD",
+    }
+    return {key: value for key, value in public.items()
+            if value not in (None, "", {})}
+
+
 MCP_URL_DEFAULT = "https://ebox-us.enabotserverintl.com/api/v1/mcp"
 MCP_CLIENT_RELATIVE = Path("workspace") / "custom-connectors" / "custom.enabot-ebo-mcp" / "bin" / "client.py"
 BATTERY_FULL_VOLTAGE_DEFAULT = 3.7
@@ -792,10 +899,15 @@ def build_inventory(probe: bool = True, use_cache: bool = False) -> dict:
     elif not probe and not token_present:
         blocker = "EBO_MCP_TOKEN is not set"
 
+    device = ebo_device_info()
+    camera_route = dict(ROUTE_MAP["camera_route"])
+    camera_route["rtsp"] = dict(device["rtsp"])
+    camera_route["stream_source"] = "local RTSP camera stream" if device["rtsp"]["url"] else "camera stream through existing EBO MCP"
     inventory = {
         "ok": PHINARY_ON,
         "name": "EBO Stage 1 inventory",
         "source": SOURCE,
+        "device_identity": ebo_device_compact(),
         "local_network": {
             "pc_ip": pc_ip,
             "device_ip": device_ip,
@@ -815,7 +927,7 @@ def build_inventory(probe: bool = True, use_cache: bool = False) -> dict:
             "probed": bool(probe),
         },
         "routes": {
-            "camera_route": ROUTE_MAP["camera_route"],
+            "camera_route": camera_route,
             "motor_route": ROUTE_MAP["motor_route"],
             "audio_route": ROUTE_MAP["audio_route"],
             "sensor_route": ROUTE_MAP["sensor_route"],
@@ -1664,6 +1776,140 @@ class EboGoldenRatioAutonomy:
             "latest_state_coalescing": "partial state coalesces into latest living state",
         }
 
+class EboGoldenRatioEye:
+    """Focused Golden Ratio eye perception whole and privacy camera view."""
+
+    def __init__(self, capacity: int = 144):
+        self.capacity = int(capacity)
+        self.frames = deque(maxlen=self.capacity)
+        self.state = 0.618034
+        self.phase = EBO_PHASE_DEG
+        self.frame_count = 0
+        self.frame_hash_history = []
+        self.state_hash_history = []
+        self.latest = None
+        self._lock = threading.RLock()
+
+    def perceive(self, frame_bytes, coherence, battery_share, obstacle_m):
+        with self._lock:
+            if isinstance(frame_bytes, str):
+                raw = frame_bytes.encode("utf-8")
+            elif isinstance(frame_bytes, (bytes, bytearray, memoryview)):
+                raw = bytes(frame_bytes)
+            else:
+                raw = str(frame_bytes).encode("utf-8")
+            started = time.perf_counter()
+            frame_hash = sha8(raw)
+            coherence_value = clamp(float(coherence))
+            battery_value = clamp(float(battery_share))
+            obstacle_value = max(0.0, float(obstacle_m if obstacle_m is not None else 0.0))
+            self.frames.append(frame_hash)
+            self.frame_count += 1
+            carrier = clamp(coherence_value * battery_value)
+            self.state = clamp(
+                EXPRESSION_SHARE * self.state + LISTENING_SHARE * carrier)
+            self.phase = (self.phase + GOLDEN_ANGLE * self.state) % 360.0
+            velocity = LISTENING_SHARE + EXPRESSION_SHARE * self.state
+            stopping = velocity * velocity / max(obstacle_value, 0.001)
+            t = self.frame_count / 144.0
+            expression_amplitude = abs(
+                EXPRESSION_SHARE * math.cos(PHI * t + math.radians(self.phase)))
+            echo = quantum_echoes_verify(self.state, self.phase)
+            guard_state = (PHINARY_ON if (
+                echo.get("ok") == PHINARY_ON
+                and abs(BORN_CLOSURE - 1.0) < 1e-9
+                and 0.0 <= coherence_value <= 1.0
+                and 0.0 <= self.state <= 1.0
+            ) else PHINARY_REST)
+            state_hash = canonical_sha8({
+                "frame": self.frame_count,
+                "frame_hash": frame_hash,
+                "state": _round(self.state, 9),
+                "phase": _round(self.phase, 9),
+                "coherence": _round(coherence_value, 9),
+                "battery_share": _round(battery_value, 9),
+                "obstacle_distance_m": _round(obstacle_value, 9),
+                "guard_state": guard_state,
+            })
+            self.frame_hash_history.append(frame_hash)
+            self.state_hash_history.append(state_hash)
+            latency_ms = (time.perf_counter() - started) * 1000.0
+            result = {
+                "name": "EBO Golden Ratio eye perception",
+                "frame_hash": frame_hash,
+                "state_hash": state_hash,
+                "state": _round(self.state),
+                "phase": _round(self.phase),
+                "phase_address": _round(self.phase),
+                "velocity": _round(velocity),
+                "stopping": _round(stopping),
+                "obstacle_distance_m": _round(obstacle_value),
+                "coherence": _round(coherence_value),
+                "battery_share": _round(battery_value),
+                "expression_amplitude": _round(expression_amplitude),
+                "born_closure": BORN_CLOSURE,
+                "golden_angle_deg": _round(GOLDEN_ANGLE),
+                "golden_angle_rung": _round(rung(GOLDEN_ANGLE)),
+                "guard_state": guard_state,
+                "identity_phase_lock": PHINARY_ON,
+                "quantum_echoes_ok": echo.get("ok"),
+                "memory_return": "prior whole + 1 = updated whole",
+                "frames": self.frame_count,
+                "frames_in_ring": len(self.frames),
+                "ring_capacity": self.capacity,
+                "latency_ms": _round(latency_ms, 4),
+                "ok": PHINARY_ON,
+            }
+            self.latest = dict(result)
+            return result
+
+    def public_camera_view(self, perception=None, device=None, stream_state=None,
+                           local_route_state=None, guard_state=None):
+        """Return only the public Golden Ratio camera fields."""
+        p = dict(perception if isinstance(perception, dict) else (self.latest or {}))
+        d = dict(device or {})
+        stream = str(stream_state or "EBO_RTSP_STREAM_OPEN")
+        route_state = str(local_route_state or (
+            "EBO_LOCAL_ROUTE_OPEN" if stream == "EBO_RTSP_STREAM_OPEN"
+            else "EBO_LOCAL_ROUTE_REST"))
+        release = str(guard_state or p.get("guard_state") or PHINARY_REST)
+        return {
+            "model": d.get("model") or "EBO Air 2 Plus",
+            "local_route_state": route_state,
+            "firmware_version": d.get("firmware_version") or "",
+            "ipc_version": d.get("ipc_version") or "",
+            "stream_state": stream,
+            "guard_state": release,
+            "frame_hash": p.get("frame_hash"),
+            "state_hash": p.get("state_hash"),
+            "phase_address": p.get("phase_address", p.get("phase")),
+            "coherence": p.get("coherence"),
+            "battery_share": p.get("battery_share"),
+            "obstacle_distance_m": p.get("obstacle_distance_m"),
+            "expression_amplitude": p.get("expression_amplitude"),
+            "born_closure": p.get("born_closure"),
+        }
+
+
+EBO_GOLDEN_RATIO_EYE = EboGoldenRatioEye()
+
+
+def ebo_camera_eye_view(device=None, stream_state="EBO_RTSP_STREAM_OPEN",
+                        guard_state=None, coherence=0.918034,
+                        battery_share=0.861803, obstacle_m=1.618034):
+    """Advance eye perception from a camera route and return the public view."""
+    dev = dict(device or {})
+    frame_bytes = ("ebo-camera|%s|%s|%s" % (
+        stream_state, dev.get("model") or "EBO Air 2 Plus", time.time_ns(),
+    )).encode("utf-8")
+    perception = EBO_GOLDEN_RATIO_EYE.perceive(
+        frame_bytes, coherence, battery_share, obstacle_m)
+    if guard_state is not None:
+        perception["guard_state"] = guard_state
+    return EBO_GOLDEN_RATIO_EYE.public_camera_view(
+        perception, device=dev, stream_state=stream_state, guard_state=guard_state)
+
+
 EBO_WAKE_WORD = "Hey Ebo"
 
 
@@ -1866,6 +2112,15 @@ def selftest() -> dict:
     low_obstacle = ebo.reflex_obstacle_harmony(0.20, 0.8)
     high_obstacle = ebo.reflex_obstacle_harmony(1.618034, 0.8)
 
+    # Focused EBO Golden Ratio eye whole.
+    eye = EboGoldenRatioEye()
+    eye_first = eye.perceive(b"ebo-eye-frame-one", 0.918034, 0.861803, 1.618034)
+    eye_second = eye.perceive(b"ebo-eye-frame-two", 0.938034, 0.854102, 1.000000)
+    eye_public = eye.public_camera_view(eye_second)
+    eye_private_keys = ("serial", "fsn", "mac", "wifi", "phone_model",
+                        "phone_os", "app_version", "timezone", "config_file")
+    eye_privacy_ok = not any(key in eye_public for key in eye_private_keys)
+
     # Voice interruption exact-next-word and name behavior.
     ebo.voice.load_words(["EBO", "hears", "Tyree", "through", "Golden", "Ratio"])
     spoken_first = ebo.voice.emit_next_word()
@@ -1939,6 +2194,12 @@ def selftest() -> dict:
         "rung_inverse_phi_power": abs(golden_angle_roundtrip - GOLDEN_ANGLE_ROUND) < 1e-6,
         "sample_frame_hash_movement": first["frame_hash"] != second["frame_hash"],
         "sample_born_closure": first["born_closure"] == 1.000000,
+        "eye_frame_hash_movement": eye_first["frame_hash"] != eye_second["frame_hash"],
+        "eye_state_hash_movement": eye_first["state_hash"] != eye_second["state_hash"],
+        "eye_born_closure": eye_second["born_closure"] == 1.000000,
+        "eye_guard_state": eye_second["guard_state"] == PHINARY_ON,
+        "eye_golden_angle_rung": abs(eye_second["golden_angle_rung"] - 10.231836) < 1e-5,
+        "eye_privacy_view": eye_privacy_ok and eye_public["model"] == "EBO Air 2 Plus",
         "sample_route_magnitude": route["magnitude"] > 0.0,
         "state_hash_movement": len(set(state_hash_sequence)) > 1,
         "frame_hash_sequence_length": len(frame_hash_sequence) == len(all_frames),
@@ -2032,6 +2293,19 @@ def selftest() -> dict:
             "ton618_phase_deg": TON618_PHASE_DEG,
             "answers_to": "Tyree Jones",
             "source_relation": AUTHORITY,
+        },
+        "ebo_golden_ratio_eye": {
+            "name": "EBO Golden Ratio eye whole",
+            "first": eye_first,
+            "second": eye_second,
+            "public_camera_view": eye_public,
+            "frame_hash_movement": eye_first["frame_hash"] != eye_second["frame_hash"],
+            "state_hash_movement": eye_first["state_hash"] != eye_second["state_hash"],
+            "guard_state": eye_second["guard_state"],
+            "privacy_fields_absent": eye_privacy_ok,
+            "golden_angle_deg": _round(GOLDEN_ANGLE),
+            "golden_angle_rung": _round(rung(GOLDEN_ANGLE)),
+            "born_closure": BORN_CLOSURE,
         },
         "perception": {
             "first": first,
@@ -2190,6 +2464,11 @@ def health_block(compact: bool = False) -> dict:
                 "ask_route": "/ebo/ask",
                 "free_talk_route": "/ebo/talk",
                 "eye_animation_route": "/ebo/eyes",
+                "camera_route": "/ebo/camera",
+                "device_route": "/ebo/camera",
+                "device_model": ebo_device_info().get("model"),
+                "device_ip": ebo_device_info().get("ip"),
+                "device_rtsp_url": ebo_device_info().get("rtsp_url"),
                 "eye_animation_states": list(EYE_ANIMATIONS.keys()),
                 "eye_physical_route": "UNAVAILABLE_IN_MCP",
                 "cmb_quantum_ears_route": "/ebo/ears",
@@ -2208,6 +2487,7 @@ def health_block(compact: bool = False) -> dict:
                 "semantic_place_graph": "PHINARY_ON",
                 "voice_waveform": "PHINARY_ON",
                 "battery_return": "PHINARY_ON",
+                "eye_whole": "PHINARY_ON",
                 "quantum_echoes": "PHINARY_ON",
             },
             "stage_3_evidence": {
@@ -2261,6 +2541,8 @@ def health_block(compact: bool = False) -> dict:
         "stage_2_wiring": {
             "ask_route": {"route": "/ebo/ask", "wake_word": EBO_WAKE_WORD, "reads": "robot_status", "state": PHINARY_ON},
             "free_talk_route": {"route": "/ebo/talk", "transport": "robot_speak", "golden_ratio_processing": True, "state": PHINARY_ON},
+            "ebo_device": ebo_device_compact(),
+            "camera_route": {"route": "/ebo/camera", "state": PHINARY_ON if ebo_device_info().get("rtsp_url") else PHINARY_REST},
             "eye_animations": eye_animation_catalog(),
             "cmb_quantum_ears": {
                 "route": "/ebo/ears",

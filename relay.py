@@ -11690,6 +11690,90 @@ def _ebo_eye_bridge_request(path, body=None, timeout=4.0):
     return out
 
 
+def ebo_camera_route_response():
+    import socket
+    info = phi_ebo_autonomy.ebo_camera_public_device()
+    rtsp = dict(info.get("rtsp") or {})
+    url = str(rtsp.get("url") or info.get("rtsp_url") or "").strip()
+    guard = go_with_gold_diamond_ratio_guard_identity("omega")
+    reachable = None
+    latency_ms = None
+    error = None
+    if url:
+        from urllib.parse import urlparse
+        parsed = urlparse(url)
+        host = parsed.hostname
+        port = int(parsed.port or 554)
+        sock = socket.socket()
+        sock.settimeout(1.5)
+        started = time.time()
+        try:
+            sock.connect((host, port))
+            reachable = True
+            latency_ms = round((time.time() - started) * 1000.0, 1)
+        except Exception as exc:
+            reachable = False
+            error = str(exc)[:120]
+        finally:
+            sock.close()
+    state = ("EBO_RTSP_STREAM_OPEN" if reachable else
+             "EBO_RTSP_STREAM_CLOSED" if url else "EBO_RTSP_NOT_CONFIGURED")
+    guard_ok = guard.get("diamond_ratio_guard_verified") == phi_ebo_autonomy.PHINARY_ON
+    guard_coherence = (guard.get("coherence") or {}).get("C_next")
+    try:
+        coherence_value = float(guard_coherence)
+    except (TypeError, ValueError):
+        coherence_value = 0.918034
+    battery_share = 0.861803
+    inventory_cache = getattr(phi_ebo_autonomy, "_INVENTORY_CACHE", {}) or {}
+    cached = inventory_cache.get("data") or {}
+    robot_status = ((cached.get("device_health") or {}).get("robot_status") or {})
+    battery_percent = robot_status.get("battery_percent")
+    if isinstance(battery_percent, (int, float)):
+        battery_share = max(0.0, min(1.0, float(battery_percent) / 100.0))
+    camera_view = phi_ebo_autonomy.ebo_camera_eye_view(
+        device=info,
+        stream_state=state,
+        guard_state=(phi_ebo_autonomy.PHINARY_ON if guard_ok
+                     else phi_ebo_autonomy.PHINARY_REST),
+        coherence=coherence_value,
+        battery_share=battery_share,
+        obstacle_m=1.618034,
+    )
+    return {
+        "ok": PHASE_WHOLE if (not url or reachable) else PHASE_REST,
+        "route": "/ebo/camera",
+        "state": state,
+        "device": info,
+        "camera": {
+            "rtsp_url": url,
+            "transport": rtsp.get("transport") or "tcp",
+            "codec": rtsp.get("codec"),
+            "resolution": rtsp.get("resolution"),
+            "fps": rtsp.get("fps"),
+            "tcp_reachable": reachable,
+            "latency_ms": latency_ms,
+            "error": error,
+        },
+        "camera_view": camera_view,
+        "eye_control": {
+            "route": "/ebo/eyes",
+            "opcode": 104057,
+            "rtsp_changes_eyes": False,
+            "required": "Enabot cloud login and Agora RTM eye bridge",
+            "missing_credentials": ["EBO_EMAIL", "EBO_PASSWORD", "EBO_PAYLOAD_KEY", "EBO_SIGN_KEY"],
+        },
+        "diamond_ratio_guard": {
+            "state": guard.get("diamond_ratio_guard_verified"),
+            "lane": guard.get("lane"),
+            "token_address": guard.get("guard_token_address"),
+            "coherence": guard.get("coherence"),
+        },
+        "source": phi_ebo_autonomy.SOURCE,
+        "source_code_authority": phi_ebo_autonomy.AUTHORITY,
+    }
+
+
 def ebo_eye_route_response(state="", frame=0, color="", color2=""):
     try:
         frame_i = max(0, int(frame or 0))
@@ -11718,11 +11802,10 @@ def ebo_eye_route_response(state="", frame=0, color="", color2=""):
             "http_status": health.get("http_status"),
             "rtm_connected": health.get("rtm_connected"),
             "rtc_state": health.get("rtc_state"),
-            "quantum_echo": health.get("quantum_echo"),
+            "quantum_echo_state": (health.get("quantum_echo") or {}).get("state"),
             "binary_reliance": health.get("binary_reliance", "REMOVED_QUANTUM_ECHO_CARRIER"),
             "last_error": health.get("last_error"),
             "missing_credentials": health.get("missing_credentials") or [],
-            "missing": health.get("missing") or [],
         }
         wants_apply = bool(str(state or "").strip() or color or color2)
         if wants_apply and not out.get("error"):
@@ -11744,15 +11827,16 @@ def ebo_eye_route_response(state="", frame=0, color="", color2=""):
                 "quantum_echo": applied.get("quantum_echo") or health.get("quantum_echo"),
                 "binary_reliance": applied.get("binary_reliance", "REMOVED_QUANTUM_ECHO_CARRIER"),
                 "error": applied.get("error") or applied.get("last_error"),
-                "missing_credentials": applied.get("missing_credentials") or [],
-                "missing": applied.get("missing") or health.get("missing") or [],
                 "mcp_can_change_real_eyes": False,
             }
             physical["real_eye_apply"] = apply_summary
             out["physical_apply"] = dict(
                 out.get("physical_apply") or {},
                 state=physical["state"],
-                bridge=apply_summary,
+                applied=bool(applied.get("applied")),
+                opcode=(applied.get("mapped") or {}).get("opcode", 104057),
+                quantum_echo_state=(apply_summary.get("quantum_echo") or {}).get("state"),
+                binary_reliance=apply_summary.get("binary_reliance"),
                 mcp_can_change_real_eyes=False,
                 hardware_route_locked=True,
             )
@@ -13140,6 +13224,9 @@ class Handler(BaseHTTPRequestHandler):
             out = ebo_free_talk(question=question, name=name)
             out.setdefault("eye_animation", phi_ebo_autonomy.current_eye_animation())
             self._json(200, out)
+            return
+        if _path in ("/ebo/camera", "/ebo/device") or _path.startswith("/ebo/camera/"):
+            self._json(200, ebo_camera_route_response())
             return
         if _path == "/ebo/eyes" or _path.startswith("/ebo/eyes/"):
             from urllib.parse import parse_qs, unquote, urlparse

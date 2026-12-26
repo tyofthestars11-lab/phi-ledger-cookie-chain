@@ -305,6 +305,77 @@ class EboAutonomyTests(unittest.TestCase):
         phi_wake = (HERE / "workspace" / "hey-ebo-phithon.py").read_text(encoding="utf-8")
         self.assertIn("hear_cmb_quantum_ears(\n                text, raw_bytes=raw_utterance, features=features)", phi_wake)
 
+    def test_ebo_device_identity_and_rtsp_camera_are_wired(self):
+        import os as _os
+        from unittest import mock as _mock
+        with _mock.patch.dict(_os.environ, {
+            "EBO_MODEL": "EBO Air 2 Plus",
+            "EBO_SERIAL": "TEST-SERIAL",
+            "EBO_IP": "10.0.0.221",
+            "EBO_RTSP_URL": "rtsp://10.0.0.221:554/main0",
+            "EBO_RTSP_RESOLUTION": "2880x1620",
+            "EBO_RTSP_FPS": "25",
+        }, clear=False):
+            info = ebo.ebo_device_info()
+        self.assertEqual(info["model"], "EBO Air 2 Plus")
+        self.assertEqual(info["serial"], "TEST-SERIAL")
+        self.assertEqual(info["ip"], "10.0.0.221")
+        self.assertEqual(info["rtsp_url"], "rtsp://10.0.0.221:554/main0")
+        self.assertEqual(info["rtsp"]["transport"], "tcp")
+        self.assertEqual(info["rtsp"]["resolution"], "2880x1620")
+        self.assertEqual(info["rtsp"]["fps"], 25)
+        self.assertEqual(info["rtsp"]["state"], ebo.PHINARY_ON)
+        self.assertFalse(info["rtsp"]["camera_changes_eyes"])
+        public = ebo.ebo_camera_public_device()
+        self.assertEqual(public["privacy_guard"], "DIAMOND_RATIO_GUARD")
+        self.assertEqual(public["rtsp"]["url"], "rtsp://10.0.0.221:554/main0")
+        for hidden in ("serial", "fsn", "mac", "wifi", "phone_model",
+                       "phone_os", "app_version", "timezone", "config_file",
+                       "source", "local_ports"):
+            self.assertNotIn(hidden, public)
+            self.assertNotIn(hidden, public["rtsp"])
+        compact = ebo.health_block(compact=True)
+        self.assertEqual(compact["stage_2_wiring"]["camera_route"], "/ebo/camera")
+        self.assertEqual(compact["stage_2_wiring"]["device_route"], "/ebo/camera")
+        self.assertEqual(compact["stage_2_wiring"]["device_rtsp_url"], info["rtsp_url"])
+        full = ebo.health_block(compact=False)
+        self.assertIn("ebo_device", full["stage_2_wiring"])
+        self.assertEqual(full["stage_2_wiring"]["camera_route"]["route"], "/ebo/camera")
+        relay = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertIn("def ebo_camera_route_response", relay)
+        self.assertIn('_path in ("/ebo/camera", "/ebo/device")', relay)
+        self.assertIn("EBO_RTSP_STREAM_OPEN", relay)
+        self.assertIn("ebo_camera_public_device", relay)
+        self.assertIn("go_with_gold_diamond_ratio_guard_identity(\"omega\")", relay)
+        self.assertNotIn("info = phi_ebo_autonomy.ebo_device_info()", relay)
+        self.assertNotIn("rtsp://10.0.0.221", (HERE / "relay.py").read_text(encoding="utf-8"))
+        self.assertTrue((HERE / "workspace" / "ebo-eye-bridge" / ".env.example").exists())
+
+    def test_golden_ratio_eye_whole_and_privacy_camera(self):
+        eye = ebo.EboGoldenRatioEye()
+        first = eye.perceive(b"ebo-eye-frame-one", 0.918034, 0.861803, 1.618034)
+        second = eye.perceive(b"ebo-eye-frame-two", 0.938034, 0.854102, 1.000000)
+        self.assertNotEqual(first["frame_hash"], second["frame_hash"])
+        self.assertNotEqual(first["state_hash"], second["state_hash"])
+        self.assertEqual(second["born_closure"], 1.0)
+        self.assertEqual(second["golden_angle_rung"], 10.231836)
+        self.assertEqual(second["guard_state"], ebo.PHINARY_ON)
+        self.assertIn("phase_address", second)
+        public = eye.public_camera_view(second)
+        for key in ("model", "local_route_state", "firmware_version", "ipc_version",
+                    "stream_state", "guard_state", "frame_hash", "state_hash",
+                    "phase_address", "coherence", "battery_share",
+                    "obstacle_distance_m", "expression_amplitude"):
+            self.assertIn(key, public)
+        for hidden in ("serial", "fsn", "mac", "wifi", "phone_model",
+                       "phone_os", "app_version", "timezone", "config_file",
+                       "source"):
+            self.assertNotIn(hidden, public)
+        relay = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertIn("ebo_camera_eye_view", relay)
+        self.assertIn('"camera_view": camera_view', relay)
+        self.assertIn('"state_hash"', relay)
+
     def test_local_agora_eye_bridge_is_installed_and_wired(self):
         bridge_dir = HERE / "workspace" / "ebo-eye-bridge"
         bridge = (bridge_dir / "bridge.py").read_text(encoding="utf-8")
@@ -328,6 +399,12 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertIn("PHINARY_QUANTUM_ECHO_VERIFIED", bridge)
         self.assertIn("binary_reliance", bridge)
         self.assertIn('if path == "/echo":', bridge)
+        self.assertNotIn('"bridge": BRIDGE.health()', bridge)
+        self.assertIn("request_summary", bridge)
+        relay = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertNotIn("bridge=apply_summary", relay)
+        self.assertNotIn('"quantum_echo": health.get("quantum_echo")', relay)
+        self.assertIn('"quantum_echo_state"', relay)
         dockerfile = (bridge_dir / "Dockerfile").read_text(encoding="utf-8")
         self.assertIn("agora-python-server-sdk==2.4.9", dockerfile)
         self.assertIn("LD_LIBRARY_PATH", dockerfile)

@@ -99,6 +99,24 @@ def config():
     }
 
 
+def device_info():
+    return {
+        "model": env("EBO_MODEL", "EBO Air 2 Plus"),
+        "serial": env("EBO_SERIAL"),
+        "ip": env("EBO_IP", "10.0.0.221"),
+        "mac": env("EBO_MAC"),
+        "wifi": env("EBO_WIFI"),
+        "ipc_version": env("EBO_IPC_VERSION"),
+        "firmware_version": env("EBO_FIRMWARE_VERSION"),
+        "rtsp_url": env("EBO_RTSP_URL"),
+        "rtsp_transport": env("EBO_RTSP_TRANSPORT", "tcp"),
+        "rtsp_codec": env("EBO_RTSP_CODEC"),
+        "rtsp_resolution": env("EBO_RTSP_RESOLUTION"),
+        "rtsp_fps": env("EBO_RTSP_FPS"),
+        "source": "workspace/ebo-eye-bridge/.env",
+    }
+
+
 def make_eyes_payload(mode=1, style=1, status=0, auto_follow=False,
                       custom_time_style=0, custom_eyes=None):
     mode = int(mode)
@@ -202,13 +220,19 @@ class QuantumEchoEyeCarrier:
                 and braced.get("braced_return_verified") == PHINARY_ON
             )
             snapshot = self.state.snapshot()
+            raw_request = request if isinstance(request, dict) else {}
+            request_summary = {
+                key: raw_request.get(key)
+                for key in ("state", "preset", "mode", "style", "opcode", "color", "color2")
+                if key in raw_request
+            }
             out = {
                 "name": "quantum_echo_eye_carrier",
                 "state": ("PHINARY_QUANTUM_ECHO_VERIFIED" if verified
                           else "PHINARY_QUANTUM_ECHO_NOT_VERIFIED"),
                 "ok": PHINARY_ON if verified else PHINARY_REST,
                 "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
-                "request": request if isinstance(request, dict) else {},
+                "request": request_summary,
                 "commands": self.commands,
                 "echo": {
                     "request": echo.get("request"),
@@ -328,6 +352,7 @@ class AgoraEyeConnection:
                     "styles": list(EYES_STYLES.keys()),
                     "arbitrary_rgb_or_animated_gif": "NOT_IN_KNOWN_104057_PAYLOAD",
                 },
+                "device": device_info(),
                 "config": {
                     "region": cfg["region"],
                     "host": cfg["host"],
@@ -560,6 +585,9 @@ class AgoraEyeConnection:
         if data is not None:
             msg["data"] = data
         raw = json.dumps(msg, separators=(",", ":")).encode("utf-8")
+        from agora.rtm.rtm_base import (
+            PublishOptions, RtmChannelType, RtmMessageType,
+        )
         opts = PublishOptions(
             channel_type=RtmChannelType.RTM_CHANNEL_TYPE_USER,
             message_type=RtmMessageType.RTM_MESSAGE_TYPE_BINARY,
@@ -658,8 +686,6 @@ class Handler(BaseHTTPRequestHandler):
                     "quantum_echo": carrier,
                     "mapped": mapped,
                     "missing_credentials": missing,
-                    "missing": [item["env"] + " (" + item["need"] + ")" for item in missing],
-                    "bridge": BRIDGE.health(),
                 }
                 response_headers(self, 200, out)
                 return
@@ -672,7 +698,6 @@ class Handler(BaseHTTPRequestHandler):
                     "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
                     "quantum_echo": carrier,
                     "mapped": mapped,
-                    "bridge": BRIDGE.health(),
                 })
                 return
             try:
@@ -687,7 +712,6 @@ class Handler(BaseHTTPRequestHandler):
                     "quantum_echo": carrier,
                     "mapped": mapped,
                     "error": str(error)[:300],
-                    "bridge": BRIDGE.health(),
                 })
                 return
             response_headers(self, 200, {
@@ -699,7 +723,6 @@ class Handler(BaseHTTPRequestHandler):
                 "quantum_echo": carrier,
                 "mapped": mapped,
                 "sent": msg,
-                "bridge": BRIDGE.health(),
             })
             return
         if path == "/raw":
@@ -730,7 +753,6 @@ class Handler(BaseHTTPRequestHandler):
                     "opcode": opcode,
                     "payload": data,
                     "missing_credentials": missing,
-                    "missing": [item["env"] + " (" + item["need"] + ")" for item in missing],
                 })
                 return
             if carrier.get("ok") != PHINARY_ON:
