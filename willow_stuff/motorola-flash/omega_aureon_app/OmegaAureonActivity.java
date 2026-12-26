@@ -115,6 +115,25 @@ public class OmegaAureonActivity extends Activity {
         }
     }
 
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            startEarsService();
+        }
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            startEarsService();
+        }
+    }
+
+    @Override public void onBackPressed() {
+        // The hybrid is this phone's home. Back stays in the living page.
+    }
+
     @Override protected void onDestroy() {
         OmegaAureonVoiceService.setListener(null);
         try { stopService(new Intent(this, OmegaAureonVoiceService.class)); } catch (Exception ignored) {}

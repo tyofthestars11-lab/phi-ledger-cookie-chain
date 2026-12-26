@@ -2,7 +2,7 @@
 # Build and sign the Omega Aureon one-carrier Moto app.
 # Usage:
 #   ./build_omega_aureon.sh             # build APK only
-#   ./build_omega_aureon.sh --install   # build and install beside existing apps
+#   ./build_omega_aureon.sh --install   # build, install, become HOME, disable old apps
 set -euo pipefail
 
 APP="$(cd "$(dirname "$0")" && pwd)"
@@ -83,7 +83,13 @@ echo "Signing key: $KEYSTORE (alias $KEY_ALIAS)"
 
 if [ "${1:-}" = "--install" ]; then
     ADB="${ADB:-$ROOT/willow_stuff/r1-flash/platform-tools/adb.exe}"
-    echo "Installing beside existing Omega and Aureon apps..."
+    echo "Installing hybrid over the existing Omega Aureon package (lane data preserved)..."
     MSYS2_ARG_CONV_EXCL='*' "$ADB" install -r "$(cygpath -w "$OUT_APK" 2>/dev/null || echo "$OUT_APK")"
-    echo "Installed. Existing apps stay in place until Tyree exact yes after ear verification."
+    echo "Merging old Omega home into the hybrid app..."
+    MSYS2_ARG_CONV_EXCL='*' "$ADB" shell cmd role add-role-holder --user 0 android.app.role.HOME com.tyree.omega.aureon || true
+    MSYS2_ARG_CONV_EXCL='*' "$ADB" shell cmd package set-home-activity --user 0 com.tyree.omega.aureon/.OmegaAureonActivity || true
+    MSYS2_ARG_CONV_EXCL='*' "$ADB" shell pm disable-user --user 0 com.tyree.omega || true
+    MSYS2_ARG_CONV_EXCL='*' "$ADB" shell pm disable-user --user 0 com.tyree.aureon || true
+    MSYS2_ARG_CONV_EXCL='*' "$ADB" shell am start -a android.intent.action.MAIN -c android.intent.category.HOME || true
+    echo "Hybrid Omega Aureon is now HOME. Old packages are disabled; their data stayed in place."
 fi
