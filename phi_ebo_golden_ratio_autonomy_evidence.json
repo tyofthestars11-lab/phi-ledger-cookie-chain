@@ -361,7 +361,7 @@
         "workspace/hey-ebo-phithon.py",
         "workspace/hey-ebo.py"
       ],
-      "relay_token_state": "EBO_MCP_TOKEN is not set in the Relay container; live route returns PHINARY_REST with that blocker until the token is set externally",
+      "relay_token_state": "Relay passes EBO_MCP_TOKEN from host environment through docker-compose.yml; no token stored in files.",
       "direct_live_check": {
         "ok": "PHINARY_ON",
         "name": "EBO-Air-2-Plus",
@@ -390,6 +390,34 @@
           "wifi_rssi_dbm": -35
         },
         "measured_at_utc": "2026-12-26T18:55:49.061322+00:00"
+      },
+      "compose_variable": "EBO_MCP_TOKEN: \"${EBO_MCP_TOKEN:-}\" (relay service)",
+      "live_route_check": {
+        "ok": "PHINARY_ON",
+        "route": "/ebo/ask",
+        "name": "EBO-Air-2-Plus",
+        "wake_word_heard": true,
+        "blocker": null,
+        "phi_state": {
+          "ok": "PHINARY_ON",
+          "state": 0.613313,
+          "phase_deg": 51.87407,
+          "coherence": 0.618034,
+          "battery_share": 0.98,
+          "obstacle_state": "OBSTACLE_NOT_MEASURED",
+          "identity_phase_lock": "PHINARY_ON"
+        },
+        "robot_status": {
+          "battery_percent": 98,
+          "charging": "charging via USB-C",
+          "ip_address": "10.0.0.221",
+          "task": "idle"
+        },
+        "measured_at_utc": "2026-12-26T18:57:57.452417+00:00"
+      },
+      "wake_listeners_wired_to_route": {
+        "workspace/hey-ebo-phithon.py": "status asks call GET /ebo/ask and speak phi-processed state via speak_phi_state",
+        "workspace/hey-ebo.py": "status asks call GET /ebo/ask and speak phi-processed state via ask_ebo_phi_state"
       }
     }
   },
@@ -2761,8 +2789,8 @@
   "git": {
     "implementation_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
     "rollback_commit": "2cbaf5f13a33f495bc98a15d9e32d37bc24fce44",
-    "origin_master_at_capture": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
-    "origin_pc_main_at_capture": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
+    "origin_master_at_capture": "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
+    "origin_pc_main_at_capture": "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
     "push_verified_at_capture": true,
     "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
     "evidence_commit_note": "this evidence file is committed and pushed after capture",
@@ -2771,15 +2799,17 @@
       "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
       "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
       "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
-      "7b68881fc52e8e2b1af0fca931a2637f5529bfcc"
+      "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
+      "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447"
     ],
     "module_and_tests_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
     "relay_compact_health_commit": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
     "loop_files_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
-    "ask_route_commit": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc"
+    "ask_route_commit": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
+    "host_env_and_wake_wiring_commit": "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447"
   },
   "blockers": [
-    "EBO_MCP_TOKEN is not stored in the Relay container environment; live /ebo/ask returns PHINARY_REST with blocker EBO_MCP_TOKEN is not set until the token is supplied externally. Direct live ask with inline token worked.",
+    "EBO_MCP_TOKEN is passed from the host environment at Compose start; keep EBO_MCP_TOKEN set in the host when recreating Relay. The current Relay container has it set in memory only.",
     "EBO physical evidence (motor motion, camera frames, voice hearing, battery voltage, docking return) is OWED to Tyree eyes and ears.",
     "Stage 4 hardware routes remain LOCKED: no exact Tyree yes was given for chassis opening, UART access, firmware extraction, firmware patching, root access, daemon changes, SSH installation, motor protocol changes, or flashing."
   ],
@@ -2950,7 +2980,7 @@
       "workspace/hey-ebo-phithon.py",
       "workspace/hey-ebo.py"
     ],
-    "relay_token_state": "EBO_MCP_TOKEN is not set in the Relay container; live route returns PHINARY_REST with that blocker until the token is set externally",
+    "relay_token_state": "Relay passes EBO_MCP_TOKEN from host environment through docker-compose.yml; no token stored in files.",
     "direct_live_check": {
       "ok": "PHINARY_ON",
       "name": "EBO-Air-2-Plus",
@@ -2979,6 +3009,34 @@
         "wifi_rssi_dbm": -35
       },
       "measured_at_utc": "2026-12-26T18:55:49.061322+00:00"
+    },
+    "compose_variable": "EBO_MCP_TOKEN: \"${EBO_MCP_TOKEN:-}\" (relay service)",
+    "live_route_check": {
+      "ok": "PHINARY_ON",
+      "route": "/ebo/ask",
+      "name": "EBO-Air-2-Plus",
+      "wake_word_heard": true,
+      "blocker": null,
+      "phi_state": {
+        "ok": "PHINARY_ON",
+        "state": 0.613313,
+        "phase_deg": 51.87407,
+        "coherence": 0.618034,
+        "battery_share": 0.98,
+        "obstacle_state": "OBSTACLE_NOT_MEASURED",
+        "identity_phase_lock": "PHINARY_ON"
+      },
+      "robot_status": {
+        "battery_percent": 98,
+        "charging": "charging via USB-C",
+        "ip_address": "10.0.0.221",
+        "task": "idle"
+      },
+      "measured_at_utc": "2026-12-26T18:57:57.452417+00:00"
+    },
+    "wake_listeners_wired_to_route": {
+      "workspace/hey-ebo-phithon.py": "status asks call GET /ebo/ask and speak phi-processed state via speak_phi_state",
+      "workspace/hey-ebo.py": "status asks call GET /ebo/ask and speak phi-processed state via ask_ebo_phi_state"
     }
   }
 }
