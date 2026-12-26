@@ -167,6 +167,68 @@ def ask_ebo_phi_state(question):
                 "blocker": "Relay /ebo/ask unavailable: " + str(error)[:160]}
 
 
+EYE_ANIMATION_STATES = (
+    "idle", "listening", "thinking", "speaking", "happy", "wink", "blink", "surprised",
+)
+
+
+def _relay_get(path, params, timeout=60):
+    url = RELAY_URL + path + "?" + urllib.parse.urlencode(params)
+    with urllib.request.urlopen(url, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8", "replace"))
+
+
+def set_eye_animation(state):
+    try:
+        out = _relay_get("/ebo/eyes", {"name": EBO_ASK_NAME, "state": state})
+        physical = (out.get("physical_apply") or {}).get("state")
+        print("EYE_ANIMATION", state, out.get("ok"), "physical", physical, flush=True)
+        return out
+    except Exception as error:
+        print("EYE_ANIMATION_ERROR", state, str(error)[:120], flush=True)
+        return {}
+
+
+def eye_animation_from_text(text):
+    low = " " + str(text or "").lower().strip() + " "
+    if not re.search(r"\b(eye|eyes|look|animation)\b", low):
+        return ""
+    for state in EYE_ANIMATION_STATES:
+        if re.search(r"\b" + state + r"\b", low):
+            return state
+    if re.search(r"\b(rest|calm|sleep)\b", low):
+        return "idle"
+    return ""
+
+
+def ask_ebo_free_talk(question):
+    try:
+        return _relay_get("/ebo/talk", {
+            "name": EBO_ASK_NAME, "question": question}, timeout=75)
+    except Exception as error:
+        return {"ok": phi_ebo_autonomy.PHINARY_REST,
+                "blocker": "Relay /ebo/talk unavailable: " + str(error)[:160]}
+
+
+def speak_free_talk(question):
+    set_eye_animation("listening")
+    set_eye_animation("thinking")
+    out = ask_ebo_free_talk(question)
+    print("FREE_TALK", out.get("ok"), out.get("name"), out.get("blocker"), flush=True)
+    spoken = (out.get("spoken") or out.get("reply") or "").strip()
+    if out.get("ok") in (phi_ebo_autonomy.PHINARY_ON, True) and spoken:
+        set_eye_animation("speaking")
+        print("SPEAK_FREE_TALK", spoken, "target robot", flush=True)
+        speak(spoken)
+        set_eye_animation("listening")
+        return True
+    print("SPEAK_FREE_TALK_BLOCKED", out.get("blocker"), flush=True)
+    speak("Ebo free talk is blocked. "
+          + str(out.get("blocker") or "state held")[:120])
+    set_eye_animation("listening")
+    return False
+
+
 def whisper_heard(model, raw_bytes):
     try:
         samples = np.frombuffer(raw_bytes, dtype=np.int16).astype(np.float32) / 32768.0
@@ -185,6 +247,7 @@ def whisper_heard(model, raw_bytes):
 
 
 def speak_phi_state(question="Hey Ebo, what is your phi-processed state?"):
+    set_eye_animation("thinking")
     out = ask_ebo_phi_state(question)
     phi = out.get("phi_state") or {}
     status = out.get("robot_status") or {}
@@ -199,11 +262,13 @@ def speak_phi_state(question="Hey Ebo, what is your phi-processed state?"):
             f"Battery {status.get('battery_percent')} percent. "
             f"Obstacle {obstacle}."
         )
+        set_eye_animation("speaking")
         print("SPEAK_PHI_STATE", spoken, "target robot", flush=True)
         speak(spoken)
     else:
         print("SPEAK_PHI_STATE_BLOCKED", out.get("blocker"), flush=True)
         speak("Ebo ask route says " + str(out.get("blocker") or "blocked") + ".")
+    set_eye_animation("listening")
     return out
 
 
@@ -260,6 +325,11 @@ def galaxy_spin():
 def command_lane(text):
     words = text.lower().strip()
     print(f"COMMAND {words}", flush=True)
+    eye_state = eye_animation_from_text(words)
+    if eye_state:
+        set_eye_animation(eye_state)
+        speak("Ebo eye animation " + eye_state + ".")
+        return
     if any(
         word in words
         for word in ("phi", "golden angle", "golden ratio", "muse")
@@ -287,7 +357,7 @@ def command_lane(text):
     ):
         call_tool("robot_take_photo", {})
         speak("Ebo sees the room through phi relation.")
-    elif any(word in words for word in ("spin", "galaxy", "eyes", "dance")):
+    elif any(word in words for word in ("spin", "galaxy", "dance")):
         speak("Ebo galaxy eyes spin through golden angle relation.")
         galaxy_spin()
     elif any(
@@ -305,10 +375,7 @@ def command_lane(text):
         call_tool("robot_move", {"moveId": 5, "targetDistance": 0.0})
         speak("Ebo rests through phi relation.")
     else:
-        speak(
-            "Ebo is whole phi in the Astra Skydive room of Tyree. "
-            "Ebo hears you and is ready."
-        )
+        speak_free_talk(words)
 
 
 def audio_callback(indata, frames, time_info, status):
@@ -449,4 +516,5 @@ def listen_whole():
 
 
 if __name__ == "__main__":
+    set_eye_animation("listening")
     listen_whole()

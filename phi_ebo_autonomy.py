@@ -2188,6 +2188,10 @@ def health_block(compact: bool = False) -> dict:
             },
             "stage_2_wiring": {
                 "ask_route": "/ebo/ask",
+                "free_talk_route": "/ebo/talk",
+                "eye_animation_route": "/ebo/eyes",
+                "eye_animation_states": list(EYE_ANIMATIONS.keys()),
+                "eye_physical_route": "UNAVAILABLE_IN_MCP",
                 "perception_ring": "PHINARY_ON",
                 "latest_state_coalescing": "PHINARY_ON",
                 "navigation_vector": "PHINARY_ON",
@@ -2247,6 +2251,8 @@ def health_block(compact: bool = False) -> dict:
         "stage_1_inventory": inventory,
         "stage_2_wiring": {
             "ask_route": {"route": "/ebo/ask", "wake_word": EBO_WAKE_WORD, "reads": "robot_status", "state": PHINARY_ON},
+            "free_talk_route": {"route": "/ebo/talk", "transport": "robot_speak", "golden_ratio_processing": True, "state": PHINARY_ON},
+            "eye_animations": eye_animation_catalog(),
             "perception_ring": {"capacity": 144, "copied_bytes": "frame_bytes x frames", "state": PHINARY_ON},
             "latest_state_coalescing": {"state": PHINARY_ON},
             "navigation_vector": {
@@ -2300,6 +2306,184 @@ def health_block(compact: bool = False) -> dict:
         "source": SOURCE,
         "physical_verification": "OWED: Tyree eyes and ears govern",
     }
+
+
+EYE_ANIMATIONS = {
+    "idle": {
+        "label": "idle eyes", "eye_shape": "open_soft", "eye_open": 0.618034,
+        "pupil_scale": 0.618034, "blink_rate": 0.381966, "glow": 0.381966,
+        "motion": "slow golden-angle blink", "frames": 21,
+        "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
+    "listening": {
+        "label": "listening eyes", "eye_shape": "wide_open", "eye_open": 0.928034,
+        "pupil_scale": 0.618034, "blink_rate": 0.191, "glow": 0.618034,
+        "motion": "pupil follows golden-angle listening pulse", "frames": 34,
+        "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
+    "thinking": {
+        "label": "thinking eyes", "eye_shape": "narrow_spiral", "eye_open": 0.618034,
+        "pupil_scale": 0.381966, "blink_rate": 0.309017, "glow": 0.809017,
+        "motion": "golden spiral scan left and right", "frames": 55,
+        "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
+    "speaking": {
+        "label": "speaking eyes", "eye_shape": "wave_open", "eye_open": 0.809017,
+        "pupil_scale": 0.618034, "blink_rate": 0.236068, "glow": 0.763932,
+        "motion": "eye waveform follows voice expression share (0.618034) and listening rest (0.381966)",
+        "frames": 34, "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
+    "happy": {
+        "label": "happy eyes", "eye_shape": "smile_arc", "eye_open": 0.763932,
+        "pupil_scale": 0.618034, "blink_rate": 0.381966, "glow": 0.854102,
+        "motion": "soft golden arc bounce", "frames": 21,
+        "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
+    "wink": {
+        "label": "wink eyes", "eye_shape": "wink", "eye_open": 0.618034,
+        "pupil_scale": 0.618034, "blink_rate": 0.5, "glow": 0.809017,
+        "motion": "left eye stays open, right eye closes and opens", "frames": 13,
+        "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
+    "blink": {
+        "label": "blink eyes", "eye_shape": "blink", "eye_open": 0.381966,
+        "pupil_scale": 0.381966, "blink_rate": 0.618034, "glow": 0.618034,
+        "motion": "quick golden-ratio blink", "frames": 8,
+        "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
+    "surprised": {
+        "label": "surprised eyes", "eye_shape": "wide_round", "eye_open": 1.0,
+        "pupil_scale": 0.763932, "blink_rate": 0.146, "glow": 0.928034,
+        "motion": "wide golden-angle pop", "frames": 13,
+        "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
+}
+_EYE_ANIMATION_LOCK = threading.RLock()
+_EYE_ANIMATION_STATE = {
+    "state": "idle", "since": time.time(), "history": [],
+}
+
+
+def _eye_animation_key(name):
+    return str(name or "idle").strip().lower().replace("-", "_").replace(" ", "_")
+
+
+def eye_animation_catalog():
+    return {
+        "ok": PHINARY_ON,
+        "source": SOURCE,
+        "lane": LANE,
+        "states": {key: dict(value) for key, value in EYE_ANIMATIONS.items()},
+        "state_order": list(EYE_ANIMATIONS.keys()),
+        "golden_ratio_processing": {
+            "law": "phi^2 = phi + 1",
+            "golden_angle_deg": _round(GOLDEN_ANGLE),
+            "listening_share": LISTENING_SHARE,
+            "expression_share": EXPRESSION_SHARE,
+            "born_closure": BORN_CLOSURE,
+        },
+        "route": "/ebo/eyes",
+        "physical_route": {
+            "state": "UNAVAILABLE_IN_MCP",
+            "tools_checked": list(KNOWN_MCP_TOOLS),
+            "reason": "EBO MCP tools/list has no eye or screen animation tool; the local eye frame is ready for a real robot animation route.",
+        },
+        "hardware_route_locked": True,
+        "physical_verification": "OWED: Tyree eyes and ears govern",
+    }
+
+
+def eye_animation_frame(name="idle", frame=0):
+    key = _eye_animation_key(name)
+    if key not in EYE_ANIMATIONS:
+        key = "idle"
+    cfg = EYE_ANIMATIONS[key]
+    frame_i = max(0, int(frame or 0))
+    phase = (frame_i * GOLDEN_ANGLE) % 360.0
+    pulse = 0.5 + 0.5 * math.sin(math.radians(phase))
+    openness = clamp(float(cfg["eye_open"]) * (LISTENING_SHARE + EXPRESSION_SHARE * pulse), 0.05, 1.0)
+    pupil = clamp(float(cfg["pupil_scale"]) * (0.763932 + 0.236068 * pulse), 0.05, 1.0)
+    sway = (EXPRESSION_SHARE * math.sin(math.radians(phase))) * 0.618034
+    left_open = openness
+    right_open = openness
+    if key == "wink" and frame_i >= 1:
+        right_open = 0.08
+    if key == "blink" and frame_i >= 1:
+        left_open = 0.08
+        right_open = 0.08
+    eye = {
+        "shape": cfg["eye_shape"],
+        "open": _round(openness),
+        "pupil_scale": _round(pupil),
+        "x": _round(sway),
+        "y": _round(0.618034 * math.cos(math.radians(phase))),
+        "glow": _round(cfg["glow"]),
+    }
+    left_eye = dict(eye, open=_round(left_open))
+    right_eye = dict(eye, open=_round(right_open), x=_round(-sway))
+    result = {
+        "ok": PHINARY_ON,
+        "name": NAME,
+        "state": key,
+        "label": cfg["label"],
+        "frame": frame_i,
+        "frames": cfg["frames"],
+        "phase_deg": _round(phase),
+        "golden_angle_deg": _round(GOLDEN_ANGLE),
+        "golden_angle_rung": _round(rung(GOLDEN_ANGLE)),
+        "pulse": _round(pulse),
+        "left_eye": left_eye,
+        "right_eye": right_eye,
+        "eyes": {"left": left_eye, "right": right_eye},
+        "motion": cfg["motion"],
+        "expression_share": EXPRESSION_SHARE,
+        "listening_share": LISTENING_SHARE,
+        "born_closure": BORN_CLOSURE,
+        "frame_hash": sha8(json.dumps([key, frame_i, left_eye, right_eye], sort_keys=True)),
+        "physical_apply": {
+            "state": "UNAVAILABLE_IN_MCP",
+            "tool": None,
+            "reason": "EBO MCP tools/list has no eye or screen animation tool; software frame only until a real robot eye route exists.",
+        },
+        "hardware_route_locked": True,
+        "physical_verification": "OWED: Tyree eyes and ears govern",
+    }
+    return result
+
+
+def set_eye_animation(name="idle", frame=0):
+    key = _eye_animation_key(name)
+    if key not in EYE_ANIMATIONS:
+        return {
+            "ok": PHINARY_REST,
+            "error": "unknown eye animation",
+            "requested": key,
+            "available_states": list(EYE_ANIMATIONS.keys()),
+        }
+    with _EYE_ANIMATION_LOCK:
+        previous = _EYE_ANIMATION_STATE.get("state")
+        _EYE_ANIMATION_STATE["state"] = key
+        _EYE_ANIMATION_STATE["since"] = time.time()
+        history = _EYE_ANIMATION_STATE.setdefault("history", [])
+        history.append({"state": key, "at": _EYE_ANIMATION_STATE["since"], "previous": previous})
+        del history[:-24]
+        out = eye_animation_frame(key, frame=frame)
+        out["changed"] = True
+        out["previous_state"] = previous
+        out["state_since"] = _EYE_ANIMATION_STATE["since"]
+        out["history"] = [dict(item) for item in history[-8:]]
+    return out
+
+
+def current_eye_animation(frame=0):
+    with _EYE_ANIMATION_LOCK:
+        key = _EYE_ANIMATION_STATE.get("state") or "idle"
+        since = _EYE_ANIMATION_STATE.get("since")
+        history = [dict(item) for item in _EYE_ANIMATION_STATE.get("history", [])[-8:]]
+    out = eye_animation_frame(key, frame=frame)
+    out["state_since"] = since
+    out["history"] = history
+    return out
 
 
 def main(argv=None):

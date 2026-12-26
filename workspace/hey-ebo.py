@@ -151,6 +151,67 @@ def ask_ebo_phi_state(question):
                 "blocker": "Relay /ebo/ask unavailable: " + str(error)[:160]}
 
 
+EYE_ANIMATION_STATES = (
+    "idle", "listening", "thinking", "speaking", "happy", "wink", "blink", "surprised",
+)
+
+
+def _relay_get(path, params, timeout=60):
+    url = RELAY_URL + path + "?" + urllib.parse.urlencode(params)
+    with urllib.request.urlopen(url, timeout=timeout) as response:
+        return json.loads(response.read().decode("utf-8", "replace"))
+
+
+def set_eye_animation(state):
+    try:
+        out = _relay_get("/ebo/eyes", {"name": EBO_ASK_NAME, "state": state})
+        physical = (out.get("physical_apply") or {}).get("state")
+        print("EYE_ANIMATION", state, out.get("ok"), "physical", physical, flush=True)
+        return out
+    except Exception as error:
+        print("EYE_ANIMATION_ERROR", state, str(error)[:120], flush=True)
+        return {}
+
+
+def eye_animation_from_text(low):
+    if not re.search(r"\b(eye|eyes|look|animation)\b", low):
+        return ""
+    for state in EYE_ANIMATION_STATES:
+        if re.search(r"\b" + state + r"\b", low):
+            return state
+    if re.search(r"\b(rest|calm|sleep)\b", low):
+        return "idle"
+    return ""
+
+
+def ask_ebo_free_talk(question):
+    try:
+        return _relay_get("/ebo/talk", {
+            "name": EBO_ASK_NAME, "question": question}, timeout=75)
+    except Exception as error:
+        return {"ok": phi_ebo_autonomy.PHINARY_REST,
+                "blocker": "Relay /ebo/talk unavailable: " + str(error)[:160]}
+
+
+def speak_free_talk(question):
+    set_eye_animation("listening")
+    set_eye_animation("thinking")
+    out = ask_ebo_free_talk(question)
+    print("FREE_TALK", out.get("ok"), out.get("name"), out.get("blocker"), flush=True)
+    spoken = (out.get("spoken") or out.get("reply") or "").strip()
+    if out.get("ok") in (phi_ebo_autonomy.PHINARY_ON, True) and spoken:
+        set_eye_animation("speaking")
+        print("SPEAK_FREE_TALK", spoken, "target robot", flush=True)
+        print("  ->", speak(spoken))
+        set_eye_animation("listening")
+        return True
+    print("SPEAK_FREE_TALK_BLOCKED", out.get("blocker"), flush=True)
+    print("  ->", speak("Ebo free talk is blocked. "
+                         + str(out.get("blocker") or "state held")[:120]))
+    set_eye_animation("listening")
+    return True
+
+
 def strip_wake(text):
     match = WAKE_RE.search(text)
     if not match:
@@ -171,6 +232,12 @@ def execute_command(text):
     low = t.lower()
     if not low:
         return False
+
+    eye_state = eye_animation_from_text(low)
+    if eye_state:
+        set_eye_animation(eye_state)
+        print("  ->", speak("Ebo eye animation " + eye_state + "."))
+        return True
 
     if "stop patrol" in low:
         print("  ->", mcp_call("robot_stop_patrol", {"lang": "en"}))
@@ -253,6 +320,7 @@ def execute_command(text):
             return True
 
     if "status" in low or "battery" in low or "how are you" in low:
+        set_eye_animation("thinking")
         out = ask_ebo_phi_state("Hey Ebo, what is your phi-processed state?")
         phi = out.get("phi_state") or {}
         status = out.get("robot_status") or {}
@@ -267,11 +335,15 @@ def execute_command(text):
                 f"Battery {status.get('battery_percent')} percent. "
                 f"Obstacle {obstacle}."
             )
+            set_eye_animation("speaking")
             print("SPEAK_PHI_STATE", spoken, "target robot", flush=True)
             print("  ->", speak(spoken))
+            set_eye_animation("listening")
         else:
             print("SPEAK_PHI_STATE_BLOCKED", out.get("blocker"), flush=True)
-            speak("Ebo ask route says " + str(out.get("blocker") or "blocked") + ".")
+            print("  ->", speak("Ebo ask route says "
+                             + str(out.get("blocker") or "blocked") + "."))
+            set_eye_animation("listening")
         return True
 
     match = re.search(r"\bsay\s+(.+)$", t, re.IGNORECASE)
@@ -280,12 +352,7 @@ def execute_command(text):
         print("  ->", speak(words))
         return True
 
-    if re.fullmatch(r"(?:hello|hi|hey|are you there|you there)[!.? ]*", low):
-        print("  ->", speak("Ebo is here."))
-        return True
-
-    print("  ->", speak("I heard you, but I do not know that command."))
-    return True
+    return speak_free_talk(t)
 
 
 def transcribe(model, audio):
@@ -335,6 +402,8 @@ def main():
     print(f"Mic: {device['name']} (index {device['index']})", flush=True)
     print("Listening for: Hey Ebo", flush=True)
     print("Try: Hey Ebo, take a photo | Hey Ebo, turn left | Hey Ebo, status", flush=True)
+    print("Free talk: after wake, just talk. Eye commands: Ebo eyes thinking, Ebo eyes listening.", flush=True)
+    set_eye_animation("listening")
 
     audio_queue = queue.Queue()
 

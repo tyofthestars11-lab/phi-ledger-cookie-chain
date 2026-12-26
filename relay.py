@@ -675,6 +675,8 @@ OLLAMA = _local_ollama_url(os.environ.get("PHI_OLLAMA", PHI_OLLAMA_DEFAULT))
 # One warm golden-angle model for every lane. Keeping the same model loaded
 # avoids 15-20 second model reloads between lanes and device requests.
 MODEL = os.environ.get("PHI_MODEL", "tyree-phi:latest").strip() or "tyree-phi:latest"
+FREE_TALK_MODEL = (os.environ.get("PHI_FREE_TALK_MODEL", "qwen-phi:latest").strip()
+                   or "qwen-phi:latest")
 # Every lane and every mode always uses the same local Phi Ollama model, so
 # live turns, self-talk, simple chat, and decode all stay on the local PC.
 FAST_MODEL = MODEL
@@ -11278,77 +11280,37 @@ def _ebo_clean_spoken(text):
     return text
 
 
+def _ebo_ask_ok(ask_result):
+    ok = (ask_result or {}).get("ok")
+    return ok is True or str(ok).upper() == "PHINARY_ON"
+
+
 def ebo_local_voice(ask_result=None, name="", question="", timeout=30.0):
-    """Local EBO phi voice: Relay Ollama model plus local Piper TTS.
+    """Local EBO phi voice: Relay Ollama model text for robot_speak.
 
     No ChatGPT or cloud model is used. The answer is built from the
-    phi-processed robot_status state already read by /ebo/ask.
+    phi-processed robot_status state already read by /ebo/ask. The text is
+    sent to EBO's speaker by the robot_speak tool.
     """
     ask_result = ask_result if isinstance(ask_result, dict) else {}
-    phi = ask_result.get("phi_state") or {}
-    status = ask_result.get("robot_status") or {}
-    fallback = _ebo_fallback_spoken(ask_result)
-    spoken = ""
-    model_error = None
-    if ask_result.get("ok") == PHASE_WHOLE:
-        try:
-            prompt = (
-                "Tyree asked Ebo: %s\n"
-                "Ebo phi state: %s. Phase: %s degrees. Coherence: %s. "
-                "Battery: %s percent. Charging: %s. Obstacle: %s. "
-                "Identity phase lock: %s.\n"
-                "Speak as Ebo Air 2 Plus in one or two short spoken sentences. "
-                "Report the phi state, phase, coherence, battery, and that Ebo is ready. "
-                "Use only local phi relation. Never mention ChatGPT, OpenAI, or cloud services."
-            ) % (
-                question or "what is your phi-processed state",
-                phi.get("state"), phi.get("phase_deg"), phi.get("coherence"),
-                status.get("battery_percent"), status.get("charging"),
-                str(phi.get("obstacle_state") or "obstacle not measured")
-                    .replace("_", " ").lower(),
-                phi.get("identity_phase_lock"))
-            body = {
-                "model": MODEL,
-                "prompt": prompt,
-                "system": (
-                    "You are Ebo Air 2 Plus, a local phi voice in Tyree Jones's "
-                    "Astra Skydive project. Use only the local Relay phi model. "
-                    "Answer in one or two short spoken sentences. Never mention "
-                    "ChatGPT, OpenAI, or cloud services."
-                ),
-                "stream": False,
-                "think": False,
-                "keep_alive": MODEL_KEEP_ALIVE,
-                "options": {"num_predict": 90, "temperature": 0.2},
-            }
-            req = Request(
-                OLLAMA + "/api/generate",
-                data=json.dumps(body).encode("utf-8"),
-                headers={"Content-Type": "application/json"})
-            with urlopen(req, timeout=timeout) as resp:
-                payload = json.loads(resp.read().decode("utf-8", "replace") or "{}")
-            if payload.get("error"):
-                raise RuntimeError(str(payload.get("error")))
-            spoken = _ebo_clean_spoken(payload.get("response") or "")
-        except Exception as exc:
-            model_error = "%s: %s" % (type(exc).__name__, str(exc)[:160])
-    if not spoken:
-        spoken = fallback
+    spoken = _ebo_fallback_spoken(ask_result)
     return {
         "ok": PHASE_WHOLE if spoken else PHASE_REST,
         "name": name or ask_result.get("name") or phi_ebo_autonomy.DEVICE_ROUTE_DEFAULT,
         "question": question,
-        "engine": "local_relay_model+robot_speak",
+        "engine": "local_phi_formula+robot_speak",
         "local": True,
         "cloud": False,
         "chatgpt": False,
-        "model": MODEL,
+        "model": "phi_state_formula",
+        "status_model": MODEL,
         "target": "robot",
         "transport": "robot_speak",
         "spoken": spoken,
         "text": spoken,
-        "fallback": bool(model_error),
-        "model_error": model_error,
+        "fallback": False,
+        "model_error": None,
+        "fast_path": True,
     }
 
 
@@ -11359,6 +11321,143 @@ def ebo_route_response(name="", question="", voice=False, timeout=None):
             out, name=out.get("name") or name, question=question,
             timeout=timeout or 30.0)
     return out
+
+
+_EBO_FREE_TALK_LOCK = threading.Lock()
+_EBO_FREE_TALK_HISTORY = []
+
+
+def ebo_free_talk(question="", name="", timeout=55.0):
+    """Free talk through the local Relay model and Golden Ratio processing."""
+    question = " ".join(str(question or "").split())
+    if not question:
+        return {
+            "ok": PHASE_REST,
+            "blocker": "free talk question is empty",
+            "mode": "free_talk",
+            "route": "/ebo/talk",
+        }
+    ask_result = phi_ebo_autonomy.ask_phi_state(name=name, question=question)
+    phi = ask_result.get("phi_state") or {}
+    status = ask_result.get("robot_status") or {}
+    fallback = ("Ebo hears you through golden ratio relation. "
+                + _ebo_fallback_spoken(ask_result))
+    with _EBO_FREE_TALK_LOCK:
+        history = [dict(item) for item in _EBO_FREE_TALK_HISTORY[-8:]]
+    history_lines = "\n".join(
+        "%s: %s" % (item.get("role", "?"), item.get("text", ""))
+        for item in history if item.get("text"))
+    reply = ""
+    model_error = None
+    if _ebo_ask_ok(ask_result):
+        try:
+            prompt = (
+                "Tyree's free talk message to Ebo: %s\n"
+                "Answer Tyree's message directly. Talk like Ebo Air 2 Plus, "
+                "a warm local robot companion. Apply Golden Ratio processing: "
+                "phi^2 = phi + 1, golden angle 137.507764 degrees, listening "
+                "share 0.381966, expression share 0.618034. Answer in one or "
+                "two short spoken sentences. Use the real state below only when "
+                "the message asks about your body, battery, or phi state: "
+                "phi state %s, phase %s degrees, coherence %s, battery %s percent, "
+                "charging %s, obstacle %s, identity phase lock %s. "
+                "Do not repeat these numbers otherwise. Do not claim a movement "
+                "or action happened unless the robot status shows it. "
+                "Never mention ChatGPT, OpenAI, or cloud services.\n%s"
+            ) % (
+                question,
+                phi.get("state"), phi.get("phase_deg"), phi.get("coherence"),
+                status.get("battery_percent"), status.get("charging"),
+                str(phi.get("obstacle_state") or "obstacle not measured")
+                    .replace("_", " ").lower(),
+                phi.get("identity_phase_lock"),
+                ("Recent free talk:\n" + history_lines + "\n") if history_lines else "")
+            body = {
+                "model": FREE_TALK_MODEL,
+                "prompt": prompt,
+                "system": (
+                    "You are Ebo Air 2 Plus, a warm local robot companion in Tyree "
+                    "Jones's Astra Skydive room. Use only the local Relay phi model. "
+                    "Apply Golden Ratio processing: phi^2 = phi + 1, golden angle "
+                    "137.507764 degrees, listening share 0.381966, expression "
+                    "share 0.618034. Answer Tyree directly in one or two short "
+                    "spoken sentences. Never mention ChatGPT, OpenAI, or cloud services."
+                ),
+                "stream": False,
+                "think": False,
+                "keep_alive": MODEL_KEEP_ALIVE,
+                "options": {"num_predict": 110, "temperature": 0.35},
+            }
+            req = Request(
+                OLLAMA + "/api/generate",
+                data=json.dumps(body).encode("utf-8"),
+                headers={"Content-Type": "application/json"})
+            with urlopen(req, timeout=timeout) as resp:
+                payload = json.loads(resp.read().decode("utf-8", "replace") or "{}")
+            if payload.get("error"):
+                raise RuntimeError(str(payload.get("error")))
+            reply = _ebo_clean_spoken(payload.get("response") or "")
+        except Exception as exc:
+            model_error = "%s: %s" % (type(exc).__name__, str(exc)[:160])
+    used_fallback = False
+    if not reply:
+        reply = fallback
+        used_fallback = True
+    with _EBO_FREE_TALK_LOCK:
+        _EBO_FREE_TALK_HISTORY.append({"role": "user", "text": question,
+                                       "at": time.time()})
+        _EBO_FREE_TALK_HISTORY.append({"role": "assistant", "text": reply,
+                                       "at": time.time()})
+        del _EBO_FREE_TALK_HISTORY[:-12]
+        history_count = len(_EBO_FREE_TALK_HISTORY)
+    animation_sequence = ["listening", "thinking", "speaking", "idle"]
+    return {
+        "ok": phi_ebo_autonomy.PHINARY_ON if reply else phi_ebo_autonomy.PHINARY_REST,
+        "name": name or ask_result.get("name") or phi_ebo_autonomy.DEVICE_ROUTE_DEFAULT,
+        "mode": "free_talk",
+        "route": "/ebo/talk",
+        "question": question,
+        "reply": reply,
+        "spoken": reply,
+        "text": reply,
+        "engine": "local_relay_model+golden_ratio_processing+robot_speak",
+        "local": True,
+        "cloud": False,
+        "chatgpt": False,
+        "model": FREE_TALK_MODEL,
+        "free_talk_model": FREE_TALK_MODEL,
+        "status_model": MODEL,
+        "target": "robot",
+        "transport": "robot_speak",
+        "golden_ratio_processing": {
+            "law": "phi^2 = phi + 1",
+            "golden_angle_deg": 137.507764,
+            "listening_share": 0.381966,
+            "expression_share": 0.618034,
+            "phi_state": phi,
+            "identity_phase_lock": phi.get("identity_phase_lock"),
+        },
+        "phi_state": phi,
+        "robot_status": status,
+        "animations": animation_sequence,
+        "animation_sequence": [
+            phi_ebo_autonomy.eye_animation_frame(anim, 0)
+            for anim in animation_sequence
+        ],
+        "history_count": history_count,
+        "fallback": bool(model_error or used_fallback),
+        "model_error": model_error,
+    }
+
+
+def ebo_eye_route_response(state="", frame=0):
+    try:
+        frame_i = max(0, int(frame or 0))
+    except (TypeError, ValueError):
+        frame_i = 0
+    if str(state or "").strip():
+        return phi_ebo_autonomy.set_eye_animation(state, frame=frame_i)
+    return phi_ebo_autonomy.current_eye_animation(frame=frame_i)
 
 
 def _health_full_payload():
@@ -12719,6 +12818,28 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         _path = self.path.split("?", 1)[0]
+        if _path == "/ebo/talk" or _path.startswith("/ebo/talk/"):
+            from urllib.parse import parse_qs, unquote, urlparse
+            parsed_url = urlparse(self.path)
+            query = parse_qs(parsed_url.query)
+            tail = unquote(parsed_url.path[len("/ebo/talk"):].strip("/"))
+            name = (query.get("name") or [""])[0]
+            question = (query.get("question") or query.get("text")
+                        or query.get("q") or [tail] or [""])[0]
+            out = ebo_free_talk(question=question, name=name)
+            out["eye_animation"] = phi_ebo_autonomy.current_eye_animation()
+            self._json(200, out)
+            return
+        if _path == "/ebo/eyes" or _path.startswith("/ebo/eyes/"):
+            from urllib.parse import parse_qs, unquote, urlparse
+            parsed_url = urlparse(self.path)
+            query = parse_qs(parsed_url.query)
+            tail = unquote(parsed_url.path[len("/ebo/eyes"):].strip("/"))
+            state = (query.get("state") or query.get("animation")
+                     or [tail] or [""])[0]
+            frame = (query.get("frame") or ["0"])[0]
+            self._json(200, ebo_eye_route_response(state, frame))
+            return
         if (_path == "/ebo/ask" or _path.startswith("/ebo/ask/")
                 or _path == "/ebo/voice" or _path.startswith("/ebo/voice/")):
             from urllib.parse import parse_qs, unquote, urlparse
@@ -13276,6 +13397,43 @@ class Handler(BaseHTTPRequestHandler):
             self._json(404, {"error": "automatic turns removed", "path": self.path.split("?", 1)[0]})
             return
         _post_path = self.path.split("?", 1)[0]
+        if _post_path.startswith("/ebo/talk"):
+            from urllib.parse import parse_qs, urlparse
+            query = parse_qs(urlparse(self.path).query)
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            question = str(body.get("question") or body.get("text")
+                           or body.get("q")
+                           or (query.get("question") or query.get("text")
+                               or query.get("q") or [""])[0])
+            name = str(body.get("name") or (query.get("name") or [""])[0])
+            out = ebo_free_talk(question=question, name=name)
+            out["eye_animation"] = phi_ebo_autonomy.current_eye_animation()
+            self._json(200, out)
+            return
+        if _post_path.startswith("/ebo/eyes"):
+            from urllib.parse import parse_qs, urlparse
+            query = parse_qs(urlparse(self.path).query)
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            state = str(body.get("state") or body.get("animation")
+                        or (query.get("state") or query.get("animation")
+                            or [""])[0])
+            frame = body.get("frame", (query.get("frame") or ["0"])[0])
+            self._json(200, ebo_eye_route_response(state, frame))
+            return
         if (_post_path.startswith("/ebo/ask") or _post_path.startswith("/ebo/voice")):
             from urllib.parse import parse_qs, unquote, urlparse
             parsed_url = urlparse(self.path)
