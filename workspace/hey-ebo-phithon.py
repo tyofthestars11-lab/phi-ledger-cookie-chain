@@ -16,6 +16,9 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +48,9 @@ WORDS = (
     "Ebo sees the room and is ready."
 )
 CLIENT = Path.home() / "workspace/custom-connectors/custom.enabot-ebo-mcp/bin/client.py"
+RELAY_URL = os.environ.get("PHI_RELAY_URL", "http://10.0.0.114:8088").rstrip("/")
+EBO_ASK_ROUTE = "/ebo/ask"
+EBO_ASK_NAME = os.environ.get("EBO_ROUTE_NAME", phi_ebo_autonomy.DEVICE_ROUTE_DEFAULT)
 MODEL_PATH = Path(
     os.environ.get(
         "VOSK_MODEL_PATH", Path.home() / "workspace/vosk-model-small-en-us"
@@ -142,6 +148,36 @@ def speak(words):
     STATE["ignore_until"] = max(STATE["ignore_until"], time.time() + length)
 
 
+def ask_ebo_phi_state(question):
+    url = RELAY_URL + EBO_ASK_ROUTE + "?" + urllib.parse.urlencode({
+        "name": EBO_ASK_NAME, "question": question})
+    try:
+        with urllib.request.urlopen(url, timeout=20) as response:
+            return json.loads(response.read().decode("utf-8", "replace"))
+    except Exception as error:
+        return {"ok": phi_ebo_autonomy.PHINARY_REST,
+                "blocker": "Relay /ebo/ask unavailable: " + str(error)[:160]}
+
+
+def speak_phi_state(question="Hey Ebo, what is your phi-processed state?"):
+    out = ask_ebo_phi_state(question)
+    phi = out.get("phi_state") or {}
+    status = out.get("robot_status") or {}
+    print("EBO_ASK", out.get("ok"), out.get("name"), out.get("blocker"), flush=True)
+    if out.get("ok") == phi_ebo_autonomy.PHINARY_ON and phi:
+        obstacle = str(phi.get("obstacle_state") or "unknown").replace("_", " ").lower()
+        speak(
+            f"Ebo phi state {phi.get('state')}. "
+            f"Phase {phi.get('phase_deg')} degrees. "
+            f"Coherence {phi.get('coherence')}. "
+            f"Battery {status.get('battery_percent')} percent. "
+            f"Obstacle {obstacle}."
+        )
+    else:
+        speak("Ebo ask route says " + str(out.get("blocker") or "blocked") + ".")
+    return out
+
+
 def drain_audio():
     while True:
         try:
@@ -200,11 +236,7 @@ def command_lane(text):
         for word in ("phi", "golden angle", "golden ratio", "muse")
     ):
         if any(word in words for word in ("status", "battery")):
-            call_tool("robot_status", {})
-            speak(
-                "Ebo Muse status returns through phi relation. "
-                "Ebo sees the room and is ready."
-            )
+            speak_phi_state("Hey Ebo, what is your phi-processed state?")
         elif any(word in words for word in ("voice", "speak", "words")):
             speak(WORDS)
         else:
@@ -219,11 +251,7 @@ def command_lane(text):
         word in words
         for word in ("status", "battery", "charge", "how are you")
     ):
-        call_tool("robot_status", {})
-        speak(
-            "Ebo status returns through phi relation. "
-            "Ebo sees the room and is ready."
-        )
+        speak_phi_state("Hey Ebo, what is your phi-processed state?")
     elif any(
         word in words
         for word in ("photo", "picture", "look", "see", "camera")

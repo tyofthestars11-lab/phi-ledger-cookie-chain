@@ -151,6 +151,16 @@ class EboAutonomyTests(unittest.TestCase):
         for name in ("hey-ebo-phithon.py", "hey-ebo.py"):
             text = (HERE / "workspace" / name).read_text(encoding="utf-8")
             self.assertRegex(text.lower(), r"hey\s+ebo")
+            self.assertIn('EBO_ASK_ROUTE = "/ebo/ask"', text)
+            self.assertIn("ask_ebo_phi_state", text)
+            self.assertIn("phi_state", text)
+            self.assertIn("speak(", text)
+
+    def test_relay_compose_passes_ebo_token_from_host_env(self):
+        compose = (HERE / "ultima_astra_stack" / "docker-compose.yml").read_text(
+            encoding="utf-8")
+        self.assertIn('EBO_MCP_TOKEN: "${EBO_MCP_TOKEN:-}"', compose)
+        self.assertNotIn("ebo_mcp_", compose)
 
     def test_movement_loop_is_wired_to_autonomy_gate(self):
         loop = (HERE / "workspace" / "ebo-phi-roam.py").read_text(encoding="utf-8")

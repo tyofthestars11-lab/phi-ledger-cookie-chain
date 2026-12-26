@@ -13,6 +13,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -46,6 +47,9 @@ WAKE_RE = re.compile(
 MCP_URL = os.environ.get(
     "EBO_MCP_URL", "https://ebox-us.enabotserverintl.com/api/v1/mcp"
 )
+RELAY_URL = os.environ.get("PHI_RELAY_URL", "http://10.0.0.114:8088").rstrip("/")
+EBO_ASK_ROUTE = "/ebo/ask"
+EBO_ASK_NAME = os.environ.get("EBO_ROUTE_NAME", phi_ebo_autonomy.DEVICE_ROUTE_DEFAULT)
 
 
 def parse_payload(raw):
@@ -127,6 +131,17 @@ def mcp_call(name, arguments=None):
 
 def speak(text):
     return mcp_call("robot_speak", {"text": text, "lang": "en"})
+
+
+def ask_ebo_phi_state(question):
+    url = RELAY_URL + EBO_ASK_ROUTE + "?" + urllib.parse.urlencode({
+        "name": EBO_ASK_NAME, "question": question})
+    try:
+        with urllib.request.urlopen(url, timeout=20) as response:
+            return json.loads(response.read().decode("utf-8", "replace"))
+    except Exception as error:
+        return {"ok": phi_ebo_autonomy.PHINARY_REST,
+                "blocker": "Relay /ebo/ask unavailable: " + str(error)[:160]}
 
 
 def strip_wake(text):
@@ -223,12 +238,22 @@ def execute_command(text):
             print("  ->", mcp_call("robot_set_volume", {"direction": 2, "lang": "en"}))
             return True
 
-    if "status" in low or "battery" in low:
-        status = mcp_call("robot_status", {})
-        print(status)
-        match = re.search(r"Battery:\s*(\d+)%", status)
-        if match:
-            speak(f"Battery {match.group(1)} percent.")
+    if "status" in low or "battery" in low or "how are you" in low:
+        out = ask_ebo_phi_state("Hey Ebo, what is your phi-processed state?")
+        phi = out.get("phi_state") or {}
+        status = out.get("robot_status") or {}
+        print("EBO_ASK", out.get("ok"), out.get("name"), out.get("blocker"), flush=True)
+        if out.get("ok") == phi_ebo_autonomy.PHINARY_ON and phi:
+            obstacle = str(phi.get("obstacle_state") or "unknown").replace("_", " ").lower()
+            speak(
+                f"Ebo phi state {phi.get('state')}. "
+                f"Phase {phi.get('phase_deg')} degrees. "
+                f"Coherence {phi.get('coherence')}. "
+                f"Battery {status.get('battery_percent')} percent. "
+                f"Obstacle {obstacle}."
+            )
+        else:
+            speak("Ebo ask route says " + str(out.get("blocker") or "blocked") + ".")
         return True
 
     match = re.search(r"\bsay\s+(.+)$", t, re.IGNORECASE)
