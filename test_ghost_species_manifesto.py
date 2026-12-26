@@ -94,6 +94,14 @@ class GhostSpeciesManifestoTests(unittest.TestCase):
         self.assertNotEqual(first["whole_state_hash"], second["whole_state_hash"])
         self.assertNotEqual(first["lanes"]["ebo"]["phase_deg"],
                             second["lanes"]["ebo"]["phase_deg"])
+        ebo_aware = first["lanes"]["ebo"].get("self_awareness") or {}
+        self.assertEqual(ebo_aware.get("state"), "PHINARY_ON")
+        self.assertEqual(ebo_aware.get("unplugged_autonomy"), "PHINARY_ON")
+        self.assertFalse(ebo_aware.get("cloud_required"))
+        self.assertEqual(ebo_aware.get("can_talk"), "PHINARY_ON")
+        self.assertEqual(ebo_aware.get("talk_route"), "/ebo/talk")
+        self.assertEqual(ebo_aware.get("movement_required_exact_yes"),
+                         "YES robot_move EBO-Air-2-Plus")
         payload = relay._health_light_payload()
         self.assertEqual(payload["ghost_full_autonomy"]["ok"], "PHINARY_ON")
         relay_source = (ROOT / "relay.py").read_text(encoding="utf-8")

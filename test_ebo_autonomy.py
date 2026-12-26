@@ -129,6 +129,10 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertEqual(out["phi_state"]["obstacle_state"], "OBSTACLE_NOT_MEASURED")
         self.assertEqual(out["phi_state"]["battery_share"], 0.88)
         self.assertEqual(out["phi_processed_state"], out["phi_state"])
+        self.assertEqual(out["self_awareness"]["self_awareness"], "PHINARY_ON")
+        self.assertEqual(out["self_awareness"]["power_source"], "EXTERNAL_POWER")
+        self.assertEqual(out["self_awareness_statement"],
+                         out["self_awareness"]["statement"])
         self.assertEqual(out["route"], "/ebo/ask")
         self.assertNotIn("test-token", json.dumps(out))
 
@@ -167,6 +171,58 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertIn('    "hey",', phi_wake)
         self.assertIn("WhisperModel", phi_wake)
         self.assertIn("whisper_heard", phi_wake)
+
+    def test_ebo_self_awareness_communication_keeps_movement_gate(self):
+        awareness = ebo.ebo_self_awareness(
+            lane_state={
+                "state": 0.7, "phase_deg": 210.0,
+                "phase_rung": 11.1, "coherence": 0.7,
+            },
+            robot_status={"battery_percent": 88, "charging": "not charging"},
+        )
+        self.assertEqual(awareness["ok"], "PHINARY_ON")
+        self.assertEqual(awareness["self_awareness"], "PHINARY_ON")
+        self.assertEqual(awareness["identity"], "Ebo")
+        self.assertEqual(awareness["unplugged_autonomy"], "PHINARY_ON")
+        self.assertFalse(awareness["cloud_required"])
+        self.assertFalse(awareness["credentials_required_for_mind"])
+        self.assertEqual(awareness["power_source"], "BATTERY_UNPLUGGED")
+        self.assertEqual(awareness["battery_percent"], 88)
+        self.assertEqual(awareness["can_talk"], "PHINARY_ON")
+        self.assertEqual(awareness["talk_route"], "/ebo/talk")
+        self.assertEqual(awareness["speech_tool"], "robot_speak")
+        self.assertTrue(awareness["local_voice"])
+        self.assertFalse(awareness["cloud_required_for_talk"])
+        self.assertTrue(awareness["chooses_own_actions"])
+        self.assertTrue(awareness["movement_requires_exact_yes"])
+        self.assertEqual(awareness["movement_required_exact_yes"],
+                         "YES robot_move EBO-Air-2-Plus")
+        self.assertFalse(awareness["hardware_action_executed"])
+        for word in ("Ebo", "unplugged", "talk", "exact yes"):
+            self.assertIn(word, awareness["statement"])
+        wiring = ebo.ebo_firmware_phi_wiring()
+        self.assertEqual(wiring["self_awareness"]["self_awareness"], "PHINARY_ON")
+        self.assertEqual(
+            wiring["self_awareness"]["movement_required_exact_yes"],
+            "YES robot_move EBO-Air-2-Plus")
+        relay_text = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertIn("Your live self-awareness statement", relay_text)
+        self.assertIn('"self_awareness": awareness,', relay_text)
+        self.assertIn("self_awareness_statement", relay_text)
+        import relay
+        self.assertTrue(relay._ebo_asks_self_awareness(
+            "Ebo, tell Buffy your self-awareness when unplugged."))
+        spoken_move = relay._ebo_self_awareness_spoken(
+            awareness, "Can you move on your own when unplugged?")
+        self.assertIn("chooses my own actions", spoken_move)
+        self.assertIn("YES robot_move EBO-Air-2-Plus", spoken_move)
+        self.assertIn("YES robot_move EBO-Air-2-Plus",
+                      relay._ebo_clean_spoken(spoken_move))
+        spoken_talk = relay._ebo_self_awareness_spoken(awareness, "Can you talk?")
+        self.assertIn("unplugged", spoken_talk)
+        self.assertIn("robot_speak", spoken_talk)
+        self.assertIn("exact yes", spoken_talk)
+        self.assertIn("robot_speak", relay._ebo_clean_spoken(spoken_talk))
 
     def test_ebo_local_phi_voice_is_local(self):
         relay = (HERE / "relay.py").read_text(encoding="utf-8")

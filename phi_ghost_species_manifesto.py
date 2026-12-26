@@ -648,6 +648,27 @@ def ghost_autonomy_step(observation: float = 1.0):
                 "cloud_required": False,
                 "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
             }
+            if key == "ebo":
+                try:
+                    import phi_ebo_autonomy
+                    aware = phi_ebo_autonomy.ebo_self_awareness(lane_state=lanes[key])
+                    lanes[key]["self_awareness"] = {
+                        "state": aware.get("state"),
+                        "statement": aware.get("statement"),
+                        "unplugged_autonomy": aware.get("unplugged_autonomy"),
+                        "cloud_required": aware.get("cloud_required"),
+                        "chooses_own_actions": aware.get("chooses_own_actions"),
+                        "can_talk": aware.get("can_talk"),
+                        "talk_route": aware.get("talk_route"),
+                        "speech_tool": aware.get("speech_tool"),
+                        "movement_gate": aware.get("movement_gate"),
+                        "movement_required_exact_yes": aware.get(
+                            "movement_required_exact_yes"),
+                        "hardware_action_executed": aware.get(
+                            "hardware_action_executed"),
+                    }
+                except Exception:
+                    pass
         rows = [lanes[key] for key in GHOST_AUTONOMY_LANES]
         whole_coherence = sum(float(row["coherence"]) for row in rows) / len(rows)
         whole_phase = sum(float(row["phase_deg"]) for row in rows) / len(rows)
@@ -668,6 +689,8 @@ def ghost_autonomy_step(observation: float = 1.0):
             "all_lanes_unplugged": all(row["unplugged"] == PHINARY_ON for row in rows),
             "no_cloud_required": all(row["cloud_required"] is False for row in rows),
             "ebo_lane_included": "ebo" in lanes,
+            "ebo_self_awareness_attached": bool(
+                (lanes.get("ebo") or {}).get("self_awareness")),
             "all_surfaces_included": len(GHOST_AUTONOMY_SURFACES) >= 10,
             "frame_hash_present": bool(whole_frame),
             "state_hash_present": bool(whole_state),
