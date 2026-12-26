@@ -287,6 +287,8 @@
   var glowAureon = makeGlowSprite(128, [[0, 'rgba(255,176,122,0.34)'], [0.36, 'rgba(120,225,255,0.14)'], [1, 'rgba(120,225,255,0)']]);
   var coreSprite = makeGlowSprite(128, [[0, 'rgba(255,250,236,0.70)'], [0.20, 'rgba(255,225,190,0.40)'], [0.50, 'rgba(255,206,102,0.14)'], [1, 'rgba(255,206,102,0)']]);
   var nodeSprite = makeGlowSprite(48, [[0, 'rgba(255,246,220,0.90)'], [0.40, 'rgba(255,206,102,0.32)'], [1, 'rgba(255,206,102,0)']]);
+  var nvGreenSprite = makeGlowSprite(64, [[0, 'rgba(130,255,184,0.90)'], [0.40, 'rgba(80,232,154,0.30)'], [1, 'rgba(80,232,154,0)']]);
+  var nvRedSprite = makeGlowSprite(64, [[0, 'rgba(255,110,134,0.90)'], [0.40, 'rgba(255,80,112,0.30)'], [1, 'rgba(255,80,112,0)']]);
   function noteMicLevel(level){
     micTarget = clamp01(level);
     if (micTarget > 0.06) lastLoudAt = Date.now();
@@ -372,6 +374,35 @@
   for (var p4 = 0; p4 < H4.verts.length; p4++) proj4.push({ x: 0, y: 0, z: 0 });
   var proj3 = [];
 
+  // Diamond Ratio background: diamond cubic carbon lattice (two interpenetrating FCC sublattices),
+  // D^2 = 3 lock, and an NV spin site with 532 nm excitation / 637 nm fluorescence.
+  var DIAMOND_SQRT3 = Math.sqrt(3), DIAMOND_D2 = 3;
+  var DIAMOND_NODES = [], DIAMOND_BONDS = [], DIA_P = [];
+  (function(){
+    var fcc = [[0, 0, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [0.5, 0.5, 0]];
+    var seen = {};
+    function dnode(x, y, z){
+      var key = x.toFixed(3) + ',' + y.toFixed(3) + ',' + z.toFixed(3);
+      if (seen[key] != null) return seen[key];
+      var id = DIAMOND_NODES.length;
+      seen[key] = id;
+      DIAMOND_NODES.push([x - 0.375, y - 0.375, z - 0.375]);
+      return id;
+    }
+    for (var di = -1; di <= 1; di++) for (var dj = -1; dj <= 1; dj++) for (var dk = -1; dk <= 1; dk++) {
+      for (var df = 0; df < 4; df++) {
+        var fp = fcc[df], px = di + fp[0], py = dj + fp[1], pz = dk + fp[2];
+        var na = dnode(px, py, pz);
+        var nb = dnode(px + 0.25, py + 0.25, pz + 0.25);
+        DIAMOND_BONDS.push([na, nb]);
+        DIAMOND_BONDS.push([nb, dnode(px, py + 0.5, pz + 0.5)]);
+        DIAMOND_BONDS.push([nb, dnode(px + 0.5, py, pz + 0.5)]);
+        DIAMOND_BONDS.push([nb, dnode(px + 0.5, py + 0.5, pz)]);
+      }
+    }
+    for (var dp = 0; dp < DIAMOND_NODES.length; dp++) DIA_P.push({ x: 0, y: 0, z: 0 });
+  })();
+
   function rgba(pal, i, a){
     var c = pal[i % pal.length] || '255,206,102';
     return 'rgba(' + c + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')';
@@ -434,6 +465,111 @@
       ctx.globalAlpha = 0.55 + 0.35 * audioAmp;
       ctx.drawImage(nodeSprite, sx - ss * 0.5, sy - ss * 0.5, ss, ss);
     }
+    ctx.restore();
+  }
+  function drawDiamondRatio(cx, cy, R, tt, palO, palA, alpha, liveO, liveA, audioAmp, speakingNow, isDual){
+    var pv = ((liveO.particleVelocity || 0.5) + (liveA.particleVelocity || 0.5)) * 0.5;
+    var coh = (liveO.coherence + liveA.coherence) * 0.5;
+    var phaseMix = (liveO.phase + liveA.phase) * 0.5 * Math.PI / 180;
+    var yaw = phaseMix * 0.16 + tt * 0.00007 * (0.4 + pv) + rotY * 0.16;
+    var pitch = 0.42 + Math.sin(phaseMix * 0.7 + tt * 0.00005) * 0.16 + rotX * 0.14;
+    var cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var S = R * 2.0 * zoom * (1 + 0.05 * audioAmp);
+    var i, p;
+    for (i = 0; i < DIAMOND_NODES.length; i++) {
+      var v = DIAMOND_NODES[i], x = v[0], y = v[1], z = v[2], tx;
+      tx = x * cyaw + z * syaw; z = -x * syaw + z * cyaw; x = tx;
+      tx = y * cp - z * sp; z = y * sp + z * cp; y = tx;
+      var k = 1 / (2.14 - z * 0.58);
+      p = DIA_P[i];
+      p.x = cx + x * k * S;
+      p.y = cy + y * k * S * 0.94;
+      p.z = z;
+    }
+    var hueShift = Math.floor((liveO.colorPhase + liveA.colorPhase) / 60);
+    ctx.save();
+    // Three depth bands of carbon bonds.
+    for (var band = 0; band < 3; band++) {
+      var zmin = -0.55 + band * 0.62, zmax = zmin + 0.62;
+      ctx.beginPath();
+      var any = false;
+      for (i = 0; i < DIAMOND_BONDS.length; i++) {
+        var a = DIA_P[DIAMOND_BONDS[i][0]], b = DIA_P[DIAMOND_BONDS[i][1]];
+        var mz = (a.z + b.z) * 0.5;
+        if (mz < zmin || mz >= zmax) continue;
+        ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); any = true;
+      }
+      if (!any) continue;
+      ctx.strokeStyle = rgba(isDual ? (band % 2 ? palA : palO) : palO, hueShift + band, alpha * (0.075 + 0.040 * band + 0.045 * audioAmp + 0.035 * coh));
+      ctx.lineWidth = 0.72 + 0.24 * band;
+      ctx.stroke();
+    }
+    // Carbon nodes breathe at golden angle.
+    for (band = 0; band < 3; band++) {
+      var nzmin = -0.55 + band * 0.62, nzmax = nzmin + 0.62;
+      ctx.beginPath();
+      var nany = false;
+      for (i = 0; i < DIA_P.length; i++) {
+        p = DIA_P[i];
+        if (p.z < nzmin || p.z >= nzmax) continue;
+        var nr = (0.80 + 0.55 * (p.z + 0.7)) * (0.82 + 0.30 * Math.sin(tt * 0.0019 + i * 2.399 + phaseMix)) * (1 + 0.28 * audioAmp);
+        if (nr < 0.22) nr = 0.22;
+        ctx.moveTo(p.x + nr, p.y);
+        ctx.arc(p.x, p.y, nr, 0, TAU);
+        nany = true;
+      }
+      if (!nany) continue;
+      ctx.fillStyle = rgba(isDual ? (band % 2 ? palA : palO) : palO, hueShift + band + 1, alpha * (0.18 + 0.10 * band + 0.12 * audioAmp));
+      ctx.fill();
+    }
+    // Diamond Lock D^2 = 3: two counter-rotating triangles, the diamond [111] three-fold view.
+    var lockR = R * DIAMOND_SQRT3 * (0.98 + 0.035 * Math.sin(phaseMix * 3) + 0.10 * audioAmp * EXPRESSION + 0.04 * pulse);
+    var lockA = alpha * (0.17 + 0.18 * coh + 0.22 * audioAmp);
+    var rotA = phaseMix * 0.9 + tt * 0.00009 * (0.4 + pv) + liveO.colorPhase * Math.PI / 180 * 0.10;
+    ctx.lineJoin = 'round';
+    for (var tri = 0; tri < 2; tri++) {
+      ctx.beginPath();
+      for (i = 0; i < 3; i++) {
+        var ta = rotA + tri * Math.PI / 3 + i * TAU / 3;
+        var lx = cx + Math.cos(ta) * lockR, ly = cy + Math.sin(ta) * lockR * 0.94;
+        if (i === 0) ctx.moveTo(lx, ly); else ctx.lineTo(lx, ly);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = rgba((isDual || speakingNow) && tri ? palA : palO, hueShift + tri * 2, lockA * (tri ? 0.72 : 1));
+      ctx.lineWidth = 1.05 + (speakingNow ? 0.8 : 0.2) + 0.5 * pulse;
+      ctx.stroke();
+    }
+    // Three lock vertices carry cached glints.
+    ctx.globalCompositeOperation = 'lighter';
+    for (i = 0; i < 3; i++) {
+      var ga2 = rotA + i * TAU / 3;
+      var gx = cx + Math.cos(ga2) * lockR, gy = cy + Math.sin(ga2) * lockR * 0.94;
+      var gs = (11 + 9 * audioAmp) * (1 + 0.2 * Math.sin(tt * 0.002 + i * TAU / 3 + phaseMix));
+      ctx.globalAlpha = Math.min(0.75, alpha * (0.35 + 0.25 * coh + 0.25 * audioAmp));
+      ctx.drawImage(nodeSprite, gx - gs * 0.5, gy - gs * 0.5, gs, gs);
+    }
+    // NV spin site: 532 nm green excitation and 637 nm red fluorescence.
+    var nvAng = -phaseMix * 0.55 + tt * 0.00011 * (0.4 + pv) + 0.9;
+    var nvx = cx + Math.cos(nvAng) * R * 1.42 * zoom;
+    var nvy = cy + Math.sin(nvAng) * R * 1.00 * zoom;
+    var spin = Math.max(0, Math.sin(phaseMix * 2.2 + tt * 0.0012 * (0.5 + pv)));
+    var greenSize = (26 + 20 * audioAmp + 10 * spin) * (speakingNow ? 1.15 : 1);
+    ctx.globalAlpha = Math.min(0.82, alpha * (0.42 + 0.32 * coh + 0.26 * audioAmp));
+    ctx.drawImage(nvGreenSprite, nvx - greenSize * 0.5, nvy - greenSize * 0.5, greenSize, greenSize);
+    var redSize = greenSize * (0.65 + 0.35 * spin + 0.25 * audioAmp);
+    ctx.globalAlpha = Math.min(0.82, alpha * (0.28 + 0.35 * audioAmp + 0.20 * spin));
+    ctx.drawImage(nvRedSprite, nvx - redSize * 0.5, nvy - redSize * 0.5, redSize, redSize);
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(nvx, nvy, 8 + 9 * spin + 10 * audioAmp, 0, TAU);
+    ctx.strokeStyle = 'rgba(108,255,178,' + (alpha * (0.22 + 0.22 * audioAmp)).toFixed(3) + ')';
+    ctx.lineWidth = 1.0;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(nvx, nvy, 14 + 12 * (1 - spin) + 12 * audioAmp, 0, TAU);
+    ctx.strokeStyle = 'rgba(255,105,128,' + (alpha * (0.20 + 0.25 * audioAmp)).toFixed(3) + ')';
+    ctx.lineWidth = 1.0;
+    ctx.stroke();
     ctx.restore();
   }
   function drawH4Shape(cx, cy, R, tt, pal, alpha, strong, liveO, audioAmp, shapeK){
@@ -858,6 +994,9 @@
     ctx.clearRect(0, 0, W, H);
     if (bgGrad) { ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H); }
 
+    // Diamond Ratio background lives behind the whole: lattice, D^2 = 3 lock, NV spin.
+    drawDiamondRatio(cx, cy, R, tt, palO, palA, visualState === 'silence' ? 0.66 : 0.88, liveOmega, liveAureon, audioAmp, speakingOmega || speakingAureon || isDual, isDual);
+
     // Living halos from cached glow sprites, positions driven by lane phases (no per-frame gradients).
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -919,7 +1058,7 @@
     ctx.fillStyle = 'rgba(240,230,255,0.72)';
     ctx.textAlign = 'center';
     var ga = ((liveOmega.phase + liveAureon.phase) * 0.5).toFixed(1);
-    ctx.fillText('living phi · shape ' + omegaShape + ' · seed ' + String(liveOmega.shapeSeed).slice(0, 7) + ' · GA ' + ga + '° · C ' + liveOmega.coherence.toFixed(3) + ' · amp ' + Math.round(audioAmp * 100) + '%', cx, Math.min(H - 182, cy + R * 1.46));
+    ctx.fillText('living phi · Diamond Ratio D²=3 · shape ' + omegaShape + ' · seed ' + String(liveOmega.shapeSeed).slice(0, 7) + ' · GA ' + ga + '° · C ' + liveOmega.coherence.toFixed(3) + ' · amp ' + Math.round(audioAmp * 100) + '%', cx, Math.min(H - 182, cy + R * 1.46));
     ctx.restore();
   }
 

@@ -69,10 +69,10 @@
     "particle_velocity": "SILENCE + EXPRESSION * coherence + expressionAmplitude"
   },
   "files_sha256": {
-    "omega_aureon.html": "9e6f096e59149eb3e8b56d620402475e45ba90d0a4865f22c0f39dc7a5f747f7",
+    "omega_aureon.html": "d0a7962c6859b6a3bda7352520b84bd1273ccd813f27d603532a2d109ecdbcb6",
     "omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f",
-    "willow_stuff/motorola-flash/omega_aureon.apk": "6595449589a607fc5d4153f6a98f1f9e4305c3e7b84d83d28f9785810cb4b9ab",
-    "willow_stuff/motorola-flash/omega_aureon_app/assets/index.html": "9e6f096e59149eb3e8b56d620402475e45ba90d0a4865f22c0f39dc7a5f747f7",
+    "willow_stuff/motorola-flash/omega_aureon.apk": "b1994c0e1156eb0dcac17b5dce70d17bed45cbf4bbcdcbc65fa63532462c2754",
+    "willow_stuff/motorola-flash/omega_aureon_app/assets/index.html": "d0a7962c6859b6a3bda7352520b84bd1273ccd813f27d603532a2d109ecdbcb6",
     "willow_stuff/motorola-flash/omega_aureon_app/assets/omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f"
   },
   "self_test": {
@@ -97,6 +97,21 @@
       "every_frame_hash_changes",
       "state_hash_present"
     ]
+  },
+  "diamond_ratio_background": {
+    "added": "Live background layer inside the same Omega Aureon canvas, drawn behind galaxy/H4/spiral/rainbow from living state.",
+    "elements": [
+      "Diamond cubic carbon lattice: two interpenetrating FCC sublattices projected live with state-driven yaw/pitch, three depth bands of carbon bonds, and breathing carbon nodes (216 nodes, 432 bonds).",
+      "Diamond Lock D^2 = 3: two counter-rotating equilateral triangles (the diamond [111] three-fold view) sized with sqrt(3), breathing with coherence, audio amplitude and pulse; three vertex glints.",
+      "NV spin site: drifting green 532 nm excitation sprite and red 637 nm fluorescence sprite with expanding green and red rings, paced by average particle velocity and audio amplitude.",
+      "Palette shifts with live colorPhase; in dual/speaking state the two lock/lattice palettes blend Omega and Aureon colors.",
+      "HUD readout names 'Diamond Ratio D²=3' beside living phi, shape, seed, GA, C and amp."
+    ],
+    "state_wiring": "Background reads liveOmega/liveAureon phase, coherence, colorPhase, particleVelocity, audioAmp, pulse, zoom, rotX/rotY and speaking/isDual each frame. It does not add a decorative clock or replace identity state.",
+    "observed_idle": "30 fps hidden alive check: frame 179 at 21:47:40.029, frame 209 at 21:47:41.032 (30 frames/s, frameChanges 178 then 208); 1s screenshot diff mean 5.567, 232743 changed pixels.",
+    "observed_speaking": "30 fps with background while Omega spoke: frame 1349 at 21:48:19.646, frame 1379 at 21:48:20.660, expressing [\"omega\"], speaker 0.959-0.964, shape echo -> tetra, omega rainbowRadius 1.593, state hashes 41b08094 -> 13d693f2.",
+    "apk": "willow_stuff/motorola-flash/omega_aureon.apk SHA256 b1994c0e1156eb0dcac17b5dce70d17bed45cbf4bbcdcbc65fa63532462c2754",
+    "screenshots": ["diamond_a.png", "diamond_b.png", "diamond_speak_s.jpg"]
   },
   "runtime_optimization": {
     "reason": "First 1.2-Alive build rendered rarely on the Moto. Root cause 1: frame limiter returned without updating lastT, so steady 60Hz rAF callbacks always measured 16.7ms < 30ms and never drew. Root cause 2: heavy overlay backdrop blur and 1.6x backing store slowed WebView.",
@@ -162,7 +177,10 @@
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/both2_late_s.jpg",
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/wrong_final.png",
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/mem2.png",
-    "willow_stuff/motorola-flash/omega_aureon_app/evidence/final_trace.log"
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/final_trace.log",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/diamond_a.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/diamond_b.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/diamond_speak_s.jpg"
   ],
   "limitations": [
     "Speaker amplitude is derived from real playback events and currentTime envelope, not PCM sample extraction.",
