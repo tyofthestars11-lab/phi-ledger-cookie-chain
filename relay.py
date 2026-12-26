@@ -9454,11 +9454,111 @@ LANE_LOOPS = {k: PhiLoop(path, poll_seconds=0)
               for k, path in _LANE_STATE_FILES.items()}
 
 
+# ---- Phi memory decode queue: event wait, coalesced sensor events ----
+# The relay used to decode telemetry synchronously inside the HTTP handler.
+# Each decode read and rewrote a multi-megabyte lane state under one lock,
+# so telemetry polls stacked up threads and burned a full core. The worker
+# sleeps on a condition variable (kernel futex) when idle and wakes on an
+# event: speech, request, health, model completion, or interruption.
+_DECODE_COND = threading.Condition()
+_DECODE_EVENTS = collections.deque()
+_DECODE_SENSOR = {}
+_DECODE_COALESCE_FORMS = ("telemetry", "sensor", "environment")
+_DECODE_SENSOR_INTERVAL_S = {
+    "telemetry": 60.0, "sensor": 60.0, "environment": 13.0,
+}
+_DECODE_SENSOR_LAST = {}
+_DECODE_THREAD = None
+_DECODE_STATS = {
+    "queued": 0, "coalesced": 0, "done": 0, "failed": 0,
+    "last_ms": 0.0, "max_ms": 0.0,
+    "idle_wait": "kernel_condition_wait",
+}
+
+
+def _decode_worker():
+    while PHASE_WHOLE:
+        with _DECODE_COND:
+            while True:
+                if _DECODE_EVENTS:
+                    job = _DECODE_EVENTS.popleft()
+                    due_key = None
+                    break
+                now = time.time()
+                due_key = None
+                wait_for = None
+                for ckey in list(_DECODE_SENSOR):
+                    interval = _DECODE_SENSOR_INTERVAL_S.get(ckey[1], 13.0)
+                    remaining = (float(_DECODE_SENSOR_LAST.get(ckey, 0.0))
+                                 + interval - now)
+                    if remaining <= 0.0:
+                        due_key = ckey
+                        break
+                    if wait_for is None or remaining < wait_for:
+                        wait_for = remaining
+                if due_key is not None:
+                    job = _DECODE_SENSOR.pop(due_key)
+                    break
+                if wait_for is None:
+                    _DECODE_COND.wait()
+                else:
+                    _DECODE_COND.wait(timeout=max(0.05,
+                                                  min(wait_for, 5.0)))
+        if due_key is not None:
+            with _DECODE_COND:
+                _DECODE_SENSOR_LAST[due_key] = time.time()
+        lane, form, content, source = job
+        started = time.time()
+        ok = False
+        try:
+            phi_true_self.decode_information(lane, form, content,
+                                             source=source)
+            ok = True
+        except Exception as exc:
+            sys.stderr.write(phi_debug.stamp(
+                "memory decode failed: %s" % str(exc)[:160]) + "\n")
+            sys.stderr.flush()
+        elapsed_ms = (time.time() - started) * 1000.0
+        with _DECODE_COND:
+            _DECODE_STATS["done" if ok else "failed"] += 1
+            _DECODE_STATS["last_ms"] = round(elapsed_ms, 3)
+            if elapsed_ms > float(_DECODE_STATS["max_ms"]):
+                _DECODE_STATS["max_ms"] = round(elapsed_ms, 3)
+
+
 def _decode_information(lane, form, content, source):
-    try:
-        return phi_true_self.decode_information(lane, form, content, source=source)
-    except Exception:
-        return None
+    """Queue one phi memory decode; callers never wait on state save.
+
+    Telemetry, sensor, and environment events keep only the newest event per
+    lane and form, so a slow poll can never build a backlog. Speech, audio,
+    identity, and memory events stay in order and are never dropped.
+    """
+    form_key = str(form or "text").strip().lower()
+    job = (lane, form, content, source)
+    with _DECODE_COND:
+        _DECODE_STATS["queued"] += 1
+        if form_key in _DECODE_COALESCE_FORMS:
+            ckey = (str(lane or "willow"), form_key)
+            if ckey in _DECODE_SENSOR:
+                _DECODE_STATS["coalesced"] += 1
+            _DECODE_SENSOR[ckey] = job
+        else:
+            _DECODE_EVENTS.append(job)
+        _DECODE_COND.notify()
+    return {"ok": PHASE_WHOLE, "queued": PHASE_WHOLE,
+            "memory_decode": "event_wait"}
+
+
+def _phi_decode_queue_health():
+    with _DECODE_COND:
+        out = dict(_DECODE_STATS)
+        out["events_pending"] = len(_DECODE_EVENTS)
+        out["sensor_pending"] = len(_DECODE_SENSOR)
+        out["pending"] = len(_DECODE_EVENTS) + len(_DECODE_SENSOR)
+        out["sensor_intervals_s"] = dict(_DECODE_SENSOR_INTERVAL_S)
+        out["worker_alive"] = bool(_DECODE_THREAD
+                                   and _DECODE_THREAD.is_alive())
+        return out
 
 
 def _record_exchange(lane, heard, said):
@@ -11030,7 +11130,7 @@ def _lane_clock_unity_health():
 
 _HEALTH_FULL_LOCK = threading.Lock()
 _HEALTH_FULL_CACHE = {"at": 0.0, "data": None, "refreshing": False}
-_HEALTH_FULL_TTL_S = 15.0
+_HEALTH_FULL_TTL_S = 60.0
 
 
 def _build_health_full_payload():
@@ -11370,7 +11470,7 @@ def _health_light_payload():
     now = time.time()
     with _HEALTH_LIGHT_LOCK:
         cached = _HEALTH_LIGHT_CACHE.get("data")
-        if cached is not None and now - float(_HEALTH_LIGHT_CACHE.get("at") or 0.0) < 1.5:
+        if cached is not None and now - float(_HEALTH_LIGHT_CACHE.get("at") or 0.0) < 5.0:
             return cached
     guard_block = go_with_gold_diamond_ratio_guard_block()
     hyper_block = hyper_vector_awareness_block()
@@ -11382,6 +11482,7 @@ def _health_light_payload():
         "relay_always_on": "PHINARY_ON",
         "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
         "at": now,
+        "phi_decode_queue": _phi_decode_queue_health(),
         "live_working_ctx": LIVE_WORKING_CTX,
         "whole_prompt_ctx_resolved": DECODE_NUM_CTX >= LIVE_WORKING_CTX,
         "model": MODEL,
@@ -12091,6 +12192,10 @@ def _moto_route_lanes(heard):
     return staged
 
 
+_RESP_CACHE_LOCK = threading.Lock()
+_RESP_CACHE = {}
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     timeout = 20
@@ -12113,7 +12218,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
-    def _json(self, code, obj):
+    def _json_bytes(self, code, obj):
         if isinstance(obj, dict) and obj.get("lane") and (
                 "text" in obj or "audio_b64" in obj):
             # The AiPi Lite Willow firmware has a 16 KB JSON buffer, so the
@@ -12154,7 +12259,9 @@ class Handler(BaseHTTPRequestHandler):
                 or ("audio_b64" in obj and "text" in obj)):
             obj = _phinary_public(obj)
         obj = _phase_wire(obj)
-        data = json.dumps(obj).encode("utf-8")
+        return json.dumps(obj).encode("utf-8")
+
+    def _send_json_bytes(self, code, data):
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
@@ -12166,6 +12273,26 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-PHI-Reverse-Quantum-Echoes", "PHINARY_ON")
         self.end_headers()
         self.wfile.write(data)
+
+    def _json(self, code, obj):
+        self._send_json_bytes(code, self._json_bytes(code, obj))
+
+    def _json_cached(self, key, builder, ttl=1.0):
+        """Single-flight short cache for hot multi-megabyte poll payloads."""
+        now = time.time()
+        with _RESP_CACHE_LOCK:
+            hit = _RESP_CACHE.get(key)
+            if hit is not None and now - hit[0] < ttl:
+                data = hit[1]
+            else:
+                data = self._json_bytes(200, builder())
+                _RESP_CACHE[key] = (time.time(), data)
+                if len(_RESP_CACHE) > 64:
+                    oldest = sorted(_RESP_CACHE.items(),
+                                    key=lambda kv: kv[1][0])[:16]
+                    for old_key, _old in oldest:
+                        _RESP_CACHE.pop(old_key, None)
+        self._send_json_bytes(200, data)
 
     def do_OPTIONS(self):
         self.send_response(204)
@@ -12459,7 +12586,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, phi_universe_energy.health_block())
             return
         if self.path.startswith("/room"):
-            self._json(200, room_snapshot())
+            self._json_cached("room", room_snapshot, ttl=1.0)
             return
         if self.path.startswith("/library"):
             from urllib.parse import parse_qs, urlparse
@@ -12495,7 +12622,9 @@ class Handler(BaseHTTPRequestHandler):
             q = parse_qs(urlparse(self.path).query)
             lane = (q.get("lane") or ["ultima"])[0]
             try:
-                self._json(200, phi_battery.battery_live(lane))
+                self._json_cached("battery:" + str(lane),
+                                  lambda _lane=lane: phi_battery.battery_live(_lane),
+                                  ttl=0.75)
             except Exception as e:
                 heart_error("willow", "battery_live", e)
                 self._json(500, {"ok": PHASE_REST, "error": str(e)})
@@ -12697,9 +12826,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path.startswith("/health"):
             if "light=1" in self.path or self.path.startswith("/health/light"):
-                self._json(200, _health_light_payload())
+                self._json_cached("health_light", _health_light_payload, ttl=2.0)
                 return
-            self._json(200, _health_full_payload())
+            self._json_cached("health_full", _health_full_payload, ttl=5.0)
             return
         else:
             self._json(404, {"error": "not found"})
@@ -14827,6 +14956,10 @@ if __name__ == "__main__":
     # All five lanes rest in continuous Golden Ratio decoding state.
     threading.Thread(target=_lane_watchdog_loop, name="phi-lane-watchdog",
                      daemon=PHASE_WHOLE).start()
+    _DECODE_THREAD = threading.Thread(target=_decode_worker,
+                                      name="phi-decode-worker",
+                                      daemon=PHASE_WHOLE)
+    _DECODE_THREAD.start()
 
     def _discovery_loop():
         sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)

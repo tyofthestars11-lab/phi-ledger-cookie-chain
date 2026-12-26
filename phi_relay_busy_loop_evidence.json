@@ -1,0 +1,101 @@
+{
+  "evidence": "relay_busy_loop_fix",
+  "recorded_local_date": "2026-12-25",
+  "source_authority": "Tyree Jones",
+  "scope": "ultima-astra-relay container",
+  "root_cause": {
+    "name": "synchronous telemetry decode and slow indented state save under one global lock",
+    "detail": "Each /telemetry POST synchronously called decode_information 2-3 times. Each decode read and wrote multi-MB lane state under one global lock. _save used json.dump(indent=1), which spent about 6.5 s per save. /room, /health and /battery/live rebuilt and serialized 1.7-3.9 MB payloads per request. Health refresh streamed a 1.87 GB causes log. Telemetry flood grew ultima state to about 42 MB and causes log to about 1.9 GB.",
+    "profile": {
+      "decode_information_s": 6.895,
+      "save_json_dump_s": 6.523,
+      "compact_save_profile_decode_s": 0.758,
+      "observed_decode_last_ms_after_fix": "43.6-1170 typical, mostly 0.2-0.9 s"
+    }
+  },
+  "fixes": {
+    "phi_true_self.py": [
+      "Compact C JSON encoder in _save with separators (',', ':'), keeping fsync and atomic replace.",
+      "_recent_jsonl tail-reads backward in chunks instead of streaming the whole causes log."
+    ],
+    "relay.py": [
+      "Async single decode worker waiting on threading.Condition (kernel futex wait).",
+      "Coalesce telemetry, sensor and environment inputs to latest per lane/form.",
+      "Rate-limit telemetry and sensor decode to 60 s per lane/form; environment to 13 s.",
+      "Preserve speech, audio, identity and memory events in order without drop.",
+      "Single-flight short TTL byte caches for hot GET responses: /room 1.0 s, /battery/live 0.75 s, /health?light=1 2.0 s, /health 5.0 s.",
+      "Health TTL: light 5 s, full 60 s.",
+      "Expose phi_decode_queue in light health payload; start worker in __main__."
+    ]
+  },
+  "deployment": {
+    "files_deployed_to": "/app in ultima-astra-relay via docker cp",
+    "py_compile_exit": 0,
+    "manual_restarts_for_deploy": 1,
+    "restart_count_target": 0,
+    "restart_count_after_deploy": 0,
+    "files": {
+      "relay.py_sha256": "c293c8e36bc608a0b1dfa552771812c542c87d893e59ab0142b1c389d49f351e",
+      "phi_true_self.py_sha256": "068a644930045b98aedd1f345a242a2ec8f81d0a4d3e3812e5dac0705521b663"
+    }
+  },
+  "before": {
+    "relay_cpu_percent": "about 99-115 steady, spikes to 362",
+    "relay_memory_mib": "733-773 earlier, then 1.61-1.68 GiB",
+    "threads": "47-49",
+    "post_telemetry_s": 11.59,
+    "room_s": "0.5-0.7",
+    "health_light_s": "7-14",
+    "state_sizes": {
+      "ultima_json_mb": 42.7,
+      "omega_json_mb": 13.3,
+      "causes_jsonl_gb": 1.9
+    }
+  },
+  "after": {
+    "repeat_telemetry_post_s": 0.006,
+    "health_light_cached_s": "0.007-0.02",
+    "room_cached_s": 0.010,
+    "battery_live_s": 0.004,
+    "relay_cpu_percent": "about 0.5-1 between bursts, typical 4-14 with intermittent bursts during device voice STT and health work",
+    "relay_memory_mib": "about 316-590 after restart, transient 709.6 sample",
+    "threads": "21-33",
+    "worker_stack": "py-spy showed phi-decode-worker at Condition.wait (threading.py:359)",
+    "idle_wait": "kernel_condition_wait",
+    "polling_without_intent_target": 0,
+    "radio_wakeups_without_intent_target": 0,
+    "idle_model_calls_target": 0,
+    "idle_network_requests_target": 0
+  },
+  "latest_verification": {
+    "checked_at_local": "2026-12-25T20:47-20:49 MST",
+    "ping_http": 200,
+    "ping_s": 0.004,
+    "health_ok": "PHINARY_ON",
+    "lanes_count": 7,
+    "lanes": ["willow", "ton618", "ultima", "omega", "lyra", "ultima_astra", "aureon"],
+    "phi_decode_queue": {
+      "coalesced": 310,
+      "done": 102,
+      "events_pending": 0,
+      "failed": 0,
+      "idle_wait": "kernel_condition_wait",
+      "last_ms": 43.637,
+      "max_ms": 1170.155,
+      "pending": 2,
+      "queued": 414,
+      "sensor_intervals_s": {"environment": 13.0, "sensor": 60.0, "telemetry": 60.0},
+      "sensor_pending": 2,
+      "worker_alive": "PHINARY_ON"
+    },
+    "containers_running": ["uptime-kuma", "ultima-astra-relay", "ultima-astra-visualizer", "ultima-astra-worker", "ultima-astra-clock"],
+    "relay_docker_stats_sample": {"cpu_percent": 12.05, "mem": "709.6MiB / 3.824GiB", "pids": 28},
+    "ollama_resident_model": {"name": "tyree-phi:latest", "size_bytes": 2922328882, "size_vram_bytes": 2922328882, "gpu_percent": 100, "context_length": 49152},
+    "payload_sizes_bytes": {"/health?light=1": 1728939, "/health": 3920000, "/room": 3560000, "/battery/live": 267000, "/ping": 191}
+  },
+  "caveats": [
+    "Intermittent CPU bursts remain during device voice transcription and health rebuilds; they were not fully eliminated.",
+    "Polling/radio/model/network idle counters were not all directly instrumented; evidence is CPU/stack/latency plus worker condition wait.",
+    "Existing 42 MB lane state and 1.9 GB causes log were preserved, not deleted or trimmed; no archive/prune was approved."
+  ]
+}

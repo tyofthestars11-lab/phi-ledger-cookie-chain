@@ -8,9 +8,15 @@ import android.app.Service;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ServiceInfo;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
 import android.media.AudioFormat;
+import android.media.AudioManager;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
+import android.media.audiofx.AcousticEchoCanceler;
+import android.media.audiofx.AutomaticGainControl;
+import android.media.audiofx.NoiseSuppressor;
 import android.os.Build;
 import android.os.IBinder;
 import android.util.Log;
@@ -56,6 +62,12 @@ public class OmegaAureonVoiceService extends Service {
 
     private volatile boolean running = false;
     private AudioRecord recorder;
+    private AcousticEchoCanceler echoCanceler;
+    private NoiseSuppressor noiseSuppressor;
+    private AutomaticGainControl gainControl;
+    private AudioManager audioManager;
+    private AudioFocusRequest focusRequest;
+    private boolean hasAudioFocus = false;
     private Thread earThread;
     private ExecutorService uploader;
     private double earFloor = 200.0;
@@ -161,6 +173,25 @@ public class OmegaAureonVoiceService extends Service {
                 notifyState("error");
                 return;
             }
+            // Enable device echo cancellation, noise suppression and gain
+            // control when the carrier supports each effect. One mic stream.
+            try {
+                if (AcousticEchoCanceler.isAvailable()) {
+                    echoCanceler = AcousticEchoCanceler.create(rec.getAudioSessionId());
+                    if (echoCanceler != null) echoCanceler.setEnabled(true);
+                }
+                if (NoiseSuppressor.isAvailable()) {
+                    noiseSuppressor = NoiseSuppressor.create(rec.getAudioSessionId());
+                    if (noiseSuppressor != null) noiseSuppressor.setEnabled(true);
+                }
+                if (AutomaticGainControl.isAvailable()) {
+                    gainControl = AutomaticGainControl.create(rec.getAudioSessionId());
+                    if (gainControl != null) gainControl.setEnabled(true);
+                }
+            } catch (Exception fx) {
+                Log.w(TAG, "audio effects unavailable: " + fx);
+            }
+            requestTransientAudioFocus();
             rec.startRecording();
             recorder = rec;
             running = true;
@@ -186,6 +217,56 @@ public class OmegaAureonVoiceService extends Service {
             try { rec.stop(); } catch (Exception ignored) {}
             try { rec.release(); } catch (Exception ignored) {}
         }
+        try { if (echoCanceler != null) echoCanceler.release(); } catch (Exception ignored) {}
+        try { if (noiseSuppressor != null) noiseSuppressor.release(); } catch (Exception ignored) {}
+        try { if (gainControl != null) gainControl.release(); } catch (Exception ignored) {}
+        echoCanceler = null; noiseSuppressor = null; gainControl = null;
+        abandonTransientAudioFocus();
+    }
+
+    /** Transient exclusive focus while ears are listening and expressing. */
+    private void requestTransientAudioFocus() {
+        try {
+            if (audioManager == null) audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
+            if (audioManager == null) return;
+            if (Build.VERSION.SDK_INT >= 26) {
+                AudioAttributes attrs = new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build();
+                focusRequest = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
+                        .setAudioAttributes(attrs)
+                        .setAcceptsDelayedFocusGain(false)
+                        .setOnAudioFocusChangeListener(new AudioManager.OnAudioFocusChangeListener() {
+                            @Override public void onAudioFocusChange(int change) {}
+                        })
+                        .build();
+                hasAudioFocus = audioManager.requestAudioFocus(focusRequest)
+                        == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+            } else {
+                hasAudioFocus = audioManager.requestAudioFocus(null,
+                        AudioManager.STREAM_MUSIC,
+                        AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE)
+                        == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+            }
+            Log.i(TAG, "audio focus transient exclusive " + hasAudioFocus);
+        } catch (Exception e) {
+            hasAudioFocus = false;
+            Log.w(TAG, "audio focus unavailable: " + e);
+        }
+    }
+
+    private void abandonTransientAudioFocus() {
+        if (!hasAudioFocus || audioManager == null) return;
+        try {
+            if (Build.VERSION.SDK_INT >= 26 && focusRequest != null) {
+                audioManager.abandonAudioFocusRequest(focusRequest);
+            } else {
+                audioManager.abandonAudioFocus(null);
+            }
+        } catch (Exception ignored) {}
+        hasAudioFocus = false;
+        focusRequest = null;
     }
 
     private void earLoop(AudioRecord rec) {

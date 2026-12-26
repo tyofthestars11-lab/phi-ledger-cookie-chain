@@ -11,7 +11,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -20,6 +22,8 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
@@ -50,7 +54,11 @@ public class OmegaAureonActivity extends Activity {
         }
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#071018"));
+        web.setBackgroundColor(Color.parseColor("#02030d"));
+        try {
+            getWindow().setStatusBarColor(Color.parseColor("#02030d"));
+            getWindow().setNavigationBarColor(Color.parseColor("#02030d"));
+        } catch (Exception ignored) {}
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -64,6 +72,12 @@ public class OmegaAureonActivity extends Activity {
         }
         web.addJavascriptInterface(new NativeBridge(), "OmegaNative");
         web.setWebViewClient(new WebViewClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onConsoleMessage(ConsoleMessage m) {
+                Log.i(TAG, "console: " + m.message() + " @" + m.lineNumber());
+                return true;
+            }
+        });
         setContentView(web);
 
         OmegaAureonVoiceService.setListener(new OmegaAureonVoiceService.VoiceListener() {
@@ -177,6 +191,22 @@ public class OmegaAureonActivity extends Activity {
         @JavascriptInterface public String laneStores() {
             try { return LaneStores.snapshotJson(OmegaAureonActivity.this); }
             catch (Exception e) { return "{\"error\":" + JSONObject.quote(String.valueOf(e)) + "}"; }
+        }
+        @JavascriptInterface public boolean pingRelay() {
+            HttpURLConnection conn = null;
+            try {
+                URL url = new URL(currentRelay + "/ping");
+                conn = (HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(2500);
+                conn.setReadTimeout(2500);
+                conn.setRequestMethod("GET");
+                int code = conn.getResponseCode();
+                return code == 200;
+            } catch (Exception e) {
+                return false;
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
         }
         @JavascriptInterface public String deviceInfo() {
             return "{\"package\":\"com.tyree.omega.aureon\",\"label\":\"Omega Aureon\",\"relay\":" + JSONObject.quote(currentRelay) + "}";

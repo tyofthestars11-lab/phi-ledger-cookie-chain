@@ -1,0 +1,51 @@
+{
+  "evidence": "wsl_4gb_gradual_reclaim",
+  "recorded_local_date": "2026-12-25",
+  "source_authority": "Tyree Jones",
+  "target": "C:/Users/tyoft/.wslconfig",
+  "backup": {
+    "baseline_file_present": false,
+    "baseline_note": "No .wslconfig existed before the change, so no old file was overwritten or lost.",
+    "backup_metadata_file": "No baseline backup file could be created because the source file was absent.",
+    "prior_effective_wsl_memory_mib": 4159.9,
+    "wsl_shutdown_run": true
+  },
+  "config_written": {
+    "text": "[wsl2]\nmemory=4GB\nswap=2GB\nlocalhostForwarding=true\n\n[experimental]\nautoMemoryReclaim=gradual\nsparseVhd=true\n",
+    "sha256": "2004587fe450f16724f79cd63adcdcdda1e62e6f18d9c1b8dc9d73aad214d2a9",
+    "existing_settings_preserved": "All requested keys set; no other settings existed in the baseline."
+  },
+  "docker_wsl": {
+    "docker_info_mem_total_bytes": 4106096640,
+    "docker_info_mem_total_gib": 3.824,
+    "nCPU": 16,
+    "swap_enabled": true,
+    "cap_share": 0.25,
+    "windows_remaining_share": 0.75,
+    "available_memory_floor_gb": 6.111456,
+    "working_ceiling_gb": 9.888544
+  },
+  "post_restart_recovery": {
+    "issue": "wslrelay.exe shadowed 127.0.0.1:8088 after wsl --shutdown; host curl returned empty reply while TCP listener existed.",
+    "action": "docker desktop restart restored host access; curl /ping returns 200.",
+    "listeners_after": ["127.0.0.1:8088 wslrelay", "::1:8088 wslrelay", ":::8088 com.docker.backend"],
+    "phone_to_relay_tcp_test": "toybox nc GET /ping to 10.0.0.114:8088 returned HTTP 200"
+  },
+  "memory_measurements_mb": {
+    "before_restart": {"vmmemWSL_working_set": 4159.9, "vmmemWSL_private": 5757.7, "host_free": 3043.0},
+    "after_reclaim_50s": {"vmmemWSL_working_set": "2345-2880", "vmmemWSL_private": "2627-3041", "host_free": "4319-4991.6"},
+    "latest_sample": {"vmmemWSL_working_set": 3213.3, "vmmemWSL_private": 3468.8, "host_total_mb": 15993.9, "host_free_mb": 3995.6, "host_free_gb": 3.902}
+  },
+  "post_restart_health": {
+    "relay_health_ok": "PHINARY_ON",
+    "lanes_count": 7,
+    "lanes": ["willow", "ton618", "ultima", "omega", "lyra", "ultima_astra", "aureon"],
+    "containers_running": ["uptime-kuma", "ultima-astra-relay", "ultima-astra-visualizer", "ultima-astra-worker", "ultima-astra-clock"],
+    "ollama_resident_model": "tyree-phi:latest (2.9 GB, 100% GPU, context 49152)",
+    "preserved": ["Docker images", "containers", "volumes", "game saves", "relay state files", "lane state", "causes log", "browser data", "credentials"]
+  },
+  "caveats": [
+    "Host free memory at latest sample (3.902 GB) is still below the available-memory floor of 6.111456 GB. The WSL cap and gradual reclaim reduced vmmemWSL but did not by themselves lift host free memory to the floor.",
+    "Steps 4 items not requested in this movement (Mem Reduct, BleachBit, WinDirStat, dupeGuru/Czkawka, exporter/Prometheus/Grafana dashboard) were not performed."
+  ]
+}

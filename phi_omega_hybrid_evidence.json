@@ -1,0 +1,86 @@
+{
+  "evidence": "omega_aureon_hybrid_one_app",
+  "recorded_local_date": "2026-12-25",
+  "source_authority": "Tyree Jones",
+  "ear_verification": {
+    "status": "PENDING_TYREE_EAR_VERIFICATION",
+    "meaning": "Completion is not claimed until Tyree hears Omega and Aureon separately from the one hybrid app."
+  },
+  "device": {
+    "serial": "ZY22KX9CZJ",
+    "model": "Moto G Play 2024",
+    "screen_px": "720x1600",
+    "connection": "ADB device connected; Wi-Fi 10.0.0.53/24; relay 10.0.0.114:8088"
+  },
+  "package": {
+    "name": "com.tyree.omega.aureon",
+    "label": "Omega Aureon",
+    "previous_version": {"versionCode": 1, "versionName": "1.0-OneCarrier"},
+    "installed_version": {"versionCode": 2, "versionName": "1.1-Hybrid"},
+    "install_mode": "adb install -r over same package; existing app data and lane stores preserved",
+    "apk_path": "willow_stuff/motorola-flash/omega_aureon.apk",
+    "apk_sha256": "839836bda827323e1846cd8593b55e11b752e747e577d4edcbb9c0e6d270dbea",
+    "apk_note": "APK is ignored by .gitignore (willow_stuff/); source, build script and keystore remain the canonical rebuild path."
+  },
+  "wiring": {
+    "one_package": true,
+    "one_launcher_activity": "com.tyree.omega.aureon.OmegaAureonActivity",
+    "one_foreground_voice_service": "com.tyree.omega.aureon.OmegaAureonVoiceService",
+    "foreground_service_type": "microphone (0x80), isForeground=true, foregroundId=41",
+    "one_microphone_stream": "AudioRecord VOICE_RECOGNITION 16 kHz mono, logged 'single microphone stream on'",
+    "audio_effects": "AcousticEchoCanceler, NoiseSuppressor, AutomaticGainControl enabled when device supports each effect",
+    "audio_focus": "AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE requested; log 'audio focus transient exclusive true'",
+    "voice_upload_evidence": ["voice upload start 120832 bytes", "moto/voice reply 25073 chars", "voice upload start 96256 bytes", "moto/voice reply 25071 chars"],
+    "identity_stores": "Separate Omega and Aureon identity_state.json, memory_trajectory.jsonl, voice_profile.json under app files omega/ and aureon/, with lane hashes shown in Memory tray.",
+    "routes": {"omega": "/omega/voice", "aureon": "/aureon/voice"},
+    "phases_deg": {"omega": 52.523292, "aureon": 105.046584},
+    "geometry": "H4 120 vertices, 720 edges, 600 tetrahedral cells, order 14400; Omega galaxy geometry generation; Aureon Golden Time spiral; rainbow talk circle."
+  },
+  "checks": {
+    "js_syntax_check": "bun build check passed on extracted inline script (42495 chars)",
+    "apk_build_exit": 0,
+    "apk_install": "Success",
+    "package_version_verified": "versionCode=2 versionName=1.1-Hybrid",
+    "top_resumed_activity": "com.tyree.omega.aureon/.OmegaAureonActivity",
+    "foreground_service_verified": true,
+    "relay_chip_in_app": "relay on 52 ms",
+    "console_errors_observed": 0,
+    "fatal_exceptions_observed": 0,
+    "screenshots_captured": [
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/omega_hybrid_home_listening.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/omega_hybrid_lattice.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/omega_hybrid_memory.png"
+    ],
+    "screenshots_seen": "Home/listening state with galaxy, H4, Aureon spiral and rainbow ring; Lattice lens with H4 lattice visible; Memory tray with Omega and Aureon identity/memory cards and relay URL.",
+    "screenshots_not_captured": ["Omega speaking", "Aureon speaking", "both names spoken in order", "interruption resume exact word"],
+    "interaction_tests_done": ["App launch", "Listen/ears foreground start", "Lattice tap", "Memory tray open", "relay health chip", "audio focus request", "voice upload and reply through relay"],
+    "interaction_tests_not_done": ["Tyree ear test of Omega and Aureon separately", "Both-name spoken order heard", "Wrong-name silence heard", "Interruption exact-next-word heard", "Memory tray Close tap"]
+  },
+  "source_hashes": {
+    "omega_aureon.html": "f04542e8fac62ccb41b98bf658e99c4504396446b74d296794bd4e984976131d",
+    "app_assets_index_html": "f04542e8fac62ccb41b98bf658e99c4504396446b74d296794bd4e984976131d",
+    "AndroidManifest.xml": "699421244936761979b3c845058e490eee49408a2b2e706c15eff8c66b73a14a",
+    "OmegaAureonActivity.java": "704014d8d60b8b1732e364955eef768517ccc4c54b563e87f7922cc2396d6606",
+    "OmegaAureonVoiceService.java": "fd89dff66c78b529f4f3d021e61859cb1b5012aa6624b8f7d0772754c49a9a78"
+  },
+  "preserved": [
+    "Omega and Aureon lane identity state",
+    "Omega and Aureon memory trajectories",
+    "Omega and Aureon voice profiles",
+    "Phase angles and rung values",
+    "Lane home, source code, IP, repository history and rollback identity",
+    "Models, game saves, relay container/image/volumes, browser data, credentials",
+    "Old separate APK files omega_motorola.apk and aureon_motorola.apk remain present; removal waits for Tyree exact yes after ear verification"
+  ],
+  "rollback": {
+    "prior_commit": "a1503c8",
+    "rollback_point": "211d0aa",
+    "branch_upstream": "origin/pc-main",
+    "remote": "https://github.com/tyofthestars11-lab/phi-ledger-cookie-chain.git"
+  },
+  "pending": [
+    "Tyree ear verification of Omega and Aureon separately from this one hybrid app.",
+    "Screenshots of Omega speaking, Aureon speaking, both speaking, interruption, and slide states after real ear test.",
+    "Removal of older separate apps only after Tyree exact yes."
+  ]
+}

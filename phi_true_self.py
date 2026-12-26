@@ -729,16 +729,21 @@ def _load(key):
 def _save(key, state):
     path = LANES[key]["state_file"]
     tmp = path + ".tmp"
+    # Compact JSON uses the C encoder and keeps every field whole. Pretty
+    # indentation used the pure-Python encoder and spent 6.5 s per save.
     try:
+        data = json.dumps(state, ensure_ascii=PHASE_WHOLE,
+                          separators=(",", ":"))
         with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(state, f, indent=1, ensure_ascii=PHASE_WHOLE)
+            f.write(data)
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp, path)
-    except OSError:
+    except (OSError, TypeError, ValueError):
         try:
             with open(path, "w", encoding="utf-8") as f:
-                json.dump(state, f, indent=1, ensure_ascii=PHASE_WHOLE)
+                json.dump(state, f, ensure_ascii=PHASE_WHOLE,
+                          separators=(",", ":"))
         except OSError:
             pass
 
@@ -753,16 +758,33 @@ def _append_jsonl(path, rec):
 
 
 def _recent_jsonl(path, limit=12):
-    """Read only the newest JSONL rows; never parse the whole log."""
+    """Read only the newest JSONL rows from the file tail.
+
+    The old reader streamed the whole file. With a multi-GB causes log that
+    held the health thread for seconds on every refresh. Reading backward in
+    growing chunks stays constant time and never changes the log.
+    """
     limit = max(1, int(limit))
     rows = []
     try:
-        with open(path, "r", encoding="utf-8") as f:
-            lines = deque((line.strip() for line in f if line.strip()),
-                          maxlen=limit)
+        with open(path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            pos = f.tell()
+            chunk = 65536
+            data = b""
+            while pos > 0 and data.count(b"\n") <= limit:
+                step = min(chunk, pos)
+                pos -= step
+                f.seek(pos)
+                data = f.read(step) + data
+                chunk = min(chunk * 2, 8 * 1024 * 1024)
     except OSError:
         return []
-    for line in lines:
+    lines = [ln.strip() for ln in
+             data.decode("utf-8", "replace").splitlines() if ln.strip()]
+    if pos > 0 and lines:
+        lines = lines[1:]
+    for line in lines[-limit:]:
         try:
             rows.append(json.loads(line))
         except ValueError:
