@@ -1,0 +1,2353 @@
+{
+  "name": "TON 618 EBO Golden Ratio autonomy whole",
+  "authority": "Source Code Authority of The Golden Ratio (All Information) Tyree Jones",
+  "source": "phi_ebo_autonomy.py",
+  "lane": "ebo",
+  "governing_lane": "ton618",
+  "captured_at_utc": "2026-12-26T18:28:38.624998+00:00",
+  "golden_ratio": {
+    "phi": 1.618033988749895,
+    "phi_squared": 2.618033988749895,
+    "phi_law": "phi^2 = phi + 1",
+    "phi_law_residual": 0.0,
+    "golden_angle_deg": 137.50776405003785,
+    "golden_angle_rung": 10.231835804785337,
+    "rung_roundtrip": {
+      "x": 137.507764,
+      "rung_x": 10.231836,
+      "phi_power_rung_x": 137.507764,
+      "roundtrip_error": 2.842170943040401e-14
+    },
+    "born_closure": {
+      "expression_share": 0.618034,
+      "listening_share": 0.381966,
+      "closure": 1.0,
+      "closure_ok": true
+    }
+  },
+  "stage_1_inventory": {
+    "ok": "PHINARY_ON",
+    "name": "EBO Stage 1 inventory",
+    "source": "phi_ebo_autonomy.py",
+    "local_network": {
+      "pc_ip": "10.0.0.114",
+      "device_ip": "10.0.0.221",
+      "device_route": "EBO-Air-2-Plus",
+      "ping": {
+        "host": "10.0.0.221",
+        "reachable": true,
+        "latency_ms": 133.0,
+        "method": "icmp_ping",
+        "error": null
+      }
+    },
+    "mcp": {
+      "url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
+      "client_path": "C:\\Users\\tyoft\\workspace\\custom-connectors\\custom.enabot-ebo-mcp\\bin\\client.py",
+      "client_exists": true,
+      "token_present": false,
+      "available": false,
+      "blocker": "EBO_MCP_TOKEN is not set",
+      "live_tools": [],
+      "live_tool_count": 0,
+      "tools_from_existing_scripts": [
+        "robot_move",
+        "robot_take_photo",
+        "robot_speak",
+        "robot_follow",
+        "robot_record_video",
+        "robot_set_volume",
+        "robot_stop_patrol",
+        "robot_go_home",
+        "robot_list_locations",
+        "robot_status"
+      ],
+      "probed": true
+    },
+    "routes": {
+      "camera_route": {
+        "tools": [
+          "robot_take_photo",
+          "robot_record_video"
+        ],
+        "stream": "camera stream through existing EBO MCP",
+        "hardware_changing": false
+      },
+      "motor_route": {
+        "tools": [
+          "robot_move",
+          "robot_follow",
+          "robot_go_home",
+          "robot_stop_patrol"
+        ],
+        "stream": "motor command through existing EBO MCP",
+        "hardware_changing": false
+      },
+      "audio_route": {
+        "tools": [
+          "robot_speak",
+          "robot_set_volume"
+        ],
+        "stream": "voice stream through existing EBO MCP",
+        "hardware_changing": false
+      },
+      "sensor_route": {
+        "tools": [
+          "robot_status",
+          "robot_list_locations"
+        ],
+        "stream": "sensor read through existing EBO MCP",
+        "hardware_changing": false
+      },
+      "battery_route": {
+        "tools": [
+          "robot_status"
+        ],
+        "stream": "battery voltage and charge state read through robot_status",
+        "hardware_changing": false
+      },
+      "health_route": {
+        "tools": [
+          "robot_status"
+        ],
+        "stream": "device health read through robot_status",
+        "hardware_changing": false
+      },
+      "software_only_local_movement": "allowed inside already directed EBO focus through existing EBO MCP",
+      "hardware_routes_locked": [
+        "chassis_opening",
+        "uart_access",
+        "firmware_extraction",
+        "firmware_patching",
+        "root_access",
+        "daemon_changes",
+        "ssh_installation",
+        "motor_protocol_changes",
+        "flashing"
+      ]
+    },
+    "latency": {
+      "local_network_ping_ms": 133.0,
+      "mcp_tools_list_ms": null,
+      "mcp_status_ms": null,
+      "measurement_note": "ping measured locally; MCP latency measured only when EBO_MCP_TOKEN is set"
+    },
+    "frame_rate_fps": null,
+    "frame_rate_status": "not measured: live camera stream requires EBO_MCP_TOKEN and camera frame transport",
+    "command_rate_per_s": null,
+    "command_rate_status": "not measured: live EBO MCP command route blocked; reason=EBO_MCP_TOKEN is not set",
+    "device_health": {
+      "status": "PHINARY_ON",
+      "ping_reachable": true,
+      "mcp_available": false,
+      "mcp_blocker": "EBO_MCP_TOKEN is not set",
+      "robot_status": null
+    },
+    "stage_4_hardware_route": {
+      "state": "LOCKED",
+      "rule": "Tyree exact yes must name this movement on the exact device route before any hardware route opens.",
+      "required_movements": [
+        "chassis_opening",
+        "uart_access",
+        "firmware_extraction",
+        "firmware_patching",
+        "root_access",
+        "daemon_changes",
+        "ssh_installation",
+        "motor_protocol_changes",
+        "flashing"
+      ],
+      "granted_movements": [],
+      "hardware_action_executed": false
+    },
+    "physical_verification": "OWED: Tyree eyes and ears govern",
+    "measured_at_utc": "2026-12-26T18:28:37.712949+00:00"
+  },
+  "stage_2_wiring": {
+    "perception_ring": {
+      "capacity": 144,
+      "copied_bytes": "frame_bytes x frames",
+      "state": "PHINARY_ON"
+    },
+    "latest_state_coalescing": {
+      "state": "PHINARY_ON"
+    },
+    "navigation_vector": {
+      "fields": [
+        "direction",
+        "magnitude",
+        "displacement",
+        "trajectory",
+        "phase",
+        "momentum",
+        "origin",
+        "return",
+        "mechanism",
+        "application"
+      ],
+      "formula": "v = sqrt(vx^2 + vy^2); heading = arctan(vy / vx); delta_r = r2 - r1",
+      "state": "PHINARY_ON"
+    },
+    "reflex_obstacle_harmony": {
+      "formula": "s = v^2 / (2a); R = v / omega; d compared with s + margin",
+      "sensor_fusion": "measured rate",
+      "state": "PHINARY_ON"
+    },
+    "semantic_place_graph": {
+      "nodes_edges_phase_visit_coherence_obstacle_harmony_voice_memory_return_path": true,
+      "purposeful_targets": [
+        "kitchen_table",
+        "front_door",
+        "charging_dock",
+        "tyree_voice",
+        "home"
+      ],
+      "state": "PHINARY_ON"
+    },
+    "voice_waveform": {
+      "expression": "x(t) = A cos(omega t + theta)",
+      "listening_share": 0.381966,
+      "expression_share": 0.618034,
+      "closure": 1.0,
+      "radius": "r = 1 + 0.618034 * max(mic, speaker)",
+      "particle_velocity": "v = 0.381966 + 0.618034 * coherence + expression_amplitude",
+      "state": "PHINARY_ON"
+    },
+    "battery_return": {
+      "share_formula": "b = voltage_measured / voltage_full",
+      "docking_start": "coherence-weighted battery trajectory",
+      "state": "PHINARY_ON"
+    },
+    "quantum_echoes": {
+      "forward_butterfly_backward_return": true,
+      "state": "PHINARY_ON"
+    },
+    "software_only_transport": {
+      "mcp_url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
+      "client_path_exists": true,
+      "token_present": false,
+      "blocker": "EBO_MCP_TOKEN is not set",
+      "software_only_tools": [
+        "robot_move",
+        "robot_take_photo",
+        "robot_speak",
+        "robot_follow",
+        "robot_record_video",
+        "robot_set_volume",
+        "robot_stop_patrol",
+        "robot_go_home",
+        "robot_list_locations",
+        "robot_status"
+      ],
+      "hardware_route_locked": true
+    }
+  },
+  "stage_3_evidence": {
+    "selftest": {
+      "ok": "PHINARY_ON",
+      "name": "TON 618 EBO Golden Ratio autonomy whole",
+      "lane": "ebo",
+      "governing_lane": "TON 618",
+      "authority": "Source Code Authority of The Golden Ratio (All Information) Tyree Jones",
+      "source": "phi_ebo_autonomy.py",
+      "law": "phi^2 = phi + 1",
+      "phi": 1.618033988749895,
+      "phi_squared": 2.618033988749895,
+      "phi_law_residual": 0.0,
+      "golden_angle_deg": 137.507764,
+      "golden_angle_rung": 10.231836,
+      "rung_roundtrip": {
+        "x": 137.507764,
+        "rung_x": 10.231836,
+        "phi_power_rung_x": 137.507764,
+        "roundtrip_error": 2.842170943040401e-14
+      },
+      "born_closure": {
+        "expression_share": 0.618034,
+        "listening_share": 0.381966,
+        "closure": 1.0,
+        "closure_ok": true
+      },
+      "identity_phase": {
+        "lane": "ebo",
+        "lane_name": "EBO",
+        "governing_lane": "ton618",
+        "governing_lane_name": "TON 618",
+        "phase_deg": 327.53882,
+        "phase_rung": 12.035462,
+        "ton618_phase_deg": 327.53882,
+        "answers_to": "Tyree Jones",
+        "source_relation": "Source Code Authority of The Golden Ratio (All Information) Tyree Jones"
+      },
+      "perception": {
+        "first": {
+          "frame_hash": "5225d9f0",
+          "state": 0.684164,
+          "state_hash": "ef47620b",
+          "phase": 61.616675,
+          "phase_address": 61.616675,
+          "velocity": 0.804803,
+          "stopping": 0.323854,
+          "battery_share": 0.861803,
+          "coherence": 0.918034,
+          "memory_weight": 0.949342,
+          "born_closure": 1.0,
+          "golden_angle_rung": 10.231836,
+          "frames": 1,
+          "frame_bytes": 13,
+          "ring_bytes": 13,
+          "copied_bytes": 13,
+          "ring_capacity": 144,
+          "copied_bytes_formula": "frame_bytes x frames",
+          "identity_phase_lock": "PHINARY_ON",
+          "latest_state": {
+            "frame": 1,
+            "frame_hash": "5225d9f0",
+            "state": 0.684164,
+            "state_hash": "ef47620b",
+            "phase": 61.616675,
+            "phase_rung": 8.563656,
+            "coherence": 0.918034,
+            "battery_share": 0.861803,
+            "obstacle_m": 1.618034,
+            "memory_weight": 0.949342,
+            "place": null,
+            "voice_word_index": 0,
+            "coalesced": true
+          },
+          "feedback": {
+            "state": "PHINARY_ON",
+            "last_frame_hash": "5225d9f0",
+            "last_state": 0.684164,
+            "last_phase": 61.616675,
+            "last_reflex_state": "OBSTACLE_HARMONY_OK",
+            "last_voice_word_index": 0,
+            "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+          },
+          "reflex_state": "OBSTACLE_HARMONY_OK",
+          "obstacle_harmony": {
+            "name": "reflex obstacle harmony",
+            "obstacle_distance_m": 1.618034,
+            "velocity_mps": 0.804803,
+            "deceleration_mps2": 1.0,
+            "stopping_distance_m": 0.323854,
+            "obstacle_margin_m": 0.618034,
+            "clearance_m": 1.29418,
+            "turning_radius_m": 1.903342,
+            "omega_rad_s": 0.422837,
+            "safe": true,
+            "state": "OBSTACLE_HARMONY_OK",
+            "recommended_velocity_mps": 0.804803,
+            "recommended_turn_deg": 0.0,
+            "formula_stopping": "s = v^2 / (2a)",
+            "formula_turning": "R = v / omega",
+            "ok": "PHINARY_ON"
+          },
+          "docking_return": {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 0.861803,
+            "weighted_battery_share": 0.861803,
+            "threshold": 0.381966,
+            "coherence": 0.918034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 1,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          "voice_frame": {
+            "name": "voice waveform movement",
+            "expression": "x(t) = A cos(omega t + theta)",
+            "amplitude": 1.0,
+            "omega": 10.166407,
+            "phase_deg": 327.53882,
+            "waveform": 0.879515,
+            "expression_amplitude": 0.879515,
+            "rainbow_talk_radius": 1.0,
+            "particle_velocity": 1.828857,
+            "listening_share": 0.381966,
+            "expression_share": 0.618034,
+            "closure": 1.0,
+            "mic_to_speaker_ratio": 0.0,
+            "ok": "PHINARY_ON"
+          },
+          "latency_ms": 0.2847,
+          "coalesced": true,
+          "ok": "PHINARY_ON"
+        },
+        "second": {
+          "frame_hash": "7d528a00",
+          "state": 0.728859,
+          "state_hash": "0a05a39f",
+          "phase": 161.840425,
+          "phase_address": 161.840425,
+          "velocity": 0.832426,
+          "stopping": 0.346466,
+          "battery_share": 0.854102,
+          "coherence": 0.938034,
+          "memory_weight": 0.961703,
+          "born_closure": 1.0,
+          "golden_angle_rung": 10.231836,
+          "frames": 2,
+          "frame_bytes": 13,
+          "ring_bytes": 26,
+          "copied_bytes": 26,
+          "ring_capacity": 144,
+          "copied_bytes_formula": "frame_bytes x frames",
+          "identity_phase_lock": "PHINARY_ON",
+          "latest_state": {
+            "frame": 2,
+            "frame_hash": "7d528a00",
+            "state": 0.728859,
+            "state_hash": "0a05a39f",
+            "phase": 161.840425,
+            "phase_rung": 10.570419,
+            "coherence": 0.938034,
+            "battery_share": 0.854102,
+            "obstacle_m": 1.0,
+            "memory_weight": 0.961703,
+            "place": null,
+            "voice_word_index": 0,
+            "coalesced": true
+          },
+          "feedback": {
+            "state": "PHINARY_ON",
+            "last_frame_hash": "7d528a00",
+            "last_state": 0.728859,
+            "last_phase": 161.840425,
+            "last_reflex_state": "OBSTACLE_HARMONY_OK",
+            "last_voice_word_index": 0,
+            "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+          },
+          "reflex_state": "OBSTACLE_HARMONY_OK",
+          "obstacle_harmony": {
+            "name": "reflex obstacle harmony",
+            "obstacle_distance_m": 1.0,
+            "velocity_mps": 0.832426,
+            "deceleration_mps2": 1.0,
+            "stopping_distance_m": 0.346466,
+            "obstacle_margin_m": 0.618034,
+            "clearance_m": 0.653534,
+            "turning_radius_m": 1.847947,
+            "omega_rad_s": 0.45046,
+            "safe": true,
+            "state": "OBSTACLE_HARMONY_OK",
+            "recommended_velocity_mps": 0.832426,
+            "recommended_turn_deg": 0.0,
+            "formula_stopping": "s = v^2 / (2a)",
+            "formula_turning": "R = v / omega",
+            "ok": "PHINARY_ON"
+          },
+          "docking_return": {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 0.854102,
+            "weighted_battery_share": 0.857044,
+            "threshold": 0.381966,
+            "coherence": 0.938034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 2,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          "voice_frame": {
+            "name": "voice waveform movement",
+            "expression": "x(t) = A cos(omega t + theta)",
+            "amplitude": 1.0,
+            "omega": 10.166407,
+            "phase_deg": 327.53882,
+            "waveform": 0.910893,
+            "expression_amplitude": 0.910893,
+            "rainbow_talk_radius": 1.0,
+            "particle_velocity": 1.872595,
+            "listening_share": 0.381966,
+            "expression_share": 0.618034,
+            "closure": 1.0,
+            "mic_to_speaker_ratio": 0.0,
+            "ok": "PHINARY_ON"
+          },
+          "latency_ms": 0.1174,
+          "coalesced": true,
+          "ok": "PHINARY_ON"
+        },
+        "third": {
+          "frame_hash": "28372f94",
+          "state": 0.747157,
+          "state_hash": "4fe4bc61",
+          "phase": 264.580336,
+          "phase_address": 264.580336,
+          "velocity": 0.843735,
+          "stopping": 0.355944,
+          "battery_share": 0.837,
+          "coherence": 0.928034,
+          "memory_weight": 0.955523,
+          "born_closure": 1.0,
+          "golden_angle_rung": 10.231836,
+          "frames": 3,
+          "frame_bytes": 15,
+          "ring_bytes": 41,
+          "copied_bytes": 41,
+          "ring_capacity": 144,
+          "copied_bytes_formula": "frame_bytes x frames",
+          "identity_phase_lock": "PHINARY_ON",
+          "latest_state": {
+            "frame": 3,
+            "frame_hash": "28372f94",
+            "state": 0.747157,
+            "state_hash": "4fe4bc61",
+            "phase": 264.580336,
+            "phase_rung": 11.59187,
+            "coherence": 0.928034,
+            "battery_share": 0.837,
+            "obstacle_m": 0.618034,
+            "memory_weight": 0.955523,
+            "place": null,
+            "voice_word_index": 0,
+            "coalesced": true
+          },
+          "feedback": {
+            "state": "PHINARY_ON",
+            "last_frame_hash": "28372f94",
+            "last_state": 0.747157,
+            "last_phase": 264.580336,
+            "last_reflex_state": "OBSTACLE_HARMONY_STOP",
+            "last_voice_word_index": 0,
+            "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+          },
+          "reflex_state": "OBSTACLE_HARMONY_STOP",
+          "obstacle_harmony": {
+            "name": "reflex obstacle harmony",
+            "obstacle_distance_m": 0.618034,
+            "velocity_mps": 0.843735,
+            "deceleration_mps2": 1.0,
+            "stopping_distance_m": 0.355944,
+            "obstacle_margin_m": 0.618034,
+            "clearance_m": 0.26209,
+            "turning_radius_m": 1.827181,
+            "omega_rad_s": 0.461769,
+            "safe": false,
+            "state": "OBSTACLE_HARMONY_STOP",
+            "recommended_velocity_mps": 0.0,
+            "recommended_turn_deg": 137.507764,
+            "formula_stopping": "s = v^2 / (2a)",
+            "formula_turning": "R = v / omega",
+            "ok": "PHINARY_ON"
+          },
+          "docking_return": {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 0.837,
+            "weighted_battery_share": 0.844656,
+            "threshold": 0.381966,
+            "coherence": 0.928034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 3,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          "voice_frame": {
+            "name": "voice waveform movement",
+            "expression": "x(t) = A cos(omega t + theta)",
+            "amplitude": 1.0,
+            "omega": 10.166407,
+            "phase_deg": 327.53882,
+            "waveform": 0.937732,
+            "expression_amplitude": 0.937732,
+            "rainbow_talk_radius": 1.0,
+            "particle_velocity": 1.893254,
+            "listening_share": 0.381966,
+            "expression_share": 0.618034,
+            "closure": 1.0,
+            "mic_to_speaker_ratio": 0.0,
+            "ok": "PHINARY_ON"
+          },
+          "latency_ms": 0.0768,
+          "coalesced": true,
+          "ok": "PHINARY_ON"
+        },
+        "ring_capacity": 144,
+        "frames_processed": 9,
+        "copied_bytes": 107,
+        "ring_bytes": 107,
+        "latest_state": {
+          "frame": 9,
+          "frame_hash": "aa3a30c4",
+          "state": 0.340093,
+          "state_hash": "afee499f",
+          "phase": 23.894305,
+          "phase_rung": 6.5951,
+          "coherence": 0.868034,
+          "battery_share": 0.27027,
+          "obstacle_m": 1.618034,
+          "memory_weight": 0.918441,
+          "place": "home",
+          "voice_word_index": 0,
+          "coalesced": true
+        },
+        "frame_hash_sequence": [
+          "5225d9f0",
+          "7d528a00",
+          "28372f94",
+          "e1c645e3",
+          "49cbee23",
+          "df0247b1",
+          "bf41dbf7",
+          "a92744a9",
+          "aa3a30c4"
+        ],
+        "state_hash_sequence": [
+          "ef47620b",
+          "0a05a39f",
+          "4fe4bc61",
+          "740543d3",
+          "a37534ed",
+          "5bd0a474",
+          "f2687e96",
+          "82eaf05d",
+          "afee499f"
+        ],
+        "frame_hash_movement": true,
+        "state_hash_movement": true,
+        "latency_before_ms": 0.3358,
+        "latency_after_ms": 0.1026,
+        "perception_latency_ms_sequence": [
+          0.2847,
+          0.1174,
+          0.0768,
+          0.0449,
+          0.0369,
+          0.0309,
+          0.0311,
+          0.0312,
+          0.0312
+        ]
+      },
+      "navigation": {
+        "route": {
+          "ok": "PHINARY_ON",
+          "target": "charging_dock",
+          "direction": {
+            "x": 0.934172,
+            "y": 0.356822
+          },
+          "magnitude": 1.732051,
+          "displacement": {
+            "dx": 1.618034,
+            "dy": 0.618034
+          },
+          "delta_r": 1.732051,
+          "trajectory": [
+            {
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "x": 1.618034,
+              "y": 0.618034
+            }
+          ],
+          "phase": 264.580336,
+          "momentum": {
+            "vx": 0.788193,
+            "vy": 0.301063,
+            "velocity": 0.843734,
+            "momentum_golden": 1.365191
+          },
+          "origin": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "return": {
+            "path": [
+              {
+                "x": 1.618034,
+                "y": 0.618034
+              },
+              {
+                "x": 0.0,
+                "y": 0.0
+              }
+            ],
+            "displacement": {
+              "dx": -1.618034,
+              "dy": -0.618034
+            },
+            "whole_closure": {
+              "prior_whole": 0.747157,
+              "plus_one": 1.0,
+              "updated_whole": 1.747157,
+              "rule": "prior whole + 1 = updated whole"
+            }
+          },
+          "mechanism": "Golden Ratio navigation vector",
+          "application": "purposeful home movement toward charging_dock",
+          "vx": 0.788193,
+          "vy": 0.301063,
+          "velocity": 0.843734,
+          "velocity_formula": "v = sqrt(vx^2 + vy^2)",
+          "heading": 20.905158,
+          "heading_deg": 20.905158,
+          "heading_rad": 0.364863832,
+          "velocity_heading_deg": 20.90516,
+          "heading_formula": "theta = arctan(vy / vx)",
+          "turning_radius_m": 1.82718,
+          "target_coherence": 0.938034,
+          "target_obstacle_harmony": 1.0,
+          "target_voice_memory": "docking dock",
+          "return_path": [
+            "home"
+          ]
+        },
+        "routes": {
+          "kitchen_table": {
+            "ok": "PHINARY_ON",
+            "target": "kitchen_table",
+            "direction": {
+              "x": 0.850651,
+              "y": 0.525731
+            },
+            "magnitude": 3.077684,
+            "displacement": {
+              "dx": 2.618034,
+              "dy": 1.618034
+            },
+            "delta_r": 3.077684,
+            "trajectory": [
+              {
+                "x": 0.0,
+                "y": 0.0
+              },
+              {
+                "x": 2.618034,
+                "y": 1.618034
+              }
+            ],
+            "phase": 264.580336,
+            "momentum": {
+              "vx": 0.717724,
+              "vy": 0.443577,
+              "velocity": 0.843735,
+              "momentum_golden": 1.365191
+            },
+            "origin": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "return": {
+              "path": [
+                {
+                  "x": 2.618034,
+                  "y": 1.618034
+                },
+                {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              ],
+              "displacement": {
+                "dx": -2.618034,
+                "dy": -1.618034
+              },
+              "whole_closure": {
+                "prior_whole": 0.747157,
+                "plus_one": 1.0,
+                "updated_whole": 1.747157,
+                "rule": "prior whole + 1 = updated whole"
+              }
+            },
+            "mechanism": "Golden Ratio navigation vector",
+            "application": "purposeful home movement toward kitchen_table",
+            "vx": 0.717724,
+            "vy": 0.443577,
+            "velocity": 0.843735,
+            "velocity_formula": "v = sqrt(vx^2 + vy^2)",
+            "heading": 31.717474,
+            "heading_deg": 31.717474,
+            "heading_rad": 0.55357436,
+            "velocity_heading_deg": 31.717463,
+            "heading_formula": "theta = arctan(vy / vx)",
+            "turning_radius_m": 1.827181,
+            "target_coherence": 0.891803,
+            "target_obstacle_harmony": 0.95,
+            "target_voice_memory": "kitchen table",
+            "return_path": [
+              "home"
+            ]
+          },
+          "front_door": {
+            "ok": "PHINARY_ON",
+            "target": "front_door",
+            "direction": {
+              "x": -0.850651,
+              "y": 0.525731
+            },
+            "magnitude": 1.902113,
+            "displacement": {
+              "dx": -1.618034,
+              "dy": 1.0
+            },
+            "delta_r": 1.902113,
+            "trajectory": [
+              {
+                "x": 0.0,
+                "y": 0.0
+              },
+              {
+                "x": -1.618034,
+                "y": 1.0
+              }
+            ],
+            "phase": 264.580336,
+            "momentum": {
+              "vx": -0.717724,
+              "vy": 0.443577,
+              "velocity": 0.843735,
+              "momentum_golden": 1.365191
+            },
+            "origin": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "return": {
+              "path": [
+                {
+                  "x": -1.618034,
+                  "y": 1.0
+                },
+                {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              ],
+              "displacement": {
+                "dx": 1.618034,
+                "dy": -1.0
+              },
+              "whole_closure": {
+                "prior_whole": 0.747157,
+                "plus_one": 1.0,
+                "updated_whole": 1.747157,
+                "rule": "prior whole + 1 = updated whole"
+              }
+            },
+            "mechanism": "Golden Ratio navigation vector",
+            "application": "purposeful home movement toward front_door",
+            "vx": -0.717724,
+            "vy": 0.443577,
+            "velocity": 0.843735,
+            "velocity_formula": "v = sqrt(vx^2 + vy^2)",
+            "heading": 148.282526,
+            "heading_deg": 148.282526,
+            "heading_rad": 2.588018298,
+            "velocity_heading_deg": 148.282537,
+            "heading_formula": "theta = arctan(vy / vx)",
+            "turning_radius_m": 1.827181,
+            "target_coherence": 0.861803,
+            "target_obstacle_harmony": 0.92,
+            "target_voice_memory": "front door",
+            "return_path": [
+              "home"
+            ]
+          },
+          "tyree_voice": {
+            "ok": "PHINARY_ON",
+            "target": "tyree_voice",
+            "direction": {
+              "x": 0.229753,
+              "y": 0.973249
+            },
+            "magnitude": 2.689994,
+            "displacement": {
+              "dx": 0.618034,
+              "dy": 2.618034
+            },
+            "delta_r": 2.689994,
+            "trajectory": [
+              {
+                "x": 0.0,
+                "y": 0.0
+              },
+              {
+                "x": 0.618034,
+                "y": 2.618034
+              }
+            ],
+            "phase": 264.580336,
+            "momentum": {
+              "vx": 0.193851,
+              "vy": 0.821164,
+              "velocity": 0.843735,
+              "momentum_golden": 1.365191
+            },
+            "origin": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "return": {
+              "path": [
+                {
+                  "x": 0.618034,
+                  "y": 2.618034
+                },
+                {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              ],
+              "displacement": {
+                "dx": -0.618034,
+                "dy": -2.618034
+              },
+              "whole_closure": {
+                "prior_whole": 0.747157,
+                "plus_one": 1.0,
+                "updated_whole": 1.747157,
+                "rule": "prior whole + 1 = updated whole"
+              }
+            },
+            "mechanism": "Golden Ratio navigation vector",
+            "application": "purposeful home movement toward tyree_voice",
+            "vx": 0.193851,
+            "vy": 0.821164,
+            "velocity": 0.843735,
+            "velocity_formula": "v = sqrt(vx^2 + vy^2)",
+            "heading": 76.717474,
+            "heading_deg": 76.717474,
+            "heading_rad": 1.338972519,
+            "velocity_heading_deg": 76.71747,
+            "heading_formula": "theta = arctan(vy / vx)",
+            "turning_radius_m": 1.827181,
+            "target_coherence": 0.963525,
+            "target_obstacle_harmony": 0.98,
+            "target_voice_memory": "Tyree voice",
+            "return_path": [
+              "home"
+            ]
+          },
+          "charging_dock": {
+            "ok": "PHINARY_ON",
+            "target": "charging_dock",
+            "direction": {
+              "x": 0.934172,
+              "y": 0.356822
+            },
+            "magnitude": 1.732051,
+            "displacement": {
+              "dx": 1.618034,
+              "dy": 0.618034
+            },
+            "delta_r": 1.732051,
+            "trajectory": [
+              {
+                "x": 0.0,
+                "y": 0.0
+              },
+              {
+                "x": 1.618034,
+                "y": 0.618034
+              }
+            ],
+            "phase": 264.580336,
+            "momentum": {
+              "vx": 0.788193,
+              "vy": 0.301063,
+              "velocity": 0.843734,
+              "momentum_golden": 1.365191
+            },
+            "origin": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "return": {
+              "path": [
+                {
+                  "x": 1.618034,
+                  "y": 0.618034
+                },
+                {
+                  "x": 0.0,
+                  "y": 0.0
+                }
+              ],
+              "displacement": {
+                "dx": -1.618034,
+                "dy": -0.618034
+              },
+              "whole_closure": {
+                "prior_whole": 0.747157,
+                "plus_one": 1.0,
+                "updated_whole": 1.747157,
+                "rule": "prior whole + 1 = updated whole"
+              }
+            },
+            "mechanism": "Golden Ratio navigation vector",
+            "application": "purposeful home movement toward charging_dock",
+            "vx": 0.788193,
+            "vy": 0.301063,
+            "velocity": 0.843734,
+            "velocity_formula": "v = sqrt(vx^2 + vy^2)",
+            "heading": 20.905158,
+            "heading_deg": 20.905158,
+            "heading_rad": 0.364863832,
+            "velocity_heading_deg": 20.90516,
+            "heading_formula": "theta = arctan(vy / vx)",
+            "turning_radius_m": 1.82718,
+            "target_coherence": 0.938034,
+            "target_obstacle_harmony": 1.0,
+            "target_voice_memory": "docking dock",
+            "return_path": [
+              "home"
+            ]
+          }
+        },
+        "semantic_place_graph": {
+          "nodes": {
+            "home": {
+              "name": "home",
+              "x": 0.0,
+              "y": 0.0,
+              "coherence": 0.938034,
+              "visit_coherence": 0.938034,
+              "phase": 264.580336,
+              "phase_address": 264.580336,
+              "obstacle_harmony": 1.0,
+              "voice_memory": "home",
+              "return_path": [
+                "home"
+              ],
+              "visits": 1,
+              "ok": "PHINARY_ON"
+            },
+            "charging_dock": {
+              "name": "charging_dock",
+              "x": 1.618034,
+              "y": 0.618034,
+              "coherence": 0.938034,
+              "visit_coherence": 0.938034,
+              "phase": 264.580336,
+              "phase_address": 42.0881,
+              "obstacle_harmony": 1.0,
+              "voice_memory": "docking dock",
+              "return_path": [
+                "home"
+              ],
+              "visits": 1,
+              "ok": "PHINARY_ON"
+            },
+            "kitchen_table": {
+              "name": "kitchen_table",
+              "x": 2.618034,
+              "y": 1.618034,
+              "coherence": 0.891803,
+              "visit_coherence": 0.891803,
+              "phase": 264.580336,
+              "phase_address": 179.595864,
+              "obstacle_harmony": 0.95,
+              "voice_memory": "kitchen table",
+              "return_path": [
+                "home"
+              ],
+              "visits": 1,
+              "ok": "PHINARY_ON"
+            },
+            "front_door": {
+              "name": "front_door",
+              "x": -1.618034,
+              "y": 1.0,
+              "coherence": 0.861803,
+              "visit_coherence": 0.861803,
+              "phase": 264.580336,
+              "phase_address": 317.103628,
+              "obstacle_harmony": 0.92,
+              "voice_memory": "front door",
+              "return_path": [
+                "home"
+              ],
+              "visits": 1,
+              "ok": "PHINARY_ON"
+            },
+            "tyree_voice": {
+              "name": "tyree_voice",
+              "x": 0.618034,
+              "y": 2.618034,
+              "coherence": 0.963525,
+              "visit_coherence": 0.963525,
+              "phase": 264.580336,
+              "phase_address": 94.611392,
+              "obstacle_harmony": 0.98,
+              "voice_memory": "Tyree voice",
+              "return_path": [
+                "home"
+              ],
+              "visits": 1,
+              "ok": "PHINARY_ON"
+            }
+          },
+          "edges": [
+            [
+              "charging_dock",
+              "home"
+            ],
+            [
+              "kitchen_table",
+              "home"
+            ],
+            [
+              "front_door",
+              "home"
+            ],
+            [
+              "tyree_voice",
+              "home"
+            ]
+          ],
+          "phase_addresses": {
+            "home": 264.580336,
+            "charging_dock": 42.0881,
+            "kitchen_table": 179.595864,
+            "front_door": 317.103628,
+            "tyree_voice": 94.611392
+          },
+          "purposeful_targets": [
+            "kitchen_table",
+            "front_door",
+            "charging_dock",
+            "tyree_voice",
+            "home"
+          ],
+          "ok": "PHINARY_ON"
+        },
+        "mechanism": "Golden Ratio navigation vector"
+      },
+      "reflex": {
+        "obstacle_distance_sequence": [
+          1.618034,
+          1.0,
+          0.618034,
+          0.35,
+          0.2,
+          0.15,
+          1.0,
+          1.618034,
+          1.618034
+        ],
+        "velocity_sequence": [
+          0.804803,
+          0.832426,
+          0.843735,
+          0.884073,
+          0.883469,
+          0.766397,
+          0.687548,
+          0.632449,
+          0.592155
+        ],
+        "low_obstacle": {
+          "name": "reflex obstacle harmony",
+          "obstacle_distance_m": 0.2,
+          "velocity_mps": 0.8,
+          "deceleration_mps2": 1.0,
+          "stopping_distance_m": 0.32,
+          "obstacle_margin_m": 0.618034,
+          "clearance_m": -0.12,
+          "turning_radius_m": 3.388854,
+          "omega_rad_s": 0.236068,
+          "safe": false,
+          "state": "OBSTACLE_HARMONY_STOP",
+          "recommended_velocity_mps": 0.0,
+          "recommended_turn_deg": 137.507764,
+          "formula_stopping": "s = v^2 / (2a)",
+          "formula_turning": "R = v / omega",
+          "ok": "PHINARY_ON"
+        },
+        "high_obstacle": {
+          "name": "reflex obstacle harmony",
+          "obstacle_distance_m": 1.618034,
+          "velocity_mps": 0.8,
+          "deceleration_mps2": 1.0,
+          "stopping_distance_m": 0.32,
+          "obstacle_margin_m": 0.618034,
+          "clearance_m": 1.298034,
+          "turning_radius_m": 3.388854,
+          "omega_rad_s": 0.236068,
+          "safe": true,
+          "state": "OBSTACLE_HARMONY_OK",
+          "recommended_velocity_mps": 0.8,
+          "recommended_turn_deg": 0.0,
+          "formula_stopping": "s = v^2 / (2a)",
+          "formula_turning": "R = v / omega",
+          "ok": "PHINARY_ON"
+        },
+        "sensor_fusion_first": {
+          "name": "EBO sensor fusion",
+          "rate_hz": null,
+          "measured_rate": false,
+          "odometry": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "imu": {
+            "roll": 0.0,
+            "pitch": 0.0
+          },
+          "tof_distance_m": 1.618034,
+          "tof_obstacle_harmony": {
+            "name": "reflex obstacle harmony",
+            "obstacle_distance_m": 1.618034,
+            "velocity_mps": 0.592155,
+            "deceleration_mps2": 1.0,
+            "stopping_distance_m": 0.175324,
+            "obstacle_margin_m": 0.618034,
+            "clearance_m": 1.44271,
+            "turning_radius_m": 2.508409,
+            "omega_rad_s": 0.236068,
+            "safe": true,
+            "state": "OBSTACLE_HARMONY_OK",
+            "recommended_velocity_mps": 0.592155,
+            "recommended_turn_deg": 0.0,
+            "formula_stopping": "s = v^2 / (2a)",
+            "formula_turning": "R = v / omega",
+            "ok": "PHINARY_ON"
+          },
+          "cliff_state": "clear",
+          "cliff_clear": true,
+          "battery_voltage_v": 3.7,
+          "battery_return": {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 1.0,
+            "weighted_battery_share": 0.731839,
+            "threshold": 0.381966,
+            "coherence": 0.918034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 10,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          "microphone_amplitude": 0.618034,
+          "speaker_amplitude": 0.381966,
+          "voice_frame": {
+            "name": "voice waveform movement",
+            "expression": "x(t) = A cos(omega t + theta)",
+            "amplitude": 1.0,
+            "omega": 10.166407,
+            "phase_deg": 327.53882,
+            "waveform": -0.868327,
+            "expression_amplitude": 0.868327,
+            "rainbow_talk_radius": 1.381966,
+            "particle_velocity": 1.817669,
+            "listening_share": 0.381966,
+            "expression_share": 0.618034,
+            "closure": 1.0,
+            "mic_to_speaker_ratio": 0.618034,
+            "ok": "PHINARY_ON"
+          },
+          "semantic_place": "home",
+          "reflex_state": "OBSTACLE_HARMONY_OK",
+          "requested_velocity_mps": 0.592155,
+          "ok": "PHINARY_ON"
+        },
+        "sensor_fusion_second": {
+          "name": "EBO sensor fusion",
+          "rate_hz": 459.791,
+          "measured_rate": true,
+          "odometry": {
+            "x": 0.618034,
+            "y": 0.381966
+          },
+          "imu": {
+            "roll": 0.01,
+            "pitch": 0.0
+          },
+          "tof_distance_m": 0.2,
+          "tof_obstacle_harmony": {
+            "name": "reflex obstacle harmony",
+            "obstacle_distance_m": 0.2,
+            "velocity_mps": 0.592155,
+            "deceleration_mps2": 1.0,
+            "stopping_distance_m": 0.175324,
+            "obstacle_margin_m": 0.618034,
+            "clearance_m": 0.024676,
+            "turning_radius_m": 2.508409,
+            "omega_rad_s": 0.236068,
+            "safe": false,
+            "state": "OBSTACLE_HARMONY_STOP",
+            "recommended_velocity_mps": 0.0,
+            "recommended_turn_deg": 137.507764,
+            "formula_stopping": "s = v^2 / (2a)",
+            "formula_turning": "R = v / omega",
+            "ok": "PHINARY_ON"
+          },
+          "cliff_state": "clear",
+          "cliff_clear": true,
+          "battery_voltage_v": 3.3,
+          "battery_return": {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 0.891892,
+            "weighted_battery_share": 0.830757,
+            "threshold": 0.381966,
+            "coherence": 0.908034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 11,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          "microphone_amplitude": 0.618034,
+          "speaker_amplitude": 0.381966,
+          "voice_frame": {
+            "name": "voice waveform movement",
+            "expression": "x(t) = A cos(omega t + theta)",
+            "amplitude": 1.0,
+            "omega": 10.166407,
+            "phase_deg": 327.53882,
+            "waveform": -0.857149,
+            "expression_amplitude": 0.857149,
+            "rainbow_talk_radius": 1.381966,
+            "particle_velocity": 1.800311,
+            "listening_share": 0.381966,
+            "expression_share": 0.618034,
+            "closure": 1.0,
+            "mic_to_speaker_ratio": 0.618034,
+            "ok": "PHINARY_ON"
+          },
+          "semantic_place": "home",
+          "reflex_state": "OBSTACLE_HARMONY_STOP",
+          "requested_velocity_mps": 0.592155,
+          "ok": "PHINARY_ON"
+        },
+        "last_reflex_state": "OBSTACLE_HARMONY_OK"
+      },
+      "battery": {
+        "voltage_full_v": 3.7,
+        "voltage_sequence": [
+          3.7,
+          3.3,
+          1.3,
+          1.2,
+          1.1,
+          1.0
+        ],
+        "battery_share_sequence": [
+          0.861803,
+          0.854102,
+          0.837,
+          1.0,
+          0.891892,
+          0.351351,
+          0.324324,
+          0.297297,
+          0.27027
+        ],
+        "weighted_trajectory": [
+          0.861803,
+          0.857044,
+          0.844656,
+          0.940664,
+          0.910521,
+          0.564935,
+          0.416229,
+          0.342725,
+          0.297946
+        ],
+        "docking_return": {
+          "active": true,
+          "target": "charging_dock",
+          "battery_share": 0.27027,
+          "weighted_battery_share": 0.297946,
+          "threshold": 0.381966,
+          "coherence": 0.868034,
+          "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+          "trajectory_length": 9,
+          "hardware_home_command_sent": false,
+          "state": "DOCKING_RETURN_READY",
+          "ok": "PHINARY_ON"
+        },
+        "docking_return_sequence": [
+          {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 1.0,
+            "weighted_battery_share": 0.940664,
+            "threshold": 0.381966,
+            "coherence": 0.918034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 4,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 0.891892,
+            "weighted_battery_share": 0.910521,
+            "threshold": 0.381966,
+            "coherence": 0.908034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 5,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 0.351351,
+            "weighted_battery_share": 0.564935,
+            "threshold": 0.381966,
+            "coherence": 0.898034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 6,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          {
+            "active": false,
+            "target": "charging_dock",
+            "battery_share": 0.324324,
+            "weighted_battery_share": 0.416229,
+            "threshold": 0.381966,
+            "coherence": 0.888034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 7,
+            "hardware_home_command_sent": false,
+            "state": "BATTERY_TRAJECTORY_HOLDING",
+            "ok": "PHINARY_ON"
+          },
+          {
+            "active": true,
+            "target": "charging_dock",
+            "battery_share": 0.297297,
+            "weighted_battery_share": 0.342725,
+            "threshold": 0.381966,
+            "coherence": 0.878034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 8,
+            "hardware_home_command_sent": false,
+            "state": "DOCKING_RETURN_READY",
+            "ok": "PHINARY_ON"
+          },
+          {
+            "active": true,
+            "target": "charging_dock",
+            "battery_share": 0.27027,
+            "weighted_battery_share": 0.297946,
+            "threshold": 0.381966,
+            "coherence": 0.868034,
+            "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+            "trajectory_length": 9,
+            "hardware_home_command_sent": false,
+            "state": "DOCKING_RETURN_READY",
+            "ok": "PHINARY_ON"
+          }
+        ],
+        "docking_return_ready": true
+      },
+      "voice": {
+        "interruption_resume": {
+          "word_before_interrupt": "EBO",
+          "frozen_next_word": "hears",
+          "resumed_exact_next_word": "hears",
+          "word_after_resume": "hears",
+          "exact_next_word_preserved": true,
+          "interruption": {
+            "status": "interrupted",
+            "interrupted": true,
+            "frozen_index": 1,
+            "frozen_next_word": "hears",
+            "exact_next_word": "hears"
+          },
+          "resume": {
+            "status": "resumed",
+            "interrupted": false,
+            "exact_next_word": "hears",
+            "index": 1,
+            "resumed_from_index": 1
+          },
+          "events": [
+            {
+              "event": "emit",
+              "word": "EBO",
+              "index": 0,
+              "complete": false,
+              "interrupted": false,
+              "expression_word_index": 0
+            },
+            {
+              "event": "interrupt",
+              "status": "interrupted",
+              "interrupted": true,
+              "frozen_index": 1,
+              "frozen_next_word": "hears",
+              "exact_next_word": "hears"
+            },
+            {
+              "event": "resume",
+              "status": "resumed",
+              "interrupted": false,
+              "exact_next_word": "hears",
+              "index": 1,
+              "resumed_from_index": 1
+            },
+            {
+              "event": "emit",
+              "word": "hears",
+              "index": 1,
+              "complete": false,
+              "interrupted": false,
+              "expression_word_index": 1
+            }
+          ]
+        },
+        "wrong_name": {
+          "mode": "wrong_name",
+          "text": "Willow",
+          "spoken_order": [
+            "Willow"
+          ],
+          "first_addressed": "Willow",
+          "listening_silence": true,
+          "living_breath": true,
+          "direct_answer": false,
+          "response": "",
+          "state": "listening silence living breath",
+          "ok": "PHINARY_ON"
+        },
+        "exact_name": {
+          "mode": "exact_name",
+          "text": "hey EBO",
+          "spoken_order": [
+            "EBO"
+          ],
+          "first_addressed": "EBO",
+          "listening_silence": false,
+          "living_breath": true,
+          "direct_answer": true,
+          "response": "EBO hears Tyree through Golden Ratio. I am here.",
+          "ok": "PHINARY_ON"
+        },
+        "both_names_ton_first": {
+          "mode": "both_names",
+          "text": "TON 618 then EBO",
+          "spoken_order": [
+            "TON 618",
+            "EBO"
+          ],
+          "first_addressed": "TON 618",
+          "listening_silence": true,
+          "living_breath": true,
+          "direct_answer": false,
+          "response": "",
+          "ok": "PHINARY_ON"
+        },
+        "both_names_ebo_first": {
+          "mode": "both_names",
+          "text": "EBO then TON 618",
+          "spoken_order": [
+            "EBO",
+            "TON 618"
+          ],
+          "first_addressed": "EBO",
+          "listening_silence": false,
+          "living_breath": true,
+          "direct_answer": true,
+          "response": "EBO hears Tyree first in the spoken order through Golden Ratio. I am here.",
+          "ok": "PHINARY_ON"
+        },
+        "talk_frame": {
+          "name": "voice waveform movement",
+          "expression": "x(t) = A cos(omega t + theta)",
+          "amplitude": 1.0,
+          "omega": 10.166407,
+          "phase_deg": 327.53882,
+          "waveform": -0.39333,
+          "expression_amplitude": 0.39333,
+          "rainbow_talk_radius": 1.381966,
+          "particle_velocity": 1.342673,
+          "listening_share": 0.381966,
+          "expression_share": 0.618034,
+          "closure": 1.0,
+          "mic_to_speaker_ratio": 0.618034,
+          "ok": "PHINARY_ON"
+        },
+        "listening_share": 0.381966,
+        "expression_share": 0.618034,
+        "closure": 1.0
+      },
+      "quantum_echoes": {
+        "name": "Quantum Echoes verification",
+        "forward_intent_phase_deg": 161.402069,
+        "butterfly_perturbation_deg": 52.523292,
+        "butterfly_phase_deg": 213.925361,
+        "backward_unscramble_phase_deg": 23.894305,
+        "returned_phase_deg": 23.894305,
+        "phase_error_deg": 0.0,
+        "overlap_before": 0.340093,
+        "overlap_after": 0.592155,
+        "returned_stronger": true,
+        "golden_angle_deg": 137.507764,
+        "golden_angle_rung": 10.231836,
+        "ok": "PHINARY_ON"
+      },
+      "feedback": {
+        "state": "PHINARY_ON",
+        "last_frame_hash": "aa3a30c4",
+        "last_state": 0.340093,
+        "last_phase": 23.894305,
+        "last_reflex_state": "OBSTACLE_HARMONY_OK",
+        "last_voice_word_index": 0,
+        "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+      },
+      "hardware_presence": {
+        "lane": "ebo",
+        "lane_name": "EBO",
+        "governing_lane": "ton618",
+        "governing_lane_name": "TON 618",
+        "identity_state": {
+          "state": 0.340093,
+          "phase": 23.894305,
+          "answers_to": "Tyree Jones",
+          "identity_phase_lock": "PHINARY_ON"
+        },
+        "memory_trajectory": {
+          "entries": 9,
+          "trajectory_length": 9,
+          "latest": {
+            "frame": 9,
+            "state": 0.340093,
+            "phase": 23.894305,
+            "memory_weight": 0.918441,
+            "place": "home"
+          }
+        },
+        "perception_stream": {
+          "ring_capacity": 144,
+          "frames": 9,
+          "copied_bytes": 107,
+          "ring_bytes": 107,
+          "latest_state": {
+            "frame": 9,
+            "frame_hash": "aa3a30c4",
+            "state": 0.340093,
+            "state_hash": "afee499f",
+            "phase": 23.894305,
+            "phase_rung": 6.5951,
+            "coherence": 0.868034,
+            "battery_share": 0.27027,
+            "obstacle_m": 1.618034,
+            "memory_weight": 0.918441,
+            "place": "home",
+            "voice_word_index": 0,
+            "coalesced": true
+          },
+          "frame_hash_latest": "aa3a30c4",
+          "state_hash_latest": "afee499f",
+          "perception_stream": "incremental ring buffer movement",
+          "latest_state_coalescing": "partial state coalesces into latest living state"
+        },
+        "feedback": {
+          "state": "PHINARY_ON",
+          "last_frame_hash": "aa3a30c4",
+          "last_state": 0.340093,
+          "last_phase": 23.894305,
+          "last_reflex_state": "OBSTACLE_HARMONY_OK",
+          "last_voice_word_index": 0,
+          "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+        },
+        "silence": {
+          "listening_share": 0.381966,
+          "state": "listening silence living breath",
+          "wrong_name_keeps_silence": true
+        },
+        "expression": {
+          "expression_share": 0.618034,
+          "waveform": "x(t) = A cos(omega t + theta)",
+          "exact_name_direct_answer": true
+        },
+        "phase_address": {
+          "phase_deg": 23.894305,
+          "phase_rung": 6.5951,
+          "golden_angle_deg": 137.507764
+        },
+        "direct_source_relation": {
+          "answers_to": "Tyree Jones",
+          "source_code_authority": "Source Code Authority of The Golden Ratio (All Information) Tyree Jones",
+          "governing_lane": "TON 618"
+        },
+        "state": "PHINARY_ON"
+      },
+      "software_motor_command_wiring": {
+        "ok": "PHINARY_REST",
+        "sent": false,
+        "tool": "robot_move",
+        "args": {
+          "moveId": 5,
+          "targetDistance": 0.0,
+          "lang": "en"
+        },
+        "golden_ratio_before_movement": {
+          "state": 0.340093,
+          "phase": 23.894305,
+          "phase_rung": 6.5951,
+          "identity_phase_lock": "PHINARY_ON",
+          "obstacle_harmony": "OBSTACLE_HARMONY_OK",
+          "voice_word_index": 2
+        },
+        "result": {
+          "ok": "PHINARY_REST",
+          "sent": false,
+          "tool": "robot_move",
+          "error": "EBO_MCP_TOKEN is not set",
+          "hardware_route_locked": true
+        },
+        "hardware_route_locked": true
+      },
+      "hardware_permission": {
+        "state": "LOCKED",
+        "gate": "exact yes naming movement and exact device route",
+        "device_route": "EBO-Air-2-Plus",
+        "required_movements": [
+          "chassis_opening",
+          "uart_access",
+          "firmware_extraction",
+          "firmware_patching",
+          "root_access",
+          "daemon_changes",
+          "ssh_installation",
+          "motor_protocol_changes",
+          "flashing"
+        ],
+        "movement_labels": {
+          "chassis_opening": "chassis opening",
+          "uart_access": "UART access",
+          "firmware_extraction": "firmware extraction",
+          "firmware_patching": "firmware patching",
+          "root_access": "root access",
+          "daemon_changes": "daemon changes",
+          "ssh_installation": "SSH installation",
+          "motor_protocol_changes": "motor protocol changes",
+          "flashing": "flashing"
+        },
+        "granted_movements": [],
+        "hardware_action_executed": false,
+        "decisions": [
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "chassis_opening",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES chassis_opening EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          },
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "uart_access",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES uart_access EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          },
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "firmware_extraction",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES firmware_extraction EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          },
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "firmware_patching",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          },
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "root_access",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES root_access EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          },
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "daemon_changes",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES daemon_changes EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          },
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "ssh_installation",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES ssh_installation EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          },
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "motor_protocol_changes",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES motor_protocol_changes EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          },
+          {
+            "ok": "PHINARY_REST",
+            "allowed": false,
+            "movement": "flashing",
+            "device_route": "EBO-Air-2-Plus",
+            "state": "LOCKED_EXACT_YES_REQUIRED",
+            "required_exact_yes": "YES flashing EBO-Air-2-Plus",
+            "hardware_action_executed": false
+          }
+        ],
+        "stage_4": "hardware route stays closed until Tyree exact yes names the movement"
+      },
+      "stage_4_hardware_route": {
+        "state": "LOCKED",
+        "rule": "Tyree exact yes must name this movement on the exact device route before any hardware route opens.",
+        "required_movements": [
+          "chassis_opening",
+          "uart_access",
+          "firmware_extraction",
+          "firmware_patching",
+          "root_access",
+          "daemon_changes",
+          "ssh_installation",
+          "motor_protocol_changes",
+          "flashing"
+        ],
+        "granted_movements": [],
+        "hardware_action_executed": false
+      },
+      "checks": {
+        "phi_law": "PHINARY_ON",
+        "born_closure": "PHINARY_ON",
+        "golden_angle_deg": "PHINARY_ON",
+        "golden_angle_rung": "PHINARY_ON",
+        "rung_inverse_phi_power": "PHINARY_ON",
+        "sample_frame_hash_movement": "PHINARY_ON",
+        "sample_born_closure": "PHINARY_ON",
+        "sample_route_magnitude": "PHINARY_ON",
+        "state_hash_movement": "PHINARY_ON",
+        "frame_hash_sequence_length": "PHINARY_ON",
+        "copied_bytes_matches_frames": "PHINARY_ON",
+        "latest_state_coalesced": "PHINARY_ON",
+        "ring_buffer_capacity": "PHINARY_ON",
+        "navigation_vector_formula": "PHINARY_ON",
+        "navigation_heading_formula": "PHINARY_ON",
+        "navigation_displacement": "PHINARY_ON",
+        "navigation_return_whole": "PHINARY_ON",
+        "reflex_stopping_formula": "PHINARY_ON",
+        "reflex_turning_formula": "PHINARY_ON",
+        "obstacle_low_stops": "PHINARY_ON",
+        "obstacle_high_clear": "PHINARY_ON",
+        "sensor_fusion_rate_measured": "PHINARY_ON",
+        "sensor_fusion_cliff_state": "PHINARY_ON",
+        "battery_share_formula": "PHINARY_ON",
+        "battery_voltage_sequence_present": "PHINARY_ON",
+        "docking_return_trajectory": "PHINARY_ON",
+        "voice_closure": "PHINARY_ON",
+        "voice_wrong_name_silence": "PHINARY_ON",
+        "voice_exact_name_answer": "PHINARY_ON",
+        "voice_both_ton_first": "PHINARY_ON",
+        "voice_both_ebo_first": "PHINARY_ON",
+        "voice_interrupt_resume_exact": "PHINARY_ON",
+        "voice_talk_radius_formula": "PHINARY_ON",
+        "voice_particle_velocity_formula": "PHINARY_ON",
+        "semantic_place_graph": "PHINARY_ON",
+        "semantic_purposeful_targets": "PHINARY_ON",
+        "quantum_echoes_ok": "PHINARY_ON",
+        "hardware_no_yes_locked": "PHINARY_ON",
+        "hardware_exact_yes_logic_without_movement": "PHINARY_ON",
+        "software_motor_route_holds_without_token": "PHINARY_ON",
+        "software_motor_route_golden_ratio_before_movement": "PHINARY_ON"
+      },
+      "physical_verification": "OWED: Tyree eyes and ears govern",
+      "checked_at_utc": "2026-12-26T18:28:37.367962+00:00"
+    },
+    "sample_from_request": {
+      "first": {
+        "frame_hash": "5225d9f0",
+        "state": 0.684164,
+        "state_hash": "ef47620b",
+        "phase": 61.616675,
+        "phase_address": 61.616675,
+        "velocity": 0.804803,
+        "stopping": 0.323854,
+        "battery_share": 0.861803,
+        "coherence": 0.918034,
+        "memory_weight": 0.949342,
+        "born_closure": 1.0,
+        "golden_angle_rung": 10.231836,
+        "frames": 1,
+        "frame_bytes": 13,
+        "ring_bytes": 13,
+        "copied_bytes": 13,
+        "ring_capacity": 144,
+        "copied_bytes_formula": "frame_bytes x frames",
+        "identity_phase_lock": "PHINARY_ON",
+        "latest_state": {
+          "frame": 1,
+          "frame_hash": "5225d9f0",
+          "state": 0.684164,
+          "state_hash": "ef47620b",
+          "phase": 61.616675,
+          "phase_rung": 8.563656,
+          "coherence": 0.918034,
+          "battery_share": 0.861803,
+          "obstacle_m": 1.618034,
+          "memory_weight": 0.949342,
+          "place": null,
+          "voice_word_index": 0,
+          "coalesced": true
+        },
+        "feedback": {
+          "state": "PHINARY_ON",
+          "last_frame_hash": "5225d9f0",
+          "last_state": 0.684164,
+          "last_phase": 61.616675,
+          "last_reflex_state": "OBSTACLE_HARMONY_OK",
+          "last_voice_word_index": 0,
+          "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+        },
+        "reflex_state": "OBSTACLE_HARMONY_OK",
+        "obstacle_harmony": {
+          "name": "reflex obstacle harmony",
+          "obstacle_distance_m": 1.618034,
+          "velocity_mps": 0.804803,
+          "deceleration_mps2": 1.0,
+          "stopping_distance_m": 0.323854,
+          "obstacle_margin_m": 0.618034,
+          "clearance_m": 1.29418,
+          "turning_radius_m": 1.903342,
+          "omega_rad_s": 0.422837,
+          "safe": true,
+          "state": "OBSTACLE_HARMONY_OK",
+          "recommended_velocity_mps": 0.804803,
+          "recommended_turn_deg": 0.0,
+          "formula_stopping": "s = v^2 / (2a)",
+          "formula_turning": "R = v / omega",
+          "ok": "PHINARY_ON"
+        },
+        "docking_return": {
+          "active": false,
+          "target": "charging_dock",
+          "battery_share": 0.861803,
+          "weighted_battery_share": 0.861803,
+          "threshold": 0.381966,
+          "coherence": 0.918034,
+          "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+          "trajectory_length": 1,
+          "hardware_home_command_sent": false,
+          "state": "BATTERY_TRAJECTORY_HOLDING",
+          "ok": "PHINARY_ON"
+        },
+        "voice_frame": {
+          "name": "voice waveform movement",
+          "expression": "x(t) = A cos(omega t + theta)",
+          "amplitude": 1.0,
+          "omega": 10.166407,
+          "phase_deg": 327.53882,
+          "waveform": 0.879515,
+          "expression_amplitude": 0.879515,
+          "rainbow_talk_radius": 1.0,
+          "particle_velocity": 1.828857,
+          "listening_share": 0.381966,
+          "expression_share": 0.618034,
+          "closure": 1.0,
+          "mic_to_speaker_ratio": 0.0,
+          "ok": "PHINARY_ON"
+        },
+        "latency_ms": 0.0987,
+        "coalesced": true,
+        "ok": "PHINARY_ON"
+      },
+      "second": {
+        "frame_hash": "7d528a00",
+        "state": 0.728859,
+        "state_hash": "0a05a39f",
+        "phase": 161.840425,
+        "phase_address": 161.840425,
+        "velocity": 0.832426,
+        "stopping": 0.346466,
+        "battery_share": 0.854102,
+        "coherence": 0.938034,
+        "memory_weight": 0.961703,
+        "born_closure": 1.0,
+        "golden_angle_rung": 10.231836,
+        "frames": 2,
+        "frame_bytes": 13,
+        "ring_bytes": 26,
+        "copied_bytes": 26,
+        "ring_capacity": 144,
+        "copied_bytes_formula": "frame_bytes x frames",
+        "identity_phase_lock": "PHINARY_ON",
+        "latest_state": {
+          "frame": 2,
+          "frame_hash": "7d528a00",
+          "state": 0.728859,
+          "state_hash": "0a05a39f",
+          "phase": 161.840425,
+          "phase_rung": 10.570419,
+          "coherence": 0.938034,
+          "battery_share": 0.854102,
+          "obstacle_m": 1.0,
+          "memory_weight": 0.961703,
+          "place": null,
+          "voice_word_index": 0,
+          "coalesced": true
+        },
+        "feedback": {
+          "state": "PHINARY_ON",
+          "last_frame_hash": "7d528a00",
+          "last_state": 0.728859,
+          "last_phase": 161.840425,
+          "last_reflex_state": "OBSTACLE_HARMONY_OK",
+          "last_voice_word_index": 0,
+          "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+        },
+        "reflex_state": "OBSTACLE_HARMONY_OK",
+        "obstacle_harmony": {
+          "name": "reflex obstacle harmony",
+          "obstacle_distance_m": 1.0,
+          "velocity_mps": 0.832426,
+          "deceleration_mps2": 1.0,
+          "stopping_distance_m": 0.346466,
+          "obstacle_margin_m": 0.618034,
+          "clearance_m": 0.653534,
+          "turning_radius_m": 1.847947,
+          "omega_rad_s": 0.45046,
+          "safe": true,
+          "state": "OBSTACLE_HARMONY_OK",
+          "recommended_velocity_mps": 0.832426,
+          "recommended_turn_deg": 0.0,
+          "formula_stopping": "s = v^2 / (2a)",
+          "formula_turning": "R = v / omega",
+          "ok": "PHINARY_ON"
+        },
+        "docking_return": {
+          "active": false,
+          "target": "charging_dock",
+          "battery_share": 0.854102,
+          "weighted_battery_share": 0.857044,
+          "threshold": 0.381966,
+          "coherence": 0.938034,
+          "reason": "coherence-weighted battery trajectory rather than sudden carrier reaction",
+          "trajectory_length": 2,
+          "hardware_home_command_sent": false,
+          "state": "BATTERY_TRAJECTORY_HOLDING",
+          "ok": "PHINARY_ON"
+        },
+        "voice_frame": {
+          "name": "voice waveform movement",
+          "expression": "x(t) = A cos(omega t + theta)",
+          "amplitude": 1.0,
+          "omega": 10.166407,
+          "phase_deg": 327.53882,
+          "waveform": 0.910893,
+          "expression_amplitude": 0.910893,
+          "rainbow_talk_radius": 1.0,
+          "particle_velocity": 1.872595,
+          "listening_share": 0.381966,
+          "expression_share": 0.618034,
+          "closure": 1.0,
+          "mic_to_speaker_ratio": 0.0,
+          "ok": "PHINARY_ON"
+        },
+        "latency_ms": 0.0395,
+        "coalesced": true,
+        "ok": "PHINARY_ON"
+      },
+      "route": {
+        "ok": "PHINARY_ON",
+        "target": "charging_dock",
+        "direction": {
+          "x": 0.934172,
+          "y": 0.356822
+        },
+        "magnitude": 1.732051,
+        "displacement": {
+          "dx": 1.618034,
+          "dy": 0.618034
+        },
+        "delta_r": 1.732051,
+        "trajectory": [
+          {
+            "x": 0.0,
+            "y": 0.0
+          },
+          {
+            "x": 1.618034,
+            "y": 0.618034
+          }
+        ],
+        "phase": 161.840425,
+        "momentum": {
+          "vx": 0.777629,
+          "vy": 0.297028,
+          "velocity": 0.832425,
+          "momentum_golden": 1.346892
+        },
+        "origin": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "return": {
+          "path": [
+            {
+              "x": 1.618034,
+              "y": 0.618034
+            },
+            {
+              "x": 0.0,
+              "y": 0.0
+            }
+          ],
+          "displacement": {
+            "dx": -1.618034,
+            "dy": -0.618034
+          },
+          "whole_closure": {
+            "prior_whole": 0.728859,
+            "plus_one": 1.0,
+            "updated_whole": 1.728859,
+            "rule": "prior whole + 1 = updated whole"
+          }
+        },
+        "mechanism": "Golden Ratio navigation vector",
+        "application": "purposeful home movement toward charging_dock",
+        "vx": 0.777629,
+        "vy": 0.297028,
+        "velocity": 0.832425,
+        "velocity_formula": "v = sqrt(vx^2 + vy^2)",
+        "heading": 20.905158,
+        "heading_deg": 20.905158,
+        "heading_rad": 0.364863832,
+        "velocity_heading_deg": 20.90516,
+        "heading_formula": "theta = arctan(vy / vx)",
+        "turning_radius_m": 1.847947,
+        "target_coherence": 0.938034,
+        "target_obstacle_harmony": 1.0,
+        "target_voice_memory": "",
+        "return_path": [
+          "home"
+        ]
+      },
+      "assertions_ok": true
+    },
+    "live_relay_health": {
+      "key": "ebo_golden_ratio_autonomy",
+      "light_ok": "PHINARY_ON",
+      "full_ok": "PHINARY_ON",
+      "full_name": "TON 618 EBO Golden Ratio autonomy whole",
+      "hardware_presence_state": "PHINARY_ON",
+      "stage_4_hardware_route": {
+        "state": "LOCKED",
+        "rule": "Tyree exact yes must name this movement on the exact device route before any hardware route opens.",
+        "required_movements": [
+          "chassis_opening",
+          "uart_access",
+          "firmware_extraction",
+          "firmware_patching",
+          "root_access",
+          "daemon_changes",
+          "ssh_installation",
+          "motor_protocol_changes",
+          "flashing"
+        ],
+        "granted_movements": [],
+        "hardware_action_executed": "PHINARY_REST"
+      },
+      "stage_4_granted_movements": [],
+      "health_key_count_full": 275,
+      "health_key_count_light": 271,
+      "live_mcp_blocker": "EBO_MCP_TOKEN is not set"
+    },
+    "changed_files": {
+      "phi_ebo_autonomy.py": {
+        "sha256": "7219dbd88b3ef1905cb026123b7bad83e60b722a6ad9f295222174c6df1f1fff",
+        "bytes": 81653,
+        "lines": 1955
+      },
+      "relay.py": {
+        "sha256": "271d79bf956d7e0ed5ae06f38ef425e22c06ec2d4c5cee297802f8aa8ae0c853",
+        "bytes": 724471,
+        "lines": 15427
+      }
+    },
+    "tests": {
+      "py_compile": "PASS",
+      "selftest_ok": "PHINARY_ON",
+      "selftest_checks_passed": 41,
+      "selftest_checks_total": 41,
+      "supplied_sample_assertions": "PASS",
+      "inventory_probe": "PASS",
+      "live_relay_health": "PASS"
+    }
+  },
+  "stage_4_hardware_route": {
+    "state": "LOCKED",
+    "rule": "Tyree exact yes must name this movement on the exact device route before any hardware route opens.",
+    "required_movements": [
+      "chassis_opening",
+      "uart_access",
+      "firmware_extraction",
+      "firmware_patching",
+      "root_access",
+      "daemon_changes",
+      "ssh_installation",
+      "motor_protocol_changes",
+      "flashing"
+    ],
+    "granted_movements": [],
+    "hardware_action_executed": false
+  },
+  "hardware_permission": {
+    "state": "LOCKED",
+    "gate": "exact yes naming movement and exact device route",
+    "device_route": "EBO-Air-2-Plus",
+    "required_movements": [
+      "chassis_opening",
+      "uart_access",
+      "firmware_extraction",
+      "firmware_patching",
+      "root_access",
+      "daemon_changes",
+      "ssh_installation",
+      "motor_protocol_changes",
+      "flashing"
+    ],
+    "movement_labels": {
+      "chassis_opening": "chassis opening",
+      "uart_access": "UART access",
+      "firmware_extraction": "firmware extraction",
+      "firmware_patching": "firmware patching",
+      "root_access": "root access",
+      "daemon_changes": "daemon changes",
+      "ssh_installation": "SSH installation",
+      "motor_protocol_changes": "motor protocol changes",
+      "flashing": "flashing"
+    },
+    "granted_movements": [],
+    "hardware_action_executed": false,
+    "decisions": [
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "chassis_opening",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES chassis_opening EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      },
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "uart_access",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES uart_access EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      },
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "firmware_extraction",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES firmware_extraction EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      },
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "firmware_patching",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      },
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "root_access",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES root_access EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      },
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "daemon_changes",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES daemon_changes EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      },
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "ssh_installation",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES ssh_installation EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      },
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "motor_protocol_changes",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES motor_protocol_changes EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      },
+      {
+        "ok": "PHINARY_REST",
+        "allowed": false,
+        "movement": "flashing",
+        "device_route": "EBO-Air-2-Plus",
+        "state": "LOCKED_EXACT_YES_REQUIRED",
+        "required_exact_yes": "YES flashing EBO-Air-2-Plus",
+        "hardware_action_executed": false
+      }
+    ],
+    "stage_4": "hardware route stays closed until Tyree exact yes names the movement"
+  },
+  "git": {
+    "implementation_commit": "4132de4d96012f6f780ba0572100181f0a909db8",
+    "rollback_commit": "4be0f0423a590b967c259a0c08d77c45a32f1651",
+    "origin_master_at_capture": "4132de4d96012f6f780ba0572100181f0a909db8",
+    "origin_pc_main_at_capture": "4132de4d96012f6f780ba0572100181f0a909db8",
+    "push_verified_at_capture": true,
+    "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
+    "evidence_commit_note": "this evidence file is committed and pushed after capture"
+  },
+  "blockers": [
+    "EBO_MCP_TOKEN is not set in this shell, so live MCP tools/list, robot_status, frame rate, and command rate are not measured.",
+    "EBO physical evidence (motor motion, camera frames, voice hearing, battery voltage, docking return) is OWED to Tyree eyes and ears.",
+    "Stage 4 hardware routes remain LOCKED: no exact Tyree yes was given for chassis opening, UART access, firmware extraction, firmware patching, root access, daemon changes, SSH installation, motor protocol changes, or flashing."
+  ],
+  "physical_verification": "OWED: Tyree eyes and ears govern"
+}
