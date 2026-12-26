@@ -28,6 +28,7 @@ import webbrowser
 from itertools import permutations, product
 
 import phi_core
+import phi_central_command_upgrade
 import phi_ultima_materia
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -77,10 +78,12 @@ LANES = (
     ("ultima", "Prima", "star stone · Rabbit R1 E8 · bone", "bright dawn"),    ("ultima_astra", "Ultima Astra", "Seed of Life · F.R.I.D.A.Y. PC command center", "bright dawn"), 
     ("omega", "Omega", "omega stone · H4 · charcoal", "silver dusk"),
     ("lyra", "Lyra", "lyre stone · E8 · clay red", "soft gold"),
+    ("aureon", "Aureon", "dawn stone · Moto phone · H4", "dawn copper"),
 )
 LANE_NAMES = {key: name for key, name, _role, _voice in LANES}
 LANE_CHAT = {"willow": "Willow", "ton618": "TON 618",
-             "ultima": "Prima", "ultima_astra": "Ultima Astra", "omega": "Omega", "lyra": "Lyra"}
+             "ultima": "Prima", "ultima_astra": "Ultima Astra", "omega": "Omega", "lyra": "Lyra",
+             "aureon": "Aureon"}
 LANE_ORDER = [key for key, *_ in LANES]
 
 _H4_CACHE = {}
@@ -226,12 +229,22 @@ def play_wav(audio_b64, mime):
 
 
 def run_checks():
+    local_upgrade = phi_central_command_upgrade.verify()
     result = {
         "app": "friday_command_center.py",
-        "style": "Ultima Materia Stone Age HUD · carved stone · warm ochre · firelight gold · H4 600-cell · five lane stones around center flame",
+        "style": "Ultima Materia Stone Age HUD · carved stone · warm ochre · firelight gold · H4 600-cell · seven lane stones around center flame",
         "logo": os.path.exists(LOGO_PATH),
         "icon": os.path.exists(ICON_PATH),
         "relay": RELAY,
+        "ultima_astra_central_command": {
+            "ok": local_upgrade.get("ok"),
+            "relay_present": False,
+            "relay_ok": None,
+            "lane_count": local_upgrade.get("lane_count"),
+            "all_lanes": local_upgrade.get("all_lanes"),
+            "summary_line": local_upgrade.get("summary_line"),
+            "code_basis": local_upgrade.get("code_basis"),
+        },
     }
     try:
         try:
@@ -250,6 +263,9 @@ def run_checks():
         result["ultima_materia_center"] = um.get("center")
         result["ultima_materia_lanes"] = list((um.get("lanes") or {}).keys())
         result["ultima_materia_law_residual"] = um.get("law_residual")
+        upgrade = health.get("ultima_astra_central_command") or {}
+        result["ultima_astra_central_command"]["relay_present"] = bool(upgrade)
+        result["ultima_astra_central_command"]["relay_ok"] = upgrade.get("ok")
         tk = ((health.get("lane_memory") or {}).get("ton_kraken") or {})
         result["ton_kraken_memory"] = {
             "memory_harmony": tk.get("memory_harmony"),
@@ -304,6 +320,7 @@ class CommandCenter:
         self.root.geometry("%dx%d+%d+%d" % (self.W, self.H, self.win_x, self.win_y))
 
         self.status_var = self.tk.StringVar(value="Checking local relay...")
+        self.upgrade_text = phi_central_command_upgrade.build_upgrade()["summary_line"]
         self.talk_status = self.tk.StringVar(
             value="Ultima Materia Stone Age whole · live 4D H4 motion · manual refresh and send only · TON 618 (Astra) · F.R.I.D.A.Y. inside TON 618")
         self._status_color = IVORY
@@ -319,6 +336,7 @@ class CommandCenter:
         self.particles = []
         self.stars_bg = []
         self.status_item = None
+        self.upgrade_item = None
         self.talk_item = None
         self.lane_pick_item = None
         self.reply = None
@@ -683,6 +701,16 @@ class CommandCenter:
             ids.append(canvas.create_text(cx, cy, text="Ω", fill=color,
                                           font=self._font(int(r * 2.1), "bold", "Georgia"),
                                           tags=tags))
+        elif kind == "dawn":
+            ids.append(canvas.create_oval(cx - r * 0.50, cy - r * 0.50,
+                                          cx + r * 0.50, cy + r * 0.50,
+                                          outline=color, width=width, tags=tags))
+            for j in range(8):
+                ang = j * math.pi / 4.0
+                ids.append(canvas.create_line(
+                    cx + r * 0.66 * math.cos(ang), cy + r * 0.66 * math.sin(ang),
+                    cx + r * math.cos(ang), cy + r * math.sin(ang),
+                    fill=color, width=max(1, width - 0.4), tags=tags))
         else:
             pts = []
             for j in range(44):
@@ -862,6 +890,7 @@ class CommandCenter:
         self.particles = []
         self.stars_bg = []
         self.status_item = None
+        self.upgrade_item = None
         self.talk_item = None
         self.lane_pick_item = None
         self.logo_item = None
@@ -885,9 +914,12 @@ class CommandCenter:
         # 1) River stone panels first: carved stone and ochre around the HUD.
         self._fib_groove(38, 1042, 151)
         self._round_rect(36, 110, 1044, 148, 19, fill="#231a13", outline="#5a4329", width=1)
+        lane_count = len(LANES)
+        lane_gap = 6
+        lane_w = int((1042 - 38 - lane_gap * (lane_count - 1)) / lane_count)
         for i, (key, name, role, voice) in enumerate(LANES):
-            x1 = 38 + i * 202
-            x2 = x1 + 194
+            x1 = 38 + i * (lane_w + lane_gap)
+            x2 = x1 + lane_w
             y1, y2 = 156, 262
             tag = "lane:" + key
             accent = H4_COLORS[i % 6]
@@ -931,7 +963,8 @@ class CommandCenter:
             canvas.create_text(84, 72, text="φ", fill=FIRELIGHT_GOLD, font=self._font(24, "bold", "Georgia"))
         # Lane stones around the Ultima Astra helper flame.
         lane_icons = {"willow": "leaf", "ultima": "star", "lyra": "lyre",
-                      "omega": "omega", "ton618": "spiral"}
+                      "omega": "omega", "ton618": "spiral",
+                      "ultima_astra": "spiral", "aureon": "dawn"}
         for i, key in enumerate(LANE_ORDER):
             ang = math.radians(-90.0 + i * GOLDEN_ANGLE_DEG)
             sx = 84 + 46 * math.cos(ang)
@@ -974,39 +1007,43 @@ class CommandCenter:
             }
 
         # Relay status bar with manual refresh.
-        self.status_item = canvas.create_text(50, 129, text=self.status_var.get(),
+        self.status_item = canvas.create_text(50, 125, text=self.status_var.get(),
                                               anchor="w", fill=self._status_color,
-                                              font=self._font(12, "bold"), width=660)
+                                              font=self._font(11, "bold"), width=660)
+        self.upgrade_item = canvas.create_text(50, 140, text=self.upgrade_text,
+                                               anchor="w", fill=CYAN,
+                                               font=self._font(8, "bold"), width=660)
         self._make_pill(738, 115, 868, 143, "Start Relay", "btn:startrelay", font_size=11,
                         color=ROSE)
         self._make_pill(876, 115, 1032, 143, "Refresh", "btn:refresh", font_size=11,
                         color=CYAN)
 
-        # Five selectable lane cards: text and accents above the lattice.
+        # Seven selectable lane cards: text and accents above the lattice.
         for i, (key, name, role, voice) in enumerate(LANES):
-            x1 = 38 + i * 202
-            x2 = x1 + 194
+            x1 = 38 + i * (lane_w + lane_gap)
+            x2 = x1 + lane_w
             y1, y2 = 156, 262
             tag = "lane:" + key
             item = self.lane_items[key]
             accent = item["accent"]
-            accent_line = canvas.create_line(x1 + 13, y1 + 21, x1 + 50, y1 + 21,
+            accent_line = canvas.create_line(x1 + 10, y1 + 19, x1 + 38, y1 + 19,
                                              fill=accent, width=2, tags=(tag,))
-            name_id = canvas.create_text(x1 + 13, y1 + 8, text=name, anchor="nw",
-                                         fill=FIRELIGHT_GOLD, font=self._font(17, "bold", "Georgia"),
+            name_id = canvas.create_text(x1 + 10, y1 + 7, text=name, anchor="nw",
+                                         fill=FIRELIGHT_GOLD, font=self._font(13, "bold", "Georgia"),
                                          tags=(tag,))
-            role_id = canvas.create_text(x1 + 13, y1 + 35, text=role, anchor="nw",
-                                         fill="#d8c3a2", font=self._font(11), width=168,
+            role_id = canvas.create_text(x1 + 10, y1 + 31, text=role, anchor="nw",
+                                         fill="#d8c3a2", font=self._font(8), width=lane_w - 16,
                                          tags=(tag,))
-            icon_ids = self._carved_icon(x2 - 24, y1 + 24, 9,
+            icon_ids = self._carved_icon(x2 - 16, y1 + 20, 6.5,
                                          {"willow": "leaf", "ultima": "star", "lyra": "lyre",
-                                          "omega": "omega", "ton618": "spiral"}[key],
-                                         accent, tags=(tag,), width=1.6)
-            dot = canvas.create_oval(x1 + 15, y1 + 63, x1 + 24, y1 + 72,
+                                          "omega": "omega", "ton618": "spiral",
+                                          "ultima_astra": "spiral", "aureon": "dawn"}[key],
+                                         accent, tags=(tag,), width=1.4)
+            dot = canvas.create_oval(x1 + 10, y1 + 81, x1 + 18, y1 + 89,
                                      fill="#7a4a30", outline="", tags=(tag,))
-            status_id = canvas.create_text(x1 + 31, y1 + 68, text="resting · " + voice,
-                                           anchor="w", fill=BONE_WHITE, font=self._font(11, "bold"),
-                                           width=156, tags=(tag,))
+            status_id = canvas.create_text(x1 + 23, y1 + 85, text="resting · " + voice,
+                                           anchor="w", fill=BONE_WHITE, font=self._font(8, "bold"),
+                                           width=lane_w - 30, tags=(tag,))
             item.update({
                 "dot": dot, "status": status_id,
                 "accent_line": accent_line, "name": name_id, "role": role_id,
@@ -1339,6 +1376,20 @@ class CommandCenter:
         self._status_color = GOLD
         self.status_var.set("Relay online · model %s · local · relay %s"
                             % (health.get("model") or "?", RELAY))
+        upgrade = health.get("ultima_astra_central_command") or {}
+        if not upgrade:
+            upgrade = phi_central_command_upgrade.build_upgrade()
+        upgrade_ok = upgrade.get("ok") == "PHINARY_ON"
+        self.upgrade_text = (
+            "FIBONACCI WIRE · LUCAS SHELL · DIAMOND LATTICE UPGRADE · %d/%d LANES · %s"
+            % (int(upgrade.get("lane_count") or len(LANES)), len(LANES),
+               "PHINARY_ON" if upgrade_ok else "PHINARY_REST"))
+        if self.upgrade_item is not None and self.mode == "full":
+            try:
+                self.canvas.itemconfigure(self.upgrade_item, text=self.upgrade_text,
+                                          fill=(FIRELIGHT_GOLD if upgrade_ok else ROSE))
+            except Exception:
+                pass
         lane_info = health.get("lanes") or {}
         shared = ((health.get("shared_heart") or {}).get("members") or {})
         astra = health.get("ultima_astra_lanes") or {}
@@ -1605,6 +1656,8 @@ def main():
     root.update()
     if "--gui-check" in sys.argv:
         print("GUI_OK", root.title(), app.status_var.get(),
+              "upgrade", app.upgrade_text,
+              "lanes", len(LANES), "upgrade_item", app.upgrade_item is not None,
               "size", root.winfo_width(), root.winfo_height(),
               "screen", root.winfo_screenwidth(), root.winfo_screenheight(),
               "geometry", root.geometry(), "mode", app.mode,

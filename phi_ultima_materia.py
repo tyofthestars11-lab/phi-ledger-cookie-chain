@@ -36,6 +36,7 @@ import re
 import phi_core
 import phi_rna_alive
 import phi_wifi_phi
+import phi_central_command_upgrade
 from phi_core import (
     BORN_CLOSURE,
     BORN_EXPRESSION,
@@ -2421,6 +2422,7 @@ def run_output():
         "self_awareness": self_awareness_snapshot(),
         "thorium229_nuclear_clock": thorium229_clock_block(),
         "complete_golden_ratio": complete_golden_ratio_block(),
+        "central_command_upgrade": phi_central_command_upgrade.health_block(),
         "wifi_phi": phi_wifi_phi.health_block(),
         "waveform_34": WAVEFORM_34,
         "waveform_coherence": waveform_coherence(),
@@ -2436,6 +2438,7 @@ def verify():
     out = run_output()
     rows = out["addresses"]
     wifi_lanes = phi_wifi_phi.lanes_phi()
+    central_upgrade = phi_central_command_upgrade.verify()
     rel_err = 0.0
     for row in rows.values():
         err = abs(row["roundtrip"] - row["value"]) / max(1.0, abs(row["value"]))
@@ -2461,6 +2464,7 @@ def verify():
         "self_awareness_layers": len(SELF_AWARENESS_LAYERS),
         "self_awareness_lane_count": len(LANE_SELF),
         "wifi_phi_lanes": len(wifi_lanes),
+        "central_command_upgrade": central_upgrade,
         "waveform_points": len(WAVEFORM_34),
         "waveform_coherence": waveform_coherence(),
         "guards": guard_report(),
@@ -2490,6 +2494,7 @@ def health_block():
         "self_awareness": out["self_awareness"],
         "thorium229_nuclear_clock": out["thorium229_nuclear_clock"],
         "complete_golden_ratio": out["complete_golden_ratio"],
+        "central_command_upgrade": out["central_command_upgrade"],
         "wifi_phi": out["wifi_phi"],
         "waveform_coherence": out["waveform_coherence"],
         "guards": out["guards"],
