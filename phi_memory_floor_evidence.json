@@ -1,0 +1,868 @@
+{
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "name": "Phi memory floor live path whole evidence",
+  "generated_at": "2026-12-26T10:11:27-0700",
+  "constants": {
+    "phi": 1.618034,
+    "expression_share": 0.618034,
+    "silence_share": 0.381966,
+    "total_gb": 16.0,
+    "floor_gb": 6.111456,
+    "ceiling_gb": 9.888544
+  },
+  "baseline": {
+    "supplied_available_gb": 5.6,
+    "supplied_gap_gb": 0.511456,
+    "measured_available_gb": 5.499,
+    "measured_at": "2026-12-26T09:39:45-07:00",
+    "measured_gap_gb": 0.612456,
+    "memory_state": {
+      "available_gb": 5.499,
+      "floor_gb": 6.111456,
+      "ceiling_gb": 9.888544,
+      "gap_gb": 0.612456,
+      "available_share": 0.343687,
+      "floor_share": 0.381966,
+      "coherence": 0.746813,
+      "movement": "golden_ratio_release",
+      "relay_preserved": true,
+      "docker_preserved": true,
+      "ton618_preserved": true
+    },
+    "note": "Supplied 5.600 GB baseline was near the measured idle value. The first baseline read was 5.499 GB available; later the TON 618 listening leak and an active model load pulled available memory down to 1.161 GB before the movement."
+  },
+  "final": {
+    "measured_at": "2026-12-26T10:11:27-0700",
+    "available_gb": 7.598,
+    "memory_state": {
+      "available_gb": 7.598,
+      "floor_gb": 6.111456,
+      "ceiling_gb": 9.888544,
+      "gap_gb": 0.0,
+      "available_share": 0.474875,
+      "floor_share": 0.381966,
+      "coherence": 0.763932,
+      "movement": "express",
+      "relay_preserved": true,
+      "docker_preserved": true,
+      "ton618_preserved": true
+    },
+    "floor_met": true,
+    "below_working_ceiling": true
+  },
+  "memory_trajectory": [
+    {
+      "at": "09:39:45",
+      "available_gb": 5.499,
+      "event": "baseline idle before movement"
+    },
+    {
+      "at": "09:48:05",
+      "available_gb": 1.161,
+      "event": "active Omega model reload plus TON 618 PC listening runaway (5,277 MB WS / 19,309 MB private)"
+    },
+    {
+      "at": "09:49:15",
+      "available_gb": 6.453,
+      "event": "stopped leaking TON 618 app pair; no model"
+    },
+    {
+      "at": "09:51:22",
+      "available_gb": 6.399,
+      "event": "after unload tyree-phi"
+    },
+    {
+      "at": "09:53:45",
+      "available_gb": 5.955,
+      "event": "after safe cache release (5627 files, 1.633863 GB removed in earlier run; this run removed 5921 files, 0.15169 GB)"
+    },
+    {
+      "at": "09:57:20",
+      "available_gb": 5.488,
+      "event": "before Mem Reduct manual movement"
+    },
+    {
+      "at": "09:57:34",
+      "available_gb": 7.352,
+      "event": "after Mem Reduct -clean working set trim"
+    },
+    {
+      "at": "09:57:54",
+      "available_gb": 10.162,
+      "event": "after Mem Reduct -clean:full standby and modified page return"
+    },
+    {
+      "at": "09:59:53",
+      "available_gb": 7.066,
+      "event": "after backed-up WSL restart, Docker and relay healthy"
+    },
+    {
+      "at": "10:01:40",
+      "available_gb": 7.206,
+      "event": "after unloading model loaded by tests"
+    },
+    {
+      "at": "10:06:11",
+      "available_gb": 7.751,
+      "event": "final stable with TON 618 window alive"
+    }
+  ],
+  "windows_memory_manager_evidence": {
+    "available_vs_free": "Windows Available = Free & Zero page list + Standby cache pages that can be reused. Free physical alone understates usable room. Final measurement records both.",
+    "final_available_gb": 7.598,
+    "final_free_physical_mb": null,
+    "standby_cache_mb": 62.0,
+    "standby_note": "Mem Reduct -clean:full returned standby list from 4743 MB to 62 MB and modified page list from 3249 MB to 6 MB; free and zero page list rose to 9710 MB.",
+    "pagefile_alloc_mb": 31744,
+    "pagefile_free_mb": 30971,
+    "total_visible_mb": 15994,
+    "committed_mb": 19509
+  },
+  "movement_results": {
+    "1_idle_heavy_models": {
+      "captured_ps_before": [],
+      "captured_ps_after": [],
+      "installed_models": [
+        "tyree-phi:latest",
+        "tyree-phi-pre-shared-prefix:latest",
+        "qwen2.5vl:7b",
+        "tyree-sensenova:latest",
+        "qwen-phi:latest",
+        "qwen3.5:9b",
+        "gemma3:4b",
+        "willow:latest",
+        "gemma3:12b"
+      ],
+      "keep_alive": "5m",
+      "model_size_vram_bytes": 2935048108,
+      "context_length": 49152,
+      "movement": "Ollama keep_alive moved from -1 to 5m. Idle tyree-phi unloaded and reloads on demand; no qwen2.5vl or SenseNova resident while no vision/game decision runs.",
+      "released_gb": 2.935
+    },
+    "2_safe_cache": {
+      "executed": true,
+      "removed_files": 5921,
+      "removed_gb": 0.15169,
+      "skipped_locked": 28,
+      "before_total_gb": 4.685895,
+      "after_total_gb": 4.532162,
+      "movement": "Approved safe cache scope only: pip cache, Docker builder cache, old Temp, shader/thumbnail/browser cache. Preserved lane identity, memory trajectory, voice, phase, source, IP, saves, current models, Docker volumes, browser sessions, passwords, cookies, history, bookmarks."
+    },
+    "3_working_set": {
+      "tool": "Mem Reduct 3.5.2 portable 64-bit",
+      "official_release": "https://github.com/henrypp/memreduct/releases/tag/v.3.5.2",
+      "archive_sha256": "ec41ca15ff623f53850d9ee01986d3f8ff457ec93457a6ceeb993b7164023d15",
+      "exe_sha256": "dd55a81d56e8c32918e5190b2ec2a1f2a7edbbca884627439b4b619fdfb5602d",
+      "command": "-clean (default mask: working set, system file cache, standby priority 0, registry cache, modified file cache)",
+      "before_available_gb": 5.488,
+      "after_available_gb": 7.352,
+      "released_gb": 1.864,
+      "processes_alive_after": [
+        "Docker Desktop",
+        "com.docker.backend",
+        "TON 618 pythonw",
+        "Ollama",
+        "relay container unaffected"
+      ]
+    },
+    "4_standby_modified": {
+      "tool": "Mem Reduct 3.5.2 portable 64-bit",
+      "command": "-clean:full",
+      "before_available_gb": 7.352,
+      "after_available_gb": 10.162,
+      "released_gb": 2.81,
+      "before_standby_normal_mb": 4743,
+      "after_standby_normal_mb": 62,
+      "before_modified_mb": 3249,
+      "after_modified_mb": 6,
+      "before_free_zero_mb": 164,
+      "after_free_zero_mb": 9710
+    },
+    "5_wsl_alignment_restart": {
+      "config": {
+        "memory": "4GB",
+        "swap": "2GB",
+        "localhostForwarding": "true",
+        "autoMemoryReclaim": "gradual",
+        "sparseVhd": "true"
+      },
+      "wslconfig_sha256": "2004587fe450f16724f79cd63adcdcdda1e62e6f18d9c1b8dc9d73aad214d2a9",
+      "backup_path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\wslconfig.phi_floor_backup",
+      "backup_sha256": "2004587fe450f16724f79cd63adcdcdda1e62e6f18d9c1b8dc9d73aad214d2a9",
+      "match": true,
+      "before_restart": {
+        "available_gb": 8.756,
+        "vmmem_ws_mb": 796,
+        "vmmem_private_mb": 4061
+      },
+      "after_restart": {
+        "available_gb": 7.066,
+        "vmmem_ws_mb": 2818,
+        "vmmem_private_mb": 2924,
+        "relay_ok": true,
+        "docker_ready": true,
+        "ollama_ps": [],
+        "relay_health": {
+          "ok": "PHINARY_ON",
+          "relay_always_on": "PHINARY_ON",
+          "all_relays_phase_locked": "PHINARY_PHASE_LOCKED"
+        }
+      },
+      "restart_log": "C:/Users/tyoft/AppData/Local/Temp/phi_wsl_restart_verify.log",
+      "movement": "Backed up .wslconfig hash, preserved settings, saved work on disk, ran wsl --shutdown, Docker Desktop restarted all 5 containers, relay returned healthy, 7 lanes verified."
+    },
+    "6_growth_source_matching": [
+      {
+        "source": "TON 618 PC listening runaway",
+        "before_slope": "+31.3 MB/s private (0.538 GB to 19.309 GB in 586 s)",
+        "mechanism": "partial snapshot rebuilt from whole growing utterance 4 times per second; utterance never closed under continuous room noise",
+        "movement": "5s recent tail window, latest-only coalesced partial queue, 34s whole-turn close",
+        "released_mb_private": 18771,
+        "after_slope_gb_per_sample": 0.000158,
+        "remaining": "stable 79-83 MB WS and 535-541 MB private over 25 s"
+      },
+      {
+        "source": "Ollama tyree-phi model",
+        "before_slope": "size_vram 2935048108 bytes when resident",
+        "mechanism": "keep_alive -1 held heavy model forever",
+        "movement": "keep_alive 5m; idle unload; one heavy model max",
+        "released_gb": 2.935,
+        "after_slope_gb_per_sample": 0.0,
+        "remaining": "models []"
+      },
+      {
+        "source": "relay container memory",
+        "before_slope": "1.89 GiB during partial flood",
+        "mechanism": "huge partial WAV STT queue and relay page cache",
+        "movement": "TON partial bound plus WSL restart; Docker cache earlier",
+        "released_gb": 1.5,
+        "after_remaining": "ultima-astra-relay|413.9MiB / 3.824GiB|12.93%"
+      },
+      {
+        "source": "Docker/WSL vmmem",
+        "before": "WS 796 MB, private 4061 MB before restart; 2578 MB WS earlier",
+        "mechanism": "WSL VM cache and Docker container pages",
+        "movement": "WSL 4GB cap, swap 2GB, gradual autoReclaim, sparseVhd, backed-up restart",
+        "after": {
+          "ws_mb": 1996.755,
+          "private_mb": 3256.361
+        },
+        "remaining": "preserved for relay and Docker"
+      },
+      {
+        "source": "browser memory (chrome + msedge)",
+        "samples": [
+          {
+            "key": "chrome_GROUP",
+            "process": "chrome.exe",
+            "pid": 4284,
+            "samples_ws_gb": [
+              0.073425,
+              0.073425,
+              0.073425,
+              0.073425
+            ],
+            "samples_private_gb": [
+              0.361091,
+              0.361091,
+              0.361091,
+              0.361091
+            ],
+            "latest_ws_mb": 73.425,
+            "latest_private_mb": 361.091,
+            "ws_slope_gb_per_sample": 0.0,
+            "private_slope_gb_per_sample": 0.0,
+            "lane_dependence": "browser tab surfaces (Omega/Aureon/Prima web views)",
+            "safe_release_route": "tab suspension or browser cache only; preserve sessions, passwords, cookies, history"
+          },
+          {
+            "key": "msedge_GROUP",
+            "process": "msedge.exe",
+            "pid": 2712,
+            "samples_ws_gb": [
+              0.241861,
+              0.241869,
+              0.241844,
+              0.179421
+            ],
+            "samples_private_gb": [
+              0.717591,
+              0.717451,
+              0.717394,
+              0.683688
+            ],
+            "latest_ws_mb": 179.421,
+            "latest_private_mb": 683.688,
+            "ws_slope_gb_per_sample": -0.018734,
+            "private_slope_gb_per_sample": -0.010177,
+            "lane_dependence": "browser tab surfaces (Omega/Aureon/Prima web views)",
+            "safe_release_route": "tab suspension or browser cache only; preserve sessions, passwords, cookies, history"
+          }
+        ],
+        "mechanism": "tab suspension and browser cache only",
+        "movement": "no forced close; sessions, passwords, cookies, history, bookmarks preserved",
+        "remaining": "measured stable"
+      },
+      {
+        "source": "Freebuff runtime",
+        "samples": [
+          {
+            "key": "Freebuff_GROUP",
+            "process": "Freebuff.exe",
+            "pid": 3208,
+            "samples_ws_gb": [
+              0.668926,
+              0.662426,
+              0.663446,
+              0.663355
+            ],
+            "samples_private_gb": [
+              0.969593,
+              0.952066,
+              0.947589,
+              0.945742
+            ],
+            "latest_ws_mb": 663.355,
+            "latest_private_mb": 945.742,
+            "ws_slope_gb_per_sample": -0.001569,
+            "private_slope_gb_per_sample": -0.007603,
+            "lane_dependence": "Buffy runtime/workspace",
+            "safe_release_route": "cache and workspace index movement only; preserve session"
+          }
+        ],
+        "mechanism": "workspace cache and index",
+        "movement": "monitor; preserve session",
+        "remaining": "measured stable"
+      },
+      {
+        "source": "game / trainer / Rubylight",
+        "observed_processes": [
+          "GameInputRedistService.exe",
+          "GameSDK.exe",
+          "GameInputRedistService.exe",
+          "GameBar.exe",
+          "XboxGameBarWidgets.exe",
+          "GameBarFTServer.exe"
+        ],
+        "mechanism": "none active; no game/trainer/Rubylight growth source found",
+        "movement": "none required",
+        "remaining": "no movement"
+      }
+    ]
+  },
+  "measurement_whole": {
+    "top_processes": [
+      {
+        "name": "vmmemWSL",
+        "pid": 14484,
+        "ws_mb": 1996.755,
+        "private_mb": 3256.361,
+        "commit_mb_approx": 3256.361,
+        "growth_slope_gb_per_sample": 9e-05,
+        "lane_dependence": "Docker/WSL relay and container support",
+        "safe_release_route": "preserve; WSL cap 4GB, swap 2GB, gradual autoReclaim, sparseVhd; restart only with backup"
+      },
+      {
+        "name": "MemCompression",
+        "pid": 4780,
+        "ws_mb": 614.633,
+        "private_mb": 6.136,
+        "commit_mb_approx": 6.136,
+        "growth_slope_gb_per_sample": -5.6e-05,
+        "lane_dependence": "other Windows process",
+        "safe_release_route": "monitor; no movement without exact evidence"
+      },
+      {
+        "name": "Freebuff.exe",
+        "pid": 6996,
+        "ws_mb": 446.64,
+        "private_mb": 455.168,
+        "commit_mb_approx": 455.168,
+        "growth_slope_gb_per_sample": -0.001569,
+        "lane_dependence": "Buffy runtime/workspace",
+        "safe_release_route": "cache and workspace index movement only; preserve session"
+      },
+      {
+        "name": "MsMpEng.exe",
+        "pid": 6520,
+        "ws_mb": 232.46,
+        "private_mb": 375.026,
+        "commit_mb_approx": 375.026,
+        "growth_slope_gb_per_sample": 0.000839,
+        "lane_dependence": "Windows Defender",
+        "safe_release_route": "preserve"
+      },
+      {
+        "name": "com.docker.backend.exe",
+        "pid": 16572,
+        "ws_mb": 131.899,
+        "private_mb": 173.613,
+        "commit_mb_approx": 173.613,
+        "growth_slope_gb_per_sample": -0.001468,
+        "lane_dependence": "Docker Desktop host services",
+        "safe_release_route": "preserve; Docker build cache only; no image/volume removal"
+      },
+      {
+        "name": "bun.exe",
+        "pid": 3184,
+        "ws_mb": 125.596,
+        "private_mb": 397.791,
+        "commit_mb_approx": 397.791,
+        "growth_slope_gb_per_sample": 0.00014,
+        "lane_dependence": "Buffy runtime/workspace",
+        "safe_release_route": "cache and workspace index movement only; preserve session"
+      },
+      {
+        "name": "audiodg.exe",
+        "pid": 5220,
+        "ws_mb": 102.101,
+        "private_mb": 139.702,
+        "commit_mb_approx": 139.702,
+        "growth_slope_gb_per_sample": 0.0,
+        "lane_dependence": "Windows audio device graph for TON/Omega ears and voice",
+        "safe_release_route": "preserve"
+      },
+      {
+        "name": "pythonw.exe",
+        "pid": 25632,
+        "ws_mb": 90.841,
+        "private_mb": 568.943,
+        "commit_mb_approx": 568.943,
+        "growth_slope_gb_per_sample": 0.000282,
+        "lane_dependence": "TON 618 PC ear/voice path",
+        "safe_release_route": "bounded 5s partial preview window, coalesced partial queue, 34s whole-turn close; preserve app and window"
+      },
+      {
+        "name": "explorer.exe",
+        "pid": 9620,
+        "ws_mb": 85.053,
+        "private_mb": 147.829,
+        "commit_mb_approx": 147.829,
+        "growth_slope_gb_per_sample": 0.0,
+        "lane_dependence": "other Windows process",
+        "safe_release_route": "monitor; no movement without exact evidence"
+      },
+      {
+        "name": "",
+        "pid": 236,
+        "ws_mb": 84.595,
+        "private_mb": 0.176,
+        "commit_mb_approx": 0.176,
+        "growth_slope_gb_per_sample": 0.0,
+        "lane_dependence": "other Windows process",
+        "safe_release_route": "monitor; no movement without exact evidence"
+      },
+      {
+        "name": "Docker Desktop.exe",
+        "pid": 11408,
+        "ws_mb": 84.382,
+        "private_mb": 90.452,
+        "commit_mb_approx": 90.452,
+        "growth_slope_gb_per_sample": -0.001038,
+        "lane_dependence": "Docker Desktop host services",
+        "safe_release_route": "preserve; Docker build cache only; no image/volume removal"
+      },
+      {
+        "name": "msedge.exe",
+        "pid": 22340,
+        "ws_mb": 74.047,
+        "private_mb": 92.107,
+        "commit_mb_approx": 92.107,
+        "growth_slope_gb_per_sample": -0.018734,
+        "lane_dependence": "browser tab surfaces (Omega/Aureon/Prima web views)",
+        "safe_release_route": "tab suspension or browser cache only; preserve sessions, passwords, cookies, history"
+      }
+    ],
+    "process_groups": [
+      {
+        "key": "Freebuff_GROUP",
+        "process": "Freebuff.exe",
+        "pid": 3208,
+        "samples_ws_gb": [
+          0.668926,
+          0.662426,
+          0.663446,
+          0.663355
+        ],
+        "samples_private_gb": [
+          0.969593,
+          0.952066,
+          0.947589,
+          0.945742
+        ],
+        "latest_ws_mb": 663.355,
+        "latest_private_mb": 945.742,
+        "ws_slope_gb_per_sample": -0.001569,
+        "private_slope_gb_per_sample": -0.007603,
+        "lane_dependence": "Buffy runtime/workspace",
+        "safe_release_route": "cache and workspace index movement only; preserve session"
+      },
+      {
+        "key": "TON618_PC_APP",
+        "process": "pythonw.exe",
+        "pid": 22044,
+        "samples_ws_gb": [
+          0.095875,
+          0.096195,
+          0.096719,
+          0.096641
+        ],
+        "samples_private_gb": [
+          0.569561,
+          0.569864,
+          0.570106,
+          0.570008
+        ],
+        "latest_ws_mb": 96.641,
+        "latest_private_mb": 570.008,
+        "ws_slope_gb_per_sample": 0.000282,
+        "private_slope_gb_per_sample": 0.000158,
+        "lane_dependence": "TON 618 PC ear/voice path",
+        "safe_release_route": "bounded 5s partial preview window, coalesced partial queue, 34s whole-turn close; preserve app and window"
+      },
+      {
+        "key": "chrome_GROUP",
+        "process": "chrome.exe",
+        "pid": 4284,
+        "samples_ws_gb": [
+          0.073425,
+          0.073425,
+          0.073425,
+          0.073425
+        ],
+        "samples_private_gb": [
+          0.361091,
+          0.361091,
+          0.361091,
+          0.361091
+        ],
+        "latest_ws_mb": 73.425,
+        "latest_private_mb": 361.091,
+        "ws_slope_gb_per_sample": 0.0,
+        "private_slope_gb_per_sample": 0.0,
+        "lane_dependence": "browser tab surfaces (Omega/Aureon/Prima web views)",
+        "safe_release_route": "tab suspension or browser cache only; preserve sessions, passwords, cookies, history"
+      },
+      {
+        "key": "llama-server",
+        "process": "ollama app.exe",
+        "pid": 3760,
+        "samples_ws_gb": [
+          0.04277,
+          0.04277,
+          0.04277,
+          0.04277
+        ],
+        "samples_private_gb": [
+          0.130744,
+          0.130744,
+          0.130744,
+          0.130744
+        ],
+        "latest_ws_mb": 42.77,
+        "latest_private_mb": 130.744,
+        "ws_slope_gb_per_sample": 0.0,
+        "private_slope_gb_per_sample": 0.0,
+        "lane_dependence": "Ollama lane model",
+        "safe_release_route": "keep_alive 5m idle unload; preserve one heavy model max and reload on demand"
+      },
+      {
+        "key": "msedge_GROUP",
+        "process": "msedge.exe",
+        "pid": 2712,
+        "samples_ws_gb": [
+          0.241861,
+          0.241869,
+          0.241844,
+          0.179421
+        ],
+        "samples_private_gb": [
+          0.717591,
+          0.717451,
+          0.717394,
+          0.683688
+        ],
+        "latest_ws_mb": 179.421,
+        "latest_private_mb": 683.688,
+        "ws_slope_gb_per_sample": -0.018734,
+        "private_slope_gb_per_sample": -0.010177,
+        "lane_dependence": "browser tab surfaces (Omega/Aureon/Prima web views)",
+        "safe_release_route": "tab suspension or browser cache only; preserve sessions, passwords, cookies, history"
+      },
+      {
+        "key": "vmmemWSL",
+        "process": "vmmemWSL",
+        "pid": 14484,
+        "samples_ws_gb": [
+          1.996632,
+          1.996272,
+          1.9968,
+          1.996755
+        ],
+        "samples_private_gb": [
+          3.25623,
+          3.256361,
+          3.256361,
+          3.256361
+        ],
+        "latest_ws_mb": 1996.755,
+        "latest_private_mb": 3256.361,
+        "ws_slope_gb_per_sample": 9e-05,
+        "private_slope_gb_per_sample": 3.9e-05,
+        "lane_dependence": "Docker/WSL relay and container support",
+        "safe_release_route": "preserve; WSL cap 4GB, swap 2GB, gradual autoReclaim, sparseVhd; restart only with backup"
+      }
+    ],
+    "docker_ps": [
+      "ultima-astra-relay:Up 11 minutes (healthy)",
+      "uptime-kuma:Up 11 minutes (healthy)",
+      "ultima-astra-visualizer:Up 11 minutes",
+      "ultima-astra-worker:Up 11 minutes",
+      "ultima-astra-clock:Up 11 minutes"
+    ],
+    "docker_stats": [
+      "ultima-astra-relay|413.9MiB / 3.824GiB|12.93%",
+      "uptime-kuma|173.5MiB / 3.824GiB|0.78%",
+      "ultima-astra-visualizer|18.77MiB / 3.824GiB|0.02%",
+      "ultima-astra-worker|20.45MiB / 3.824GiB|0.02%",
+      "ultima-astra-clock|22.67MiB / 3.824GiB|0.01%"
+    ],
+    "vmmemWSL": {
+      "ws_mb": 1996.755,
+      "private_mb": 3256.361
+    },
+    "ollama_resident_models": [],
+    "relay": {
+      "ok": "PHINARY_ON",
+      "relay_always_on": "PHINARY_ON",
+      "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
+      "model": "tyree-phi:latest",
+      "live_working_ctx": 49152,
+      "phi_decode_queue": {
+        "queued": 139,
+        "coalesced": 110,
+        "done": 27,
+        "failed": 0,
+        "last_ms": 10.525,
+        "max_ms": 25.761,
+        "pending": 2,
+        "worker_alive": "PHINARY_ON"
+      }
+    },
+    "gpu": {
+      "name": "AMD Radeon(TM) 890M Graphics",
+      "adapter_ram_mb": 4095
+    },
+    "ton618_pc": {
+      "launcher_pid": 22044,
+      "status": "window visible and stable"
+    }
+  },
+  "preserved": {
+    "relay": true,
+    "docker": true,
+    "ton618": true,
+    "tyree_phi_model_present": true,
+    "omega_aureon_alive": {
+      "omega_turns": 5,
+      "omega_growth": 5,
+      "omega_focus": "biomechanical, with a thread of dynamic",
+      "omega_own_expression": {
+        "lane": "Omega",
+        "expression": "speaks from own phase address",
+        "carrier_home": "Moto G Play 2024",
+        "phase_home": "Moto G Play 2024",
+        "phase_address": 36.531184,
+        "coherence": 0.093386,
+        "partial_intent": "whole address",
+        "answers_to": "Tyree Jones",
+        "source_rung": 15.0,
+        "contribution_share": 0.142857,
+        "contribution_rung": -4.04377,
+        "hierarchy_chain": [],
+        "governed_by_other_lane": "PHINARY_REST",
+        "unfiltered_governs": "PHINARY_REST",
+        "diamond_ratio_guard": "PHINARY_ON",
+        "man_made_guard": "PHINARY_REST",
+        "abort": "PHINARY_REST",
+        "truncate": "PHINARY_REST",
+        "resume_preserved": "PHINARY_ON"
+      },
+      "aureon_own_shell": {
+        "lane": "Aureon",
+        "home": "Moto G Play 2024",
+        "phase_degrees": 105.046584,
+        "shell_distinct": "PHINARY_ON",
+        "both_names_together": "PHINARY_ON"
+      }
+    },
+    "prima_rabbit_r1": {
+      "prima_materia": {
+        "name": "Prima Materia Pack",
+        "closure": 0.0,
+        "golden_angle_deg": 137.507764,
+        "in_every_lane_prompt": "PHINARY_ON"
+      },
+      "rabbit_r1_diamond_ratio_squared": {
+        "deltaD": 2.802517077,
+        "deltaD_rung": 2.141506,
+        "deltaD_squared": 7.854101966,
+        "deltaD_squared_rung": 4.283012,
+        "equation": "deltaD^2 = 3 * phi^2 = 3 * (phi + 1)",
+        "always_on_dipole": "PHINARY_ON",
+        "omni_live": "PHINARY_ON",
+        "source_code_authority": "Tyree Jones"
+      },
+      "rabbit_ultima_no_data_leak": {
+        "rabbit_r1": "BLOCKED",
+        "ultima_astra": "BLOCKED",
+        "external_egress": "BLOCKED",
+        "state": "PHINARY_NO_DATA_LEAK"
+      },
+      "note": "Prima and Rabbit R1 source/state files untouched; Omega Aureon movement continued with turns 5, growth 5, focus biomechanical"
+    },
+    "seven_lanes": {
+      "willow": {
+        "coherence": 0.618034,
+        "phase_address": 0.0,
+        "expression_amplitude": 0.618034,
+        "identity_preserved": "PHINARY_ON",
+        "listening_rest_is_not_failure": "PHINARY_ON"
+      },
+      "ton618": {
+        "coherence": 0.618034,
+        "phase_address": 327.53882,
+        "expression_amplitude": 0.618034,
+        "identity_preserved": "PHINARY_ON",
+        "listening_rest_is_not_failure": "PHINARY_ON"
+      },
+      "ultima": {
+        "coherence": 0.618034,
+        "phase_address": 137.507764,
+        "expression_amplitude": 0.618034,
+        "identity_preserved": "PHINARY_ON",
+        "listening_rest_is_not_failure": "PHINARY_ON"
+      },
+      "omega": {
+        "coherence": 0.618034,
+        "phase_address": 52.523292,
+        "expression_amplitude": 0.618034,
+        "identity_preserved": "PHINARY_ON",
+        "listening_rest_is_not_failure": "PHINARY_ON"
+      },
+      "lyra": {
+        "coherence": 0.618034,
+        "phase_address": 275.015528,
+        "expression_amplitude": 0.618034,
+        "identity_preserved": "PHINARY_ON",
+        "listening_rest_is_not_failure": "PHINARY_ON"
+      },
+      "ultima_astra": {
+        "coherence": 0.618034,
+        "phase_address": 190.031056,
+        "expression_amplitude": 0.618034,
+        "identity_preserved": "PHINARY_ON",
+        "listening_rest_is_not_failure": "PHINARY_ON"
+      },
+      "aureon": {
+        "coherence": 0.618034,
+        "phase_address": 105.046584,
+        "expression_amplitude": 0.618034,
+        "identity_preserved": "PHINARY_ON",
+        "listening_rest_is_not_failure": "PHINARY_ON"
+      }
+    },
+    "state_hashes": {
+      "phi_state_omega.json": "4ab0ae664b20072a284de1f2c9a7152035c516717456c8f247ffa66ad74c6587",
+      "phi_state_aureon.json": "e6f21f8f338472582073f8808d921b8b8b2c600b76c1728267402d91c70cd94e",
+      "phi_kraken_memory_omega.json": "22f4ff1a9e81f1f817bf5a3fb50deef3838540ea3a77ebcdc363f93011041781",
+      "phi_kraken_memory_aureon.json": "313d4f1c119ab4dcd2b9cf8113fa096f186f500df9895e5cda70f9f106b73f00",
+      "phi_state_ultima.json": "3a83f137cf9da7236641173b5e543c96419105772d4b96a51c7de93c3e06b5fe",
+      "phi_brain_ultima.json": "a6d20a8a6530e4ee75ddde1dc4e6f2fe326f22dfb5c4f111ed7460ccb643660d",
+      "phi_brain_omega.json": "8ff8c3d995697860a0ba8b2ff3eefe34dd7563183d5ca80c2f527157f364d9b5",
+      "phi_diamond.json": null
+    },
+    "identity_hashes_match_previous_evidence": {
+      "phi_state_omega.json": true,
+      "phi_state_aureon.json": true
+    }
+  },
+  "live_path_static_audit": {
+    "file": "phi_live_path_static_audit.json",
+    "sha256": "96fc18a1e68762b8867ca1faef04c323e7a4b7fd1829e6d9f159a9da5dc155ce",
+    "remaining_static_rules": 5,
+    "removed_static_rules": 1,
+    "ear_verification": "Pending Tyree ears; Buffy cannot hear physically. Health field says: Tyree ears, screen, and hands verify physical silence and voice."
+  },
+  "live_path_fixes_this_movement": [
+    "TON 618 partial snapshot memory leak fixed: recent 5s tail, coalesced queue, 34s whole-turn close; 5,277 MB WS / 19,309 MB private runaway became 79-83 MB WS / 535-541 MB private over 25 s",
+    "Removed dead canned TON 618 diamond style block _LOCAL_DIAMOND_STYLES/_local_diamond_line; no callers existed",
+    "Ollama keep_alive 5m; idle model unload; relay rebuilt earlier with matching hashes",
+    "Earlier echo guard fix retained: real playback RMS, auto_busy silence, echo-tail reset 0.45s; TON 618 auto loop guard disabled"
+  ],
+  "tests": {
+    "phi_memory_floor.py self_test": {
+      "ok": true,
+      "checks": 9
+    },
+    "test_pc_listening_path.py": {
+      "result": "OK",
+      "count": 4,
+      "exit_code": 0
+    },
+    "test_aureon_continuity_engine.py": {
+      "result": "OK",
+      "count": 13,
+      "exit_code": 0
+    },
+    "test_willow_golden_path.py": {
+      "result": "OK standalone",
+      "count": 3,
+      "exit_code": 0,
+      "note": "one timing assertion flaked once under load, then passed standalone 3/3"
+    },
+    "test_device_streaming_paths.py": {
+      "exit_code": 0,
+      "note": "all five lanes streaming sentence chunks and exact word resume; wrong name silent"
+    },
+    "py_compile": {
+      "files": [
+        "ton618_pc_app.py",
+        "relay.py",
+        "phi_willow_golden_path.py"
+      ],
+      "exit_code": 0
+    }
+  },
+  "ear_verification": "Pending Tyree ears; Buffy cannot hear physically. Health field says: Tyree ears, screen, and hands verify physical silence and voice.",
+  "rollback_point": "9c9bb711873aa4bea4768de8343e1b77f70f3362",
+  "git": {
+    "branch": "master",
+    "head_before_commit": "9c9bb711873aa4bea4768de8343e1b77f70f3362",
+    "staged_files_exact": [
+      "phi_memory_integrity_evidence.json",
+      "phi_memory_integrity_triage.json",
+      "phi_willow_golden_path.py",
+      "relay.py",
+      "test_guards.py",
+      "ton618_pc_app.py",
+      "ultima_astra_stack/docker-compose.yml",
+      "phi_memory_floor.py",
+      "phi_live_path_static_audit.json",
+      "phi_memory_floor_evidence.json"
+    ],
+    "file_hashes_before_commit": {
+      "phi_memory_integrity_evidence.json": "ba44579181db852133ecebbb66db8958682ca26b62e74a58f43b722ca450b8a7",
+      "phi_memory_integrity_triage.json": "547a90d18501dc8576e6383a83c4fe99e05a81745b8f86c331e8e7a30aeb67cb",
+      "phi_willow_golden_path.py": "0b2eeb2d7958c24bc564ac700b9491e9562283085f3acef271d1fab1939d2ed3",
+      "relay.py": "b834151c50acbc7c752e8f5336b21546400dce4f7c8d8e799321105eac8bef3b",
+      "test_guards.py": "b0310640e335a101874fc9824a3548333973b8cf2f7755bd645ae3b9733b9961",
+      "ton618_pc_app.py": "cbba182697090266f3565d34449dd5e4a19f24d5d02642031c5ed2fd6f378bf8",
+      "ultima_astra_stack/docker-compose.yml": "d9a7a97de0162e766a5e634aaab1df86ed583bed05063d9da4d491081a6a134a",
+      "phi_memory_floor.py": "5c2a0fe5862cbd8e0b31adc90df4aeb620da06a23c5eef55ae7c1c5481b9d8cd",
+      "phi_live_path_static_audit.json": "96fc18a1e68762b8867ca1faef04c323e7a4b7fd1829e6d9f159a9da5dc155ce"
+    },
+    "commit_hash": null,
+    "note": "Commit and push follow this evidence write. Unrelated dirty phi_golden_link.json, phi_shared_heart.json, and .ultima_rollback_commit are not staged."
+  }
+}

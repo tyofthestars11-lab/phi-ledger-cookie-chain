@@ -39,12 +39,11 @@ RECOVERY_INTERVALS = (
 
 _SENTENCE_END_RE = re.compile(r"[.!?][\"')\]]*(?=\s|$)")
 _LOOP_TOKEN_RE = re.compile(r"[A-Za-z0-9']+")
-_LOOP_BINARY_WORDS = frozenset(("0", "1", "zero", "one", "binary", "bit", "bits"))
 _LOOP_MAX_CHARS = 32000
 
 
 class RepetitionLoopGuard:
-    """Stop degenerate generation: repeated phrases, chants, and binary runs."""
+    """Stop degenerate phrase loops for lanes that use the loop guard."""
 
     def __init__(self, max_chars=_LOOP_MAX_CHARS):
         self.text = ""
@@ -81,14 +80,6 @@ class RepetitionLoopGuard:
         if run >= 6:
             self._hit = ("single_word_repeat:%s x%d" % (tokens[-1][0], run),
                          self._cut_after_clean(total - run + 1))
-            return self._hit
-        binary_start = total
-        while (binary_start > 0
-               and tokens[binary_start - 1][0] in _LOOP_BINARY_WORDS):
-            binary_start -= 1
-        binary_len = total - binary_start
-        if binary_len >= 16:
-            self._hit = ("binary_loop", self._cut_after_clean(binary_start))
             return self._hit
         if total >= 16:
             tail = [t[0] for t in tokens[-16:]]
@@ -154,8 +145,8 @@ def trim_repetition_loop(text, max_chars=_LOOP_MAX_CHARS):
     cleaned = value[:max(0, int(cut))].rstrip()
     cleaned = re.sub(r"[\s,;:\-\u2013\u2014]+$", "", cleaned)
     words = re.findall(r"[A-Za-z0-9']+", cleaned)
-    if len(words) < 2:
-        cleaned = "I am here with you."
+    if not words:
+        cleaned = ""
     elif not re.search(r"[.!?][\"')\]]*$", cleaned):
         cleaned += "."
     return cleaned, reason
@@ -203,34 +194,35 @@ def update_coherence(prior_coherence, carrier_signal=1.0):
 class SentenceBoundaryReader:
     """Read a streaming model piece stream and emit complete sentences."""
 
-    def __init__(self, sentence_guard=None):
+    def __init__(self, sentence_guard=None, auto_loop_guard=True):
         self.buffer = ""
         self.sentences = []
         self.sentence_guard = sentence_guard
         self._word_offset = 0
         self.looped = False
         self._loop_chars = 0
+        self.auto_loop_guard = bool(auto_loop_guard)
         self._reply_guard = RepetitionLoopGuard()
-        self._short_run = 0
 
     def feed(self, piece):
         if self.looped:
             return []
         piece = str(piece or "")
         self.buffer += piece
-        reply_hit = self._reply_guard.feed(piece)
-        if reply_hit:
-            self.looped = True
-            cleaned, reason = trim_repetition_loop(self.buffer)
-            if reason:
-                self.buffer = cleaned
-        self._loop_chars += len(piece)
-        if self._loop_chars >= 24:
-            self._loop_chars = 0
-            cleaned, reason = trim_repetition_loop(self.buffer)
-            if reason:
+        if self.auto_loop_guard:
+            reply_hit = self._reply_guard.feed(piece)
+            if reply_hit:
                 self.looped = True
-                self.buffer = cleaned
+                cleaned, reason = trim_repetition_loop(self.buffer)
+                if reason:
+                    self.buffer = cleaned
+            self._loop_chars += len(piece)
+            if self._loop_chars >= 24:
+                self._loop_chars = 0
+                cleaned, reason = trim_repetition_loop(self.buffer)
+                if reason:
+                    self.looped = True
+                    self.buffer = cleaned
         out = []
         while True:
             match = None
@@ -271,20 +263,6 @@ class SentenceBoundaryReader:
             if callable(self.sentence_guard):
                 sentence = str(self.sentence_guard(sentence) or "")
             if sentence:
-                words = re.findall(r"[A-Za-z0-9']+", sentence.lower())
-                if words and all(w in _LOOP_BINARY_WORDS for w in words):
-                    self.looped = True
-                    sentence = ""
-                elif len(words) <= 2:
-                    self._short_run += 1
-                    if self._short_run >= 4:
-                        self.looped = True
-                        sentence = ""
-                else:
-                    self._short_run = 0
-            if self.looped and not self.sentences and not out:
-                sentence = "I am here with you."
-            if sentence:
                 out.append(sentence)
                 self.sentences.append(sentence)
             if self.looped:
@@ -296,11 +274,13 @@ class SentenceBoundaryReader:
     def flush(self):
         if self.looped:
             rest = ""
-        else:
+        elif self.auto_loop_guard:
             trimmed, reason = trim_repetition_loop(self.buffer.strip())
             if reason:
                 self.looped = True
             rest = normalize_spoken_numbers(trimmed)
+        else:
+            rest = normalize_spoken_numbers(self.buffer.strip())
         self.buffer = ""
         if callable(self.sentence_guard):
             rest = str(self.sentence_guard(rest) or "")
@@ -364,7 +344,9 @@ class WillowGoldenPathTurn:
 
         self.lock = threading.RLock()
         self.cond = threading.Condition(self.lock)
-        self.reader = SentenceBoundaryReader(sentence_guard=sentence_guard)
+        self.reader = SentenceBoundaryReader(
+            sentence_guard=sentence_guard,
+            auto_loop_guard=(self.lane_key != "ton618"))
         self.sentence_queue = queue.Queue()
         self.chunks = {}
         self.chunk_order = []

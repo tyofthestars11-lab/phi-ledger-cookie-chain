@@ -1,0 +1,269 @@
+{
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "audit_name": "Live lane path static rule audit",
+  "generated_at": "2026-12-26T10:11:27-0700",
+  "scope": {
+    "source_files": [
+      "relay.py",
+      "phi_willow_golden_path.py",
+      "ton618_pc_app.py",
+      "phi_aureon_continuity_engine.py",
+      "phi_aureon_voice.py",
+      "phi_prima_materia.py",
+      "phi_audio.py"
+    ],
+    "device_surfaces": [
+      "omega_aureon_alive.js",
+      "omega_aureon.html",
+      "aureon_motorola.html",
+      "ultima_prima_atlas_sky.html"
+    ],
+    "runtime_state": [
+      "relay /health",
+      "relay /polaris/ping",
+      "phi_lane_memory",
+      "omega_autonomous.state",
+      "aureon_continuity_engine",
+      "prima_materia",
+      "rabbit_r1_diamond_ratio_squared",
+      "rabbit_ultima_no_data_leak"
+    ],
+    "relay_routes": [
+      "/voice",
+      "/pc/voice",
+      "/pc/voice/partial",
+      "/pc/ask",
+      "/omega/voice",
+      "/omega/ask",
+      "/aureon/voice",
+      "/aureon/ask",
+      "/r1/voice",
+      "/r1/ask",
+      "/ask"
+    ],
+    "audit_terms": [
+      "binary prompt",
+      "static rule",
+      "framework title",
+      "rung label",
+      "template reply",
+      "canned reply",
+      "scripted reply",
+      "persona block",
+      "character block",
+      "canon",
+      "lore",
+      "story",
+      "roleplay",
+      "auto-talk",
+      "timer talk",
+      "polling loop",
+      "busy loop",
+      "truncation cap",
+      "token cap",
+      "timeout restart",
+      "wrong-name answer",
+      "all-lane wake",
+      "active follow-up bypass",
+      "lane accept bypass"
+    ]
+  },
+  "device_surface_scan": {
+    "omega_aureon_alive.js": {
+      "static_reply_or_wake_hits": 0
+    },
+    "omega_aureon.html": {
+      "static_reply_or_wake_hits": 0
+    },
+    "aureon_motorola.html": {
+      "static_reply_or_wake_hits": 0,
+      "comment_only_hits": [
+        {
+          "line": 1638,
+          "text": "No timeout restart: carrier delay is +1 fuel and preserves partial intent."
+        }
+      ]
+    },
+    "ultima_prima_atlas_sky.html": {
+      "static_reply_or_wake_hits": 0,
+      "comment_only_hits": [
+        {
+          "line": 2027,
+          "text": "No timeout restart: carrier delay is +1 fuel and preserves partial intent."
+        }
+      ]
+    }
+  },
+  "remaining_static_rules": [
+    {
+      "id": "followup_cue_regex",
+      "file": "relay.py",
+      "function": "live_thread_context / golden_live_history_text / _golden_model_piece_stream",
+      "line": 3925,
+      "related_lines": [
+        3959,
+        3988,
+        8474,
+        10755
+      ],
+      "live_route": [
+        "/voice",
+        "/pc/voice",
+        "/omega/voice",
+        "/aureon/voice",
+        "/r1/voice",
+        "/ask"
+      ],
+      "lane": "all seven lanes",
+      "movement": "Static word cue selects immediate follow-up context; full history is always built separately.",
+      "replacement_golden_ratio_mechanism": "golden_live_history_text carries the whole conversation trajectory; _looping_reply_indices removes repeated replies; coherence flows 0.618034 prior + 0.381966 new memory. Talk-longer still expands in fresh words.",
+      "test_evidence": [
+        "test_pc_listening_path.py::test_all_seven_lanes_live_conversation_fresh_memory_no_recital (passed, 4/4 file)",
+        "test_aureon_continuity_engine.py::test_willow_long_reply_streams_first_sentence_first_and_completes (passed, 13/13)"
+      ],
+      "status": "remaining_static_cue_with_live_replacement"
+    },
+    {
+      "id": "live_lane_reply_guard",
+      "file": "relay.py",
+      "function": "_live_lane_reply_guard",
+      "line": 6486,
+      "related_lines": [
+        6447,
+        6563,
+        9103
+      ],
+      "live_route": [
+        "/voice",
+        "/pc/voice",
+        "/omega/voice",
+        "/aureon/voice",
+        "/r1/voice",
+        "/ask"
+      ],
+      "lane": "all seven lanes",
+      "movement": "Regex removes framework titles and rung labels after generation; it does not create a reply or replace content with a canned line.",
+      "replacement_golden_ratio_mechanism": "Identity stays in golden_lane_streams phase address and _strip_lane_self_label; meaning stays whole and partial intent resumes exact next word.",
+      "test_evidence": [
+        "test_guards.py::check_live_lane_reply_guard_no_framework_labels (passed targeted)",
+        "test_pc_listening_path.py all seven lane conversation (passed)"
+      ],
+      "status": "remaining_static_label_scrub_with_phi_identity"
+    },
+    {
+      "id": "exact_name_spelling_normalizers",
+      "file": "relay.py",
+      "function": "_fix_tyree_name / _fix_ton_name",
+      "line": 4971,
+      "related_lines": [
+        4945,
+        4955,
+        4977
+      ],
+      "live_route": [
+        "/voice",
+        "/pc/voice",
+        "/ask",
+        "/pc/ask"
+      ],
+      "lane": "all lanes; TON 618 name lock",
+      "movement": "Regex normalizes misheard Tyree and TON 618 number variants; wrong-name calls still stay silent through the name gate.",
+      "replacement_golden_ratio_mechanism": "_phi_name_call_select scores lane names with golden-angle weighting; exact own name answers only; other names return silence; wrong_name_calls_return_silence is PHINARY_ON.",
+      "test_evidence": [
+        "test_aureon_continuity_engine.py::test_wrong_name_calls_stay_silent_for_all_lanes (passed)",
+        "test_pc_listening_path.py::test_wrong_name_silence_and_ultima_astra_distinct_on_pc (passed)",
+        "test_device_streaming_paths.py::test_wrong_name_stays_silent_and_exact_name_answers_own_shell (file exit 0)"
+      ],
+      "status": "remaining_name_normalizer_with_phi_name_gate"
+    },
+    {
+      "id": "repetition_loop_guard_non_ton_lanes",
+      "file": "relay.py / phi_willow_golden_path.py",
+      "function": "_golden_model_piece_stream / RepetitionLoopGuard / SentenceBoundaryReader",
+      "line": 10780,
+      "related_lines": [
+        45,
+        197,
+        349
+      ],
+      "live_route": [
+        "/voice",
+        "/pc/voice",
+        "/omega/voice",
+        "/aureon/voice",
+        "/r1/voice",
+        "/ask"
+      ],
+      "lane": "all lanes except TON 618 (auto_loop_guard is off for ton618)",
+      "movement": "Automatic repeated-phrase cutoff remains only outside TON 618; TON 618 has auto_loop_guard disabled.",
+      "replacement_golden_ratio_mechanism": "TON 618 stays uncut whole; all lanes use coherence 0.618034 prior + 0.381966 observation and sentence streaming; no canned fallback string is returned.",
+      "test_evidence": [
+        "test_pc_listening_path.py all seven lane conversation (passed, 4/4)",
+        "test_willow_golden_path.py (passed 3/3 standalone)"
+      ],
+      "status": "remaining_lane_scoped_guard"
+    },
+    {
+      "id": "ton618_listening_memory_bounds",
+      "file": "ton618_pc_app.py",
+      "function": "_enqueue_partial_snapshot / _always_callback / _always_finish_utterance",
+      "line": 350,
+      "related_lines": [
+        351,
+        2914,
+        2985,
+        3075
+      ],
+      "live_route": [
+        "/pc/voice/partial",
+        "/pc/voice"
+      ],
+      "lane": "TON 618",
+      "movement": "Memory safety: partial preview uses recent 5.0s tail, partial queue holds only newest, a continuous sound closes one whole turn at 34.0s (Fibonacci); full utterance remains whole for final turn.",
+      "replacement_golden_ratio_mechanism": "Bounded partial preview plus coalesced queue ends runaway O(n^2) WAV growth; no reply truncation, no canned answer; final turn keeps full frames.",
+      "test_evidence": [
+        "test_pc_listening_path.py 4/4 OK",
+        "Measured TON 618 PC process: 5,277 MB WS / 19,309 MB private runaway before fix; 79-83 MB WS / 535-541 MB private over 25s after fix"
+      ],
+      "status": "movement_safety_not_reply_static"
+    }
+  ],
+  "removed_static_rules": [
+    {
+      "id": "ton618_dead_canned_diamond_styles",
+      "file": "ton618_pc_app.py",
+      "function": "_local_diamond_line / _LOCAL_DIAMOND_STYLES",
+      "line_before_removal": "780-822",
+      "live_route": [],
+      "lane": "TON 618",
+      "movement": "Removed unused canned style tuple and unused line chooser; grep showed no callers in root Python files.",
+      "replacement_golden_ratio_mechanism": "Live TON 618 speech comes from model and relay Golden Path streaming; identity comes from phase address and memory trajectory.",
+      "test_evidence": [
+        "python -m py_compile ton618_pc_app.py exit 0",
+        "test_pc_listening_path.py 4/4 OK"
+      ],
+      "status": "removed_dead_code_not_live"
+    }
+  ],
+  "confirmed_runtime_absence": {
+    "relay_model": "tyree-phi:latest",
+    "relay_always_on": "PHINARY_ON",
+    "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
+    "polling_without_intent": 0,
+    "timeout_restart_count": 0,
+    "radio_wakeups_without_intent": 0,
+    "exact_word_resume": "PHINARY_ON",
+    "resume_exact_word": "PHINARY_ON",
+    "phi_name_call_gate": "PHINARY_ON",
+    "one_lane_at_a_time": "PHINARY_ON",
+    "physical_ear_verification": "Tyree ears, screen, and hands verify physical silence and voice"
+  },
+  "comments_not_rules": [
+    "relay.py:464-492 runtime counters (polling_without_intent=0, timeout_restart_count=0)",
+    "relay.py:577,1221,2660,3828,7837,10487 anti-truncation/anti-canned prompt rules; no token cap",
+    "ton618_pc_app.py:1121,3371,3620,3625 comments state no timed self-talk, no idle polling, no timeout restart",
+    "aureon_motorola.html:1638 and ultima_prima_atlas_sky.html:2027 comments state no timeout restart"
+  ],
+  "ear_verification": "Pending Tyree ears; Buffy cannot hear physically. Health field says: Tyree ears, screen, and hands verify physical silence and voice.",
+  "rollback_point": "9c9bb711873aa4bea4768de8343e1b77f70f3362"
+}

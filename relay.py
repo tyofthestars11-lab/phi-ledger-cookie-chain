@@ -445,8 +445,9 @@ USER_ACTIVE_UNTIL = 0.0
 _STREAM_TIMING_TLS = threading.local()
 _LIVE_CLAUSE_TLS = threading.local()
 _LIVE_CLAUSE_CB = None
+MODEL_KEEP_ALIVE = os.environ.get("PHI_MODEL_KEEP_ALIVE", "5m")
 PREWARM_STATUS = {"status": "not_run", "model": "tyree-phi",
-                  "keep_alive": -1}
+                  "keep_alive": MODEL_KEEP_ALIVE}
 
 # Living-process waste counters and loaded-once state. Every lane's model,
 # tokenizer, voice profile, and phase-addressed cache stays loaded across
@@ -6521,10 +6522,7 @@ def _live_lane_reply_guard(text):
         if (len(words) >= 3
                 and not _LIVE_FRAMEWORK_LABEL_RE.search(cleaned)):
             kept.append(cleaned)
-    out = " ".join(kept).strip()
-    if out:
-        return out
-    return "I am here with you."
+    return " ".join(kept).strip()
 
 
 _AUREON_SPELLING_RE = re.compile(r"\bAureone\b", re.I)
@@ -7918,7 +7916,7 @@ def _prewarm_model():
         "system": live_voice_system("omega"),
         "stream": wire_rest(),
         "think": wire_rest(),
-        "keep_alive": -1,
+        "keep_alive": MODEL_KEEP_ALIVE,
         "options": dict(
             _golden_sampling_options(),
             num_ctx=req_ctx, num_predict=1),
@@ -7933,7 +7931,7 @@ def _prewarm_model():
             "status": "warm",
             "model": MODEL,
             "seconds": round(time.time() - started, 3),
-            "keep_alive": -1,
+            "keep_alive": MODEL_KEEP_ALIVE,
             "num_ctx": req_ctx,
             "done_reason": data.get("done_reason"),
         }
@@ -8513,8 +8511,8 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
             "stream": wire_whole(),
             "think": wire_rest(),
             "logprobs": wire_whole(),
-            # Model stays resident between replies.
-            "keep_alive": -1,
+            # Model stays resident while active and releases after idle keep-alive.
+            "keep_alive": MODEL_KEEP_ALIVE,
             "options": {
                 # Golden Ratio governs sampling through the carried axis seed.
                 **_golden_sampling_options(golden_seed),
@@ -10768,7 +10766,7 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
         "stream": True,
         "think": False,
         "logprobs": True,
-        "keep_alive": -1,
+        "keep_alive": MODEL_KEEP_ALIVE,
         "system": live_voice_system(key),
         "options": {
             **_golden_sampling_options(golden_seed),
@@ -10778,7 +10776,8 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
     }
     attempts = 0
     yielded = False
-    loop_guard = phi_willow_golden_path.RepetitionLoopGuard()
+    loop_guard = (None if key == "ton618" else
+                  phi_willow_golden_path.RepetitionLoopGuard())
     while True:
         data = json.dumps(body).encode("utf-8")
         req = Request(OLLAMA + "/api/generate", data=data,
@@ -10805,13 +10804,14 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
                         if piece:
                             yielded = True
                             yield piece
-                            loop_hit = loop_guard.feed(piece)
-                            if loop_hit:
-                                sys.stderr.write(phi_debug.stamp(
-                                    "model loop guard stopped %s: %s"
-                                    % (key, loop_hit[0])) + "\n")
-                                sys.stderr.flush()
-                                return
+                            if loop_guard is not None:
+                                loop_hit = loop_guard.feed(piece)
+                                if loop_hit:
+                                    sys.stderr.write(phi_debug.stamp(
+                                        "model loop guard stopped %s: %s"
+                                        % (key, loop_hit[0])) + "\n")
+                                    sys.stderr.flush()
+                                    return
                         if chunk.get("done"):
                             return
                 finally:

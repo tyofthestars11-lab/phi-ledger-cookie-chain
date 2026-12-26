@@ -18,6 +18,7 @@ services:
       PHI_GITHUB_USER: "${PHI_GITHUB_USER:-x-access-token}"
       PHI_OMEGA_VOICE_STORE: "/app/omega_state/voice_choice.json"
       PHI_LANE_MEMORY_DIR: "/app/omega_state/phi_memory"
+      PHI_MODEL_KEEP_ALIVE: "${PHI_MODEL_KEEP_ALIVE:-5m}"
     volumes:
       - ../willow_stuff/voices:/app/willow_stuff/voices:ro
       - ../willow_stuff/omega_state:/app/omega_state
@@ -27,7 +28,7 @@ services:
     restart: unless-stopped
     # Ollama runs as the native Windows app, not as a Compose service, so a
     # Compose depends_on service_healthy edge cannot name it. The relay keeps
-    # tyree-phi resident with keep_alive -1 and reports its own health here.
+    # tyree-phi warm during use and releases it after 5 minutes idle.
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; d=urllib.request.urlopen('http://127.0.0.1:8088/health?light=1',timeout=10).read(); sys.exit(0 if b'PHINARY_ON' in d else 1)"]
       interval: 11s
