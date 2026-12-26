@@ -297,12 +297,14 @@
       "blocked_motor_log_line": "MOVE_HOLD",
       "gate_log_line": "AUTONOMY_GATE",
       "workspace_gitignored": true,
-      "workspace_note": "workspace/ is gitignored by project convention; loop edits are on disk for the local movement loop and wake lanes, not in the pushed commit.",
+      "workspace_note": "workspace/ is gitignored by project convention; the three gate-wired loop files were force-added and pushed so the wiring survives a clone.",
       "files": [
         "workspace/ebo-phi-roam.py",
         "workspace/hey-ebo-phithon.py",
         "workspace/hey-ebo.py"
-      ]
+      ],
+      "loop_files_force_added_to_git": true,
+      "tracked_in_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1"
     },
     "exact_yes_gate": {
       "ok": "PHINARY_ON",
@@ -2699,18 +2701,20 @@
   "git": {
     "implementation_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
     "rollback_commit": "2cbaf5f13a33f495bc98a15d9e32d37bc24fce44",
-    "origin_master_at_capture": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
-    "origin_pc_main_at_capture": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
+    "origin_master_at_capture": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
+    "origin_pc_main_at_capture": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
     "push_verified_at_capture": true,
     "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
     "evidence_commit_note": "this evidence file is committed and pushed after capture",
     "prior_implementation_commit": "4132de4d96012f6f780ba0572100181f0a909db8",
     "implementation_commits": [
       "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
-      "1cf18b34e4bc17eba45121104a74b710d1ad1e74"
+      "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
+      "7db52d65cfbd79b4bfa807b63a00a1384a6984a1"
     ],
     "module_and_tests_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
-    "relay_compact_health_commit": "1cf18b34e4bc17eba45121104a74b710d1ad1e74"
+    "relay_compact_health_commit": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
+    "loop_files_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1"
   },
   "blockers": [
     "EBO_MCP_TOKEN is not stored in the Relay container environment; live probe used inline env only. Live /health inventory stays probe-disabled until EBO_MCP_TOKEN is set externally.",
@@ -2846,11 +2850,13 @@
     "blocked_motor_log_line": "MOVE_HOLD",
     "gate_log_line": "AUTONOMY_GATE",
     "workspace_gitignored": true,
-    "workspace_note": "workspace/ is gitignored by project convention; loop edits are on disk for the local movement loop and wake lanes, not in the pushed commit.",
+    "workspace_note": "workspace/ is gitignored by project convention; the three gate-wired loop files were force-added and pushed so the wiring survives a clone.",
     "files": [
       "workspace/ebo-phi-roam.py",
       "workspace/hey-ebo-phithon.py",
       "workspace/hey-ebo.py"
-    ]
+    ],
+    "loop_files_force_added_to_git": true,
+    "tracked_in_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1"
   }
 }
