@@ -290,8 +290,18 @@ class WillowGoldenPathTurn:
         except Exception as exc:
             with self.cond:
                 self.error = str(exc)[:240]
+                self.full_reply_text = self.full_reply_text or " ".join(
+                    self.reader.sentences)
                 self.generation_complete = True
                 self.full_reply_complete_at = self.clock()
+                final_index = self._pending_final_sentence_index
+                if final_index is None:
+                    final_index = self._last_emitted_sentence_index
+                self._pending_final_sentence_index = final_index
+                final_seq = (int(final_index) + 1
+                             if final_index is not None else None)
+                if final_seq is not None and final_seq in self.chunks:
+                    self.chunks[final_seq]["final_sentence"] = True
                 self.cond.notify_all()
             self.sentence_queue.put(self._sentinel)
 
@@ -340,6 +350,11 @@ class WillowGoldenPathTurn:
             if item is self._sentinel:
                 with self.cond:
                     self.tts_complete = True
+                    if self.chunks and self.chunk_order:
+                        last_seq = max(self.chunk_order)
+                        if not any(c.get("final_sentence")
+                                   for c in self.chunks.values()):
+                            self.chunks[last_seq]["final_sentence"] = True
                     self.cond.notify_all()
                 return
             self._synthesize_sentence(item)
@@ -505,6 +520,14 @@ class WillowGoldenPathTurn:
                             for s in range(1, seq + 1))):
                 self.complete = True
                 self.final_completion_at = now
+            if (not self.complete and self.generation_complete
+                    and self.tts_complete and self.chunks):
+                last_seq = max(self.chunks.keys())
+                if (seq == last_seq and all(s in self.acknowledgements
+                                            for s in self.chunks)):
+                    self.chunks[last_seq]["final_sentence"] = True
+                    self.complete = True
+                    self.final_completion_at = now
             self.cond.notify_all()
             return self.ack_response(chunk, now)
 

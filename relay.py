@@ -13680,9 +13680,25 @@ class Handler(BaseHTTPRequestHandler):
                     room_set("tyree", "speaking", heard_lane, target=key)
                     _on_moto_full = _golden_full_reply_callback(
                         key, heard_lane, target="tyree")
-                    _turn, _first_chunk = _golden_device_turn_start(
-                        key, heard_lane, device_path="/moto/voice",
-                        on_full_reply=_on_moto_full)
+                    _turn = _first_chunk = None
+                    _turn_attempt = 0
+                    while True:
+                        try:
+                            _turn, _first_chunk = _golden_device_turn_start(
+                                key, heard_lane, device_path="/moto/voice",
+                                on_full_reply=_on_moto_full)
+                            break
+                        except Exception as _turn_exc:
+                            if (_turn_attempt < 2
+                                    and _is_transport_failure(_turn_exc)):
+                                _turn_attempt += 1
+                                self.log_message(
+                                    "moto/voice golden retry %s %d after %s",
+                                    key, _turn_attempt,
+                                    str(_turn_exc)[:120])
+                                time.sleep(0.35 * _turn_attempt)
+                                continue
+                            raise
                     extra = {
                         "moto_one_app": True,
                         "moto_shared_carrier": True,

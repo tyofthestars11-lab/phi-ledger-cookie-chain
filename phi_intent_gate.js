@@ -393,6 +393,32 @@
           if (Number(rows[i].sequence) === Number(seq)) { found = rows[i]; break; }
         }
         if (found) return fetchNext(seq);
+        var genDone = status && (status.generation_complete === true ||
+          _isTrue(status.generation_complete));
+        var ttsDone = status && (status.tts_complete === true ||
+          _isTrue(status.tts_complete));
+        var streamComplete = status && (status.complete === true ||
+          _isTrue(status.complete));
+        if (ttsDone || streamComplete || (genDone && status && status.error)) {
+          // The relay has no more chunks for this turn. Finish cleanly so the
+          // speaker gate and listening state never stay stuck waiting.
+          st.complete = true;
+          st.final_completion_at = st.final_completion_at || (Date.now() / 1000);
+          if (options.onComplete) {
+            options.onComplete({
+              turn_id: turnId,
+              lane: st.lane,
+              acknowledgements_order: st.acknowledgements_order.slice(),
+              playback_order: st.playback_order.slice(),
+              restart_count: 0,
+              resume_word: st.resume_word,
+              final_completion_at: st.final_completion_at,
+              complete: true,
+              ended_without_final_chunk: true
+            });
+          }
+          return st;
+        }
         return _sleep(40).then(function(){
           if (isCancelled()) throw new Error('cancelled');
           return waitForChunk(seq);

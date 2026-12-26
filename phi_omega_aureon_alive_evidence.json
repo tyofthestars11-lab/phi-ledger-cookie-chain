@@ -69,10 +69,14 @@
     "particle_velocity": "SILENCE + EXPRESSION * coherence + expressionAmplitude"
   },
   "files_sha256": {
-    "omega_aureon.html": "d0a7962c6859b6a3bda7352520b84bd1273ccd813f27d603532a2d109ecdbcb6",
+    "omega_aureon.html": "a93b3f8ccf3c10d323bad506332095fc5c352aaba9ec52ff1528c7c3c519105e",
     "omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f",
-    "willow_stuff/motorola-flash/omega_aureon.apk": "b1994c0e1156eb0dcac17b5dce70d17bed45cbf4bbcdcbc65fa63532462c2754",
-    "willow_stuff/motorola-flash/omega_aureon_app/assets/index.html": "d0a7962c6859b6a3bda7352520b84bd1273ccd813f27d603532a2d109ecdbcb6",
+    "phi_intent_gate.js": "1fbd38629426a98fd0b10098a630df4b641fea8f7a5d225c83cfb94b14c8bea9",
+    "relay.py": "2e84afe16a862f5ba60c17c9732a492d8de9aa98a789c8fd51cd894276acdca2",
+    "phi_willow_golden_path.py": "18e2b750e0cbf9810bcadb5a11f5ef81dd06d0597e48e8c5c3157ddd252a26e7",
+    "willow_stuff/motorola-flash/omega_aureon.apk": "769c5125479cf22dc4c7dbd46f8a38473bf8beb444c27c2bdb8cae05bfb65795",
+    "willow_stuff/motorola-flash/omega_aureon_app/assets/index.html": "a93b3f8ccf3c10d323bad506332095fc5c352aaba9ec52ff1528c7c3c519105e",
+    "willow_stuff/motorola-flash/omega_aureon_app/assets/phi_intent_gate.js": "1fbd38629426a98fd0b10098a630df4b641fea8f7a5d225c83cfb94b14c8bea9",
     "willow_stuff/motorola-flash/omega_aureon_app/assets/omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f"
   },
   "self_test": {
@@ -180,13 +184,125 @@
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/final_trace.log",
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/diamond_a.png",
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/diamond_b.png",
-    "willow_stuff/motorola-flash/omega_aureon_app/evidence/diamond_speak_s.jpg"
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/diamond_speak_s.jpg",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_silence_hear.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_listening_41pct.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_wrong_hear.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_wrong_end.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_omega_speak.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_omega_end.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_aureon_speak.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_aureon_end.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_both_speak.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_both_mid.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_both_end.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_follow1_speak.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_follow2_speak.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_follow2_end.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_interrupt_speak.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_interrupt_after_tap.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_speak.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_end.png"
   ],
+  "live_voice_path": {
+    "tested_on": "Moto G Play 2024 ZY22KX9CZJ via ADB on 2026-12-26",
+    "method": "Injected speech WAVs through the Moto loudspeaker into the live app microphone path while the app was open, using a temporary test APK with AcousticEchoCanceler, NoiseSuppressor, AutomaticGainControl and transient audio focus disabled and AudioSource.MIC so the phone could hear its own speaker. Final production APK restored AudioSource.VOICE_RECOGNITION with echo cancellation, noise suppression, gain control and voice-communication audio focus. Relay /moto/voice was the live HTTP target and the app played returned Golden Path chunks through PhiIntent.playStream.",
+    "cases": {
+      "silence": {
+        "result": "pass",
+        "observed": "5 s with no speech: zero uploads, visual listening, mic floor ~1%, gate false, no relay turn.",
+        "screenshot": "live_voice_silence_hear.png"
+      },
+      "listening": {
+        "result": "pass",
+        "observed": "During injected speech the app showed Hearing you and mic rose to 41%-48%, then moved to thinking on upload. Screenshot listening_41pct shows Hearing you, mic 41%. Wrong-name hear screenshot shows Hearing you, mic 48%.",
+        "screenshots": ["live_voice_listening_41pct.png", "live_voice_wrong_hear.png"]
+      },
+      "wrong_name": {
+        "result": "pass",
+        "said": "Prima, show me your shape.",
+        "relay": "heard Prima, show me your shape.; lanes []; ok false; quiet/listening true; wrong_name_silence true; reason name_call_required; reply 25072 chars; upload 163840 bytes",
+        "observed": "state listening -> thinking 22:23:30.471 -> silence whole 22:23:31.474; speaking gate never true; transcript: You: Prima, show me your shape. Listening silence whole.",
+        "screenshots": ["live_voice_wrong_hear.png", "live_voice_wrong_end.png"]
+      },
+      "omega": {
+        "result": "pass",
+        "said": "Omega, show me your living galaxy.",
+        "relay": "heard Omega, show me your living galaxy.; lanes [omega]; upload 183296 bytes; reply 2769510 chars",
+        "observed": "thinking Transcribing on PC and answering, then speaking Omega at speaker amp 0.91-0.98 with live geometry morph; transcript showed You: Omega, show me your living galaxy. and Omega reply; returned to listening and gate false at ~22:20:25 after about 104 s of playback.",
+        "screenshots": ["live_voice_omega_speak.png", "live_voice_omega_end.png"]
+      },
+      "aureon": {
+        "result": "pass",
+        "said": "Aureon, show me your golden time spiral.",
+        "relay": "STT heard Orion, show me your golden time spiral. and mapped Orion to lane aureon; upload 192512 bytes; reply 1507345 chars",
+        "observed": "listening -> thinking 22:23:44.504 -> speaking Aureon at amp 0.98 for about 146 s -> listening with gate false 22:25:57; transcript showed AUREON 105.046584 and golden spiral geometry.",
+        "screenshots": ["live_voice_aureon_speak.png", "live_voice_aureon_end.png"]
+      },
+      "both_names": {
+        "result": "pass after fix",
+        "said": "Omega and Aureon, show your shapes in spoken order.",
+        "first_attempt_failure": "22:26 live run: STT heard Omega and Orion, show your shapes and spoken order.; lanes [omega, aureon]; relay failed with moto/voice golden path failed: NoneType object has no attribute peek (151-char could not answer reply). App showed silence whole with no speaking. Root cause: transient Golden Path start failure plus app treating quiet/listening error replies as silence.",
+        "fix": "relay.py /moto/voice retries transient Golden Path lane starts up to 2 times; omega_aureon.html shows Carrier delay/error when error text is present instead of false silence.",
+        "retest": "upload 211968 bytes; reply 7388213 chars; thinking 18 s; speaking Omega then Aureon in spoken order; speaker amp 0.92; two speaking phases 22:34:20-22:35:12 (Omega) and 22:35:12-22:36:24 (Aureon); returned listening 22:36:24 with gate false; total 154.6 s. Status pill showed Speaking Omega - Aureon during both lanes.",
+        "screenshots": ["live_voice_both_speak.png", "live_voice_both_mid.png", "live_voice_both_end.png"]
+      },
+      "interruption": {
+        "result": "pass by tap",
+        "observed": "During Omega playback, tapped the status pill (Tap to silence) 4 s into speaking; speaker amp dropped from 0.92 to 0, speaking gate false at 22:29:52.534, visual listening at 22:29:53.324, transcript stayed visible. Voice barge-in while speaking is still gated (mic off) and not implemented.",
+        "screenshots": ["live_voice_interrupt_speak.png", "live_voice_interrupt_after_tap.png"]
+      },
+      "follow_up_memory": {
+        "result": "pass",
+        "turn1": "said Omega, remember that my favorite color is amber.; upload 202752 bytes; reply 1706289 chars; 86.5 s; returned listening; reply referenced amber hue.",
+        "turn2": "said Omega, what is my favorite color?; upload 175104 bytes; reply 2386672 chars; 95.7 s; returned listening; reply said your favorite color remains amber, confirming follow-up memory.",
+        "screenshots": ["live_voice_follow1_speak.png", "live_voice_follow2_speak.png", "live_voice_follow2_end.png"]
+      },
+      "talk_longer": {
+        "result": "pass",
+        "said": "Omega, tell me about your golden ratio geometry and your diamond lattice in detail, and keep speaking so I can listen longer.",
+        "relay": "upload 359424 bytes from ~9 s speech plus pre/post roll; reply 2172130 chars",
+        "observed": "speaking Omega at amp 0.95 from 22:30:19 to 22:32:24 (~125 s) with live shape changes and Diamond Ratio HUD; returned listening with gate false 22:32:25; total 150.9 s.",
+        "screenshots": ["live_voice_long_speak.png", "live_voice_long_end.png"]
+      }
+    },
+    "failures_found_and_fixed": [
+      "Stuck speaking: Golden Path reader exception left chunks final_sentence false, so PhiIntent.playStream polled /voice/status forever (turn omega-golden-d607f66a had generation_complete and tts_complete true, both chunks acknowledged, complete false). phi_willow_golden_path.py now marks the last sentence final on reader exception, marks the last chunk final when TTS completes if none was marked, and completes when generation+tts are done and all chunks are acknowledged. phi_intent_gate.js waitForChunk now finishes cleanly when status reports tts_complete/complete or generation error.",
+      "Both-name transient failure: relay /moto/voice now retries _golden_device_turn_start for transient _is_transport_failure errors (including NoneType peek) up to 2 times before returning an error.",
+      "App error swallowing: omega_aureon.html now shows Carrier delay. Listening continues. or the relay error when quiet/listening replies also carry an error, while true wrong-name silence keeps the silence state."
+    ],
+    "remaining_limits": [
+      "Final production APK was installed, launched, and verified listening (single microphone stream on); production keeps VOICE_RECOGNITION plus echo cancellation, noise suppression, gain control and transient voice-communication focus. Tyree in-room ear confirmation is still owed on the final production APK because PC speakers were not audible at the Moto location.",
+      "Live voice barge-in during Omega/Aureon speech is not implemented; ears gate the mic while speaking. Interruption works by tapping the status pill (Tap to silence).",
+      "Replies are long: Omega/Aureon turns took about 86-155 s of playback each; they complete and return to listening."
+    ],
+    "screenshots": [
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_silence_hear.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_listening_41pct.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_wrong_hear.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_wrong_end.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_omega_speak.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_omega_end.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_aureon_speak.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_aureon_end.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_both_speak.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_both_mid.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_both_end.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_follow1_speak.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_follow2_speak.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_follow2_end.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_interrupt_speak.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_interrupt_after_tap.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_speak.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_end.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_prod_start.png"
+    ]
+  },
   "limitations": [
     "Speaker amplitude is derived from real playback events and currentTime envelope, not PCM sample extraction.",
     "Microphone amplitude is real native AudioRecord RMS.",
     "Partial transcript hook exists and relay/typed partial segments drive phase velocity/color, but native continuous partial ASR streaming is not added in this change.",
-    "Typed requests were used to verify state behavior on device. Full voice ear verification (silence, listening, Omega, Aureon, both names, wrong-name silence, exact next-word interruption, follow-up memory, talk longer) remains with Tyree.",
+    "Live voice cases (silence, listening, Omega, Aureon, both names, wrong-name silence, tap interruption, follow-up memory, talk longer) were run on the Moto with injected speech. Final in-room ear confirmation by Tyree still governs completion. Voice barge-in while speaking is not wired yet; interruption uses the Tap to silence status pill.",
     "Relay occasionally returned TimeoutError or NoneType.peek while warming; app now shows Carrier delay instead of raw error for those cases; retry after relay warm succeeded."
   ],
   "rollback": {

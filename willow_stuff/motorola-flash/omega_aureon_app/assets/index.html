@@ -1422,12 +1422,19 @@
     if (!d) { setVisualState('error', 'Voice reply arrived unreadable. Listening continues.'); return; }
     if (!okOn(d.ok)) {
       sessionLanes = []; relayEnergy = 0; partialText = ''; partialEnergy = 0;
-      if (okOn(d.quiet) || okOn(d.ignored) || okOn(d.listening)) {
+      var voiceErr = String(d.error || '').trim();
+      if ((okOn(d.quiet) || okOn(d.ignored) || okOn(d.listening)) &&
+          (!voiceErr || okOn(d.wrong_name_silence))) {
         setVisualState('silence', 'Listening silence whole.');
         showWords(d.heard || '', null, 'Listening silence whole.', false);
         setLaneLabel('SILENCE WHOLE');
       } else {
-        setVisualState('error', d.error || 'No answer. Listening continues.');
+        var shownErr = voiceErr || 'No answer. Listening continues.';
+        if (/NoneType|peek|timed out|timeout|could not answer|speech recognition failed/i.test(shownErr)) {
+          shownErr = 'Carrier delay. Listening continues.';
+        }
+        setVisualState('error', shownErr);
+        showWords(d.heard || '', null, shownErr, false);
       }
       updateLiveReadout();
       return;
