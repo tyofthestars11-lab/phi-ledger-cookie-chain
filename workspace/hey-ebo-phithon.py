@@ -187,6 +187,58 @@ def _relay_get(path, params, timeout=60):
         return json.loads(response.read().decode("utf-8", "replace"))
 
 
+def _audio_ear_features(raw_bytes, phi_features=None):
+    try:
+        samples = np.frombuffer(raw_bytes, dtype=np.int16).astype(np.float32) / 32768.0
+        if samples.size == 0:
+            return {}
+        level = float(np.sqrt(np.mean(samples * samples)))
+        n = min(samples.size, 8192)
+        window = samples[:n] * np.hanning(n) if n > 1 else samples[:n]
+        mag = np.abs(np.fft.rfft(window))
+        freqs = np.fft.rfftfreq(n, 1.0 / 16000.0)
+        total = float(mag.sum())
+        centroid = float((freqs * mag).sum() / total) if total > 0 else 0.0
+        pitch = float(freqs[int(np.argmax(mag))]) if mag.size else 0.0
+        if isinstance(phi_features, dict):
+            try:
+                pitch = float(phi_features.get("pitch_hz") or pitch)
+            except Exception:
+                pass
+        return {
+            "level": round(max(0.0, min(1.0, level)), 6),
+            "pitch_hz": round(pitch, 3),
+            "centroid_hz": round(centroid, 3),
+            "duration_s": round(samples.size / 16000.0, 3),
+            "sample_rate": 16000,
+        }
+    except Exception:
+        return {}
+
+
+def hear_cmb_quantum_ears(text, raw_bytes=None, features=None):
+    params = {"name": EBO_ASK_NAME, "transcript": text, "lane": "omega"}
+    feats = features if isinstance(features, dict) else _audio_ear_features(raw_bytes or b"")
+    for key in ("pitch_hz", "centroid_hz", "level", "rms",
+                "duration_s", "sample_rate"):
+        value = (feats or {}).get(key)
+        if value is not None:
+            params[key] = value
+    try:
+        out = _relay_get("/ebo/ears", params, timeout=15)
+        print(
+            "CMB_QUANTUM_EARS", out.get("ok"), out.get("state"),
+            "ears", out.get("cmb_phi_ears"),
+            "coherence", out.get("ear_coherence"),
+            "pitch_hz", out.get("pitch_hz"), "level", out.get("level"),
+            flush=True,
+        )
+        return out
+    except Exception as error:
+        print("CMB_QUANTUM_EARS_ERROR", str(error)[:120], flush=True)
+        return {}
+
+
 def set_eye_animation(state, color=None):
     params = {"name": EBO_ASK_NAME, "state": state}
     if color:
@@ -531,6 +583,8 @@ def listen_whole():
             print(f"HEARD {text}", flush=True)
             if whisper_text and whisper_text != vosk_text:
                 print(f"WHISPER_HEARD {whisper_text}", flush=True)
+            hear_cmb_quantum_ears(
+                text, raw_bytes=raw_utterance, features=features)
             has_wake, remainder = strip_wake(text)
             if has_wake:
                 command = usable_remainder(remainder)
@@ -553,4 +607,5 @@ def listen_whole():
 
 if __name__ == "__main__":
     set_eye_animation("listening")
+    hear_cmb_quantum_ears("", features={})
     listen_whole()

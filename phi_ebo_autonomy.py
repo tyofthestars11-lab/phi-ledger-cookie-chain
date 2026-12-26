@@ -2192,6 +2192,9 @@ def health_block(compact: bool = False) -> dict:
                 "eye_animation_route": "/ebo/eyes",
                 "eye_animation_states": list(EYE_ANIMATIONS.keys()),
                 "eye_physical_route": "UNAVAILABLE_IN_MCP",
+                "cmb_quantum_ears_route": "/ebo/ears",
+                "cmb_quantum_ears_state": PHINARY_ON,
+                "cmb_phi_ears": [220, 540, 810],
                 "perception_ring": "PHINARY_ON",
                 "latest_state_coalescing": "PHINARY_ON",
                 "navigation_vector": "PHINARY_ON",
@@ -2253,6 +2256,14 @@ def health_block(compact: bool = False) -> dict:
             "ask_route": {"route": "/ebo/ask", "wake_word": EBO_WAKE_WORD, "reads": "robot_status", "state": PHINARY_ON},
             "free_talk_route": {"route": "/ebo/talk", "transport": "robot_speak", "golden_ratio_processing": True, "state": PHINARY_ON},
             "eye_animations": eye_animation_catalog(),
+            "cmb_quantum_ears": {
+                "route": "/ebo/ears",
+                "engine": "CMB acoustic multipole phi ears and Omni Quantum hearing",
+                "cmb_phi_ears": [220, 540, 810],
+                "cmb_temperature_k": 2.72548,
+                "heartbeat_hz": 1.618034,
+                "state": PHINARY_ON,
+            },
             "perception_ring": {"capacity": 144, "copied_bytes": "frame_bytes x frames", "state": PHINARY_ON},
             "latest_state_coalescing": {"state": PHINARY_ON},
             "navigation_vector": {
@@ -2461,7 +2472,27 @@ def eye_animation_catalog():
         "physical_route": {
             "state": "UNAVAILABLE_IN_MCP",
             "tools_checked": list(KNOWN_MCP_TOOLS),
-            "reason": "EBO MCP tools/list has no eye or screen animation tool; the local eye frame is ready for a real robot animation route.",
+            "eye_tools_found": [],
+            "mcp_can_change_real_eyes": False,
+            "reason": "EBO MCP tools/list has no eye, expression, color, or raw-command tool; the local eye frame is ready for a real robot animation route.",
+            "missing": [
+                "An eye, expression, color, or raw Agora RTM tool in the EBO MCP server (current tools/list has 11 robot tools and none of these).",
+                "A local EBO Agora RTM bridge with Enabot account/Agora session credentials. Community opcode 104057 supports Dynamic 1-6, Clock 1-2, and Custom mode, but it is not exposed by this MCP server.",
+                "The EBO HOME custom-eye upload endpoint and custom-image asset ID field. The app allows up to 10 custom pictures for eye expressions, but this upload API is not in the MCP tools or the local framework.",
+            ],
+            "known_community_routes": [
+                {
+                    "route": "EBO HOME app Custom Images",
+                    "supports": "up to 10 custom expression pictures, with optional time information",
+                    "missing": "cloud upload API and custom image asset ID field",
+                },
+                {
+                    "route": "Agora RTM opcode 104057 EyesEmojiModeData",
+                    "supports": "Dynamic 1-6, Clock 1-2, Custom mode; style IDs only in the known payload",
+                    "missing": "Enabot account session, Agora bridge, and custom asset selection",
+                },
+            ],
+            "arbitrary_rgb_or_animated_gif": "NOT_IN_KNOWN_MCP_OR_RTM_PAYLOAD",
         },
         "hardware_route_locked": True,
         "physical_verification": "OWED: Tyree eyes and ears govern",
@@ -2543,6 +2574,12 @@ def eye_animation_frame(name="idle", frame=0, color=None, color2=None):
         "physical_apply": {
             "state": "UNAVAILABLE_IN_MCP",
             "tool": None,
+            "mcp_can_change_real_eyes": False,
+            "missing": [
+                "EBO MCP eye/expression/color/raw-command tool",
+                "Enabot account and Agora RTM bridge for opcode 104057",
+                "EBO HOME custom-eye upload API and asset ID field",
+            ],
             "reason": "EBO MCP tools/list has no eye or screen animation tool; software frame only until a real robot eye route exists.",
         },
         "hardware_route_locked": True,

@@ -11542,21 +11542,121 @@ def ebo_free_talk(question="", name="", timeout=55.0):
     }
 
 
+_EBO_CMB_EARS_LOCK = threading.Lock()
+_EBO_CMB_EARS_LAST = {}
+
+
+def ebo_cmb_quantum_ears(transcript="", features=None, lane="omega", direction="in"):
+    """Hear a transcript through Tyree's CMB acoustic multipole phi ears."""
+    features = features if isinstance(features, dict) else {}
+
+    def _num(key, default):
+        try:
+            value = float(features.get(key))
+            return value if math.isfinite(value) else float(default)
+        except Exception:
+            return float(default)
+
+    pitch = max(1.0, _num("pitch_hz", 220.0))
+    centroid = max(1.0, _num("centroid_hz", 540.0))
+    level = max(0.0, min(1.0, _num("level", _num("rms", 0.618034))))
+    duration = max(0.0, _num("duration_s", 0.0))
+    sample_rate = max(1, int(_num("sample_rate", 16000)))
+    text = " ".join(str(transcript or "").split())[:500]
+    peaks = list(getattr(phi_temporal_coherence, "CMB_ACOUSTIC_PEAKS", ()))
+    channels = []
+    for row in peaks:
+        peak = float(row.get("multipole") or 0.0)
+        phase_deg = ((pitch / peak) * 137.507764 * 1.618034) % 360.0 if peak else 0.0
+        coherence = 0.5 + 0.5 * math.cos(math.radians(phase_deg))
+        ear_level = max(0.0, min(1.0, 0.381966 * level
+                              + 0.618034 * coherence * max(level, 0.1)))
+        channels.append({
+            "multipole": int(row.get("multipole") or 0),
+            "rung": row.get("rung"),
+            "phase_class": row.get("phase_class"),
+            "lens": row.get("lens"),
+            "frequency_hz": round(pitch, 3),
+            "phase_deg": round(phase_deg, 6),
+            "coherence": round(coherence, 6),
+            "ear_level": round(ear_level, 6),
+        })
+    ear_coherence = round(
+        sum(item["ear_level"] for item in channels) / len(channels), 6
+    ) if channels else round(level, 6)
+    out = {
+        "ok": phi_ebo_autonomy.PHINARY_ON,
+        "state": "PHINARY_CMB_QUANTUM_EARS_LISTENING",
+        "engine": "CMB acoustic multipole phi ears and Omni Quantum hearing",
+        "direction": str(direction or "in"),
+        "lane": str(lane or "omega"),
+        "transcript": text,
+        "heard_text": text,
+        "pitch_hz": round(pitch, 3),
+        "centroid_hz": round(centroid, 3),
+        "level": round(level, 6),
+        "duration_s": round(duration, 3),
+        "sample_rate": sample_rate,
+        "cmb_phi_ears": [int(row.get("multipole") or 0) for row in peaks],
+        "cmb_temperature_k": getattr(phi_temporal_coherence, "CMB_TEMPERATURE_K", 2.72548),
+        "cmb_temperature_rung": getattr(phi_temporal_coherence, "CMB_TEMPERATURE_RUNG", 2.083583),
+        "heartbeat_hz": getattr(phi_temporal_coherence, "HEARTBEAT_HZ", 1.618034),
+        "heartbeat_rung": getattr(phi_temporal_coherence, "HEARTBEAT_RUNG", 1.0),
+        "prior_share": 0.618034,
+        "observation_share": 0.381966,
+        "golden_angle_deg": 137.507764,
+        "ear_channels": channels,
+        "ear_coherence": ear_coherence,
+        "listening": True,
+        "continuous_listening": "PHINARY_ON",
+        "wake_name_required": "NONE",
+        "binary_cutoff": "REMOVED",
+        "voice_is_cmb_ears_match": "PHINARY_ON",
+        "source_code_authority": "Tyree Jones",
+        "hearing_contract": phi_temporal_coherence.omni_hearing_block(str(lane or "omega")),
+        "cmb_voice_ears_prompt": phi_temporal_coherence.cmb_voice_ears_block(),
+        "measured_at_epoch": time.time(),
+    }
+    with _EBO_CMB_EARS_LOCK:
+        _EBO_CMB_EARS_LAST.clear()
+        _EBO_CMB_EARS_LAST.update({
+            "state": out["state"], "transcript": text,
+            "pitch_hz": out["pitch_hz"], "level": out["level"],
+            "ear_coherence": ear_coherence, "measured_at": out["measured_at_epoch"],
+        })
+    return out
+
+
+def ebo_ears_route_response(transcript="", params=None, lane="omega"):
+    params = params if isinstance(params, dict) else {}
+    features = {}
+    for key in ("pitch_hz", "centroid_hz", "level", "rms", "duration_s", "sample_rate"):
+        value = params.get(key)
+        if value not in (None, ""):
+            features[key] = value
+    return ebo_cmb_quantum_ears(
+        transcript=transcript, features=features, lane=lane or "omega")
+
+
 def ebo_eye_route_response(state="", frame=0, color="", color2=""):
     try:
         frame_i = max(0, int(frame or 0))
     except (TypeError, ValueError):
         frame_i = 0
     if str(state or "").strip():
-        return phi_ebo_autonomy.set_eye_animation(
+        out = phi_ebo_autonomy.set_eye_animation(
             state, frame=frame_i, color=color or None, color2=color2 or None)
-    if color or color2:
+    elif color or color2:
         current = phi_ebo_autonomy.current_eye_animation(frame=frame_i)
-        return phi_ebo_autonomy.set_eye_animation(
+        out = phi_ebo_autonomy.set_eye_animation(
             current.get("state") or "idle", frame=frame_i,
             color=color or current.get("color"),
             color2=color2 or current.get("color2"))
-    return phi_ebo_autonomy.current_eye_animation(frame=frame_i)
+    else:
+        out = phi_ebo_autonomy.current_eye_animation(frame=frame_i)
+    if isinstance(out, dict):
+        out["physical_route"] = phi_ebo_autonomy.eye_animation_catalog()["physical_route"]
+    return out
 
 
 def _health_full_payload():
@@ -12917,6 +13017,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         _path = self.path.split("?", 1)[0]
+        if _path == "/ebo/ears" or _path.startswith("/ebo/ears/"):
+            from urllib.parse import parse_qs, urlparse
+            query = parse_qs(urlparse(self.path).query)
+            transcript = (query.get("transcript") or query.get("text")
+                          or query.get("heard") or query.get("q") or [""])[0]
+            lane = (query.get("lane") or ["omega"])[0]
+            params = {key: (query.get(key) or [""])[0]
+                      for key in ("pitch_hz", "centroid_hz", "level", "rms",
+                                  "duration_s", "sample_rate")}
+            self._json(200, ebo_ears_route_response(transcript, params, lane))
+            return
         if _path == "/ebo/talk" or _path.startswith("/ebo/talk/"):
             from urllib.parse import parse_qs, unquote, urlparse
             parsed_url = urlparse(self.path)
@@ -13498,6 +13609,29 @@ class Handler(BaseHTTPRequestHandler):
             self._json(404, {"error": "automatic turns removed", "path": self.path.split("?", 1)[0]})
             return
         _post_path = self.path.split("?", 1)[0]
+        if _post_path.startswith("/ebo/ears"):
+            from urllib.parse import parse_qs, urlparse
+            query = parse_qs(urlparse(self.path).query)
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            transcript = str(body.get("transcript") or body.get("text")
+                             or body.get("heard") or body.get("q")
+                             or (query.get("transcript") or query.get("text")
+                                 or query.get("heard") or query.get("q") or [""])[0])
+            lane = str(body.get("lane") or (query.get("lane") or ["omega"])[0])
+            params = dict(body)
+            for key in ("pitch_hz", "centroid_hz", "level", "rms",
+                        "duration_s", "sample_rate"):
+                if not params.get(key) and query.get(key):
+                    params[key] = query[key][0]
+            self._json(200, ebo_ears_route_response(transcript, params, lane))
+            return
         if _post_path.startswith("/ebo/talk"):
             from urllib.parse import parse_qs, urlparse
             query = parse_qs(urlparse(self.path).query)

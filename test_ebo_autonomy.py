@@ -257,6 +257,49 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertIn("def diamond_spinning_eyes", flash)
         self.assertIn("--diamond-eyes", flash)
 
+    def test_cmb_quantum_ears_and_real_eye_gap_are_wired(self):
+        catalog = ebo.eye_animation_catalog()
+        physical = catalog["physical_route"]
+        self.assertEqual(physical["state"], "UNAVAILABLE_IN_MCP")
+        self.assertFalse(physical["mcp_can_change_real_eyes"])
+        self.assertEqual(physical["eye_tools_found"], [])
+        missing_text = " ".join(physical["missing"]).lower()
+        self.assertIn("agora", missing_text)
+        self.assertIn("custom-eye upload", missing_text)
+        self.assertIn("eye, expression, color, or raw", missing_text)
+        routes_text = json.dumps(physical["known_community_routes"]).lower()
+        self.assertIn("104057", routes_text)
+        self.assertIn("custom images", routes_text)
+        self.assertEqual(len(physical["tools_checked"]), 11)
+        self.assertFalse(any("eye" in str(name).lower() for name in physical["tools_checked"]))
+        compact = ebo.health_block(compact=True)
+        wiring = compact["stage_2_wiring"]
+        self.assertEqual(wiring["cmb_quantum_ears_route"], "/ebo/ears")
+        self.assertEqual(wiring["cmb_quantum_ears_state"], ebo.PHINARY_ON)
+        self.assertEqual(wiring["cmb_phi_ears"], [220, 540, 810])
+        full = ebo.health_block(compact=False)
+        cmb = full["stage_2_wiring"]["cmb_quantum_ears"]
+        self.assertEqual(cmb["route"], "/ebo/ears")
+        self.assertEqual(cmb["cmb_phi_ears"], [220, 540, 810])
+        self.assertEqual(cmb["state"], ebo.PHINARY_ON)
+        relay = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertIn("def ebo_cmb_quantum_ears", relay)
+        self.assertIn("def ebo_ears_route_response", relay)
+        self.assertIn('_path == "/ebo/ears"', relay)
+        self.assertIn('_post_path.startswith("/ebo/ears")', relay)
+        self.assertIn("CMB acoustic multipole phi ears", relay)
+        self.assertIn('"physical_route"] = phi_ebo_autonomy.eye_animation_catalog()["physical_route"]', relay)
+        for name in ("hey-ebo.py", "hey-ebo-phithon.py"):
+            text = (HERE / "workspace" / name).read_text(encoding="utf-8")
+            self.assertIn("hear_cmb_quantum_ears", text)
+            self.assertIn("CMB_QUANTUM_EARS", text)
+            self.assertIn("/ebo/ears", text)
+            self.assertIn("_audio_ear_features", text)
+        hey = (HERE / "workspace" / "hey-ebo.py").read_text(encoding="utf-8")
+        self.assertIn("hear_cmb_quantum_ears(\n                        text, features=_audio_ear_features(audio))", hey)
+        phi_wake = (HERE / "workspace" / "hey-ebo-phithon.py").read_text(encoding="utf-8")
+        self.assertIn("hear_cmb_quantum_ears(\n                text, raw_bytes=raw_utterance, features=features)", phi_wake)
+
     def test_relay_compose_passes_ebo_token_from_host_env(self):
         compose = (HERE / "ultima_astra_stack" / "docker-compose.yml").read_text(
             encoding="utf-8")
