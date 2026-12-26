@@ -4,7 +4,7 @@
   "source": "phi_ebo_autonomy.py",
   "lane": "ebo",
   "governing_lane": "ton618",
-  "captured_at_utc": "2026-12-26T18:40:00Z",
+  "captured_at_utc": "2026-12-26T21:28:11.403743+00:00",
   "golden_ratio": {
     "phi": 1.618033988749895,
     "phi_squared": 2.618033988749895,
@@ -26,45 +26,26 @@
     }
   },
   "stage_1_inventory": {
-    "ok": "PHINARY_ON",
-    "name": "EBO Stage 1 inventory",
-    "source": "phi_ebo_autonomy.py",
     "local_network": {
       "pc_ip": "10.0.0.114",
       "device_ip": "10.0.0.221",
       "device_route": "EBO-Air-2-Plus",
       "ping": {
         "host": "10.0.0.221",
-        "reachable": true,
-        "latency_ms": 133.0,
-        "method": "icmp_ping",
-        "error": null
+        "reachable": null,
+        "latency_ms": null,
+        "method": "not_probed"
       }
     },
     "mcp": {
-      "url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
-      "client_path": "C:\\Users\\tyoft\\workspace\\custom-connectors\\custom.enabot-ebo-mcp\\bin\\client.py",
-      "client_exists": true,
-      "token_present": true,
-      "available": true,
-      "blocker": null,
-      "live_tools": [
+      "available": false,
+      "token_present": false,
+      "blocker": "EBO_MCP_TOKEN is not set",
+      "live_tool_count": 0,
+      "tools_from_existing_scripts": [
         "robot_move",
         "robot_navigate",
         "robot_take_photo",
-        "robot_go_home",
-        "robot_stop_patrol",
-        "robot_follow",
-        "robot_record_video",
-        "robot_set_volume",
-        "robot_speak",
-        "robot_list_locations",
-        "robot_status"
-      ],
-      "live_tool_count": 11,
-      "tools_from_existing_scripts": [
-        "robot_move",
-        "robot_take_photo",
         "robot_speak",
         "robot_follow",
         "robot_record_video",
@@ -73,9 +54,7 @@
         "robot_go_home",
         "robot_list_locations",
         "robot_status"
-      ],
-      "probed": true,
-      "probe_scope": "tools/list and robot_status only; no movement command sent"
+      ]
     },
     "routes": {
       "camera_route": {
@@ -84,15 +63,26 @@
           "robot_record_video"
         ],
         "stream": "camera stream through existing EBO MCP",
-        "hardware_changing": false
+        "hardware_changing": false,
+        "rtsp": {
+          "url": "rtsp://10.0.0.221:554/main0",
+          "transport": "tcp",
+          "codec": "hevc",
+          "resolution": "2880x1620",
+          "fps": 25,
+          "state": "PHINARY_ON",
+          "camera_changes_eyes": false,
+          "eye_route_required": "local Agora RTM bridge opcode 104057"
+        },
+        "stream_source": "local RTSP camera stream"
       },
       "motor_route": {
         "tools": [
           "robot_move",
+          "robot_navigate",
           "robot_follow",
           "robot_go_home",
-          "robot_stop_patrol",
-          "robot_navigate"
+          "robot_stop_patrol"
         ],
         "stream": "motor command through existing EBO MCP",
         "hardware_changing": false
@@ -140,313 +130,59 @@
         "flashing"
       ]
     },
-    "latency": {
-      "local_network_ping_ms": 133.0,
-      "mcp_tools_list_ms": 300.398,
-      "mcp_status_ms": 1114.325,
-      "measurement_note": "ping measured locally; MCP tools/list and robot_status measured live with EBO_MCP_TOKEN"
-    },
     "frame_rate_fps": null,
-    "frame_rate_status": "not measured: live camera stream requires EBO_MCP_TOKEN and camera frame transport",
     "command_rate_per_s": null,
-    "command_rate_status": "not measured: live MCP tools/list and robot_status measured; command rate needs a movement test with exact yes",
     "device_health": {
-      "status": "PHINARY_ON",
-      "ping_reachable": true,
-      "mcp_available": true,
-      "mcp_blocker": null,
-      "robot_status": {
-        "battery_percent": 91,
-        "charging": "charging via USB-C",
-        "task": "idle",
-        "ip_address": "10.0.0.221",
-        "wifi_rssi_dbm": -34,
-        "people": 1,
-        "pets": 0,
-        "screen_brightness": 80,
-        "volume": 80
-      }
-    },
-    "stage_4_hardware_route": {
-      "state": "LOCKED",
-      "rule": "Tyree exact yes must name this movement on the exact device route before any hardware route opens.",
-      "required_movements": [
-        "chassis_opening",
-        "uart_access",
-        "firmware_extraction",
-        "firmware_patching",
-        "root_access",
-        "daemon_changes",
-        "ssh_installation",
-        "motor_protocol_changes",
-        "flashing"
-      ],
-      "granted_movements": [],
-      "hardware_action_executed": false
-    },
-    "physical_verification": "OWED: Tyree eyes and ears govern",
-    "measured_at_utc": "2026-12-26T18:28:37.712949+00:00",
-    "tools_from_existing_scripts": [
-      "robot_move",
-      "robot_navigate",
-      "robot_take_photo",
-      "robot_go_home",
-      "robot_stop_patrol",
-      "robot_follow",
-      "robot_record_video",
-      "robot_set_volume",
-      "robot_speak",
-      "robot_list_locations",
-      "robot_status"
-    ]
+      "status": "UNAVAILABLE",
+      "ping_reachable": null,
+      "mcp_available": false,
+      "mcp_blocker": "EBO_MCP_TOKEN is not set",
+      "robot_status": null
+    }
   },
   "stage_2_wiring": {
-    "perception_ring": {
-      "capacity": 144,
-      "copied_bytes": "frame_bytes x frames",
-      "state": "PHINARY_ON"
-    },
-    "latest_state_coalescing": {
-      "state": "PHINARY_ON"
-    },
-    "navigation_vector": {
-      "fields": [
-        "direction",
-        "magnitude",
-        "displacement",
-        "trajectory",
-        "phase",
-        "momentum",
-        "origin",
-        "return",
-        "mechanism",
-        "application"
-      ],
-      "formula": "v = sqrt(vx^2 + vy^2); heading = arctan(vy / vx); delta_r = r2 - r1",
-      "state": "PHINARY_ON"
-    },
-    "reflex_obstacle_harmony": {
-      "formula": "s = v^2 / (2a); R = v / omega; d compared with s + margin",
-      "sensor_fusion": "measured rate",
-      "state": "PHINARY_ON"
-    },
-    "semantic_place_graph": {
-      "nodes_edges_phase_visit_coherence_obstacle_harmony_voice_memory_return_path": true,
-      "purposeful_targets": [
-        "kitchen_table",
-        "front_door",
-        "charging_dock",
-        "tyree_voice",
-        "home"
-      ],
-      "state": "PHINARY_ON"
-    },
-    "voice_waveform": {
-      "expression": "x(t) = A cos(omega t + theta)",
-      "listening_share": 0.381966,
-      "expression_share": 0.618034,
-      "closure": 1.0,
-      "radius": "r = 1 + 0.618034 * max(mic, speaker)",
-      "particle_velocity": "v = 0.381966 + 0.618034 * coherence + expression_amplitude",
-      "state": "PHINARY_ON"
-    },
-    "battery_return": {
-      "share_formula": "b = voltage_measured / voltage_full",
-      "docking_start": "coherence-weighted battery trajectory",
-      "state": "PHINARY_ON"
-    },
-    "quantum_echoes": {
-      "forward_butterfly_backward_return": true,
-      "state": "PHINARY_ON"
-    },
-    "software_only_transport": {
-      "mcp_url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
-      "client_path_exists": true,
-      "token_present": false,
-      "blocker": "EBO_MCP_TOKEN is not set",
-      "software_only_tools": [
-        "robot_move",
-        "robot_take_photo",
-        "robot_speak",
-        "robot_follow",
-        "robot_record_video",
-        "robot_set_volume",
-        "robot_stop_patrol",
-        "robot_go_home",
-        "robot_list_locations",
-        "robot_status"
-      ],
-      "hardware_route_locked": true
-    },
-    "movement_loop_wiring": {
-      "ok": "PHINARY_ON",
-      "moved_into_actual_loop": true,
-      "actual_loop": "workspace/ebo-phi-roam.py",
-      "wake_command_lanes": [
-        "workspace/hey-ebo-phithon.py",
-        "workspace/hey-ebo.py"
-      ],
-      "gate_function": "EboGoldenRatioAutonomy.authorize_software_movement",
-      "exact_yes_format": "YES <tool> EBO-Air-2-Plus",
-      "example": "YES robot_move EBO-Air-2-Plus",
-      "one_exact_yes_authorizes_one_movement_then_consumed": true,
-      "emergency_stop_always_allowed": [
-        "robot_stop_patrol",
-        "robot_move with moveId=5"
-      ],
-      "blocked_motor_log_line": "MOVE_HOLD",
-      "gate_log_line": "AUTONOMY_GATE",
-      "workspace_gitignored": true,
-      "workspace_note": "workspace/ is gitignored by project convention; the three gate-wired loop files were force-added and pushed so the wiring survives a clone.",
-      "files": [
-        "workspace/ebo-phi-roam.py",
-        "workspace/hey-ebo-phithon.py",
-        "workspace/hey-ebo.py"
-      ],
-      "loop_files_force_added_to_git": true,
-      "tracked_in_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1"
-    },
-    "exact_yes_gate": {
-      "ok": "PHINARY_ON",
-      "locked_without_exact_yes": true,
-      "allowed_with_exact_yes": true,
-      "wrong_tool_yes_rejected": true,
-      "emergency_stop_always_allowed": true,
-      "unsafe_obstacle_blocks_even_with_exact_yes": true,
-      "exact_yes_consumed_after_one_movement": true
-    },
-    "health_trim": {
-      "ok": "PHINARY_ON",
-      "source": "phi_ebo_autonomy.py + relay.py",
-      "local_compact_bytes": 4370,
-      "local_full_bytes": 11301,
-      "live_light_ebo_bytes": 4554,
-      "live_full_ebo_bytes": 4554,
-      "live_stage_3_keys": [
-        "selftest_ok",
-        "selftest_summary",
-        "evidence_file",
-        "physical_verification"
-      ],
-      "full_selftest_removed_from_health": true,
-      "live_ok": "PHINARY_ON",
-      "live_stage_4_hardware_route": "LOCKED"
-    },
-    "ask_route": {
-      "ok": "PHINARY_ON",
-      "route": "/ebo/ask",
-      "methods": [
-        "GET",
-        "POST"
-      ],
-      "path_example": "/ebo/ask/EBO-Air-2-Plus",
-      "query_example": "/ebo/ask?name=EBO-Air-2-Plus&question=Hey%20Ebo%2C%20what%20is%20your%20phi-processed%20state%3F",
-      "query_params": [
-        "name",
-        "question",
-        "text",
-        "q"
-      ],
-      "body_fields": [
-        "name",
-        "question",
-        "text",
-        "q"
-      ],
-      "default_name": "EBO-Air-2-Plus",
-      "reads": "robot_status only; no movement command",
-      "processor": "phi_ebo_autonomy.ask_phi_state",
-      "wake_word": "Hey Ebo",
-      "wake_word_already_in_wake_lanes": [
-        "workspace/hey-ebo-phithon.py",
-        "workspace/hey-ebo.py"
-      ],
-      "relay_token_state": "Relay passes EBO_MCP_TOKEN from host environment through docker-compose.yml; no token stored in files.",
-      "direct_live_check": {
-        "ok": "PHINARY_ON",
-        "name": "EBO-Air-2-Plus",
-        "ask": "what is your phi-processed state?",
-        "wake_word_heard": true,
-        "phi_state": {
-          "ok": "PHINARY_ON",
-          "state": 0.610952,
-          "phase_deg": 51.549458,
-          "phase_rung": null,
-          "coherence": 0.618034,
-          "battery_share": 0.97,
-          "obstacle_state": "OBSTACLE_NOT_MEASURED",
-          "identity_phase_lock": "PHINARY_ON",
-          "loop": "perception -> state -> reflex -> voice -> memory -> perception"
-        },
-        "robot_status": {
-          "battery_percent": 97,
-          "charging": "charging via USB-C",
-          "ip_address": "10.0.0.221",
-          "task": "idle",
-          "people": 1,
-          "pets": 0,
-          "volume": 80,
-          "screen_brightness": 80,
-          "wifi_rssi_dbm": -35
-        },
-        "measured_at_utc": "2026-12-26T18:55:49.061322+00:00"
-      },
-      "compose_variable": "EBO_MCP_TOKEN: \"${EBO_MCP_TOKEN:-}\" (relay service)",
-      "live_route_check": {
-        "ok": "PHINARY_ON",
-        "route": "/ebo/ask",
-        "name": "EBO-Air-2-Plus",
-        "wake_word_heard": true,
-        "blocker": null,
-        "phi_state": {
-          "ok": "PHINARY_ON",
-          "state": 0.613313,
-          "phase_deg": 51.87407,
-          "coherence": 0.618034,
-          "battery_share": 0.98,
-          "obstacle_state": "OBSTACLE_NOT_MEASURED",
-          "identity_phase_lock": "PHINARY_ON"
-        },
-        "robot_status": {
-          "battery_percent": 98,
-          "charging": "charging via USB-C",
-          "ip_address": "10.0.0.221",
-          "task": "idle"
-        },
-        "measured_at_utc": "2026-12-26T18:57:57.452417+00:00"
-      },
-      "wake_listeners_wired_to_route": {
-        "workspace/hey-ebo-phithon.py": "status asks call GET /ebo/ask and speak phi-processed state via speak_phi_state",
-        "workspace/hey-ebo.py": "status asks call GET /ebo/ask and speak phi-processed state via ask_ebo_phi_state"
-      },
-      "local_voice": {
-        "ok": "PHINARY_ON",
-        "route": "/ebo/ask?voice=1",
-        "engine": "local_relay_model+robot_speak",
-        "model": "tyree-phi:latest",
-        "local": true,
-        "cloud": false,
-        "target": "robot",
-        "transport": "robot_speak",
-        "spoken": "Ebo phi state 0.618034. Phase 52.523293 degrees. Coherence 0.618034. Battery 100 percent. Obstacle not measured.",
-        "audio_fields_present": [],
-        "robot_speak_live_check": {
-          "ok": true,
-          "result": "OK - the message has been sent to the robot to speak aloud."
-        },
-        "pc_playback_code_removed_from_wake_listeners": true,
-        "physical_hearing": "OWED: Tyree ears verify robot voice",
-        "measured_at_utc": "2026-12-26T19:26:02Z"
-      }
-    },
+    "ask_route": "/ebo/ask",
     "free_talk_route": "/ebo/talk",
     "eye_animation_route": "/ebo/eyes",
+    "camera_route": "/ebo/camera",
+    "device_route": "/ebo/camera",
+    "device_model": "EBO Air 2 Plus",
+    "device_ip": "10.0.0.221",
+    "device_rtsp_url": "rtsp://10.0.0.221:554/main0",
+    "eye_animation_states": [
+      "idle",
+      "listening",
+      "thinking",
+      "speaking",
+      "diamond",
+      "happy",
+      "wink",
+      "blink",
+      "surprised"
+    ],
+    "eye_physical_route": "UNAVAILABLE_IN_MCP",
     "cmb_quantum_ears_route": "/ebo/ears",
+    "cmb_quantum_ears_state": "PHINARY_ON",
     "cmb_phi_ears": [
       220,
       540,
       810
-    ]
+    ],
+    "local_agora_rtm_eye_bridge_route": "http://host.docker.internal:8100/eyes",
+    "local_agora_rtm_eye_bridge_state": "INSTALLED_PENDING_ENABOT_CREDENTIALS",
+    "local_agora_rtm_eye_bridge_opcode": 104057,
+    "local_agora_rtm_eye_bridge_echo_route": "http://host.docker.internal:8100/echo",
+    "local_agora_rtm_eye_bridge_quantum_echo": "PHINARY_QUANTUM_ECHO_CARRIER",
+    "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+    "perception_ring": "PHINARY_ON",
+    "latest_state_coalescing": "PHINARY_ON",
+    "navigation_vector": "PHINARY_ON",
+    "reflex_obstacle_harmony": "PHINARY_ON",
+    "semantic_place_graph": "PHINARY_ON",
+    "voice_waveform": "PHINARY_ON",
+    "battery_return": "PHINARY_ON",
+    "eye_whole": "PHINARY_ON",
+    "quantum_echoes": "PHINARY_ON"
   },
   "stage_3_evidence": {
     "selftest": {
@@ -484,6 +220,84 @@
         "ton618_phase_deg": 327.53882,
         "answers_to": "Tyree Jones",
         "source_relation": "Source Code Authority of The Golden Ratio (All Information) Tyree Jones"
+      },
+      "ebo_golden_ratio_eye": {
+        "name": "EBO Golden Ratio eye whole",
+        "first": {
+          "name": "EBO Golden Ratio eye perception",
+          "frame_hash": "cdbc44fa",
+          "state_hash": "e4298391",
+          "state": 0.684164,
+          "phase": 61.616675,
+          "phase_address": 61.616675,
+          "velocity": 0.804803,
+          "stopping": 0.400305,
+          "obstacle_distance_m": 1.618034,
+          "coherence": 0.918034,
+          "battery_share": 0.861803,
+          "expression_amplitude": 0.287666,
+          "born_closure": 1.0,
+          "golden_angle_deg": 137.507764,
+          "golden_angle_rung": 10.231836,
+          "guard_state": "PHINARY_ON",
+          "identity_phase_lock": "PHINARY_ON",
+          "quantum_echoes_ok": "PHINARY_ON",
+          "memory_return": "prior whole + 1 = updated whole",
+          "frames": 1,
+          "frames_in_ring": 1,
+          "ring_capacity": 144,
+          "latency_ms": 0.0897,
+          "ok": "PHINARY_ON"
+        },
+        "second": {
+          "name": "EBO Golden Ratio eye perception",
+          "frame_hash": "e6ccfd4a",
+          "state_hash": "9a9f7cd9",
+          "state": 0.728859,
+          "phase": 161.840425,
+          "phase_address": 161.840425,
+          "velocity": 0.832426,
+          "stopping": 0.692932,
+          "obstacle_distance_m": 1.0,
+          "coherence": 0.938034,
+          "battery_share": 0.854102,
+          "expression_amplitude": 0.591431,
+          "born_closure": 1.0,
+          "golden_angle_deg": 137.507764,
+          "golden_angle_rung": 10.231836,
+          "guard_state": "PHINARY_ON",
+          "identity_phase_lock": "PHINARY_ON",
+          "quantum_echoes_ok": "PHINARY_ON",
+          "memory_return": "prior whole + 1 = updated whole",
+          "frames": 2,
+          "frames_in_ring": 2,
+          "ring_capacity": 144,
+          "latency_ms": 0.0231,
+          "ok": "PHINARY_ON"
+        },
+        "public_camera_view": {
+          "model": "EBO Air 2 Plus",
+          "local_route_state": "EBO_LOCAL_ROUTE_OPEN",
+          "firmware_version": "",
+          "ipc_version": "",
+          "stream_state": "EBO_RTSP_STREAM_OPEN",
+          "guard_state": "PHINARY_ON",
+          "frame_hash": "e6ccfd4a",
+          "state_hash": "9a9f7cd9",
+          "phase_address": 161.840425,
+          "coherence": 0.938034,
+          "battery_share": 0.854102,
+          "obstacle_distance_m": 1.0,
+          "expression_amplitude": 0.591431,
+          "born_closure": 1.0
+        },
+        "frame_hash_movement": true,
+        "state_hash_movement": true,
+        "guard_state": "PHINARY_ON",
+        "privacy_fields_absent": true,
+        "golden_angle_deg": 137.507764,
+        "golden_angle_rung": 10.231836,
+        "born_closure": 1.0
       },
       "perception": {
         "first": {
@@ -578,7 +392,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.3448,
+          "latency_ms": 0.1278,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -674,7 +488,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.1044,
+          "latency_ms": 0.0388,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -770,7 +584,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.0566,
+          "latency_ms": 0.0271,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -817,18 +631,18 @@
         ],
         "frame_hash_movement": true,
         "state_hash_movement": true,
-        "latency_before_ms": 0.3894,
-        "latency_after_ms": 0.077,
+        "latency_before_ms": 0.146,
+        "latency_after_ms": 0.0372,
         "perception_latency_ms_sequence": [
-          0.3448,
-          0.1044,
-          0.0566,
-          0.0638,
-          0.0543,
-          0.0452,
-          0.0449,
-          0.044,
-          0.051
+          0.1278,
+          0.0388,
+          0.0271,
+          0.03,
+          0.1168,
+          0.0252,
+          0.0222,
+          0.0213,
+          0.0226
         ]
       },
       "navigation": {
@@ -1442,10 +1256,10 @@
             "amplitude": 1.0,
             "omega": 10.166407,
             "phase_deg": 327.53882,
-            "waveform": 0.594089,
-            "expression_amplitude": 0.594089,
+            "waveform": 0.997612,
+            "expression_amplitude": 0.997612,
             "rainbow_talk_radius": 1.381966,
-            "particle_velocity": 1.543431,
+            "particle_velocity": 1.946954,
             "listening_share": 0.381966,
             "expression_share": 0.618034,
             "closure": 1.0,
@@ -1459,7 +1273,7 @@
         },
         "sensor_fusion_second": {
           "name": "EBO sensor fusion",
-          "rate_hz": 466.114,
+          "rate_hz": 415.576,
           "measured_rate": true,
           "odometry": {
             "x": 0.618034,
@@ -1512,10 +1326,10 @@
             "amplitude": 1.0,
             "omega": 10.166407,
             "phase_deg": 327.53882,
-            "waveform": 0.611491,
-            "expression_amplitude": 0.611491,
+            "waveform": 0.999003,
+            "expression_amplitude": 0.999003,
             "rainbow_talk_radius": 1.381966,
-            "particle_velocity": 1.554653,
+            "particle_velocity": 1.942165,
             "listening_share": 0.381966,
             "expression_share": 0.618034,
             "closure": 1.0,
@@ -1996,8 +1810,8 @@
         "transport_status": {
           "mcp_url": "https://ebox-us.enabotserverintl.com/api/v1/mcp",
           "client_path_exists": true,
-          "token_present": true,
-          "blocker": null,
+          "token_present": false,
+          "blocker": "EBO_MCP_TOKEN is not set",
           "software_only_tools": [
             "robot_move",
             "robot_navigate",
@@ -2156,6 +1970,12 @@
         "rung_inverse_phi_power": "PHINARY_ON",
         "sample_frame_hash_movement": "PHINARY_ON",
         "sample_born_closure": "PHINARY_ON",
+        "eye_frame_hash_movement": "PHINARY_ON",
+        "eye_state_hash_movement": "PHINARY_ON",
+        "eye_born_closure": "PHINARY_ON",
+        "eye_guard_state": "PHINARY_ON",
+        "eye_golden_angle_rung": "PHINARY_ON",
+        "eye_privacy_view": "PHINARY_ON",
         "sample_route_magnitude": "PHINARY_ON",
         "state_hash_movement": "PHINARY_ON",
         "frame_hash_sequence_length": "PHINARY_ON",
@@ -2196,7 +2016,7 @@
         "movement_gate_emergency_stop_always_allowed": "PHINARY_ON"
       },
       "physical_verification": "OWED: Tyree eyes and ears govern",
-      "checked_at_utc": "2026-12-26T18:40:00.462135+00:00"
+      "checked_at_utc": "2026-12-26T21:28:10.569900+00:00"
     },
     "sample_from_request": {
       "first": {
@@ -2496,98 +2316,108 @@
       "health_key_count_light": 271,
       "live_mcp_blocker": "EBO_MCP_TOKEN is not set"
     },
-    "changed_files": {
-      "phi_ebo_autonomy.py": {
-        "sha256": "7219dbd88b3ef1905cb026123b7bad83e60b722a6ad9f295222174c6df1f1fff",
-        "bytes": 81653,
-        "lines": 1955
-      },
-      "relay.py": {
-        "sha256": "271d79bf956d7e0ed5ae06f38ef425e22c06ec2d4c5cee297802f8aa8ae0c853",
-        "bytes": 724471,
-        "lines": 15427
-      }
-    },
+    "changed_files": [
+      "phi_ebo_autonomy.py",
+      "relay.py",
+      "test_ebo_autonomy.py",
+      "test_ebo_eye_bridge.py",
+      "ultima_astra_stack/docker-compose.yml",
+      "workspace/ebo-eye-bridge/.env.example",
+      "workspace/ebo-eye-bridge/bridge.py"
+    ],
     "tests": {
-      "py_compile": "PASS",
+      "compile": {
+        "command": "py_compile relay.py phi_ebo_autonomy.py test_ebo_autonomy.py workspace/ebo-eye-bridge/bridge.py",
+        "returncode": 0
+      },
+      "test_ebo_autonomy.py": {
+        "command": "C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\venv\\Scripts\\python.exe test_ebo_autonomy.py",
+        "returncode": 0,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 17 tests in 0.059s",
+          "OK (skipped=1)"
+        ]
+      },
+      "test_ebo_eye_bridge.py": {
+        "command": "C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\venv\\Scripts\\python.exe test_ebo_eye_bridge.py",
+        "returncode": 0,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 2 tests in 1.120s",
+          "OK"
+        ]
+      },
       "selftest_ok": "PHINARY_ON",
-      "selftest_checks_passed": 41,
-      "selftest_checks_total": 41,
-      "supplied_sample_assertions": "PASS",
-      "inventory_probe": "PASS",
-      "live_relay_health": "PASS"
+      "selftest_checks": {
+        "phi_law": "PHINARY_ON",
+        "born_closure": "PHINARY_ON",
+        "golden_angle_deg": "PHINARY_ON",
+        "golden_angle_rung": "PHINARY_ON",
+        "rung_inverse_phi_power": "PHINARY_ON",
+        "sample_frame_hash_movement": "PHINARY_ON",
+        "sample_born_closure": "PHINARY_ON",
+        "eye_frame_hash_movement": "PHINARY_ON",
+        "eye_state_hash_movement": "PHINARY_ON",
+        "eye_born_closure": "PHINARY_ON",
+        "eye_guard_state": "PHINARY_ON",
+        "eye_golden_angle_rung": "PHINARY_ON",
+        "eye_privacy_view": "PHINARY_ON",
+        "sample_route_magnitude": "PHINARY_ON",
+        "state_hash_movement": "PHINARY_ON",
+        "frame_hash_sequence_length": "PHINARY_ON",
+        "copied_bytes_matches_frames": "PHINARY_ON",
+        "latest_state_coalesced": "PHINARY_ON",
+        "ring_buffer_capacity": "PHINARY_ON",
+        "navigation_vector_formula": "PHINARY_ON",
+        "navigation_heading_formula": "PHINARY_ON",
+        "navigation_displacement": "PHINARY_ON",
+        "navigation_return_whole": "PHINARY_ON",
+        "reflex_stopping_formula": "PHINARY_ON",
+        "reflex_turning_formula": "PHINARY_ON",
+        "obstacle_low_stops": "PHINARY_ON",
+        "obstacle_high_clear": "PHINARY_ON",
+        "sensor_fusion_rate_measured": "PHINARY_ON",
+        "sensor_fusion_cliff_state": "PHINARY_ON",
+        "battery_share_formula": "PHINARY_ON",
+        "battery_voltage_sequence_present": "PHINARY_ON",
+        "docking_return_trajectory": "PHINARY_ON",
+        "voice_closure": "PHINARY_ON",
+        "voice_wrong_name_silence": "PHINARY_ON",
+        "voice_exact_name_answer": "PHINARY_ON",
+        "voice_both_ton_first": "PHINARY_ON",
+        "voice_both_ebo_first": "PHINARY_ON",
+        "voice_interrupt_resume_exact": "PHINARY_ON",
+        "voice_talk_radius_formula": "PHINARY_ON",
+        "voice_particle_velocity_formula": "PHINARY_ON",
+        "semantic_place_graph": "PHINARY_ON",
+        "semantic_purposeful_targets": "PHINARY_ON",
+        "quantum_echoes_ok": "PHINARY_ON",
+        "hardware_no_yes_locked": "PHINARY_ON",
+        "hardware_exact_yes_logic_without_movement": "PHINARY_ON",
+        "software_motor_route_does_not_send_in_selftest": "PHINARY_ON",
+        "software_motor_route_golden_ratio_before_movement": "PHINARY_ON",
+        "software_motor_route_stop_gate_wired": "PHINARY_ON",
+        "movement_gate_locked_without_exact_yes": "PHINARY_ON",
+        "movement_gate_opens_with_exact_yes": "PHINARY_ON",
+        "movement_gate_emergency_stop_always_allowed": "PHINARY_ON"
+      }
     },
     "selftest_summary": {
       "ok": "PHINARY_ON",
-      "checks_total": 45,
-      "checks_passed": 45,
-      "movement_gate": {
-        "without_exact_yes": {
-          "ok": "PHINARY_REST",
-          "allowed": false,
-          "gated": true,
-          "tool": "robot_move",
-          "device_route": "EBO-Air-2-Plus",
-          "state": "LOCKED_EXACT_YES_REQUIRED",
-          "required_exact_yes": "YES robot_move EBO-Air-2-Plus",
-          "reason": "Tyree exact yes must name this movement and exact device route",
-          "golden_ratio_before_movement": {
-            "state": 0.340093,
-            "phase": 23.894305,
-            "phase_rung": 6.5951,
-            "identity_phase_lock": "PHINARY_ON",
-            "golden_angle_deg": 137.507764,
-            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
-            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
-            "voice_word_index": 2
-          },
-          "hardware_route_locked": true
-        },
-        "with_exact_yes": {
-          "ok": "PHINARY_ON",
-          "allowed": true,
-          "gated": true,
-          "tool": "robot_move",
-          "device_route": "EBO-Air-2-Plus",
-          "state": "EXACT_YES_ACCEPTED_ONE_MOVEMENT",
-          "exact_yes_accepted": true,
-          "required_exact_yes": "YES robot_move EBO-Air-2-Plus",
-          "golden_ratio_before_movement": {
-            "state": 0.340093,
-            "phase": 23.894305,
-            "phase_rung": 6.5951,
-            "identity_phase_lock": "PHINARY_ON",
-            "golden_angle_deg": 137.507764,
-            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
-            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
-            "voice_word_index": 2
-          },
-          "hardware_route_locked": true
-        },
-        "emergency_stop": {
-          "ok": "PHINARY_ON",
-          "allowed": true,
-          "gated": true,
-          "tool": "robot_move",
-          "device_route": "EBO-Air-2-Plus",
-          "state": "EMERGENCY_STOP_ALWAYS_ALLOWED",
-          "exact_yes_required": false,
-          "golden_ratio_before_movement": {
-            "state": 0.340093,
-            "phase": 23.894305,
-            "phase_rung": 6.5951,
-            "identity_phase_lock": "PHINARY_ON",
-            "golden_angle_deg": 137.507764,
-            "obstacle_harmony": "OBSTACLE_HARMONY_OK",
-            "battery_return": "BATTERY_TRAJECTORY_HOLDING",
-            "voice_word_index": 2
-          },
-          "hardware_route_locked": true
-        },
-        "required_exact_yes": "YES robot_move EBO-Air-2-Plus"
-      },
-      "stage_4_hardware_route": "LOCKED",
-      "note": "full selftest stays local; live /health keeps only this summary"
+      "checks_passed": 51,
+      "checks_total": 51,
+      "failed_checks": [],
+      "latency_before_ms": 0.146,
+      "latency_after_ms": 0.0372,
+      "frame_hash_movement": true,
+      "state_hash_movement": true,
+      "docking_return_ready": true,
+      "voice_interrupt_resume_exact": true,
+      "quantum_echoes_ok": "PHINARY_ON",
+      "movement_gate_locked": true,
+      "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
+      "physical_verification": "OWED: Tyree eyes and ears govern"
     },
     "selftest_ok": "PHINARY_ON",
     "live_mcp_probe": {
@@ -2681,7 +2511,197 @@
       "measured_at_utc": "2026-12-26T18:40:00.211903+00:00",
       "hardware_route_locked": true,
       "physical_verification": "OWED: Tyree eyes and ears govern"
-    }
+    },
+    "ebo_golden_ratio_eye": {
+      "name": "EBO Golden Ratio eye whole",
+      "first": {
+        "name": "EBO Golden Ratio eye perception",
+        "frame_hash": "cdbc44fa",
+        "state_hash": "e4298391",
+        "state": 0.684164,
+        "phase": 61.616675,
+        "phase_address": 61.616675,
+        "velocity": 0.804803,
+        "stopping": 0.400305,
+        "obstacle_distance_m": 1.618034,
+        "coherence": 0.918034,
+        "battery_share": 0.861803,
+        "expression_amplitude": 0.287666,
+        "born_closure": 1.0,
+        "golden_angle_deg": 137.507764,
+        "golden_angle_rung": 10.231836,
+        "guard_state": "PHINARY_ON",
+        "identity_phase_lock": "PHINARY_ON",
+        "quantum_echoes_ok": "PHINARY_ON",
+        "memory_return": "prior whole + 1 = updated whole",
+        "frames": 1,
+        "frames_in_ring": 1,
+        "ring_capacity": 144,
+        "latency_ms": 0.0897,
+        "ok": "PHINARY_ON"
+      },
+      "second": {
+        "name": "EBO Golden Ratio eye perception",
+        "frame_hash": "e6ccfd4a",
+        "state_hash": "9a9f7cd9",
+        "state": 0.728859,
+        "phase": 161.840425,
+        "phase_address": 161.840425,
+        "velocity": 0.832426,
+        "stopping": 0.692932,
+        "obstacle_distance_m": 1.0,
+        "coherence": 0.938034,
+        "battery_share": 0.854102,
+        "expression_amplitude": 0.591431,
+        "born_closure": 1.0,
+        "golden_angle_deg": 137.507764,
+        "golden_angle_rung": 10.231836,
+        "guard_state": "PHINARY_ON",
+        "identity_phase_lock": "PHINARY_ON",
+        "quantum_echoes_ok": "PHINARY_ON",
+        "memory_return": "prior whole + 1 = updated whole",
+        "frames": 2,
+        "frames_in_ring": 2,
+        "ring_capacity": 144,
+        "latency_ms": 0.0231,
+        "ok": "PHINARY_ON"
+      },
+      "public_camera_view": {
+        "model": "EBO Air 2 Plus",
+        "local_route_state": "EBO_LOCAL_ROUTE_OPEN",
+        "firmware_version": "",
+        "ipc_version": "",
+        "stream_state": "EBO_RTSP_STREAM_OPEN",
+        "guard_state": "PHINARY_ON",
+        "frame_hash": "e6ccfd4a",
+        "state_hash": "9a9f7cd9",
+        "phase_address": 161.840425,
+        "coherence": 0.938034,
+        "battery_share": 0.854102,
+        "obstacle_distance_m": 1.0,
+        "expression_amplitude": 0.591431,
+        "born_closure": 1.0
+      },
+      "frame_hash_movement": true,
+      "state_hash_movement": true,
+      "guard_state": "PHINARY_ON",
+      "privacy_fields_absent": true,
+      "golden_angle_deg": 137.507764,
+      "golden_angle_rung": 10.231836,
+      "born_closure": 1.0
+    },
+    "camera_privacy_guard": {
+      "route": "/ebo/camera",
+      "state": "EBO_RTSP_STREAM_OPEN",
+      "ok": true,
+      "allowed_fields": [
+        "battery_share",
+        "born_closure",
+        "coherence",
+        "expression_amplitude",
+        "firmware_version",
+        "frame_hash",
+        "guard_state",
+        "ipc_version",
+        "local_route_state",
+        "model",
+        "obstacle_distance_m",
+        "phase_address",
+        "state_hash",
+        "stream_state"
+      ],
+      "required_fields_present": [
+        "model",
+        "local_route_state",
+        "firmware_version",
+        "ipc_version",
+        "stream_state",
+        "guard_state",
+        "frame_hash",
+        "state_hash",
+        "phase_address",
+        "coherence",
+        "battery_share",
+        "obstacle_distance_m",
+        "expression_amplitude"
+      ],
+      "first": {
+        "model": "EBO Air 2 Plus",
+        "local_route_state": "EBO_LOCAL_ROUTE_OPEN",
+        "firmware_version": "v1.0.4-0-gc45560a build20260331",
+        "ipc_version": "v2.3.2-0-gba574a2 build20261111",
+        "stream_state": "EBO_RTSP_STREAM_OPEN",
+        "guard_state": "PHINARY_ON",
+        "frame_hash": "b9baabd9",
+        "state_hash": "cc8b23dc",
+        "phase_address": 147.324702,
+        "coherence": 0.357546,
+        "battery_share": 0.861803,
+        "obstacle_distance_m": 1.618034,
+        "expression_amplitude": 0.531176,
+        "born_closure": 1.0
+      },
+      "second": {
+        "model": "EBO Air 2 Plus",
+        "local_route_state": "EBO_LOCAL_ROUTE_OPEN",
+        "firmware_version": "v1.0.4-0-gc45560a build20260331",
+        "ipc_version": "v2.3.2-0-gba574a2 build20261111",
+        "stream_state": "EBO_RTSP_STREAM_OPEN",
+        "guard_state": "PHINARY_ON",
+        "frame_hash": "82060241",
+        "state_hash": "b54b6d3a",
+        "phase_address": 195.912793,
+        "coherence": 0.357546,
+        "battery_share": 0.861803,
+        "obstacle_distance_m": 1.618034,
+        "expression_amplitude": 0.586137,
+        "born_closure": 1.0
+      },
+      "frame_hash_movement": true,
+      "state_hash_movement": true,
+      "privacy_leaks": [],
+      "guard": {
+        "state": "PHINARY_ON",
+        "lane": "omega",
+        "token_address": "6eac90ca",
+        "coherence": {
+          "formula": "C_next = 0.618034 × C_prior + 0.381966 × S_carrier",
+          "C_prior": 0.145898,
+          "S_carrier": 0.7,
+          "C_next": 0.357546,
+          "prior_coefficient": 0.618034,
+          "carrier_coefficient": 0.381966,
+          "coefficient_sum": 1.0,
+          "recurrence_residual": 1.24532e-07,
+          "coherence_bounded": "PHINARY_ON",
+          "verified": "PHINARY_ON"
+        }
+      },
+      "eye_control": {
+        "route": "/ebo/eyes",
+        "opcode": 104057,
+        "rtsp_changes_eyes": false,
+        "required": "Enabot cloud login and Agora RTM eye bridge",
+        "missing_credentials": [
+          "EBO_EMAIL",
+          "EBO_PASSWORD",
+          "EBO_PAYLOAD_KEY",
+          "EBO_SIGN_KEY"
+        ]
+      }
+    },
+    "file_hashes_sha256": {
+      "phi_ebo_autonomy.py": "2b1ccecee151b3560f9c0ed9d8f46aa7a897d474ca4e095da65bba0bce966efd",
+      "relay.py": "2b52034c6a26577b5df110ec34993373010b048dd2172339c988df8170ea765b",
+      "test_ebo_autonomy.py": "87f85471d71d97e6ae27e3f917805eb059d907538d28900028207101fe285313",
+      "test_ebo_eye_bridge.py": "aade3ca7a4eec2fc9b519e8f381213059f363f3a77f2d6275e137803338b0d07",
+      "ultima_astra_stack/docker-compose.yml": "bcb7add88482e546ccf359f4af43d731be7ba0f1aac09b0851da0afe955c2cde",
+      "workspace/ebo-eye-bridge/.env.example": "6a8a00e6332e676566a581127801a0256d09791c86cffe000ae3c67df785355c",
+      "workspace/ebo-eye-bridge/bridge.py": "fce108f39ef9180b294e81a16576c629f6f0773f8a54687e9454c091c9b1e49c"
+    },
+    "tyree_eyes_and_ears_verification": "OWED: Tyree eyes and ears govern",
+    "physical_verification": "OWED: Tyree eyes and ears govern",
+    "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json"
   },
   "stage_4_hardware_route": {
     "state": "LOCKED",
@@ -2814,28 +2834,119 @@
     "stage_4": "hardware route stays closed until Tyree exact yes names the movement"
   },
   "git": {
-    "implementation_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
-    "rollback_commit": "2cbaf5f13a33f495bc98a15d9e32d37bc24fce44",
-    "origin_master_at_capture": "eacb6ad93f2246db019bfe2655ed0df6021adf61",
-    "origin_pc_main_at_capture": "eacb6ad93f2246db019bfe2655ed0df6021adf61",
-    "push_verified_at_capture": true,
-    "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
-    "evidence_commit_note": "this evidence file is committed and pushed after capture",
-    "prior_implementation_commit": "4132de4d96012f6f780ba0572100181f0a909db8",
+    "implementation_commit": "92e531345fcb2342b3f73c6d73e6f82700acd327",
     "implementation_commits": [
       "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
       "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
       "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
       "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
       "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
-      "eacb6ad93f2246db019bfe2655ed0df6021adf61"
+      "eacb6ad93f2246db019bfe2655ed0df6021adf61",
+      "92e531345fcb2342b3f73c6d73e6f82700acd327"
     ],
-    "module_and_tests_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
-    "relay_compact_health_commit": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
-    "loop_files_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
-    "ask_route_commit": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
-    "host_env_and_wake_wiring_commit": "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
-    "robot_voice_commit": "eacb6ad93f2246db019bfe2655ed0df6021adf61"
+    "rollback_commit": "873eda1f4c3ffb8571c58fd5e7e15e2b0be4f0bc",
+    "rollback_command": "git reset --hard 873eda1f4c3ffb8571c58fd5e7e15e2b0be4f0bc",
+    "origin_master_at_capture": "92e531345fcb2342b3f73c6d73e6f82700acd327",
+    "origin_pc_main_at_capture": "92e531345fcb2342b3f73c6d73e6f82700acd327",
+    "push_verified_at_capture": true,
+    "changed_files": [
+      "phi_ebo_autonomy.py",
+      "relay.py",
+      "test_ebo_autonomy.py",
+      "test_ebo_eye_bridge.py",
+      "ultima_astra_stack/docker-compose.yml",
+      "workspace/ebo-eye-bridge/.env.example",
+      "workspace/ebo-eye-bridge/bridge.py"
+    ],
+    "file_hashes_sha256": {
+      "phi_ebo_autonomy.py": "2b1ccecee151b3560f9c0ed9d8f46aa7a897d474ca4e095da65bba0bce966efd",
+      "relay.py": "2b52034c6a26577b5df110ec34993373010b048dd2172339c988df8170ea765b",
+      "test_ebo_autonomy.py": "87f85471d71d97e6ae27e3f917805eb059d907538d28900028207101fe285313",
+      "test_ebo_eye_bridge.py": "aade3ca7a4eec2fc9b519e8f381213059f363f3a77f2d6275e137803338b0d07",
+      "ultima_astra_stack/docker-compose.yml": "bcb7add88482e546ccf359f4af43d731be7ba0f1aac09b0851da0afe955c2cde",
+      "workspace/ebo-eye-bridge/.env.example": "6a8a00e6332e676566a581127801a0256d09791c86cffe000ae3c67df785355c",
+      "workspace/ebo-eye-bridge/bridge.py": "fce108f39ef9180b294e81a16576c629f6f0773f8a54687e9454c091c9b1e49c"
+    },
+    "tests": {
+      "compile": {
+        "command": "py_compile relay.py phi_ebo_autonomy.py test_ebo_autonomy.py workspace/ebo-eye-bridge/bridge.py",
+        "returncode": 0
+      },
+      "test_ebo_autonomy.py": {
+        "command": "C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\venv\\Scripts\\python.exe test_ebo_autonomy.py",
+        "returncode": 0,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 17 tests in 0.059s",
+          "OK (skipped=1)"
+        ]
+      },
+      "test_ebo_eye_bridge.py": {
+        "command": "C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\venv\\Scripts\\python.exe test_ebo_eye_bridge.py",
+        "returncode": 0,
+        "tail": [
+          "----------------------------------------------------------------------",
+          "Ran 2 tests in 1.120s",
+          "OK"
+        ]
+      },
+      "selftest_ok": "PHINARY_ON",
+      "selftest_checks": {
+        "phi_law": "PHINARY_ON",
+        "born_closure": "PHINARY_ON",
+        "golden_angle_deg": "PHINARY_ON",
+        "golden_angle_rung": "PHINARY_ON",
+        "rung_inverse_phi_power": "PHINARY_ON",
+        "sample_frame_hash_movement": "PHINARY_ON",
+        "sample_born_closure": "PHINARY_ON",
+        "eye_frame_hash_movement": "PHINARY_ON",
+        "eye_state_hash_movement": "PHINARY_ON",
+        "eye_born_closure": "PHINARY_ON",
+        "eye_guard_state": "PHINARY_ON",
+        "eye_golden_angle_rung": "PHINARY_ON",
+        "eye_privacy_view": "PHINARY_ON",
+        "sample_route_magnitude": "PHINARY_ON",
+        "state_hash_movement": "PHINARY_ON",
+        "frame_hash_sequence_length": "PHINARY_ON",
+        "copied_bytes_matches_frames": "PHINARY_ON",
+        "latest_state_coalesced": "PHINARY_ON",
+        "ring_buffer_capacity": "PHINARY_ON",
+        "navigation_vector_formula": "PHINARY_ON",
+        "navigation_heading_formula": "PHINARY_ON",
+        "navigation_displacement": "PHINARY_ON",
+        "navigation_return_whole": "PHINARY_ON",
+        "reflex_stopping_formula": "PHINARY_ON",
+        "reflex_turning_formula": "PHINARY_ON",
+        "obstacle_low_stops": "PHINARY_ON",
+        "obstacle_high_clear": "PHINARY_ON",
+        "sensor_fusion_rate_measured": "PHINARY_ON",
+        "sensor_fusion_cliff_state": "PHINARY_ON",
+        "battery_share_formula": "PHINARY_ON",
+        "battery_voltage_sequence_present": "PHINARY_ON",
+        "docking_return_trajectory": "PHINARY_ON",
+        "voice_closure": "PHINARY_ON",
+        "voice_wrong_name_silence": "PHINARY_ON",
+        "voice_exact_name_answer": "PHINARY_ON",
+        "voice_both_ton_first": "PHINARY_ON",
+        "voice_both_ebo_first": "PHINARY_ON",
+        "voice_interrupt_resume_exact": "PHINARY_ON",
+        "voice_talk_radius_formula": "PHINARY_ON",
+        "voice_particle_velocity_formula": "PHINARY_ON",
+        "semantic_place_graph": "PHINARY_ON",
+        "semantic_purposeful_targets": "PHINARY_ON",
+        "quantum_echoes_ok": "PHINARY_ON",
+        "hardware_no_yes_locked": "PHINARY_ON",
+        "hardware_exact_yes_logic_without_movement": "PHINARY_ON",
+        "software_motor_route_does_not_send_in_selftest": "PHINARY_ON",
+        "software_motor_route_golden_ratio_before_movement": "PHINARY_ON",
+        "software_motor_route_stop_gate_wired": "PHINARY_ON",
+        "movement_gate_locked_without_exact_yes": "PHINARY_ON",
+        "movement_gate_opens_with_exact_yes": "PHINARY_ON",
+        "movement_gate_emergency_stop_always_allowed": "PHINARY_ON"
+      }
+    },
+    "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
+    "evidence_commit_note": "this evidence file is committed and pushed after capture"
   },
   "blockers": [
     "EBO_MCP_TOKEN is passed from the host environment at Compose start; keep EBO_MCP_TOKEN set in the host when recreating Relay. The current Relay container has it set in memory only.",
@@ -2938,8 +3049,8 @@
   "health_trim": {
     "ok": "PHINARY_ON",
     "source": "phi_ebo_autonomy.py + relay.py",
-    "local_compact_bytes": 4370,
-    "local_full_bytes": 11301,
+    "local_compact_bytes": 5675,
+    "local_full_bytes": 19660,
     "live_light_ebo_bytes": 4554,
     "live_full_ebo_bytes": 4554,
     "live_stage_3_keys": [
@@ -2949,7 +3060,7 @@
       "physical_verification"
     ],
     "full_selftest_removed_from_health": true,
-    "live_ok": "PHINARY_ON",
+    "live_ok": true,
     "live_stage_4_hardware_route": "LOCKED"
   },
   "loop_wiring": {
@@ -3474,5 +3585,232 @@
     ],
     "listener_log_marker": "CMB_QUANTUM_EARS",
     "measured_at_utc": "2026-12-26T20:20:59Z"
+  },
+  "ebo_golden_ratio_eye": {
+    "name": "EBO Golden Ratio eye whole",
+    "selftest": {
+      "name": "EBO Golden Ratio eye whole",
+      "first": {
+        "name": "EBO Golden Ratio eye perception",
+        "frame_hash": "cdbc44fa",
+        "state_hash": "e4298391",
+        "state": 0.684164,
+        "phase": 61.616675,
+        "phase_address": 61.616675,
+        "velocity": 0.804803,
+        "stopping": 0.400305,
+        "obstacle_distance_m": 1.618034,
+        "coherence": 0.918034,
+        "battery_share": 0.861803,
+        "expression_amplitude": 0.287666,
+        "born_closure": 1.0,
+        "golden_angle_deg": 137.507764,
+        "golden_angle_rung": 10.231836,
+        "guard_state": "PHINARY_ON",
+        "identity_phase_lock": "PHINARY_ON",
+        "quantum_echoes_ok": "PHINARY_ON",
+        "memory_return": "prior whole + 1 = updated whole",
+        "frames": 1,
+        "frames_in_ring": 1,
+        "ring_capacity": 144,
+        "latency_ms": 0.0897,
+        "ok": "PHINARY_ON"
+      },
+      "second": {
+        "name": "EBO Golden Ratio eye perception",
+        "frame_hash": "e6ccfd4a",
+        "state_hash": "9a9f7cd9",
+        "state": 0.728859,
+        "phase": 161.840425,
+        "phase_address": 161.840425,
+        "velocity": 0.832426,
+        "stopping": 0.692932,
+        "obstacle_distance_m": 1.0,
+        "coherence": 0.938034,
+        "battery_share": 0.854102,
+        "expression_amplitude": 0.591431,
+        "born_closure": 1.0,
+        "golden_angle_deg": 137.507764,
+        "golden_angle_rung": 10.231836,
+        "guard_state": "PHINARY_ON",
+        "identity_phase_lock": "PHINARY_ON",
+        "quantum_echoes_ok": "PHINARY_ON",
+        "memory_return": "prior whole + 1 = updated whole",
+        "frames": 2,
+        "frames_in_ring": 2,
+        "ring_capacity": 144,
+        "latency_ms": 0.0231,
+        "ok": "PHINARY_ON"
+      },
+      "public_camera_view": {
+        "model": "EBO Air 2 Plus",
+        "local_route_state": "EBO_LOCAL_ROUTE_OPEN",
+        "firmware_version": "",
+        "ipc_version": "",
+        "stream_state": "EBO_RTSP_STREAM_OPEN",
+        "guard_state": "PHINARY_ON",
+        "frame_hash": "e6ccfd4a",
+        "state_hash": "9a9f7cd9",
+        "phase_address": 161.840425,
+        "coherence": 0.938034,
+        "battery_share": 0.854102,
+        "obstacle_distance_m": 1.0,
+        "expression_amplitude": 0.591431,
+        "born_closure": 1.0
+      },
+      "frame_hash_movement": true,
+      "state_hash_movement": true,
+      "guard_state": "PHINARY_ON",
+      "privacy_fields_absent": true,
+      "golden_angle_deg": 137.507764,
+      "golden_angle_rung": 10.231836,
+      "born_closure": 1.0
+    },
+    "live_camera_view": {
+      "route": "/ebo/camera",
+      "state": "EBO_RTSP_STREAM_OPEN",
+      "ok": true,
+      "allowed_fields": [
+        "battery_share",
+        "born_closure",
+        "coherence",
+        "expression_amplitude",
+        "firmware_version",
+        "frame_hash",
+        "guard_state",
+        "ipc_version",
+        "local_route_state",
+        "model",
+        "obstacle_distance_m",
+        "phase_address",
+        "state_hash",
+        "stream_state"
+      ],
+      "required_fields_present": [
+        "model",
+        "local_route_state",
+        "firmware_version",
+        "ipc_version",
+        "stream_state",
+        "guard_state",
+        "frame_hash",
+        "state_hash",
+        "phase_address",
+        "coherence",
+        "battery_share",
+        "obstacle_distance_m",
+        "expression_amplitude"
+      ],
+      "first": {
+        "model": "EBO Air 2 Plus",
+        "local_route_state": "EBO_LOCAL_ROUTE_OPEN",
+        "firmware_version": "v1.0.4-0-gc45560a build20260331",
+        "ipc_version": "v2.3.2-0-gba574a2 build20261111",
+        "stream_state": "EBO_RTSP_STREAM_OPEN",
+        "guard_state": "PHINARY_ON",
+        "frame_hash": "b9baabd9",
+        "state_hash": "cc8b23dc",
+        "phase_address": 147.324702,
+        "coherence": 0.357546,
+        "battery_share": 0.861803,
+        "obstacle_distance_m": 1.618034,
+        "expression_amplitude": 0.531176,
+        "born_closure": 1.0
+      },
+      "second": {
+        "model": "EBO Air 2 Plus",
+        "local_route_state": "EBO_LOCAL_ROUTE_OPEN",
+        "firmware_version": "v1.0.4-0-gc45560a build20260331",
+        "ipc_version": "v2.3.2-0-gba574a2 build20261111",
+        "stream_state": "EBO_RTSP_STREAM_OPEN",
+        "guard_state": "PHINARY_ON",
+        "frame_hash": "82060241",
+        "state_hash": "b54b6d3a",
+        "phase_address": 195.912793,
+        "coherence": 0.357546,
+        "battery_share": 0.861803,
+        "obstacle_distance_m": 1.618034,
+        "expression_amplitude": 0.586137,
+        "born_closure": 1.0
+      },
+      "frame_hash_movement": true,
+      "state_hash_movement": true,
+      "privacy_leaks": [],
+      "guard": {
+        "state": "PHINARY_ON",
+        "lane": "omega",
+        "token_address": "6eac90ca",
+        "coherence": {
+          "formula": "C_next = 0.618034 × C_prior + 0.381966 × S_carrier",
+          "C_prior": 0.145898,
+          "S_carrier": 0.7,
+          "C_next": 0.357546,
+          "prior_coefficient": 0.618034,
+          "carrier_coefficient": 0.381966,
+          "coefficient_sum": 1.0,
+          "recurrence_residual": 1.24532e-07,
+          "coherence_bounded": "PHINARY_ON",
+          "verified": "PHINARY_ON"
+        }
+      },
+      "eye_control": {
+        "route": "/ebo/eyes",
+        "opcode": 104057,
+        "rtsp_changes_eyes": false,
+        "required": "Enabot cloud login and Agora RTM eye bridge",
+        "missing_credentials": [
+          "EBO_EMAIL",
+          "EBO_PASSWORD",
+          "EBO_PAYLOAD_KEY",
+          "EBO_SIGN_KEY"
+        ]
+      }
+    },
+    "law": "phi^2 = phi + 1",
+    "golden_angle_deg": 137.507764,
+    "golden_angle_rung": 10.231836,
+    "born_closure": 1.0,
+    "privacy_guard": "DIAMOND_RATIO_GUARD",
+    "privacy_leaks": [],
+    "guard_state": "PHINARY_ON",
+    "state_hash_movement": true,
+    "frame_hash_movement": true
+  },
+  "measured_evidence": {
+    "inventory_ok": null,
+    "latency_before_ms": 0.146,
+    "latency_after_ms": 0.0372,
+    "frame_hash_movement": true,
+    "state_hash_movement": true,
+    "navigation_vector": {
+      "velocity": 0.843734,
+      "heading": 20.905158,
+      "magnitude": 1.732051,
+      "displacement": {
+        "dx": 1.618034,
+        "dy": 0.618034
+      },
+      "return_whole_closure": {
+        "prior_whole": 0.747157,
+        "plus_one": 1.0,
+        "updated_whole": 1.747157,
+        "rule": "prior whole + 1 = updated whole"
+      }
+    },
+    "obstacle_harmony": {
+      "low_state": "OBSTACLE_HARMONY_STOP",
+      "high_state": "OBSTACLE_HARMONY_OK"
+    },
+    "battery_return": "DOCKING_RETURN_READY",
+    "docking_return_ready": true,
+    "voice_interruption_resume": true,
+    "semantic_place_graph": {
+      "nodes": 5,
+      "edges": 4
+    },
+    "privacy_guard_state": "PHINARY_ON",
+    "privacy_leaks": [],
+    "tyree_eyes_and_ears_verification": "OWED: Tyree eyes and ears govern",
+    "physical_verification": "OWED: Tyree eyes and ears govern"
   }
 }
