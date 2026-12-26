@@ -155,6 +155,29 @@ class EboAutonomyTests(unittest.TestCase):
             self.assertIn("ask_ebo_phi_state", text)
             self.assertIn("phi_state", text)
             self.assertIn("speak(", text)
+            self.assertIn('"voice": "1"', text)
+            self.assertIn("SPEAK_PHI_STATE", text)
+            self.assertIn("target robot", text)
+            self.assertIn("speak(spoken)", text)
+        hey = (HERE / "workspace" / "hey-ebo.py").read_text(encoding="utf-8")
+        self.assertIn("PRE_ROLL_BLOCKS = 30", hey)
+        self.assertIn("beam_size=5", hey)
+        self.assertIn("COMMAND_WAKE_RE", hey)
+        phi_wake = (HERE / "workspace" / "hey-ebo-phithon.py").read_text(encoding="utf-8")
+        self.assertIn('    "hey",', phi_wake)
+        self.assertIn("WhisperModel", phi_wake)
+        self.assertIn("whisper_heard", phi_wake)
+
+    def test_ebo_local_phi_voice_is_local(self):
+        relay = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertIn("def ebo_local_voice", relay)
+        self.assertIn("local_relay_model+robot_speak", relay)
+        self.assertIn('"target": "robot"', relay)
+        self.assertIn('"transport": "robot_speak"', relay)
+        self.assertIn('_path == "/ebo/voice"', relay)
+        self.assertIn("\"voice\": \"1\"", (HERE / "workspace" / "hey-ebo.py").read_text(encoding="utf-8"))
+        self.assertNotIn("api.openai.com", relay)
+        self.assertNotIn("import openai", relay)
 
     def test_relay_compose_passes_ebo_token_from_host_env(self):
         compose = (HERE / "ultima_astra_stack" / "docker-compose.yml").read_text(

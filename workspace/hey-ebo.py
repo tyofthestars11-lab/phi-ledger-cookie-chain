@@ -32,17 +32,24 @@ from faster_whisper import WhisperModel
 SAMPLE_RATE = 16000
 BLOCK_FRAMES = 800
 BLOCK_SECONDS = BLOCK_FRAMES / SAMPLE_RATE
-PRE_ROLL_BLOCKS = 7
-SILENCE_SECONDS = 0.75
-MAX_UTTERANCE_SECONDS = 10.0
+PRE_ROLL_BLOCKS = 30
+SILENCE_SECONDS = 1.0
+MAX_UTTERANCE_SECONDS = 12.0
 AWAKE_SECONDS = 12.0
 WAKE_PROMPT = (
-    "Hey Ebo. Take a photo. Turn left. Turn right. Stop. Go home. "
-    "Follow me. Volume up. Volume down. Status."
+    "Hey Ebo, status. Hey Ebo, battery. Hey Ebo. Take a photo. "
+    "Turn left. Turn right. Stop. Go home. Follow me. Volume up. "
+    "Volume down. Status."
 )
 WAKE_RE = re.compile(
-    r"\b(?:hey|hay|hi|hello)\s*[,.]?\s*(?:ebo|eebo|ebow|ee\s+bo)\b",
+    r"\b(?:(?:hey|hay|hi|hello)\s*[,.]?\s*(?:ebo|eebo|ebow|e\s*bo|bo|bow|vo|muse)"
+    r"|(?:ebo|eebo|ebow|evo|muse))\b",
     re.IGNORECASE,
+)
+COMMAND_WAKE_RE = re.compile(r"^\s*(?:hey|hay)\b[\s,.]*", re.IGNORECASE)
+COMMAND_WORDS = (
+    "status", "battery", "charge", "how are you", "photo", "picture",
+    "stop", "home", "dock", "follow", "turn", "volume", "spin", "say",
 )
 MCP_URL = os.environ.get(
     "EBO_MCP_URL", "https://ebox-us.enabotserverintl.com/api/v1/mcp"
@@ -135,9 +142,9 @@ def speak(text):
 
 def ask_ebo_phi_state(question):
     url = RELAY_URL + EBO_ASK_ROUTE + "?" + urllib.parse.urlencode({
-        "name": EBO_ASK_NAME, "question": question})
+        "name": EBO_ASK_NAME, "question": question, "voice": "1"})
     try:
-        with urllib.request.urlopen(url, timeout=20) as response:
+        with urllib.request.urlopen(url, timeout=45) as response:
             return json.loads(response.read().decode("utf-8", "replace"))
     except Exception as error:
         return {"ok": phi_ebo_autonomy.PHINARY_REST,
@@ -147,6 +154,13 @@ def ask_ebo_phi_state(question):
 def strip_wake(text):
     match = WAKE_RE.search(text)
     if not match:
+        low = text.lower()
+        fallback = COMMAND_WAKE_RE.match(text)
+        if fallback and any(word in low for word in COMMAND_WORDS):
+            remainder = text[fallback.end():].strip(" .,!?:;-")
+            return True, remainder
+        if low.strip(" .,!?:;-") in ("hey", "hay"):
+            return True, ""
         return False, text.strip()
     remainder = text[match.end():].strip(" .,!?:;-")
     return True, remainder
@@ -242,17 +256,21 @@ def execute_command(text):
         out = ask_ebo_phi_state("Hey Ebo, what is your phi-processed state?")
         phi = out.get("phi_state") or {}
         status = out.get("robot_status") or {}
+        local = out.get("local_voice") or {}
         print("EBO_ASK", out.get("ok"), out.get("name"), out.get("blocker"), flush=True)
         if out.get("ok") == phi_ebo_autonomy.PHINARY_ON and phi:
             obstacle = str(phi.get("obstacle_state") or "unknown").replace("_", " ").lower()
-            speak(
+            spoken = local.get("spoken") or (
                 f"Ebo phi state {phi.get('state')}. "
                 f"Phase {phi.get('phase_deg')} degrees. "
                 f"Coherence {phi.get('coherence')}. "
                 f"Battery {status.get('battery_percent')} percent. "
                 f"Obstacle {obstacle}."
             )
+            print("SPEAK_PHI_STATE", spoken, "target robot", flush=True)
+            print("  ->", speak(spoken))
         else:
+            print("SPEAK_PHI_STATE_BLOCKED", out.get("blocker"), flush=True)
             speak("Ebo ask route says " + str(out.get("blocker") or "blocked") + ".")
         return True
 
@@ -274,7 +292,7 @@ def transcribe(model, audio):
     segments, _info = model.transcribe(
         np.asarray(audio, dtype=np.float32),
         language="en",
-        beam_size=1,
+        beam_size=5,
         vad_filter=False,
         condition_on_previous_text=False,
         initial_prompt=WAKE_PROMPT,

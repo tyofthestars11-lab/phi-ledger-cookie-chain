@@ -63,6 +63,8 @@ WAKE_PHRASES = (
     "hey e b o",
     "hey bo",
     "hey muse",
+    "hey",
+    "hay",
     "evoke",
     "ebo",
     "evo",
@@ -72,8 +74,9 @@ WAKE_PHRASES = (
 )
 WAKE_PHRASES_SORTED = tuple(sorted(WAKE_PHRASES, key=len, reverse=True))
 GRAMMAR = (
-    "hey evoke", "hey ebo", "hey evo", "hey e b o", "hey muse", "evoke",
-    "evo", "e v o", "muse", "phi", "phi whole", "phi flash", "phi connect",
+    "hey", "hay", "hey evoke", "hey ebo", "hey evo", "hey e b o",
+    "hey muse", "hey ebo status", "evoke", "evo", "e v o", "muse",
+    "phi", "phi whole", "phi flash", "phi connect",
     "phi omni", "phi voice", "phi speak", "phi status", "golden angle",
     "golden ratio", "take a photo", "photo", "picture", "look", "see",
     "camera", "status", "battery", "charge", "charge yourself", "how are you",
@@ -81,6 +84,11 @@ GRAMMAR = (
     "come here", "come to me", "stop", "rest", "stay", "quiet", "[unk]",
 )
 AWAKE_SECONDS = 15.0
+HEARD_PROMPT = (
+    "Hey Ebo, status. Hey Ebo, battery. Hey Ebo. Take a photo. "
+    "Turn left. Turn right. Stop. Go home. Follow me. Volume up. "
+    "Volume down. Status."
+)
 audio_queue = queue.Queue()
 STATE = {"ignore_until": 0.0}
 
@@ -150,30 +158,51 @@ def speak(words):
 
 def ask_ebo_phi_state(question):
     url = RELAY_URL + EBO_ASK_ROUTE + "?" + urllib.parse.urlencode({
-        "name": EBO_ASK_NAME, "question": question})
+        "name": EBO_ASK_NAME, "question": question, "voice": "1"})
     try:
-        with urllib.request.urlopen(url, timeout=20) as response:
+        with urllib.request.urlopen(url, timeout=45) as response:
             return json.loads(response.read().decode("utf-8", "replace"))
     except Exception as error:
         return {"ok": phi_ebo_autonomy.PHINARY_REST,
                 "blocker": "Relay /ebo/ask unavailable: " + str(error)[:160]}
 
 
+def whisper_heard(model, raw_bytes):
+    try:
+        samples = np.frombuffer(raw_bytes, dtype=np.int16).astype(np.float32) / 32768.0
+        segments, _ = model.transcribe(
+            samples,
+            language="en",
+            beam_size=5,
+            vad_filter=False,
+            condition_on_previous_text=False,
+            initial_prompt=HEARD_PROMPT,
+        )
+        return " ".join(s.text.strip() for s in segments if s.text).strip().lower()
+    except Exception as error:
+        print("WHISPER_ERROR", type(error).__name__, str(error)[:160], flush=True)
+        return ""
+
+
 def speak_phi_state(question="Hey Ebo, what is your phi-processed state?"):
     out = ask_ebo_phi_state(question)
     phi = out.get("phi_state") or {}
     status = out.get("robot_status") or {}
+    local = out.get("local_voice") or {}
     print("EBO_ASK", out.get("ok"), out.get("name"), out.get("blocker"), flush=True)
     if out.get("ok") == phi_ebo_autonomy.PHINARY_ON and phi:
         obstacle = str(phi.get("obstacle_state") or "unknown").replace("_", " ").lower()
-        speak(
+        spoken = local.get("spoken") or (
             f"Ebo phi state {phi.get('state')}. "
             f"Phase {phi.get('phase_deg')} degrees. "
             f"Coherence {phi.get('coherence')}. "
             f"Battery {status.get('battery_percent')} percent. "
             f"Obstacle {obstacle}."
         )
+        print("SPEAK_PHI_STATE", spoken, "target robot", flush=True)
+        speak(spoken)
     else:
+        print("SPEAK_PHI_STATE_BLOCKED", out.get("blocker"), flush=True)
         speak("Ebo ask route says " + str(out.get("blocker") or "blocked") + ".")
     return out
 
@@ -339,6 +368,9 @@ def listen_whole():
         print("Golden Ratio audio framework loaded: golden_decode + voice profile", flush=True)
     model = Model(str(MODEL_PATH))
     recognizer = KaldiRecognizer(model, 16000, json.dumps(GRAMMAR))
+    from faster_whisper import WhisperModel
+    print("Loading Whisper recognition model...", flush=True)
+    whisper_model = WhisperModel("base.en", device="cpu", compute_type="int8")
     try:
         recognizer.SetWords(True)
         recognizer.SetPartialWords(True)
@@ -375,7 +407,9 @@ def listen_whole():
                     awake_until = now + AWAKE_SECONDS
             if not recognizer.AcceptWaveform(data):
                 continue
-            features = phi_audio_features(bytes(utterance_bytes))
+            raw_utterance = bytes(utterance_bytes)
+            features = phi_audio_features(raw_utterance)
+            whisper_text = whisper_heard(whisper_model, raw_utterance)
             utterance_bytes.clear()
             if features:
                 print(
@@ -387,10 +421,13 @@ def listen_whole():
                     flush=True,
                 )
             result = json.loads(recognizer.Result())
-            text = result.get("text", "").lower().strip()
+            vosk_text = result.get("text", "").lower().strip()
+            text = whisper_text or vosk_text
             if not text:
                 continue
             print(f"HEARD {text}", flush=True)
+            if whisper_text and whisper_text != vosk_text:
+                print(f"WHISPER_HEARD {whisper_text}", flush=True)
             has_wake, remainder = strip_wake(text)
             if has_wake:
                 command = usable_remainder(remainder)

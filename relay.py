@@ -11243,6 +11243,124 @@ def _health_full_refresh_async():
     return True
 
 
+def _ebo_voice_flag(value):
+    if isinstance(value, bool):
+        return value
+    return str(value or "").strip().lower() in ("1", "true", "yes", "on", "voice")
+
+
+def _ebo_fallback_spoken(ask_result):
+    phi = ask_result.get("phi_state") or {}
+    status = ask_result.get("robot_status") or {}
+    state = phi.get("state")
+    phase = phi.get("phase_deg")
+    coherence = phi.get("coherence")
+    battery = status.get("battery_percent")
+    obstacle = str(phi.get("obstacle_state") or "obstacle not measured").replace("_", " ").lower()
+    if obstacle.startswith("obstacle"):
+        obstacle = obstacle[len("obstacle"):].strip() or "not measured"
+    if state is None:
+        return "Ebo ask route says " + str(ask_result.get("blocker") or "state held") + "."
+    return ("Ebo phi state %.6f. Phase %.6f degrees. Coherence %.6f. "
+            "Battery %s percent. Obstacle %s." % (
+                float(state), float(phase or 0.0), float(coherence or 0.0),
+                battery if battery is not None else "unknown", obstacle))
+
+
+def _ebo_clean_spoken(text):
+    text = re.sub(r"```.*?```", " ", str(text or ""), flags=re.S)
+    text = re.sub(r"[*_#`>]+", "", text)
+    text = " ".join(text.split())
+    parts = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+    text = " ".join(parts[:2]).strip()
+    if len(text) > 280:
+        text = text[:277].rsplit(" ", 1)[0] + "..."
+    return text
+
+
+def ebo_local_voice(ask_result=None, name="", question="", timeout=30.0):
+    """Local EBO phi voice: Relay Ollama model plus local Piper TTS.
+
+    No ChatGPT or cloud model is used. The answer is built from the
+    phi-processed robot_status state already read by /ebo/ask.
+    """
+    ask_result = ask_result if isinstance(ask_result, dict) else {}
+    phi = ask_result.get("phi_state") or {}
+    status = ask_result.get("robot_status") or {}
+    fallback = _ebo_fallback_spoken(ask_result)
+    spoken = ""
+    model_error = None
+    if ask_result.get("ok") == PHASE_WHOLE:
+        try:
+            prompt = (
+                "Tyree asked Ebo: %s\n"
+                "Ebo phi state: %s. Phase: %s degrees. Coherence: %s. "
+                "Battery: %s percent. Charging: %s. Obstacle: %s. "
+                "Identity phase lock: %s.\n"
+                "Speak as Ebo Air 2 Plus in one or two short spoken sentences. "
+                "Report the phi state, phase, coherence, battery, and that Ebo is ready. "
+                "Use only local phi relation. Never mention ChatGPT, OpenAI, or cloud services."
+            ) % (
+                question or "what is your phi-processed state",
+                phi.get("state"), phi.get("phase_deg"), phi.get("coherence"),
+                status.get("battery_percent"), status.get("charging"),
+                str(phi.get("obstacle_state") or "obstacle not measured")
+                    .replace("_", " ").lower(),
+                phi.get("identity_phase_lock"))
+            body = {
+                "model": MODEL,
+                "prompt": prompt,
+                "system": (
+                    "You are Ebo Air 2 Plus, a local phi voice in Tyree Jones's "
+                    "Astra Skydive project. Use only the local Relay phi model. "
+                    "Answer in one or two short spoken sentences. Never mention "
+                    "ChatGPT, OpenAI, or cloud services."
+                ),
+                "stream": False,
+                "think": False,
+                "keep_alive": MODEL_KEEP_ALIVE,
+                "options": {"num_predict": 90, "temperature": 0.2},
+            }
+            req = Request(
+                OLLAMA + "/api/generate",
+                data=json.dumps(body).encode("utf-8"),
+                headers={"Content-Type": "application/json"})
+            with urlopen(req, timeout=timeout) as resp:
+                payload = json.loads(resp.read().decode("utf-8", "replace") or "{}")
+            if payload.get("error"):
+                raise RuntimeError(str(payload.get("error")))
+            spoken = _ebo_clean_spoken(payload.get("response") or "")
+        except Exception as exc:
+            model_error = "%s: %s" % (type(exc).__name__, str(exc)[:160])
+    if not spoken:
+        spoken = fallback
+    return {
+        "ok": PHASE_WHOLE if spoken else PHASE_REST,
+        "name": name or ask_result.get("name") or phi_ebo_autonomy.DEVICE_ROUTE_DEFAULT,
+        "question": question,
+        "engine": "local_relay_model+robot_speak",
+        "local": True,
+        "cloud": False,
+        "chatgpt": False,
+        "model": MODEL,
+        "target": "robot",
+        "transport": "robot_speak",
+        "spoken": spoken,
+        "text": spoken,
+        "fallback": bool(model_error),
+        "model_error": model_error,
+    }
+
+
+def ebo_route_response(name="", question="", voice=False, timeout=None):
+    out = phi_ebo_autonomy.ask_phi_state(name=name, question=question)
+    if voice:
+        out["local_voice"] = ebo_local_voice(
+            out, name=out.get("name") or name, question=question,
+            timeout=timeout or 30.0)
+    return out
+
+
 def _health_full_payload():
     """Light-speed full health: return the cached snapshot at once.
 
@@ -12601,16 +12719,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         _path = self.path.split("?", 1)[0]
-        if _path == "/ebo/ask" or _path.startswith("/ebo/ask/"):
+        if (_path == "/ebo/ask" or _path.startswith("/ebo/ask/")
+                or _path == "/ebo/voice" or _path.startswith("/ebo/voice/")):
             from urllib.parse import parse_qs, unquote, urlparse
             parsed_url = urlparse(self.path)
             query = parse_qs(parsed_url.query)
-            tail = unquote(parsed_url.path[len("/ebo/ask"):].strip("/"))
+            force_voice = _path.startswith("/ebo/voice")
+            base = "/ebo/voice" if force_voice else "/ebo/ask"
+            tail = unquote(parsed_url.path[len(base):].strip("/"))
             name = (query.get("name") or [tail] or [""])[0]
             question = (query.get("question") or query.get("text")
                         or query.get("q") or [""])[0]
-            self._json(200, phi_ebo_autonomy.ask_phi_state(
-                name=name, question=question))
+            voice = force_voice or _ebo_voice_flag((query.get("voice") or [""])[0])
+            self._json(200, ebo_route_response(
+                name=name, question=question, voice=voice))
             return
         # Quantum Echo page code-lock compatibility: the installed R1/Omega
         # page polls this to detect a new served page build and reload over
@@ -13153,11 +13275,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.split("?", 1)[0].startswith(("/auto", "/ton618/auto", "/r1/auto", "/omega/auto")):
             self._json(404, {"error": "automatic turns removed", "path": self.path.split("?", 1)[0]})
             return
-        if self.path.split("?", 1)[0].startswith("/ebo/ask"):
+        _post_path = self.path.split("?", 1)[0]
+        if (_post_path.startswith("/ebo/ask") or _post_path.startswith("/ebo/voice")):
             from urllib.parse import parse_qs, unquote, urlparse
             parsed_url = urlparse(self.path)
             query = parse_qs(parsed_url.query)
-            tail = unquote(parsed_url.path[len("/ebo/ask"):].strip("/"))
+            force_voice = _post_path.startswith("/ebo/voice")
+            base = "/ebo/voice" if force_voice else "/ebo/ask"
+            tail = unquote(parsed_url.path[len(base):].strip("/"))
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b"{}"
             try:
@@ -13171,8 +13296,9 @@ class Handler(BaseHTTPRequestHandler):
                            or body.get("q")
                            or (query.get("question") or query.get("text")
                                or query.get("q") or [""])[0])
-            self._json(200, phi_ebo_autonomy.ask_phi_state(
-                name=name, question=question))
+            voice = force_voice or _ebo_voice_flag(body.get("voice"))
+            self._json(200, ebo_route_response(
+                name=name, question=question, voice=voice))
             return
         if self.path.startswith("/golden-link/touch"):
             n = int(self.headers.get("Content-Length") or 0)
