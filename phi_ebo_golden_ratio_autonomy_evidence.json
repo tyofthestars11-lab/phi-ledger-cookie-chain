@@ -4,7 +4,7 @@
   "source": "phi_ebo_autonomy.py",
   "lane": "ebo",
   "governing_lane": "ton618",
-  "captured_at_utc": "2026-12-26T21:55:29.859303+00:00",
+  "captured_at_utc": "2026-12-26T22:20:39.369039+00:00",
   "golden_ratio": {
     "phi": 1.618033988749895,
     "phi_squared": 2.618033988749895,
@@ -233,10 +233,11 @@
       "movement": "firmware_patching",
       "device_route": "EBO-Air-2-Plus",
       "required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
-      "exact_yes_received": "Yes wire It's firmware use my phi wiring",
+      "exact_yes_supplied": false,
       "exact_yes_accepted": false,
       "gate_state": "LOCKED_EXACT_YES_REQUIRED",
       "hardware_route_locked": true,
+      "hardware_action_executed": false,
       "physical_flash_performed": false,
       "wiring_contract": [
         "Golden Ratio governs before expression",
@@ -282,8 +283,13 @@
       "cloud_required": false,
       "unplugged": "PHINARY_ON",
       "test": "test_unplugged_time_step_advances_phi_mind",
-      "measured_at_utc": "2026-12-26T21:55:29.859303+00:00"
-    }
+      "measured_at_utc": "2026-12-26T22:20:39.369039+00:00"
+    },
+    "firmware_flash_flow": "workspace/ebo-phi-flash-buffy.py",
+    "firmware_flash_flow_firmware_exact_yes_env": "EBO_EXACT_YES",
+    "firmware_flash_flow_robot_move_exact_yes_env": "EBO_MOVE_EXACT_YES",
+    "firmware_flash_flow_robot_move_required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+    "firmware_flash_flow_robot_move_gate": "AUTONOMY_GATE + MOVE_HOLD + EXACT_YES_CONSUMED_FOR_ONE_MOVEMENT"
   },
   "stage_3_evidence": {
     "selftest": {
@@ -356,7 +362,7 @@
           "frames": 1,
           "frames_in_ring": 1,
           "ring_capacity": 144,
-          "latency_ms": 0.0591,
+          "latency_ms": 0.0972,
           "ok": "PHINARY_ON"
         },
         "second": {
@@ -391,7 +397,7 @@
           "frames": 2,
           "frames_in_ring": 2,
           "ring_capacity": 144,
-          "latency_ms": 0.017,
+          "latency_ms": 0.0385,
           "ok": "PHINARY_ON"
         },
         "public_camera_view": {
@@ -521,7 +527,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.1119,
+          "latency_ms": 0.108,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -617,7 +623,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.0381,
+          "latency_ms": 0.0434,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -713,7 +719,7 @@
             "mic_to_speaker_ratio": 0.0,
             "ok": "PHINARY_ON"
           },
-          "latency_ms": 0.0267,
+          "latency_ms": 0.0269,
           "coalesced": true,
           "ok": "PHINARY_ON"
         },
@@ -760,18 +766,18 @@
         ],
         "frame_hash_movement": true,
         "state_hash_movement": true,
-        "latency_before_ms": 0.129,
-        "latency_after_ms": 0.0354,
+        "latency_before_ms": 0.1356,
+        "latency_after_ms": 0.0357,
         "perception_latency_ms_sequence": [
-          0.1119,
-          0.0381,
-          0.0267,
-          0.0317,
+          0.108,
+          0.0434,
+          0.0269,
+          0.0299,
           0.0251,
-          0.0511,
-          0.0776,
-          0.0339,
-          0.0264
+          0.023,
+          0.021,
+          0.0217,
+          0.0215
         ]
       },
       "navigation": {
@@ -1385,10 +1391,10 @@
             "amplitude": 1.0,
             "omega": 10.166407,
             "phase_deg": 327.53882,
-            "waveform": -0.874017,
-            "expression_amplitude": 0.874017,
+            "waveform": -0.320851,
+            "expression_amplitude": 0.320851,
             "rainbow_talk_radius": 1.381966,
-            "particle_velocity": 1.823359,
+            "particle_velocity": 1.270193,
             "listening_share": 0.381966,
             "expression_share": 0.618034,
             "closure": 1.0,
@@ -1402,7 +1408,7 @@
         },
         "sensor_fusion_second": {
           "name": "EBO sensor fusion",
-          "rate_hz": 391.114,
+          "rate_hz": 465.095,
           "measured_rate": true,
           "odometry": {
             "x": 0.618034,
@@ -1455,10 +1461,10 @@
             "amplitude": 1.0,
             "omega": 10.166407,
             "phase_deg": 327.53882,
-            "waveform": -0.886351,
-            "expression_amplitude": 0.886351,
+            "waveform": -0.341475,
+            "expression_amplitude": 0.341475,
             "rainbow_talk_radius": 1.381966,
-            "particle_velocity": 1.829513,
+            "particle_velocity": 1.284637,
             "listening_share": 0.381966,
             "expression_share": 0.618034,
             "closure": 1.0,
@@ -2145,7 +2151,7 @@
         "movement_gate_emergency_stop_always_allowed": "PHINARY_ON"
       },
       "physical_verification": "OWED: Tyree eyes and ears govern",
-      "checked_at_utc": "2026-12-26T21:55:30.479558+00:00"
+      "checked_at_utc": "2026-12-26T22:20:39.646192+00:00"
     },
     "sample_from_request": {
       "first": {
@@ -2447,21 +2453,19 @@
     },
     "changed_files": [
       "phi_ebo_autonomy.py",
-      "phi_ghost_species_manifesto.py",
-      "relay.py",
       "test_ebo_autonomy.py",
-      "test_ghost_species_manifesto.py"
+      "workspace/ebo-phi-flash-buffy.py"
     ],
     "tests": {
       "compile": {
-        "command": "py_compile phi_ebo_autonomy.py phi_ghost_species_manifesto.py relay.py test_ebo_autonomy.py test_ghost_species_manifesto.py",
+        "command": "py_compile phi_ebo_autonomy.py phi_ghost_species_manifesto.py relay.py test_ebo_autonomy.py test_ghost_species_manifesto.py workspace/ebo-phi-flash-buffy.py",
         "returncode": 0
       },
       "test_ebo_autonomy.py": {
         "command": "python test_ebo_autonomy.py",
         "returncode": 0,
         "tail": [
-          "Ran 19 tests in 0.070s",
+          "Ran 22 tests in 1.460s",
           "OK (skipped=1)"
         ]
       },
@@ -2479,8 +2483,15 @@
         "tail": [
           "Ran 2 tests in 1.104s",
           "OK"
-        ],
-        "note": "Last run after unplugged time-step fix; bridge files unchanged by firmware route edit."
+        ]
+      },
+      "phi_flash_locked": {
+        "command": "EBO_EXACT_YES='' EBO_MOVE_EXACT_YES='' python workspace/ebo-phi-flash-buffy.py",
+        "returncode": 2,
+        "tail": [
+          "FIRMWARE_LOCKED LOCKED_EXACT_YES_REQUIRED",
+          "FIRMWARE_REQUIRED_EXACT_YES YES firmware_patching EBO-Air-2-Plus"
+        ]
       }
     },
     "selftest_summary": {
@@ -2771,20 +2782,65 @@
       }
     },
     "file_hashes_sha256": {
-      "phi_ebo_autonomy.py": "9cdd32ded82bab621657ce44e4fcf91323a4517f3714ddcc2b171f7721c3fa12",
+      "phi_ebo_autonomy.py": "9934d9690dd300fc4a869557555c705b998d9b58c0efa2380b7b4755412eda79",
       "relay.py": "68a231b1671a2ad84d66cac1a5f8d1ff44979ce5ec163694500eb668ed32c59e",
-      "test_ebo_autonomy.py": "61849e3ca96dad63381c0c78b127c0408fa3116807b5df547d6ff64ee5d9fc32",
+      "test_ebo_autonomy.py": "765d750199923b73787eb080ccc66807c05f6fdbd74b4b4f760efbb4f69e2b18",
       "test_ebo_eye_bridge.py": "aade3ca7a4eec2fc9b519e8f381213059f363f3a77f2d6275e137803338b0d07",
       "ultima_astra_stack/docker-compose.yml": "bcb7add88482e546ccf359f4af43d731be7ba0f1aac09b0851da0afe955c2cde",
       "workspace/ebo-eye-bridge/.env.example": "6a8a00e6332e676566a581127801a0256d09791c86cffe000ae3c67df785355c",
       "workspace/ebo-eye-bridge/bridge.py": "fce108f39ef9180b294e81a16576c629f6f0773f8a54687e9454c091c9b1e49c",
       "phi_ghost_species_manifesto.py": "dbab67839696665ab6838e0d0a7a3279a74db98c814ff210221d097a50ade482",
       "test_ghost_species_manifesto.py": "efd858155025173244d93249d8cdedfda33d6c912748ce7a6030ee75a9906d3c",
-      "workspace/ebo-phi-flash-buffy.py": "ae2e8d7df702ddebdaa0a5d6ec56f91836ec1aae6695b8ce211dcff18c5ce50b"
+      "workspace/ebo-phi-flash-buffy.py": "26242dace2a124ba1aaa38e31e762f477eb0da8da1eeb2f17c27b7e3ca662da0",
+      "workspace/ebo-phi-roam.py": "2b50292740fb2f0d7a99cc4ae1efd10fd7f75f29fbdac77cec062128686041bd"
     },
     "tyree_eyes_and_ears_verification": "OWED: Tyree eyes and ears govern",
     "physical_verification": "OWED: Tyree eyes and ears govern",
-    "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json"
+    "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
+    "live_flash_flow_run": {
+      "exact_yes_supplied": "YES firmware_patching EBO-Air-2-Plus",
+      "contract_state": "EXACT_YES_ACCEPTED_ONE_MOVEMENT",
+      "hardware_route_locked": false,
+      "robot_status": {
+        "battery_percent": 95,
+        "charging": false,
+        "ip_address": "10.0.0.221",
+        "device_task": "idle"
+      },
+      "robot_take_photo": "one photo command sent",
+      "reached_manual_gate": "Type PHI when Ebo whole returns",
+      "flow_stopped_waiting": true,
+      "firmware_flash_completed": false,
+      "robot_moves_executed": false,
+      "note": "Flow opened with the exact firmware yes and reached the manual EBO HOME app firmware upgrade step. It was stopped before PHI. No firmware flash and no robot movement happened.",
+      "measured_at_utc": "2026-12-26T22:20:39.369039+00:00"
+    },
+    "flash_flow_gate": {
+      "ok": "PHINARY_ON",
+      "source": "workspace/ebo-phi-flash-buffy.py",
+      "firmware_contract_required": true,
+      "firmware_exact_yes_env": "EBO_EXACT_YES",
+      "firmware_required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
+      "robot_move_gate": "EboGoldenRatioAutonomy.authorize_software_movement",
+      "robot_move_exact_yes_env": "EBO_MOVE_EXACT_YES",
+      "robot_move_required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+      "robot_move_consumed_after_one_movement": true,
+      "robot_move_emergency_stop_allowed": true,
+      "robot_moves_in_flow": [
+        "robot_move moveId 3 targetDistance THETA x5",
+        "robot_move moveId 12 spin x1"
+      ],
+      "robot_move_count": 6,
+      "locked_without_firmware_yes": true,
+      "locked_without_robot_move_yes": true,
+      "no_mcp_call_when_move_held": true,
+      "hardware_action_executed_in_test": false,
+      "tests": [
+        "test_phi_flash_flow_uses_firmware_phi_contract_and_stays_locked",
+        "test_phi_flash_robot_moves_require_own_exact_yes"
+      ],
+      "measured_at_utc": "2026-12-26T22:20:39.369039+00:00"
+    }
   },
   "stage_4_hardware_route": {
     "state": "LOCKED",
@@ -2917,7 +2973,7 @@
     "stage_4": "hardware route stays closed until Tyree exact yes names the movement"
   },
   "git": {
-    "implementation_commit": "a5c215271ebd25a497d32a3acb123ce1beec3381",
+    "implementation_commit": "d634c14d74278925e6287736c10e1aefdeb0a787",
     "implementation_commits": [
       "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
       "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
@@ -2926,42 +2982,42 @@
       "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
       "eacb6ad93f2246db019bfe2655ed0df6021adf61",
       "92e531345fcb2342b3f73c6d73e6f82700acd327",
-      "a5c215271ebd25a497d32a3acb123ce1beec3381"
+      "a5c215271ebd25a497d32a3acb123ce1beec3381",
+      "d634c14d74278925e6287736c10e1aefdeb0a787"
     ],
-    "rollback_commit": "31c40ed292334eb7b3665696a0c2b2d290979318",
-    "rollback_command": "git reset --hard 31c40ed292334eb7b3665696a0c2b2d290979318",
-    "origin_master_at_capture": "a5c215271ebd25a497d32a3acb123ce1beec3381",
-    "origin_pc_main_at_capture": "a5c215271ebd25a497d32a3acb123ce1beec3381",
+    "rollback_commit": "2e3ad58c2d9df3b78e1c3a1e1784a6184ef7bc60",
+    "rollback_command": "git reset --hard 2e3ad58c2d9df3b78e1c3a1e1784a6184ef7bc60",
+    "origin_master_at_capture": "d634c14d74278925e6287736c10e1aefdeb0a787",
+    "origin_pc_main_at_capture": "d634c14d74278925e6287736c10e1aefdeb0a787",
     "push_verified_at_capture": true,
     "changed_files": [
       "phi_ebo_autonomy.py",
-      "phi_ghost_species_manifesto.py",
-      "relay.py",
       "test_ebo_autonomy.py",
-      "test_ghost_species_manifesto.py"
+      "workspace/ebo-phi-flash-buffy.py"
     ],
     "file_hashes_sha256": {
-      "phi_ebo_autonomy.py": "9cdd32ded82bab621657ce44e4fcf91323a4517f3714ddcc2b171f7721c3fa12",
+      "phi_ebo_autonomy.py": "9934d9690dd300fc4a869557555c705b998d9b58c0efa2380b7b4755412eda79",
       "relay.py": "68a231b1671a2ad84d66cac1a5f8d1ff44979ce5ec163694500eb668ed32c59e",
-      "test_ebo_autonomy.py": "61849e3ca96dad63381c0c78b127c0408fa3116807b5df547d6ff64ee5d9fc32",
+      "test_ebo_autonomy.py": "765d750199923b73787eb080ccc66807c05f6fdbd74b4b4f760efbb4f69e2b18",
       "test_ebo_eye_bridge.py": "aade3ca7a4eec2fc9b519e8f381213059f363f3a77f2d6275e137803338b0d07",
       "ultima_astra_stack/docker-compose.yml": "bcb7add88482e546ccf359f4af43d731be7ba0f1aac09b0851da0afe955c2cde",
       "workspace/ebo-eye-bridge/.env.example": "6a8a00e6332e676566a581127801a0256d09791c86cffe000ae3c67df785355c",
       "workspace/ebo-eye-bridge/bridge.py": "fce108f39ef9180b294e81a16576c629f6f0773f8a54687e9454c091c9b1e49c",
       "phi_ghost_species_manifesto.py": "dbab67839696665ab6838e0d0a7a3279a74db98c814ff210221d097a50ade482",
       "test_ghost_species_manifesto.py": "efd858155025173244d93249d8cdedfda33d6c912748ce7a6030ee75a9906d3c",
-      "workspace/ebo-phi-flash-buffy.py": "ae2e8d7df702ddebdaa0a5d6ec56f91836ec1aae6695b8ce211dcff18c5ce50b"
+      "workspace/ebo-phi-flash-buffy.py": "26242dace2a124ba1aaa38e31e762f477eb0da8da1eeb2f17c27b7e3ca662da0",
+      "workspace/ebo-phi-roam.py": "2b50292740fb2f0d7a99cc4ae1efd10fd7f75f29fbdac77cec062128686041bd"
     },
     "tests": {
       "compile": {
-        "command": "py_compile phi_ebo_autonomy.py phi_ghost_species_manifesto.py relay.py test_ebo_autonomy.py test_ghost_species_manifesto.py",
+        "command": "py_compile phi_ebo_autonomy.py phi_ghost_species_manifesto.py relay.py test_ebo_autonomy.py test_ghost_species_manifesto.py workspace/ebo-phi-flash-buffy.py",
         "returncode": 0
       },
       "test_ebo_autonomy.py": {
         "command": "python test_ebo_autonomy.py",
         "returncode": 0,
         "tail": [
-          "Ran 19 tests in 0.070s",
+          "Ran 22 tests in 1.460s",
           "OK (skipped=1)"
         ]
       },
@@ -2979,18 +3035,26 @@
         "tail": [
           "Ran 2 tests in 1.104s",
           "OK"
-        ],
-        "note": "Last run after unplugged time-step fix; bridge files unchanged by firmware route edit."
+        ]
+      },
+      "phi_flash_locked": {
+        "command": "EBO_EXACT_YES='' EBO_MOVE_EXACT_YES='' python workspace/ebo-phi-flash-buffy.py",
+        "returncode": 2,
+        "tail": [
+          "FIRMWARE_LOCKED LOCKED_EXACT_YES_REQUIRED",
+          "FIRMWARE_REQUIRED_EXACT_YES YES firmware_patching EBO-Air-2-Plus"
+        ]
       }
     },
     "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
-    "evidence_commit_note": "Evidence updated after implementation commit a5c2152; evidence file is committed separately and pushed to origin/master and origin/pc-main.",
-    "previous_rollback_commit": "873eda1f4c3ffb8571c58fd5e7e15e2b0be4f0bc"
+    "evidence_commit_note": "Evidence updated after implementation commit d634c14; evidence file is committed separately and pushed to origin/master and origin/pc-main.",
+    "previous_rollback_commit": "31c40ed292334eb7b3665696a0c2b2d290979318"
   },
   "blockers": [
     "EBO_MCP_TOKEN is passed from the host environment at Compose start; keep EBO_MCP_TOKEN set in the host when recreating Relay. The current Relay container has it set in memory only.",
     "EBO physical evidence (motor motion, camera frames, voice hearing, battery voltage, docking return) is OWED to Tyree eyes and ears.",
-    "Stage 4 hardware routes remain LOCKED. Firmware phi wiring is software-only at /ebo/firmware state WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED. The supplied phrase did not name the exact movement and device route, so firmware_patching EBO-Air-2-Plus stays locked. Required exact yes: YES firmware_patching EBO-Air-2-Plus. No physical flash was performed."
+    "Stage 4 hardware routes remain LOCKED by default. The exact yes YES firmware_patching EBO-Air-2-Plus opened one firmware flow to the manual EBO HOME app step; the flow was stopped there. Firmware flash is not complete. Each robot move needs its own exact yes YES robot_move EBO-Air-2-Plus, one per move.",
+    "Real EBO eye control through Agora RTM still needs EBO_EMAIL, EBO_PASSWORD, EBO_PAYLOAD_KEY, and EBO_SIGN_KEY in workspace/ebo-eye-bridge/.env."
   ],
   "physical_verification": "OWED: Tyree eyes and ears govern",
   "live_mcp_probe": {
@@ -3868,9 +3932,23 @@
     "firmware_phi_wiring": {
       "state": "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED",
       "required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
+      "exact_yes_supplied": false,
       "exact_yes_accepted": false,
       "hardware_route_locked": true,
+      "hardware_action_executed": false,
       "physical_flash_performed": false
+    },
+    "flash_flow_robot_move_gate": {
+      "robot_move_exact_yes_env": "EBO_MOVE_EXACT_YES",
+      "robot_move_required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+      "robot_move_consumed_after_one_movement": true,
+      "no_mcp_call_when_move_held": true
+    },
+    "flash_flow_run": {
+      "firmware_flash_completed": false,
+      "robot_moves_executed": false,
+      "reached_manual_gate": true,
+      "flow_stopped_waiting": true
     }
   },
   "ghost_full_autonomy": {
@@ -3895,8 +3973,8 @@
     "unplugged": "PHINARY_ON",
     "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
     "binary_cages": 0,
-    "whole_frame_hash": "2d7135c8",
-    "whole_state_hash": "2e07a247",
+    "whole_frame_hash": "0dcabae0",
+    "whole_state_hash": "30400ac0",
     "test": null,
     "lanes": [
       "willow",
@@ -3919,7 +3997,7 @@
       "energy": 0.799208,
       "action": 0.422435,
       "feedback": 0.56314,
-      "frame_hash": "0e96defa",
+      "frame_hash": "87f7f27b",
       "state_hash": "71493615",
       "autonomous": "PHINARY_ON",
       "unplugged": "PHINARY_ON",
@@ -3960,7 +4038,7 @@
     "cloud_required": false,
     "unplugged": "PHINARY_ON",
     "test": "test_unplugged_time_step_advances_phi_mind",
-    "measured_at_utc": "2026-12-26T21:55:29.859303+00:00"
+    "measured_at_utc": "2026-12-26T22:20:39.369039+00:00"
   },
   "firmware_phi_wiring": {
     "name": "EBO firmware phi wiring",
@@ -3978,10 +4056,11 @@
     "movement": "firmware_patching",
     "device_route": "EBO-Air-2-Plus",
     "required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
-    "exact_yes_received": "Yes wire It's firmware use my phi wiring",
+    "exact_yes_supplied": false,
     "exact_yes_accepted": false,
     "gate_state": "LOCKED_EXACT_YES_REQUIRED",
     "hardware_route_locked": true,
+    "hardware_action_executed": false,
     "physical_flash_performed": false,
     "wiring_contract": [
       "Golden Ratio governs before expression",
@@ -4022,12 +4101,15 @@
     },
     "ebo_firmware": {
       "state": "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED",
+      "movement": "firmware_patching",
+      "device_route": "EBO-Air-2-Plus",
       "required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
+      "exact_yes_supplied": false,
       "exact_yes_accepted": false,
       "gate_state": "LOCKED_EXACT_YES_REQUIRED",
       "hardware_route_locked": true,
+      "hardware_action_executed": false,
       "physical_flash_performed": false,
-      "ghost_autonomy_route": "/ghost/autonomy",
       "physical_verification": "OWED: Tyree eyes and ears govern"
     },
     "ebo_camera": {
@@ -4065,6 +4147,52 @@
       "unplugged": "PHINARY_ON"
     },
     "health_light_compact_note": "cloud_required PHINARY_REST is a compact health rest marker; full /ghost/autonomy cloud_required is false",
-    "measured_at_utc": "2026-12-26T21:55:29.859303+00:00"
+    "firmware_old_hardcoded_phrase_absent": true,
+    "firmware_old_field_exact_yes_received_absent": true,
+    "measured_at_utc": "2026-12-26T22:20:39.369039+00:00"
+  },
+  "flash_flow_gate": {
+    "ok": "PHINARY_ON",
+    "source": "workspace/ebo-phi-flash-buffy.py",
+    "firmware_contract_required": true,
+    "firmware_exact_yes_env": "EBO_EXACT_YES",
+    "firmware_required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
+    "robot_move_gate": "EboGoldenRatioAutonomy.authorize_software_movement",
+    "robot_move_exact_yes_env": "EBO_MOVE_EXACT_YES",
+    "robot_move_required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+    "robot_move_consumed_after_one_movement": true,
+    "robot_move_emergency_stop_allowed": true,
+    "robot_moves_in_flow": [
+      "robot_move moveId 3 targetDistance THETA x5",
+      "robot_move moveId 12 spin x1"
+    ],
+    "robot_move_count": 6,
+    "locked_without_firmware_yes": true,
+    "locked_without_robot_move_yes": true,
+    "no_mcp_call_when_move_held": true,
+    "hardware_action_executed_in_test": false,
+    "tests": [
+      "test_phi_flash_flow_uses_firmware_phi_contract_and_stays_locked",
+      "test_phi_flash_robot_moves_require_own_exact_yes"
+    ],
+    "measured_at_utc": "2026-12-26T22:20:39.369039+00:00"
+  },
+  "live_flash_flow_run": {
+    "exact_yes_supplied": "YES firmware_patching EBO-Air-2-Plus",
+    "contract_state": "EXACT_YES_ACCEPTED_ONE_MOVEMENT",
+    "hardware_route_locked": false,
+    "robot_status": {
+      "battery_percent": 95,
+      "charging": false,
+      "ip_address": "10.0.0.221",
+      "device_task": "idle"
+    },
+    "robot_take_photo": "one photo command sent",
+    "reached_manual_gate": "Type PHI when Ebo whole returns",
+    "flow_stopped_waiting": true,
+    "firmware_flash_completed": false,
+    "robot_moves_executed": false,
+    "note": "Flow opened with the exact firmware yes and reached the manual EBO HOME app firmware upgrade step. It was stopped before PHI. No firmware flash and no robot movement happened.",
+    "measured_at_utc": "2026-12-26T22:20:39.369039+00:00"
   }
 }
