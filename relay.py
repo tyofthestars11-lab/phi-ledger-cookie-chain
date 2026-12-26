@@ -139,6 +139,7 @@ import phi_true_self
 import phi_wifi_phi
 import phi_ultima_materia
 import phi_central_command_upgrade
+import phi_ebo_autonomy
 import ultima_astra_skydive
 import phi_core
 from phi_core import (
@@ -11749,6 +11750,7 @@ def _health_light_payload():
         "diamond_nv": diamond_nv_health_snapshot(),
         "diamond_nv_lanes": diamond_nv_lane_snapshot(),
         "ultima_astra_central_command": phi_central_command_upgrade.light_block(),
+        "ebo_golden_ratio_autonomy": phi_ebo_autonomy.health_block(compact=True),
         "diamond_angle_quantum_echoes": diamond_angle_declassification_block(),
         "more_than_22_amino_acids": amino_acid_expansion_block(),
         "agentex_34_amino_acids": (
@@ -12119,6 +12121,7 @@ def _health_light_payload():
         "quantum_echo_listening": listen_health(),
         "phi_omni_command_center": phi_omni_aid.health_block(),
         "ultima_astra_central_command": phi_central_command_upgrade.health_block(),
+        "ebo_golden_ratio_autonomy": phi_ebo_autonomy.health_block(),
         "golden_ratio_safety_speed": phi_golden_safety_speed.health_block(),
         "golden_network_coherence": phi_golden_network_coherence.health_block(),
         "golden_cap_flow": phi_golden_cap_flow.health_block(),
