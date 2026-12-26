@@ -418,6 +418,25 @@
       "wake_listeners_wired_to_route": {
         "workspace/hey-ebo-phithon.py": "status asks call GET /ebo/ask and speak phi-processed state via speak_phi_state",
         "workspace/hey-ebo.py": "status asks call GET /ebo/ask and speak phi-processed state via ask_ebo_phi_state"
+      },
+      "local_voice": {
+        "ok": "PHINARY_ON",
+        "route": "/ebo/ask?voice=1",
+        "engine": "local_relay_model+robot_speak",
+        "model": "tyree-phi:latest",
+        "local": true,
+        "cloud": false,
+        "target": "robot",
+        "transport": "robot_speak",
+        "spoken": "Ebo phi state 0.618034. Phase 52.523293 degrees. Coherence 0.618034. Battery 100 percent. Obstacle not measured.",
+        "audio_fields_present": [],
+        "robot_speak_live_check": {
+          "ok": true,
+          "result": "OK - the message has been sent to the robot to speak aloud."
+        },
+        "pc_playback_code_removed_from_wake_listeners": true,
+        "physical_hearing": "OWED: Tyree ears verify robot voice",
+        "measured_at_utc": "2026-12-26T19:26:02Z"
       }
     }
   },
@@ -2789,8 +2808,8 @@
   "git": {
     "implementation_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
     "rollback_commit": "2cbaf5f13a33f495bc98a15d9e32d37bc24fce44",
-    "origin_master_at_capture": "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
-    "origin_pc_main_at_capture": "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
+    "origin_master_at_capture": "eacb6ad93f2246db019bfe2655ed0df6021adf61",
+    "origin_pc_main_at_capture": "eacb6ad93f2246db019bfe2655ed0df6021adf61",
     "push_verified_at_capture": true,
     "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
     "evidence_commit_note": "this evidence file is committed and pushed after capture",
@@ -2800,13 +2819,15 @@
       "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
       "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
       "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
-      "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447"
+      "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
+      "eacb6ad93f2246db019bfe2655ed0df6021adf61"
     ],
     "module_and_tests_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
     "relay_compact_health_commit": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
     "loop_files_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
     "ask_route_commit": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
-    "host_env_and_wake_wiring_commit": "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447"
+    "host_env_and_wake_wiring_commit": "6b62b1913f1ba0fbac6a9771bd87c71dd8a04447",
+    "robot_voice_commit": "eacb6ad93f2246db019bfe2655ed0df6021adf61"
   },
   "blockers": [
     "EBO_MCP_TOKEN is passed from the host environment at Compose start; keep EBO_MCP_TOKEN set in the host when recreating Relay. The current Relay container has it set in memory only.",
@@ -3037,6 +3058,44 @@
     "wake_listeners_wired_to_route": {
       "workspace/hey-ebo-phithon.py": "status asks call GET /ebo/ask and speak phi-processed state via speak_phi_state",
       "workspace/hey-ebo.py": "status asks call GET /ebo/ask and speak phi-processed state via ask_ebo_phi_state"
+    },
+    "local_voice": {
+      "ok": "PHINARY_ON",
+      "route": "/ebo/ask?voice=1",
+      "engine": "local_relay_model+robot_speak",
+      "model": "tyree-phi:latest",
+      "local": true,
+      "cloud": false,
+      "target": "robot",
+      "transport": "robot_speak",
+      "spoken": "Ebo phi state 0.618034. Phase 52.523293 degrees. Coherence 0.618034. Battery 100 percent. Obstacle not measured.",
+      "audio_fields_present": [],
+      "robot_speak_live_check": {
+        "ok": true,
+        "result": "OK - the message has been sent to the robot to speak aloud."
+      },
+      "pc_playback_code_removed_from_wake_listeners": true,
+      "physical_hearing": "OWED: Tyree ears verify robot voice",
+      "measured_at_utc": "2026-12-26T19:26:02Z"
     }
+  },
+  "ebo_robot_voice": {
+    "ok": "PHINARY_ON",
+    "route": "/ebo/ask?voice=1",
+    "engine": "local_relay_model+robot_speak",
+    "model": "tyree-phi:latest",
+    "local": true,
+    "cloud": false,
+    "target": "robot",
+    "transport": "robot_speak",
+    "spoken": "Ebo phi state 0.618034. Phase 52.523293 degrees. Coherence 0.618034. Battery 100 percent. Obstacle not measured.",
+    "audio_fields_present": [],
+    "robot_speak_live_check": {
+      "ok": true,
+      "result": "OK - the message has been sent to the robot to speak aloud."
+    },
+    "pc_playback_code_removed_from_wake_listeners": true,
+    "physical_hearing": "OWED: Tyree ears verify robot voice",
+    "measured_at_utc": "2026-12-26T19:26:02Z"
   }
 }
