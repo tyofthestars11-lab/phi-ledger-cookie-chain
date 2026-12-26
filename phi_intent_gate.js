@@ -274,6 +274,7 @@
         var mime = chunk.audio_mime || chunk.mime || 'audio/wav';
         player.src = 'data:' + mime + ';base64,' + audioB64;
         if (typeof player.load === 'function') player.load();
+        try { player.currentTime = 0; } catch (e) {}
         var started = player.play();
         if (started && typeof started.catch === 'function') {
           started.catch(function(err){

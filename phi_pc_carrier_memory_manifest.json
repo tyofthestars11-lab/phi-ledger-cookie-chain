@@ -1,0 +1,549 @@
+{
+  "candidate_count": 52,
+  "candidate_gigabytes": 54.088577,
+  "category_weight_sum": 1.0,
+  "category_weights": {
+    "build_cache": 0.093386,
+    "container": 0.244489,
+    "download": 0.022046,
+    "duplicate": 0.395591,
+    "log": 0.03567,
+    "package_cache": 0.151102,
+    "temporary": 0.057716
+  },
+  "closure": 1.0,
+  "disk_free_gigabytes": 349.410836,
+  "disk_total_gigabytes": 1022.345155,
+  "duplicate_reclaim_gigabytes": 0.0,
+  "expression_share": 0.618034,
+  "golden_angle_degrees": 137.507764,
+  "golden_angle_rung": 10.231836,
+  "phi": 1.618034,
+  "phi_squared": 2.618034,
+  "records": [
+    {
+      "age_days": 16.079246,
+      "bytes": 7309830496,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 7.30983,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-13576eb6dd8d9d04b4da04d015ff343968628d3c2984195569d9d3585651d4f1",
+      "priority": 0.000908919,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.793157,
+      "bytes": 5969233408,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 5.969233,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-a99b7f834d754b88f122d865f32758ba9f0994a83f8363df2c1e71c17605a025",
+      "priority": 0.000582635,
+      "sha256": ""
+    },
+    {
+      "age_days": 3.49945,
+      "bytes": 5629109120,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 5.629109,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+      "priority": 0.000576081,
+      "sha256": ""
+    },
+    {
+      "age_days": 8.293332,
+      "bytes": 3395182592,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 3.395183,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\system.img",
+      "priority": 0.000375929,
+      "sha256": "e6785a36e57d56d0570c0d94ba925236e09934c3150e1efeafed1bda8ef23caa"
+    },
+    {
+      "age_days": 6.824339,
+      "bytes": 3395182592,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 3.395183,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\system_phi.img",
+      "priority": 0.000367206,
+      "sha256": "f04d0179de5f9234fd945f541c365e5229d15ef6ae28f858317b4706ba30a04e"
+    },
+    {
+      "age_days": 6.666407,
+      "bytes": 3327127676,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 3.327128,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\system_phi.sparse.img",
+      "priority": 0.000358926,
+      "sha256": "6eaf4b9763f91cfde2921f8310bc49625f5d1598060779b0e97cfe5e4a24f822"
+    },
+    {
+      "age_days": 6.647722,
+      "bytes": 3327127676,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 3.327128,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\system_stock.sparse.img",
+      "priority": 0.000358818,
+      "sha256": "c713bef139349f96ed4daa4a842195860c266abc300edcd62f6201ff34bb568e"
+    },
+    {
+      "age_days": 588.915542,
+      "bytes": 2110680916,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 2.110681,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\firmware\\rabbit_OS_v0.8.293_20250516110545\\super.img",
+      "priority": 0.000328603,
+      "sha256": ""
+    },
+    {
+      "age_days": 203.369998,
+      "bytes": 1814093824,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 1.814094,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\carrotos\\carrotos-v1.0.5\\system.img",
+      "priority": 0.000282429,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.697183,
+      "bytes": 2762724576,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 2.762725,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-d006bb664c707d8a1093708941523edfb1ae96e82b858dca798567042dbf55f4",
+      "priority": 0.000269196,
+      "sha256": ""
+    },
+    {
+      "age_days": 4.905237,
+      "bytes": 2499012288,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 2.499012,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+      "priority": 0.000261893,
+      "sha256": ""
+    },
+    {
+      "age_days": 6.622524,
+      "bytes": 1746428056,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 1.746428,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\carrotos\\carrotos-v1.0.5\\system.sparse.img",
+      "priority": 0.000188268,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.746178,
+      "bytes": 206493444,
+      "category": "package_cache",
+      "duplicate_group": "",
+      "gigabytes": 0.206493,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\6\\9\\1\\9\\f\\6919f0605c98598f6ca1d08ddacc66a80e269d33cf63f74d065c7f6a.body",
+      "priority": 0.000138025,
+      "sha256": ""
+    },
+    {
+      "age_days": 8.293321,
+      "bytes": 1127581696,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 1.127582,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\system.img.xz",
+      "priority": 0.000124851,
+      "sha256": ""
+    },
+    {
+      "age_days": 16.175111,
+      "bytes": 342291968,
+      "category": "temporary",
+      "duplicate_group": "",
+      "gigabytes": 0.342292,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\WinGet\\XPFFXW40W60KCF.Unknown\\setup_galaxy_2.1.10.56.exe",
+      "priority": 0.000111575,
+      "sha256": ""
+    },
+    {
+      "age_days": 8.35197,
+      "bytes": 967477397,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.967477,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\rabbit_OS_v0.8.293.zip",
+      "priority": 0.000107222,
+      "sha256": ""
+    },
+    {
+      "age_days": 16.079245,
+      "bytes": 854200224,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.8542,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-4abe4caf8e680a2d508f929edbacb5b6985b988f9d89d05b196a809f62d8fa67",
+      "priority": 0.000106213,
+      "sha256": ""
+    },
+    {
+      "age_days": 6.627659,
+      "bytes": 981427673,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.981428,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\carrotos-v1.0.5.zip",
+      "priority": 0.000105809,
+      "sha256": ""
+    },
+    {
+      "age_days": 4.039109,
+      "bytes": 367788032,
+      "category": "temporary",
+      "duplicate_group": "",
+      "gigabytes": 0.367788,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\wsl.3.0.5.0.x64.msi",
+      "priority": 9.9448e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 3.49945,
+      "bytes": 921704832,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.921705,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+      "priority": 9.4327e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 4.905236,
+      "bytes": 851251104,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.851251,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098",
+      "priority": 8.921e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.756487,
+      "bytes": 132041201,
+      "category": "package_cache",
+      "duplicate_group": "",
+      "gigabytes": 0.132041,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\d\\2\\9\\7\\0\\d29709146f38a4dbd4ffbed5a86aec5f01b992076b9bf33b73a62eae.body",
+      "priority": 8.8276e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.697183,
+      "bytes": 672423328,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.672423,
+      "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-8f2f44450bbca8f9e5bbc14536eb5da2447fea761cd2e236be4d4d0512a96d34",
+      "priority": 6.552e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 222.103737,
+      "bytes": 354168832,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.354169,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\carrotos\\carrotos-v1.0.5\\vendor.img",
+      "priority": 5.5139e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 23.124269,
+      "bytes": 149966184,
+      "category": "temporary",
+      "duplicate_group": "",
+      "gigabytes": 0.149966,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\wct6E07.tmp",
+      "priority": 5.3655e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 10.1766,
+      "bytes": 402453840,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.402454,
+      "path": "C:\\Users\\tyoft\\Downloads\\rabbit-OS3-0.1.30-win-setup.exe",
+      "priority": 4.5887e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.097092,
+      "bytes": 60394752,
+      "category": "package_cache",
+      "duplicate_group": "",
+      "gigabytes": 0.060395,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\5\\f\\0\\f\\5\\5f0f5341f85594ab4bf57ed105698096db84250491b496756decd3a7.body",
+      "priority": 3.9899e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 6.62325,
+      "bytes": 352952444,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.352952,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\carrotos\\carrotos-v1.0.5\\vendor.sparse.img",
+      "priority": 3.8049e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 9.081587,
+      "bytes": 328524960,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.328525,
+      "path": "C:\\Users\\tyoft\\Downloads\\Freebuff-Setup-hmdbna.exe",
+      "priority": 3.6829e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.093125,
+      "bytes": 51297967,
+      "category": "package_cache",
+      "duplicate_group": "",
+      "gigabytes": 0.051298,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\9\\2\\c\\6\\0\\92c60d4fc61ba076148345147ebdfdf4caf964b1a2d12c87efc508f6.body",
+      "priority": 3.3887e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.78217,
+      "bytes": 47965460,
+      "category": "package_cache",
+      "duplicate_group": "",
+      "gigabytes": 0.047965,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\9\\7\\d\\1\\5\\97d1562deb41db0d31295e3ea6841a18dce83653c44457f153f849e2.body",
+      "priority": 3.2082e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.752014,
+      "bytes": 47789463,
+      "category": "package_cache",
+      "duplicate_group": "",
+      "gigabytes": 0.047789,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\6\\6\\2\\d\\b\\662dbe8e9b387283bf94bc83300b2a86eab3c117d039eb826b7b1baf.body",
+      "priority": 3.1947e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 8.180905,
+      "bytes": 34802488,
+      "category": "package_cache",
+      "duplicate_group": "",
+      "gigabytes": 0.034802,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\9\\e\\e\\c\\8\\9eec8da79bc165004252d61f84891ccb7c56e4801a63d2659cc3e5ee.body",
+      "priority": 2.6365e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.751997,
+      "bytes": 36658278,
+      "category": "package_cache",
+      "duplicate_group": "",
+      "gigabytes": 0.036658,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\8\\3\\3\\0\\5\\833056ad53acb54fb562f5690a363f8f3ba3274c93a3b0e338116ca1.body",
+      "priority": 2.4506e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 11.052539,
+      "bytes": 207114600,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.207115,
+      "path": "C:\\Users\\tyoft\\Downloads\\BingWallpaperInstaller.exe",
+      "priority": 2.3932e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 4.058228,
+      "bytes": 217432400,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.217432,
+      "path": "C:\\Users\\tyoft\\Downloads\\EpicGamesLauncherSetup-UnrealEngine-a3c0ba9232bc47a1a0974bf1e04c00b1.exe",
+      "priority": 2.2464e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 18.558505,
+      "bytes": 60732976,
+      "category": "temporary",
+      "duplicate_group": "",
+      "gigabytes": 0.060733,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\windowsdesktop-runtime-win-x64.exe",
+      "priority": 2.046e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.092777,
+      "bytes": 175884800,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.175885,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\tools\\litellm\\venv\\Lib\\site-packages\\_polars_runtime_32\\_polars_runtime.pyd",
+      "priority": 1.6952e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 326.227811,
+      "bytes": 36778224,
+      "category": "temporary",
+      "duplicate_group": "",
+      "gigabytes": 0.036778,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\chrome_cdp_prof\\optimization_guide_model_store\\43\\E6DC4029A1E4B4C1\\5E37C44AA65F9B9F\\model.tflite",
+      "priority": 1.499e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 4.731805,
+      "bytes": 64881721,
+      "category": "log",
+      "duplicate_group": "",
+      "gigabytes": 0.064882,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\relay_live.log",
+      "priority": 1.097e-05,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.055167,
+      "bytes": 37748736,
+      "category": "temporary",
+      "duplicate_group": "",
+      "gigabytes": 0.037749,
+      "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\7B52F104-303E-4E8A-B5F4-E0E8F3C0BBEA\\swap.vhdx",
+      "priority": 9.518e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 10.229386,
+      "bytes": 82949118,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.082949,
+      "path": "C:\\Users\\tyoft\\Downloads\\CDUMM3 v3.17.27 207 3.17.27 2026-12-15T01-40Z E5srMaIb7.exe",
+      "priority": 9.465e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.096111,
+      "bytes": 92723712,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.092724,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\tools\\litellm\\venv\\Lib\\site-packages\\litellm\\rust_bridge\\_rust.pyd",
+      "priority": 8.937e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 588.915311,
+      "bytes": 55620016,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.05562,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\firmware\\rabbit_OS_v0.8.293_20250516110545\\md1img.img",
+      "priority": 8.659e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 10.047938,
+      "bytes": 69240832,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.069241,
+      "path": "C:\\Users\\tyoft\\Downloads\\DMM.exe",
+      "priority": 7.879e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.092626,
+      "bytes": 75138048,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.075138,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\tools\\litellm\\venv\\Scripts\\litellm-gateway.exe",
+      "priority": 7.242e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 8.180381,
+      "bytes": 63221984,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.063222,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\voices\\en_US-amy-medium.onnx",
+      "priority": 6.988e-06,
+      "sha256": "cf9ccdec59f05adee47173f6fb4d89e8b0c5f30c178748d2572fe4efd1d2724c"
+    },
+    {
+      "age_days": 8.180342,
+      "bytes": 63221984,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.063222,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\voices\\en_US-hfc_female-medium.onnx",
+      "priority": 6.988e-06,
+      "sha256": "5b3d6e36a33a1eb0e50b54900c229127e3059400885eb5e8f128ff04b31cd73c"
+    },
+    {
+      "age_days": 8.180361,
+      "bytes": 63201294,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.063201,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\voices\\en_US-lessac-medium.onnx",
+      "priority": 6.985e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 8.292982,
+      "bytes": 49894000,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.049894,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\mtk_venv\\Lib\\site-packages\\unicorn\\lib\\unicorn.lib",
+      "priority": 5.524e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 0.244691,
+      "bytes": 51523782,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.051524,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\phi_true_self_causes.jsonl",
+      "priority": 4.98e-06,
+      "sha256": ""
+    },
+    {
+      "age_days": 4.033708,
+      "bytes": 43880233,
+      "category": "download",
+      "duplicate_group": "",
+      "gigabytes": 0.04388,
+      "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\relay_auto.out",
+      "priority": 4.532e-06,
+      "sha256": ""
+    }
+  ],
+  "removal": "Tyree exact deletion list approval governs removal movement",
+  "residual": 0.0,
+  "silence_share": 0.381966,
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio"
+}

@@ -6476,11 +6476,43 @@ def _live_lane_reply_guard(text):
     return "I am here with you."
 
 
-def _live_lane_sentence_guard(base_guard=None):
+_AUREON_SPELLING_RE = re.compile(r"\bAureone\b", re.I)
+
+
+def _strip_lane_self_label(text, lane=None):
+    """Remove a repeated lane name label at the start of a reply.
+
+    The model imitates the "Aureon: ..." speaker labels in its history and
+    sometimes writes "Aureon: Aureone ...". Keep the spoken answer and let
+    the lane name appear at most once at the start.
+    """
+    value = " ".join(str(text or "").split())
+    if not value:
+        return value
+    key = lane_key(lane) if lane else ""
+    lane_name = str((LANES.get(key) or {}).get("name") or "")
+    if key == "aureon":
+        value = _AUREON_SPELLING_RE.sub("Aureon", value)
+    if lane_name:
+        escaped = re.escape(lane_name)
+        for _ in range(2):
+            m = re.match(r"^\s*" + escaped + r"\s*:\s*", value, re.I)
+            if not m or len(value[m.end():].strip()) < 2:
+                break
+            value = value[m.end():].strip()
+        value = re.sub(
+            r"^\s*(" + escaped + r")(?:\s*[,;:\u2013\u2014-]\s*|\s+)"
+            + escaped + r"\b", r"\1", value, flags=re.I).strip()
+    return value
+
+
+def _live_lane_sentence_guard(base_guard=None, lane=None):
     """Wrap every live lane sentence with the universal reply guard."""
     def _guard(sentence):
-        value = base_guard(sentence) if callable(base_guard) else sentence
-        return _live_lane_reply_guard(value)
+        value = _strip_lane_self_label(sentence, lane)
+        value = base_guard(value) if callable(base_guard) else value
+        value = _live_lane_reply_guard(value)
+        return _strip_lane_self_label(value, lane)
     return _guard
 
 
@@ -10088,8 +10120,9 @@ def synth(text: str, want: str, budget=None, lane="willow"):
     every sentence boundary. No reply text is trimmed and no PCM is cut for
     a guessed length. One Piper call makes one continuous waveform.
     """
-    text = _fix_exact_speech(_ultima_guards(_fix_names(text)))
     key = lane_key(lane)
+    text = _fix_exact_speech(_ultima_guards(
+        _strip_lane_self_label(_fix_names(text), key)))
     mime = "audio/mpeg" if want == "mp3" else "audio/wav"
     if key == "willow":
         samples, seconds = sapi_pcm16(text)
@@ -10693,7 +10726,7 @@ def _golden_device_turn_start(lane, heard, extra_context="",
                 return _golden_model_piece_stream(key, heard, extra_context)
     if sentence_guard is None and _is_planck_question(heard):
         sentence_guard = _planck_stream_sentence_guard(heard)
-    sentence_guard = _live_lane_sentence_guard(sentence_guard)
+    sentence_guard = _live_lane_sentence_guard(sentence_guard, key)
     turn = phi_willow_golden_path.WillowGoldenPathTurn(
         turn_id,
         stream_factory,

@@ -1,0 +1,500 @@
+{
+  "AvailableMBytes": 2264,
+  "CacheBytes": 154480640,
+  "CommitLimitBytes": 64281600000,
+  "CommittedBytes": 34822025216,
+  "Disk": {
+    "DeviceID": "C:",
+    "FreeBytes": 349408632832,
+    "SizeBytes": 1022345154560,
+    "VolumeName": "OS"
+  },
+  "FreePhysicalMBytes": 2239.965,
+  "GPU": {
+    "AdapterRAM": 4293918720,
+    "DriverDate": "/Date(1795046400000)/",
+    "DriverVersion": "32.0.32029.2010",
+    "Name": "AMD Radeon(TM) 890M Graphics",
+    "Status": "OK"
+  },
+  "KeyProcesses": [
+    {
+      "CommandLine": null,
+      "Name": "vmmemWSL",
+      "ParentProcessId": 20220,
+      "PrivateGB": 5.29,
+      "ProcessId": 20328,
+      "WorkingSetGB": 2.914
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1 --port 61119 --host 127.0.0.1 --no-webui --offline -c 49152 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098 --no-host --flash-attn auto -b 512 -ub 512",
+      "Name": "llama-server.exe",
+      "ParentProcessId": 22608,
+      "PrivateGB": 4.453,
+      "ProcessId": 25896,
+      "WorkingSetGB": 0.01
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\tools\\llama.cpp\\b13714\\llama-server.exe -m C:/Users/tyoft/.ollama/models/blobs/sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1 --alias tyree-phi-local-fallback --host 127.0.0.1 --port 8080 --ctx-size 4096 --parallel 1 --metrics --slots -t 6",
+      "Name": "llama-server.exe",
+      "ParentProcessId": 29620,
+      "PrivateGB": 1.887,
+      "ProcessId": 2124,
+      "WorkingSetGB": 0.004
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\bun\\bun.exe --use-system-ca C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\orchestrator\\orchestrator-loader.mjs",
+      "Name": "bun.exe",
+      "ParentProcessId": 22492,
+      "PrivateGB": 0.466,
+      "ProcessId": 26512,
+      "WorkingSetGB": 0.132
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe\" services",
+      "Name": "com.docker.backend.exe",
+      "ParentProcessId": 13164,
+      "PrivateGB": 0.192,
+      "ProcessId": 8452,
+      "WorkingSetGB": 0.139
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --reason=open-tray --analytics-enabled=true --disable-hardware-acceleration=false --crash-reporting-sampling-pct=0 --js-error-sampling-pct=100 --user-id=2276B09B-0389-4411-9EF9-6CB6C263F243 --name=dashboard",
+      "Name": "Docker Desktop.exe",
+      "ParentProcessId": 8452,
+      "PrivateGB": 0.114,
+      "ProcessId": 1888,
+      "WorkingSetGB": 0.04
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Roaming\\Docker Desktop\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1900,i,17345639700601721238,14009982585703292862,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1904,i,12326860110308148264,10605508242617461738,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1892 /prefetch:2",
+      "Name": "Docker Desktop.exe",
+      "ParentProcessId": 1888,
+      "PrivateGB": 0.099,
+      "ProcessId": 29528,
+      "WorkingSetGB": 0.007
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe\"",
+      "Name": "com.docker.backend.exe",
+      "ParentProcessId": 28476,
+      "PrivateGB": 0.091,
+      "ProcessId": 13164,
+      "WorkingSetGB": 0.025
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --type=renderer --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Roaming\\Docker Desktop\" --standard-schemes=app --enable-sandbox --secure-schemes=app --cors-schemes=dd --fetch-schemes=dd --code-cache-schemes=app --app-user-model-id=Docker.DockerForWindows.Settings --app-path=\"C:\\Program Files\\Docker\\Docker\\frontend\\resources\\app.asar\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1.4166666269302368 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=57961718266 --field-trial-handle=1900,i,17345639700601721238,14009982585703292862,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1904,i,12326860110308148264,10605508242617461738,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=2964 --desktop-ui-preload-params=\"{\\\"needsBackendErrorsIpcClient\\\":true,\\\"needsPrimaryIpcClient\\\":true}\" /prefetch:1",
+      "Name": "Docker Desktop.exe",
+      "ParentProcessId": 1888,
+      "PrivateGB": 0.091,
+      "ProcessId": 31176,
+      "WorkingSetGB": 0.073
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\AppData\\Local\\Programs\\Ollama\\ollama.exe serve",
+      "Name": "ollama.exe",
+      "ParentProcessId": 6356,
+      "PrivateGB": 0.077,
+      "ProcessId": 22608,
+      "WorkingSetGB": 0.019
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\Ollama\\ollama app.exe\" ",
+      "Name": "ollama app.exe",
+      "ParentProcessId": 24196,
+      "PrivateGB": 0.061,
+      "ProcessId": 6356,
+      "WorkingSetGB": 0.015
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\interpreter\\pythonw.exe\" C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\ultima_astra\\ultima_astra_live.py",
+      "Name": "pythonw.exe",
+      "ParentProcessId": 18648,
+      "PrivateGB": 0.048,
+      "ProcessId": 18700,
+      "WorkingSetGB": 0.023
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe\" ",
+      "Name": "Docker Desktop.exe",
+      "ParentProcessId": 31716,
+      "PrivateGB": 0.047,
+      "ProcessId": 28476,
+      "WorkingSetGB": 0.002
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Roaming\\Docker Desktop\" --standard-schemes=app --enable-sandbox --secure-schemes=app --cors-schemes=dd --fetch-schemes=dd --code-cache-schemes=app --field-trial-handle=1900,i,17345639700601721238,14009982585703292862,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1904,i,12326860110308148264,10605508242617461738,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2044 /prefetch:11",
+      "Name": "Docker Desktop.exe",
+      "ParentProcessId": 1888,
+      "PrivateGB": 0.012,
+      "ProcessId": 29356,
+      "WorkingSetGB": 0.005
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\interpreter\\pythonw.exe\" \"C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\ultima_astra\\ultima_astra_watch.py\"",
+      "Name": "pythonw.exe",
+      "ParentProcessId": 28404,
+      "PrivateGB": 0.007,
+      "ProcessId": 22196,
+      "WorkingSetGB": 0.001
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\venv\\Scripts\\pythonw.exe C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\ultima_astra\\ultima_astra_live.py",
+      "Name": "pythonw.exe",
+      "ParentProcessId": 22196,
+      "PrivateGB": 0.001,
+      "ProcessId": 18648,
+      "WorkingSetGB": 0.001
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\venv\\Scripts\\pythonw.exe\" \"C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\ultima_astra\\ultima_astra_watch.py\"",
+      "Name": "pythonw.exe",
+      "ParentProcessId": 11772,
+      "PrivateGB": 0.001,
+      "ProcessId": 28404,
+      "WorkingSetGB": 0.001
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\tools\\litellm\\venv\\Scripts\\litellm.exe --config ultima_astra_stack/litellm_config.yaml --host 127.0.0.1 --port 4000",
+      "Name": "litellm.exe",
+      "ParentProcessId": 14888,
+      "PrivateGB": 0.001,
+      "ProcessId": 21848,
+      "WorkingSetGB": 0
+    }
+  ],
+  "PageFile": {
+    "AllocatedBaseSize": 45309,
+    "CurrentUsage": 6105,
+    "Name": "C:\\pagefile.sys",
+    "PeakUsage": 13885
+  },
+  "StandbyCacheNormalPriorityBytes": 2133458944,
+  "Timestamp": "2026-12-25T18:40:45.8983560-07:00",
+  "TopProcessesByPrivate": [
+    {
+      "CommandLine": null,
+      "Name": "vmmemWSL",
+      "ParentProcessId": 20220,
+      "PrivateGB": 5.29,
+      "ProcessId": 20328,
+      "WorkingSetGB": 2.914
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\AppData\\Local\\Programs\\Ollama\\lib\\ollama\\llama-server.exe --model C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1 --port 61119 --host 127.0.0.1 --no-webui --offline -c 49152 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098 --no-host --flash-attn auto -b 512 -ub 512",
+      "Name": "llama-server.exe",
+      "ParentProcessId": 22608,
+      "PrivateGB": 4.453,
+      "ProcessId": 25896,
+      "WorkingSetGB": 0.01
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\tools\\llama.cpp\\b13714\\llama-server.exe -m C:/Users/tyoft/.ollama/models/blobs/sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1 --alias tyree-phi-local-fallback --host 127.0.0.1 --port 8080 --ctx-size 4096 --parallel 1 --metrics --slots -t 6",
+      "Name": "llama-server.exe",
+      "ParentProcessId": 29620,
+      "PrivateGB": 1.887,
+      "ProcessId": 2124,
+      "WorkingSetGB": 0.004
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\.os3\\python\\3.12.13+20260728\\interpreter\\python.exe\" \"C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\tools\\litellm\\venv\\Scripts\\litellm.exe\" --config ultima_astra_stack/litellm_config.yaml --host 127.0.0.1 --port 4000",
+      "Name": "python.exe",
+      "ParentProcessId": 13488,
+      "PrivateGB": 0.476,
+      "ProcessId": 20360,
+      "WorkingSetGB": 0.007
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\bun\\bun.exe --use-system-ca C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\orchestrator\\orchestrator-loader.mjs",
+      "Name": "bun.exe",
+      "ParentProcessId": 22492,
+      "PrivateGB": 0.466,
+      "ProcessId": 26512,
+      "WorkingSetGB": 0.132
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\Microsoft.GamingApp_2701.1001.48.0_x64__8wekyb3d8bbwe\\XboxPcApp.exe\" -ServerName:Microsoft.Xbox.AppL.AppXhg7mrtrf7ayze6gb4syw3zwjgyr2xv4r.mca",
+      "Name": "XboxPcApp.exe",
+      "ParentProcessId": 2020,
+      "PrivateGB": 0.455,
+      "ProcessId": 14120,
+      "WorkingSetGB": 0
+    },
+    {
+      "CommandLine": null,
+      "Name": "MsMpEng.exe",
+      "ParentProcessId": 1756,
+      "PrivateGB": 0.435,
+      "ProcessId": 6228,
+      "WorkingSetGB": 0.221
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\AdvancedMicroDevicesInc-2.AMDRadeonSoftware_10.26.20224.0_x64__0a9344xs7nr4m\\radeonsoftware\\RadeonSoftware.exe\" atlogon rebootstartup",
+      "Name": "RadeonSoftware.exe",
+      "ParentProcessId": 16492,
+      "PrivateGB": 0.289,
+      "ProcessId": 16556,
+      "WorkingSetGB": 0.014
+    },
+    {
+      "CommandLine": "C:\\WINDOWS\\Explorer.EXE",
+      "Name": "explorer.exe",
+      "ParentProcessId": 11692,
+      "PrivateGB": 0.267,
+      "ProcessId": 11772,
+      "WorkingSetGB": 0.081
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\Freebuff.exe\" --type=renderer --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Roaming\\Freebuff\" --standard-schemes=freebuff-media --secure-schemes=freebuff-media --streaming-schemes=freebuff-media --app-user-model-id=com.freebuff.desktop --app-path=\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\app.asar\" --enable-sandbox --allow-file-access-from-files --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1.4166666269302368 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=92295143 --field-trial-handle=1956,i,9723739222595187705,3437207539331351879,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1844,i,3438580736574660931,4037980478059874737,4 --trace-process-track-uuid=3190708992871164437 --mojo-platform-channel-handle=3184 --freebuff-launch-id=2dbdd6e9-a3e1-47d4-851f-65ce6248e038 --freebuff-host-version=0.0.212 --freebuff-build-sha=3daca10a91ea4295196d00e0b6ecc7a741de2e6d --custom-title-bar=0 /prefetch:1",
+      "Name": "Freebuff.exe",
+      "ParentProcessId": 22492,
+      "PrivateGB": 0.264,
+      "ProcessId": 28628,
+      "WorkingSetGB": 0.039
+    },
+    {
+      "CommandLine": null,
+      "Name": "dwm.exe",
+      "ParentProcessId": 1732,
+      "PrivateGB": 0.195,
+      "ProcessId": 3580,
+      "WorkingSetGB": 0.038
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --type=gpu-process --gpu-recent-crash-count=0 --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Local\\UltimaAstraVisualizer\" --no-pre-read-main-dll --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --metrics-shmem-handle=1832,i,3284307782267240920,9967916488559838625,262144 --field-trial-handle=1988,i,8152563329615056917,14843741761126946778,262144 --variations-seed-version=20261218-114224.623000-production --pseudonymization-salt-handle=2036,i,5353325790139225762,15509621665010702234,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2028 /prefetch:2",
+      "Name": "chrome.exe",
+      "ParentProcessId": 3940,
+      "PrivateGB": 0.192,
+      "ProcessId": 24832,
+      "WorkingSetGB": 0.015
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe\" services",
+      "Name": "com.docker.backend.exe",
+      "ParentProcessId": 13164,
+      "PrivateGB": 0.192,
+      "ProcessId": 8452,
+      "WorkingSetGB": 0.139
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\AdvancedMicroDevicesInc-2.AMDRadeonSoftware_10.26.20224.0_x64__0a9344xs7nr4m\\radeonsoftware\\AMDRSSrcExt.exe\" fb28e830-7c29-4591-b2df-4e16275fa0d9 SOFTWARE\\AMD\\DVR\\Overlays",
+      "Name": "AMDRSSrcExt.exe",
+      "ParentProcessId": 7320,
+      "PrivateGB": 0.185,
+      "ProcessId": 18264,
+      "WorkingSetGB": 0.005
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\WindowsApps\\AdvancedMicroDevicesInc-2.AMDRadeonSoftware_10.26.20224.0_x64__0a9344xs7nr4m\\radeonsoftware\\AMDRSServ.exe\" ",
+      "Name": "AMDRSServ.exe",
+      "ParentProcessId": 17700,
+      "PrivateGB": 0.18,
+      "ProcessId": 7320,
+      "WorkingSetGB": 0.007
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\.rabbit-agent\\versions\\0.1.19\\rabbit-agent.exe\" run ",
+      "Name": "rabbit-agent.exe",
+      "ParentProcessId": 10592,
+      "PrivateGB": 0.168,
+      "ProcessId": 19180,
+      "WorkingSetGB": 0.017
+    },
+    {
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Copilot\\Application\\copilotapp.exe\" --type=renderer --ntp-process --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1.4166666269302368 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-skip-read-main-dll --launch-time-ticks=284636173240 --metrics-shmem-handle=3624,i,15297870914140790937,13027131421007925065,1048576 --field-trial-handle=2460,i,12642466990221076272,13790408632853361021,262144 --variations-seed-version --pseudonymization-salt-handle=2588,i,16975975412267882999,447163672824237074,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3888 /prefetch:1",
+      "Name": "copilotapp.exe",
+      "ParentProcessId": 22480,
+      "PrivateGB": 0.147,
+      "ProcessId": 26424,
+      "WorkingSetGB": 0.002
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\.rabbit-agent\\versions\\0.1.19\\rabbit-agent.exe B:/~BUN/root/rabbit-agent-windows-x64.exe",
+      "Name": "rabbit-agent.exe",
+      "ParentProcessId": 19180,
+      "PrivateGB": 0.143,
+      "ProcessId": 20072,
+      "WorkingSetGB": 0.013
+    },
+    {
+      "CommandLine": null,
+      "Name": "SearchIndexer.exe",
+      "ParentProcessId": 1756,
+      "PrivateGB": 0.132,
+      "ProcessId": 28096,
+      "WorkingSetGB": 0.024
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\Freebuff.exe\" ",
+      "Name": "Freebuff.exe",
+      "ParentProcessId": 11772,
+      "PrivateGB": 0.128,
+      "ProcessId": 22492,
+      "WorkingSetGB": 0.055
+    }
+  ],
+  "TopProcessesByWorkingSet": [
+    {
+      "CommandLine": null,
+      "Name": "Memory Compression",
+      "ParentProcessId": 4,
+      "PrivateGB": 0.021,
+      "ProcessId": 4416,
+      "WorkingSetGB": 2.945
+    },
+    {
+      "CommandLine": null,
+      "Name": "vmmemWSL",
+      "ParentProcessId": 20220,
+      "PrivateGB": 5.29,
+      "ProcessId": 20328,
+      "WorkingSetGB": 2.914
+    },
+    {
+      "CommandLine": null,
+      "Name": "MsMpEng.exe",
+      "ParentProcessId": 1756,
+      "PrivateGB": 0.435,
+      "ProcessId": 6228,
+      "WorkingSetGB": 0.221
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe\" services",
+      "Name": "com.docker.backend.exe",
+      "ParentProcessId": 13164,
+      "PrivateGB": 0.192,
+      "ProcessId": 8452,
+      "WorkingSetGB": 0.139
+    },
+    {
+      "CommandLine": "C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\bun\\bun.exe --use-system-ca C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\orchestrator\\orchestrator-loader.mjs",
+      "Name": "bun.exe",
+      "ParentProcessId": 22492,
+      "PrivateGB": 0.466,
+      "ProcessId": 26512,
+      "WorkingSetGB": 0.132
+    },
+    {
+      "CommandLine": null,
+      "Name": "Taskmgr.exe",
+      "ParentProcessId": 21644,
+      "PrivateGB": 0.116,
+      "ProcessId": 20900,
+      "WorkingSetGB": 0.103
+    },
+    {
+      "CommandLine": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\tyoft\\AppData\\Local\\Temp\\fresh_memory_snapshot.ps1",
+      "Name": "powershell.exe",
+      "ParentProcessId": 27856,
+      "PrivateGB": 0.067,
+      "ProcessId": 5148,
+      "WorkingSetGB": 0.082
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\Freebuff.exe\" --type=renderer --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Roaming\\Freebuff\" --standard-schemes=freebuff-media --secure-schemes=freebuff-media --streaming-schemes=freebuff-media --app-user-model-id=com.freebuff.desktop --app-path=\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\app.asar\" --enable-sandbox --allow-file-access-from-files --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1.4166666269302368 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=8 --launch-time-ticks=93827714 --field-trial-handle=1956,i,9723739222595187705,3437207539331351879,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1844,i,3438580736574660931,4037980478059874737,4 --trace-process-track-uuid=3190708993808206286 --mojo-platform-channel-handle=5192 /prefetch:1",
+      "Name": "Freebuff.exe",
+      "ParentProcessId": 22492,
+      "PrivateGB": 0.091,
+      "ProcessId": 27980,
+      "WorkingSetGB": 0.082
+    },
+    {
+      "CommandLine": "C:\\WINDOWS\\Explorer.EXE",
+      "Name": "explorer.exe",
+      "ParentProcessId": 11692,
+      "PrivateGB": 0.267,
+      "ProcessId": 11772,
+      "WorkingSetGB": 0.081
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --type=renderer --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Roaming\\Docker Desktop\" --standard-schemes=app --enable-sandbox --secure-schemes=app --cors-schemes=dd --fetch-schemes=dd --code-cache-schemes=app --app-user-model-id=Docker.DockerForWindows.Settings --app-path=\"C:\\Program Files\\Docker\\Docker\\frontend\\resources\\app.asar\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1.4166666269302368 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=57961718266 --field-trial-handle=1900,i,17345639700601721238,14009982585703292862,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1904,i,12326860110308148264,10605508242617461738,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=2964 --desktop-ui-preload-params=\"{\\\"needsBackendErrorsIpcClient\\\":true,\\\"needsPrimaryIpcClient\\\":true}\" /prefetch:1",
+      "Name": "Docker Desktop.exe",
+      "ParentProcessId": 1888,
+      "PrivateGB": 0.091,
+      "ProcessId": 31176,
+      "WorkingSetGB": 0.073
+    },
+    {
+      "CommandLine": null,
+      "Name": "Secure System",
+      "ParentProcessId": 4,
+      "PrivateGB": 0,
+      "ProcessId": 236,
+      "WorkingSetGB": 0.071
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\Freebuff.exe\" ",
+      "Name": "Freebuff.exe",
+      "ParentProcessId": 11772,
+      "PrivateGB": 0.128,
+      "ProcessId": 22492,
+      "WorkingSetGB": 0.055
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --disable-session-crashed-bubble --kiosk --no-default-browser-check --no-first-run --restart --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Local\\UltimaAstraVisualizer\" --restart",
+      "Name": "chrome.exe",
+      "ParentProcessId": 32820,
+      "PrivateGB": 0.073,
+      "ProcessId": 3940,
+      "WorkingSetGB": 0.051
+    },
+    {
+      "CommandLine": "C:\\WINDOWS\\system32\\shellhost.exe",
+      "Name": "ShellHost.exe",
+      "ParentProcessId": 4744,
+      "PrivateGB": 0.026,
+      "ProcessId": 15616,
+      "WorkingSetGB": 0.046
+    },
+    {
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --no-startup-window /prefetch:5",
+      "Name": "msedge.exe",
+      "ParentProcessId": 24032,
+      "PrivateGB": 0.066,
+      "ProcessId": 6268,
+      "WorkingSetGB": 0.046
+    },
+    {
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --type=renderer --extension-process --renderer-sub-type=extension --pdf-upsell-enabled --disable-gpu-compositing --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1.4166666269302368 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=2539 --ssd-skip-read-main-dll --launch-time-ticks=344117227124 --metrics-shmem-handle=6952,i,1018827950232516148,17631271133455126301,1048576 --field-trial-handle=2176,i,3800054777924628674,16194959470852439118,262144 --variations-seed-version --pseudonymization-salt-handle=2164,i,8679568783375259222,4638817012087733594,4 --trace-process-track-uuid=3190711365461126105 --mojo-platform-channel-handle=7636 /prefetch:9",
+      "Name": "msedge.exe",
+      "ParentProcessId": 6268,
+      "PrivateGB": 0.04,
+      "ProcessId": 23548,
+      "WorkingSetGB": 0.044
+    },
+    {
+      "CommandLine": "\"C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe\" --reason=open-tray --analytics-enabled=true --disable-hardware-acceleration=false --crash-reporting-sampling-pct=0 --js-error-sampling-pct=100 --user-id=2276B09B-0389-4411-9EF9-6CB6C263F243 --name=dashboard",
+      "Name": "Docker Desktop.exe",
+      "ParentProcessId": 8452,
+      "PrivateGB": 0.114,
+      "ProcessId": 1888,
+      "WorkingSetGB": 0.04
+    },
+    {
+      "CommandLine": null,
+      "Name": "svchost.exe",
+      "ParentProcessId": 1756,
+      "PrivateGB": 0.024,
+      "ProcessId": 24396,
+      "WorkingSetGB": 0.04
+    },
+    {
+      "CommandLine": "\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\Freebuff.exe\" --type=renderer --user-data-dir=\"C:\\Users\\tyoft\\AppData\\Roaming\\Freebuff\" --standard-schemes=freebuff-media --secure-schemes=freebuff-media --streaming-schemes=freebuff-media --app-user-model-id=com.freebuff.desktop --app-path=\"C:\\Users\\tyoft\\AppData\\Local\\Programs\\@codebufffreebuff-desktop\\resources\\app.asar\" --enable-sandbox --allow-file-access-from-files --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1.4166666269302368 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --launch-time-ticks=92295143 --field-trial-handle=1956,i,9723739222595187705,3437207539331351879,262144 --enable-features=AllowWindowCaptureExclusionInRemoteSessions,PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1844,i,3438580736574660931,4037980478059874737,4 --trace-process-track-uuid=3190708992871164437 --mojo-platform-channel-handle=3184 --freebuff-launch-id=2dbdd6e9-a3e1-47d4-851f-65ce6248e038 --freebuff-host-version=0.0.212 --freebuff-build-sha=3daca10a91ea4295196d00e0b6ecc7a741de2e6d --custom-title-bar=0 /prefetch:1",
+      "Name": "Freebuff.exe",
+      "ParentProcessId": 22492,
+      "PrivateGB": 0.264,
+      "ProcessId": 28628,
+      "WorkingSetGB": 0.039
+    },
+    {
+      "CommandLine": null,
+      "Name": "dwm.exe",
+      "ParentProcessId": 1732,
+      "PrivateGB": 0.195,
+      "ProcessId": 3580,
+      "WorkingSetGB": 0.038
+    }
+  ],
+  "TotalPhysicalBytes": 16770772992,
+  "TotalVisibleMBytes": 15993.855
+}

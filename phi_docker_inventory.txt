@@ -1,0 +1,220 @@
+Images space usage:
+
+REPOSITORY                      TAG         IMAGE ID       CREATED       SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+ultima_astra_stack-relay        latest      aa690d1ded10   2 days ago    1.22GB    177.5MB       1.045GB       1
+ultima_astra_stack-visualizer   latest      a8b904e762d8   3 days ago    178MB     177.5MB       66.08kB       1
+ultima_astra_stack-clock        latest      c9de8e1165e9   4 days ago    178MB     177.5MB       43.1kB        1
+ultima_astra_stack-worker       latest      12d3fe3092bb   4 days ago    178MB     177.5MB       77.71kB       1
+python                          3.12-slim   d348349087e7   6 days ago    180MB     177.5MB       2.198MB       0
+louislam/uptime-kuma            2.5.13      d4cc60d8f4f2   3 weeks ago   2.54GB    2B            2.537GB       1
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                           COMMAND                  LOCAL VOLUMES   SIZE      CREATED       STATUS                       NAMES
+26184b845725   louislam/uptime-kuma:2.5.13     "/usr/bin/dumb-init …"   1               258kB     2 hours ago   Up About an hour (healthy)   uptime-kuma
+d6ec2e510ffc   ultima_astra_stack-relay        "python relay.py"        0               1.68GB    2 days ago    Up 35 minutes                ultima-astra-relay
+b155012f6c84   ultima_astra_stack-visualizer   "python visualizer_s…"   0               4.1kB     3 days ago    Up About an hour             ultima-astra-visualizer
+8608c779a928   ultima_astra_stack-worker       "python worker_servi…"   0               4.1kB     4 days ago    Up About an hour             ultima-astra-worker
+a411d9de17f2   ultima_astra_stack-clock        "python clock_servic…"   0               4.1kB     4 days ago    Up About an hour             ultima-astra-clock
+
+Local Volumes space usage:
+
+VOLUME NAME   LINKS     SIZE
+uptime-kuma   1         2.605MB
+
+Build cache usage: 22.52GB
+
+CACHE ID       CACHE TYPE   SIZE      CREATED      LAST USED    USAGE     SHARED
+9xu89mzf7dhc   regular      118MB     4 days ago   4 days ago   1         true
+oltpg3jbz6kr   regular      6.04MB    4 days ago   4 days ago   1         true
+k4m4jgsicg7m   regular      53.5MB    4 days ago   4 days ago   1         true
+ivumt7bqj79s   regular      18.5kB    4 days ago   4 days ago   1         true
+x2h5xyix7nrh   regular      13.3kB    4 days ago   4 days ago   1         true
+wge35uv4fnxl   regular      2.59MB    4 days ago   4 days ago   1         false
+96ek2uxirmvj   regular      16.6kB    4 days ago   4 days ago   1         true
+o2mb0gdsxa4f   regular      18.1kB    4 days ago   4 days ago   1         true
+zfffkasgxy7y   regular      18.5kB    4 days ago   4 days ago   1         true
+n3pnwnn0dqe5   regular      29.3kB    4 days ago   4 days ago   1         true
+t1am35qj6c3d   regular      8.29kB    4 days ago   4 days ago   3         true
+ug5ho1hqhe6q   regular      320kB     4 days ago   3 days ago   3         false
+a5mqrrn7y00j   regular      2.81MB    3 days ago   3 days ago   1         false
+wt56oawkffuo   regular      2.81MB    3 days ago   3 days ago   1         false
+illmveek0mh2   regular      2.82MB    3 days ago   3 days ago   1         false
+jz40dk10dxhq   regular      2.82MB    3 days ago   3 days ago   1         false
+aopdrw2m5bvk   regular      2.82MB    3 days ago   3 days ago   1         false
+pie0tn0lcf68   regular      2.82MB    3 days ago   3 days ago   1         false
+o9v8rrtiihoj   regular      2.82MB    3 days ago   3 days ago   1         false
+kpbv4ugjxgd9   regular      2.82MB    3 days ago   3 days ago   1         false
+xacgozpn1i3o   regular      2.82MB    3 days ago   3 days ago   1         false
+v18sc0ro84rk   regular      331kB     3 days ago   3 days ago   1         false
+20b7ow8tu4gg   regular      2.82MB    3 days ago   3 days ago   1         false
+b99yyuwcasf7   regular      337kB     3 days ago   3 days ago   1         false
+rtkwntbkzcww   regular      337kB     3 days ago   3 days ago   1         false
+f6biguzkiyiv   regular      337kB     3 days ago   3 days ago   1         false
+ec20132lr9vf   regular      2.84MB    3 days ago   3 days ago   3         false
+gp1235eyw570   regular      2.86MB    3 days ago   3 days ago   1         false
+vqptd4hc6v75   regular      348kB     3 days ago   3 days ago   1         false
+it9sikwk806z   regular      2.86MB    3 days ago   3 days ago   1         false
+q49e2nbjykdv   regular      348kB     3 days ago   3 days ago   1         false
+oa9iqgodfvcq   regular      374kB     3 days ago   3 days ago   1         false
+pgqo48hdcu26   regular      2.87MB    3 days ago   3 days ago   2         false
+o9ewr3uk3fby   regular      374kB     3 days ago   3 days ago   1         false
+6a3a0gzgs4jt   regular      13.1kB    3 days ago   3 days ago   1         true
+715vqi3n1nna   regular      22.5kB    3 days ago   3 days ago   1         true
+wu23507gt8c3   regular      18.7kB    3 days ago   3 days ago   1         true
+814rjilr5gn3   regular      376kB     3 days ago   3 days ago   1         false
+c1nw1ef4jayr   regular      2.88MB    3 days ago   3 days ago   1         false
+rxsvo7w0em7t   regular      2.88MB    3 days ago   3 days ago   1         false
+ssvaryg1x1h9   regular      376kB     3 days ago   3 days ago   1         false
+wni0okcxu439   regular      2.85MB    3 days ago   3 days ago   1         false
+0abvwjugbipl   regular      376kB     3 days ago   3 days ago   1         false
+k9ih5mcyv0tg   regular      2.85MB    3 days ago   3 days ago   1         false
+nr9ak1adxa1n   regular      376kB     3 days ago   3 days ago   1         false
+ii97s83teii7   regular      376kB     3 days ago   3 days ago   1         false
+slj2y9iln6c0   regular      386kB     3 days ago   3 days ago   1         false
+4psk6xocz6yc   regular      2.86MB    3 days ago   3 days ago   2         false
+xyi4ljf6cppd   regular      2.86MB    3 days ago   3 days ago   1         false
+r8wb9ou2haox   regular      386kB     3 days ago   3 days ago   1         false
+fyacmfzdiejy   regular      2MB       3 days ago   3 days ago   2         false
+ae57vfllegmt   regular      2MB       3 days ago   3 days ago   2         false
+jpngax74ui8l   regular      2MB       3 days ago   3 days ago   2         false
+mzlbmnxccybf   regular      2MB       3 days ago   3 days ago   2         false
+qgm144c2um5d   regular      2MB       3 days ago   3 days ago   2         false
+d8sf52cnty9k   regular      2MB       3 days ago   3 days ago   2         false
+2f52panrtf7r   regular      2MB       3 days ago   3 days ago   2         false
+r77xb2yi60zx   regular      2MB       3 days ago   3 days ago   2         false
+lt2m8em1nrrp   regular      2MB       3 days ago   3 days ago   2         false
+5na3a0pixap1   regular      2MB       3 days ago   3 days ago   2         false
+4tcemm31b9ah   regular      3.02MB    3 days ago   3 days ago   1         false
+kjomub34eoqc   regular      386kB     3 days ago   3 days ago   1         false
+ppz6loaz1mgb   regular      2MB       3 days ago   3 days ago   1         false
+n2zrno1i7vnt   regular      2MB       3 days ago   3 days ago   2         false
+9f7x1dsyfkdg   regular      3.02MB    3 days ago   3 days ago   1         false
+w84bdbcck5kq   regular      386kB     3 days ago   3 days ago   1         false
+kccncv743qf3   regular      2MB       3 days ago   3 days ago   1         false
+ven6wansqr4t   regular      281MB     3 days ago   3 days ago   1         false
+kcv1ssaxy9ui   regular      619MB     3 days ago   3 days ago   1         false
+47mdsg81bxbh   regular      2MB       3 days ago   3 days ago   2         false
+p6r41ci4df8c   regular      3.02MB    3 days ago   3 days ago   1         false
+zh657k1j3yiq   regular      386kB     3 days ago   3 days ago   1         false
+y8n5j1usynxg   regular      2MB       3 days ago   3 days ago   1         false
+xhgbo8wannal   regular      281MB     3 days ago   3 days ago   1         false
+yp89hvgz6yw0   regular      619MB     3 days ago   3 days ago   1         false
+8ihikrp909kz   regular      386kB     3 days ago   3 days ago   1         false
+qjpu910d7u6p   regular      2MB       3 days ago   3 days ago   1         false
+bx64qkjngmw7   regular      3.02MB    3 days ago   3 days ago   1         false
+v3dui0ory2f9   regular      619MB     3 days ago   3 days ago   1         false
+w7th88dtnjj7   regular      281MB     3 days ago   3 days ago   1         false
+sstr39h9bq0m   regular      386kB     3 days ago   3 days ago   1         false
+ygdidr8fb876   regular      2MB       3 days ago   3 days ago   1         false
+uyt6tcekhv23   regular      281MB     3 days ago   3 days ago   1         false
+u7pttye2iokw   regular      619MB     3 days ago   3 days ago   1         false
+9j1wnedp5rjl   regular      3.02MB    3 days ago   3 days ago   1         false
+l0vik7l00vcj   regular      281MB     3 days ago   3 days ago   1         false
+tq52i4eyteyw   regular      3.02MB    3 days ago   3 days ago   1         false
+3ngphvhp2ml1   regular      2MB       3 days ago   3 days ago   1         false
+i1ogrjph9ep2   regular      386kB     3 days ago   3 days ago   1         false
+8au7e5b7awnl   regular      619MB     3 days ago   3 days ago   1         false
+rur917dmiqg2   regular      2MB       3 days ago   3 days ago   2         false
+zh2s8z3oz9we   regular      3.04MB    3 days ago   3 days ago   1         false
+pq6gdotpca4i   regular      2MB       3 days ago   3 days ago   1         false
+bugbe1byfwjh   regular      619MB     3 days ago   3 days ago   1         false
+nuzaxyriev6m   regular      281MB     3 days ago   3 days ago   1         false
+zvutkfglnl6f   regular      386kB     3 days ago   3 days ago   1         false
+m75bjstmkw7n   regular      2MB       3 days ago   3 days ago   2         false
+uryl4yo9fmln   regular      386kB     3 days ago   3 days ago   1         false
+dsamjdfrf6dj   regular      2MB       3 days ago   3 days ago   1         false
+de58jqn6p4k9   regular      619MB     3 days ago   3 days ago   1         false
+vvio2neprgs0   regular      3.04MB    3 days ago   3 days ago   1         false
+qxeprgufsbhq   regular      281MB     3 days ago   3 days ago   1         false
+gwz6u6u7z2op   regular      619MB     3 days ago   3 days ago   1         false
+uprevna6tpnq   regular      281MB     3 days ago   3 days ago   1         false
+vbjdhwhqubrz   regular      3.04MB    3 days ago   3 days ago   1         false
+rab7qei0yv4y   regular      2MB       3 days ago   3 days ago   1         false
+f6gbfopf4ubv   regular      386kB     3 days ago   3 days ago   1         false
+ntuzkjs429ry   regular      2MB       3 days ago   3 days ago   2         false
+n73i5u0arzga   regular      386kB     3 days ago   3 days ago   1         false
+n31z9jogxe42   regular      3.04MB    3 days ago   3 days ago   1         false
+fyoti1hvdn0j   regular      2MB       3 days ago   3 days ago   1         false
+2hauwnia1w72   regular      619MB     3 days ago   3 days ago   1         false
+n6y6vpzb7pwv   regular      281MB     3 days ago   3 days ago   1         false
+lrb1itt5s4aw   regular      386kB     3 days ago   3 days ago   1         false
+xiea6nnm8fj6   regular      2MB       3 days ago   3 days ago   1         false
+uj25dqfbs9s8   regular      619MB     3 days ago   3 days ago   1         false
+hmg15e35w1hj   regular      281MB     3 days ago   3 days ago   1         false
+nljuuj60y1uw   regular      3.05MB    3 days ago   3 days ago   1         false
+x3cvi1fdc39t   regular      3.05MB    3 days ago   3 days ago   1         false
+equu99zxul5c   regular      386kB     3 days ago   3 days ago   1         false
+k1c0993im1xl   regular      619MB     3 days ago   3 days ago   1         false
+z6pxcjxhsw91   regular      2MB       3 days ago   3 days ago   1         false
+detmvfnyj4ez   regular      281MB     3 days ago   3 days ago   1         false
+r4faakluixkn   regular      386kB     3 days ago   3 days ago   1         false
+l4buz9yhcwla   regular      619MB     3 days ago   3 days ago   1         false
+ncb3mqhom5wn   regular      281MB     3 days ago   3 days ago   1         false
+3fadsktceg72   regular      3.05MB    3 days ago   3 days ago   1         false
+n7wn7xi54muk   regular      2MB       3 days ago   3 days ago   1         false
+nsnik3x4620t   regular      2.81MB    3 days ago   3 days ago   2         false
+ihnuyr86d3ev   regular      281MB     3 days ago   3 days ago   1         false
+kkt0niq9n7pu   regular      386kB     3 days ago   3 days ago   1         false
+hb8ci9hsofaz   regular      3.06MB    3 days ago   3 days ago   1         false
+kb5w8eyg90ar   regular      2MB       3 days ago   3 days ago   1         false
+qzl3nmyzr6jr   regular      619MB     3 days ago   3 days ago   1         false
+0u4n3suejyu2   regular      331kB     3 days ago   3 days ago   2         false
+8gl6qtiap194   regular      331kB     3 days ago   3 days ago   2         false
+iwr1a7w85v8u   regular      386kB     3 days ago   3 days ago   1         false
+20evcv9olyr0   regular      142MB     3 days ago   3 days ago   1         false
+077oo9le39n0   regular      281MB     3 days ago   3 days ago   1         false
+s9tlcd4axiy0   regular      3.1MB     3 days ago   3 days ago   1         false
+zj7kij38ac0d   regular      619MB     3 days ago   3 days ago   1         false
+g0gfs8zso2hh   regular      3.1MB     3 days ago   3 days ago   1         false
+adx5a1pnfoi6   regular      142MB     3 days ago   3 days ago   1         false
+x8f755oouz5f   regular      619MB     3 days ago   3 days ago   1         false
+ye243hy2kwwr   regular      281MB     3 days ago   3 days ago   1         false
+pzgwrtmqiupk   regular      386kB     3 days ago   3 days ago   1         false
+468ob4g3y059   regular      331kB     3 days ago   3 days ago   2         false
+cu4e1waixz5w   regular      3.1MB     3 days ago   3 days ago   1         false
+tqbauf2e946r   regular      281MB     3 days ago   3 days ago   1         false
+kry83b64ai9e   regular      386kB     3 days ago   3 days ago   1         false
+ndzah9rdi1hf   regular      619MB     3 days ago   3 days ago   1         false
+ev47yeskvhx8   regular      142MB     3 days ago   3 days ago   1         false
+rb18pmwnyy29   regular      331kB     3 days ago   3 days ago   2         false
+ma6v0dze3vsq   regular      331kB     3 days ago   3 days ago   2         false
+z70fzuxph9c9   regular      3.1MB     3 days ago   3 days ago   1         false
+wye63de58p6a   regular      142MB     3 days ago   3 days ago   1         false
+nhn4qmxroj35   regular      619MB     3 days ago   3 days ago   1         false
+aqi0s03peofd   regular      386kB     3 days ago   3 days ago   1         false
+07w9nr5n09vg   regular      281MB     3 days ago   3 days ago   1         false
+ur00gzjtify8   regular      3.11MB    2 days ago   2 days ago   1         false
+bdqbmhx0pw57   regular      386kB     2 days ago   2 days ago   1         false
+aktogzpn8ijq   regular      281MB     2 days ago   2 days ago   1         false
+09hld8vw8ex7   regular      142MB     2 days ago   2 days ago   1         false
+q4wzkf4yvlb5   regular      619MB     2 days ago   2 days ago   1         false
+s49qz0y7mcsa   regular      619MB     2 days ago   2 days ago   1         false
+w0bptlnpn6da   regular      3.16MB    2 days ago   2 days ago   1         false
+5xvy98qbkjmr   regular      391kB     2 days ago   2 days ago   1         false
+v1gbuuz2xh6z   regular      142MB     2 days ago   2 days ago   1         false
+7zr6gt1jbilg   regular      281MB     2 days ago   2 days ago   2         false
+nvgs19vgg7yn   regular      619MB     2 days ago   2 days ago   1         false
+5si1hqroodhq   regular      281MB     2 days ago   2 days ago   1         false
+zdngekn4lwat   regular      3.16MB    2 days ago   2 days ago   1         false
+pv548y509ba9   regular      391kB     2 days ago   2 days ago   1         false
+p019nd3uhj0u   regular      142MB     2 days ago   2 days ago   1         false
+e1fwduxfkuro   regular      331kB     3 days ago   2 days ago   2         false
+g80pcmg6tltk   regular      619MB     2 days ago   2 days ago   1         false
+t5lms4ufsc38   regular      3.16MB    2 days ago   2 days ago   1         false
+semgl5f2jvnd   regular      391kB     2 days ago   2 days ago   1         false
+tn6zd0zl7r5h   regular      142MB     2 days ago   2 days ago   1         false
+bgd01qyj9u0q   regular      281MB     2 days ago   2 days ago   1         false
+o3xhmmlo51wa   regular      331kB     3 days ago   2 days ago   2         false
+mrq9iml06i60   regular      331kB     3 days ago   2 days ago   2         false
+v53rueayublt   regular      3.16MB    2 days ago   2 days ago   1         false
+ubdy3yexdi7z   regular      142MB     2 days ago   2 days ago   1         false
+utjtbm6qydx3   regular      619MB     2 days ago   2 days ago   1         false
+n5r6d4ie0jhl   regular      281MB     2 days ago   2 days ago   1         false
+ywh6dlgwmjjp   regular      391kB     2 days ago   2 days ago   1         false
+s18l1r1vtd4x   regular      331kB     3 days ago   2 days ago   2         false
+qd48yuxa3ht3   regular      3.17MB    2 days ago   2 days ago   1         true
+vps3n8iuuqlj   regular      619MB     2 days ago   2 days ago   1         true
+kbr1maw0efnc   regular      391kB     2 days ago   2 days ago   1         true
+nh8jldnx5vm6   regular      281MB     2 days ago   2 days ago   1         true
+tjfu9m7c598a   regular      142MB     2 days ago   2 days ago   1         true

@@ -1,0 +1,1181 @@
+﻿Microsoft PnP Utility
+
+Published Name:     oem21.inf
+Original Name:      acsehidremap.inf
+Provider Name:      ASUSTeK COMPUTER INC.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/02/2026 1.0.0.19
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem1.inf
+Original Name:      acsevirtualbus.inf
+Provider Name:      ASUSTeK COMPUTER INC.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/02/2026 1.0.0.19
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem82.inf
+Original Name:      amdacpbus2.inf
+Provider Name:      AMD
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     08/26/2025 7.0.2.51
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem105.inf
+Original Name:      amdacpbus2.inf
+Provider Name:      AMD
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/09/2026 7.2620.2.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem107.inf
+Original Name:      amdacpbusext.inf
+Provider Name:      AMD
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {491bc072-cc32-40b2-a29e-c1c06491da4a}
+Driver Version:     07/20/2026 7.2620.1.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem106.inf
+Original Name:      amdacprgmext.inf
+Provider Name:      AMD
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {67fcdf9b-d3ed-4f0b-89e1-2d744bd05428}
+Driver Version:     06/23/2026 7.2620.1.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem72.inf
+Original Name:      amdacprgmext.inf
+Provider Name:      AMD
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {67fcdf9b-d3ed-4f0b-89e1-2d744bd05428}
+Driver Version:     09/15/2025 7.0.24.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem108.inf
+Original Name:      amdafd.inf
+Provider Name:      AMD
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {749c0fb3-1916-4f9d-9a9c-d3876af81ec2}
+Driver Version:     04/14/2026 26.20.0.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem70.inf
+Original Name:      amddmicextt_asus_10431203.inf
+Provider Name:      Realtek
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {f06b7300-e3ac-4b16-912b-6594331e6511}
+Driver Version:     09/01/2025 1.0.0.285
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem22.inf
+Original Name:      amddmicext_asus.inf
+Provider Name:      Realtek
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {ed49ab84-ecc2-40b6-a151-541ce7c017e6}
+Driver Version:     09/01/2025 1.0.0.285
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem42.inf
+Original Name:      amddrtm.inf
+Provider Name:      Advanced Micro Devices, Inc
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     08/26/2026 1.0.20.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem9.inf
+Original Name:      amddrtm.inf
+Provider Name:      Advanced Micro Devices, Inc
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/16/2026 1.0.20.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem98.inf
+Original Name:      amdfendr.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/27/2026 26.20.0.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem41.inf
+Original Name:      amdfendr.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/10/2025 25.10.0.3
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem73.inf
+Original Name:      amdgpio2.inf
+Provider Name:      Advanced Micro Devices, Inc
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/10/2025 2.2.0.136
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem6.inf
+Original Name:      amdi2c.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/09/2026 1.2.0.133
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem48.inf
+Original Name:      amdi2c.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     08/20/2024 1.2.0.126
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem27.inf
+Original Name:      amdinterface.inf
+Provider Name:      Advanced Micro Devices, Inc
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/13/2025 2.0.0.23
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem89.inf
+Original Name:      amdmicropep.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/29/2024 1.0.44.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem24.inf
+Original Name:      amdpmf.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/08/2026 26.10.11.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem58.inf
+Original Name:      amdppkg.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     06/28/2026 8.0.0.64
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem80.inf
+Original Name:      amdpsp.inf
+Provider Name:      Advanced Micro Devices Inc.
+Class Name:         SecurityDevices
+Class GUID:         {d94ee5d8-d189-4994-83d2-f68d7d41b0e6}
+Driver Version:     03/11/2025 5.39.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem38.inf
+Original Name:      amdsfhkmdf.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/24/2025 1.1.0.25
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem36.inf
+Original Name:      amduw23e.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {07a2a561-d001-4503-b239-ef2fe0379efb}
+Driver Version:     10/31/2025 32.0.21025.27003
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem96.inf
+Original Name:      amduw23e.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {07a2a561-d001-4503-b239-ef2fe0379efb}
+Driver Version:     11/19/2026 32.0.32029.2010
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem35.inf
+Original Name:      armourycratecontrolinterface.inf
+Provider Name:      ASUSTek Computer Inc.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/02/2026 1.2.0.2
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem11.inf
+Original Name:      asussci2.inf
+Provider Name:      ASUSTeK COMPUTER INC.
+Class Name:         System
+Class GUID:         {4d36e97d-e325-11ce-bfc1-08002be10318}
+Driver Version:     10/19/2026 3.1.73.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem85.inf
+Original Name:      asus_gx501_xinputhid.inf
+Provider Name:      ASUSTeK Computer Inc.
+Class Name:         HIDClass
+Class GUID:         {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Driver Version:     09/12/2025 1.0.1.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem57.inf
+Original Name:      asus_xinputhid.inf
+Provider Name:      ASUSTeK Computer Inc.
+Class Name:         HIDClass
+Class GUID:         {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Driver Version:     09/01/2008 2.0.9999.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem29.inf
+Original Name:      cdc-acm.inf
+Provider Name:      MediaTek Inc.
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     01/22/2015 3.0.1504.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem20.inf
+Original Name:      dax3_ext_rtk.inf
+Provider Name:      Dolby
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {25c1bc6b-97b1-465a-a9ff-a003ebfc2259}
+Driver Version:     01/29/2026 11.130.1340.46
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem52.inf
+Original Name:      hdx_asusext_apot_g4_104310d3.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {8232b627-30b1-4f3c-84c6-e103bd6feccb}
+Driver Version:     09/02/2025 7.0.89.141
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem55.inf
+Original Name:      hdx_asusext_apot_g4_ac98_g.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {a9fae730-fe66-4d56-a160-29263e8ff026}
+Driver Version:     09/02/2025 7.0.89.141
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem45.inf
+Original Name:      hdx_asusext_apot_g5-st_gaming.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {3435f85a-6e2a-4284-90d8-2be4cf7a27dd}
+Driver Version:     09/02/2025 7.0.89.141
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem39.inf
+Original Name:      hdx_asusext_apot_g5-tse_ag40_aa58_af68_c.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {a9fae730-fe66-4d56-a160-29263e8ff026}
+Driver Version:     09/02/2025 7.0.89.141
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem26.inf
+Original Name:      hdx_asusext_apot_g5-tse_gaming.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {3435f85a-6e2a-4284-90d8-2be4cf7a27dd}
+Driver Version:     09/02/2025 7.0.89.141
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem65.inf
+Original Name:      hdx_asusext_apot_g5-tse_gm_2-170_unih-off-off.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {8232b627-30b1-4f3c-84c6-e103bd6feccb}
+Driver Version:     09/02/2025 7.0.89.141
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem10.inf
+Original Name:      hdx_asusext_dolby_dsp_wrap36_intgo_rtk_lp.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {c3a63edd-2d27-4b66-b155-5e94b43d926a}
+Driver Version:     09/02/2025 6.0.9882.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem69.inf
+Original Name:      hdx_asusext_dolby_dsp_wrap36_rtkgen5_gaming_lp.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {c3a63edd-2d27-4b66-b155-5e94b43d926a}
+Driver Version:     09/02/2025 6.0.9882.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem83.inf
+Original Name:      intcdmicextc_asus_00018000.inf
+Provider Name:      Realtek
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {583e56d3-bdef-4e1b-ab94-c847a797da66}
+Driver Version:     02/25/2025 9.21.3690.112
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem51.inf
+Original Name:      intcdmicextm_asus_gen5_small_core.inf
+Provider Name:      Realtek
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {7f7901fa-ea73-4a95-bada-55bf89f37009}
+Driver Version:     07/21/2025 9.21.3690.448
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem2.inf
+Original Name:      intcdmicextt_asus_10431003.inf
+Provider Name:      Realtek
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {1af2794d-f721-4bc1-aa31-6e2e5856bca4}
+Driver Version:     07/21/2025 9.21.3690.448
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem37.inf
+Original Name:      intcdmicext_asus.inf
+Provider Name:      Realtek
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {12d32d00-c5bf-4a3b-a030-eba5ab6fd0dd}
+Driver Version:     07/21/2025 9.21.3690.448
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem94.inf
+Original Name:      laptopmcufirmwareupdate.inf
+Provider Name:      ASUSTek COMPUTER INC.
+Class Name:         Firmware
+Class GUID:         {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Driver Version:     07/31/2026 10.82.0.25
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem112.inf
+Original Name:      moser.inf
+Provider Name:      Motorola
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/24/2009 1.1.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem71.inf
+Original Name:      motccgp.inf
+Provider Name:      Motorola
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     03/01/2013 3.4.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem79.inf
+Original Name:      motport.inf
+Provider Name:      Motorola
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/01/2013 5.1.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem109.inf
+Original Name:      motusbdevice.inf
+Provider Name:      Motorola
+Class Name:         USB
+Class GUID:         {36fc9e60-c465-11cf-8056-444553540000}
+Driver Version:     03/01/2013 1.2.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem113.inf
+Original Name:      motusbser.inf
+Provider Name:      Motorola
+Class Name:         Ports
+Class GUID:         {4d36e978-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/26/2012 1.0.1.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem12.inf
+Original Name:      rc73xa-pd_20-0020.inf
+Provider Name:      ASUSTeK COMPUTER INC.
+Class Name:         Firmware
+Class GUID:         {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Driver Version:     10/05/2026 10.1.2.20
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem31.inf
+Original Name:      rc73xa-touchpanel_30-2002.inf
+Provider Name:      ASUSTeK COMPUTER INC.
+Class Name:         Firmware
+Class GUID:         {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Driver Version:     10/31/2025 10.1.2.2002
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem78.inf
+Original Name:      rc73xa_319.inf
+Provider Name:      ASUSTeK COMPUTER INC.
+Class Name:         Firmware
+Class GUID:         {f2e7dd72-6468-4e36-b6f1-6488f42c1b52}
+Driver Version:     09/23/2026 10.1.2.319
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem17.inf
+Original Name:      rogkb.inf
+Provider Name:      ASUSTeK Computer Inc.
+Class Name:         Keyboard
+Class GUID:         {4d36e96b-e325-11ce-bfc1-08002be10318}
+Driver Version:     04/25/2025 1.0.44.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem28.inf
+Original Name:      rogms.inf
+Provider Name:      ASUSTeK Computer Inc.
+Class Name:         Mouse
+Class GUID:         {4d36e96f-e325-11ce-bfc1-08002be10318}
+Driver Version:     04/25/2025 1.0.62.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem44.inf
+Original Name:      synthgpdriver.inf
+Provider Name:      XBOX
+Class Name:         HIDClass
+Class GUID:         {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Driver Version:     10/08/2026 18.14.58.767
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem64.inf
+Original Name:      xboxsyntheticdeviceext.inf
+Provider Name:      XBOX
+Class Name:         Extension
+Class GUID:         {e2f84ce7-8efa-411c-aa69-97454ca4cb57}
+Extension ID:       {ca3c3d7d-4746-4354-91ba-b961456abb4e}
+Driver Version:     10/08/2026 18.14.58.940
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem63.inf
+Original Name:      xboxwirelessaccessorydriver.inf
+Provider Name:      XBOX
+Class Name:         HIDClass
+Class GUID:         {745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Driver Version:     10/14/2026 21.34.14.269
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem13.inf
+Original Name:      xvdd.inf
+Provider Name:      Xbox
+Class Name:         SCSIAdapter
+Class GUID:         {4d36e97b-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/05/2026 10.0.22030.2
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem40.inf
+Original Name:      amdacpbt.inf
+Provider Name:      AMD
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/24/2025 6.0.2.59
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem104.inf
+Original Name:      amdacpbtacx.inf
+Provider Name:      AMD
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     06/23/2026 7.2620.2.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem23.inf
+Original Name:      amdacpbtacx.inf
+Provider Name:      AMD
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/24/2025 6.0.2.34
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem87.inf
+Original Name:      amdocl.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     10/31/2025 32.0.21025.27003
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem99.inf
+Original Name:      amdocl.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     11/19/2026 32.0.32029.2010
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem100.inf
+Original Name:      amdogl.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     11/19/2026 32.0.32029.2010
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem5.inf
+Original Name:      amdsfhumdf.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         Sensor
+Class GUID:         {5175d334-c371-4806-b3ba-71fd53c9258d}
+Driver Version:     02/24/2025 1.1.0.25
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem101.inf
+Original Name:      amdvlk.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     11/19/2026 32.0.32029.2010
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem102.inf
+Original Name:      amdwin-u0206236.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     11/19/2026 32.0.32029.2010
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem62.inf
+Original Name:      amdwin-u0420841.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     10/31/2025 32.0.21025.27003
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem46.inf
+Original Name:      android_winusb.inf
+Provider Name:      MediaTek
+Class Name:         AndroidUsbDeviceClass
+Class GUID:         {3f966bd9-fa04-4ec5-991c-d326973b5128}
+Driver Version:     08/28/2014 11.0.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem67.inf
+Original Name:      android_winusb.inf
+Provider Name:      Google, Inc.
+Class Name:         AndroidUsbDeviceClass
+Class GUID:         {3f966bd9-fa04-4ec5-991c-d326973b5128}
+Driver Version:     08/28/2014 11.0.0.0
+Signer Name:        Google LLC
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem7.inf
+Original Name:      atihdwt6.inf
+Provider Name:      Advanced Micro Devices
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/26/2025 10.0.1.41
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem33.inf
+Original Name:      boschaccelerometer.inf
+Provider Name:      Bosch Sensortec
+Class Name:         Sensor
+Class GUID:         {5175d334-c371-4806-b3ba-71fd53c9258d}
+Driver Version:     06/10/2025 2.0.4.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem59.inf
+Original Name:      dax3_swc_aposvc.inf
+Provider Name:      Dolby
+Class Name:         AudioProcessingObject
+Class GUID:         {5989fce8-9cd0-467d-8a6a-5419e31529d4}
+Driver Version:     04/14/2026 3.31000.1011.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem18.inf
+Original Name:      dax3_swc_hsa.inf
+Provider Name:      Dolby
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     12/05/2025 3.30900.900.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem90.inf
+Original Name:      egistouchfp0588.inf
+Provider Name:      Egis Technology Inc.
+Class Name:         Biometric
+Class GUID:         {53d29ef7-377c-4d14-864b-eb3a85769359}
+Driver Version:     07/25/2025 1.1.132.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem49.inf
+Original Name:      focalfpdriverumdf.inf
+Provider Name:      FocalTech Electronics Co.,Ltd
+Class Name:         Biometric
+Class GUID:         {53d29ef7-377c-4d14-864b-eb3a85769359}
+Driver Version:     07/15/2025 4.5.7901.6066
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem25.inf
+Original Name:      gameflt.inf
+Provider Name:      Xbox
+Class Name:         HSM
+Class GUID:         {d546500a-2aeb-45f6-9482-f4b1799c3177}
+Driver Version:     12/08/2026 10.0.22021.5
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+                    Attested
+WHCP Version:       Unknown
+
+Published Name:     oem19.inf
+Original Name:      gchicm42607.inf
+Provider Name:      TDK InvenSense
+Class Name:         Sensor
+Class GUID:         {5175d334-c371-4806-b3ba-71fd53c9258d}
+Driver Version:     07/03/2025 6.17.5.269
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem14.inf
+Original Name:      glpcisd.inf
+Provider Name:      Genesys Logic
+Class Name:         MTD
+Class GUID:         {4d36e970-e325-11ce-bfc1-08002be10318}
+Driver Version:     12/29/2025 1.2.31.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem16.inf
+Original Name:      hdxacpasus.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/02/2025 6.0.9882.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem84.inf
+Original Name:      hdxasus.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/02/2025 6.0.9882.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem60.inf
+Original Name:      hdxsstasus.inf
+Provider Name:      Realtek Semiconductor Corp.
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     09/02/2025 6.0.9882.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem103.inf
+Original Name:      kipudrv.inf
+Provider Name:      AMD
+Class Name:         ComputeAccelerator
+Class GUID:         {f01a9d53-3ff6-48d2-9f97-c8a7004be10c}
+Driver Version:     10/03/2026 32.0.20102.4480
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem77.inf
+Original Name:      kipudrv.inf
+Provider Name:      AMD
+Class Name:         ComputeAccelerator
+Class GUID:         {f01a9d53-3ff6-48d2-9f97-c8a7004be10c}
+Driver Version:     08/15/2025 32.0.203.297
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem111.inf
+Original Name:      momdm.inf
+Provider Name:      Motorola
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     02/24/2009 1.1.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem74.inf
+Original Name:      motmodem.inf
+Provider Name:      Motorola
+Class Name:         Modem
+Class GUID:         {4d36e96d-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/01/2013 5.1.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem110.inf
+Original Name:      motoandroid.inf
+Provider Name:      Motorola
+Class Name:         USB
+Class GUID:         {f72fe0d4-cbcb-407d-8814-9ed673d0dd6b}
+Driver Version:     03/25/2013 1.3.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem114.inf
+Original Name:      motoandroid2.inf
+Provider Name:      Motorola
+Class Name:         AndroidUsbDeviceClass
+Class GUID:         {146bf252-9f25-4209-a6dd-c45a1180abc4}
+Driver Version:     07/07/2013 2.0.2.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem68.inf
+Original Name:      motodrv.inf
+Provider Name:      Motorola Inc
+Class Name:         MOTUSB
+Class GUID:         {feb8d079-0681-11d4-9531-0060089abc08}
+Driver Version:     11/08/2011 3.2.12.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem86.inf
+Original Name:      motousbnet.inf
+Provider Name:      Motorola
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/01/2013 2.7.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem93.inf
+Original Name:      mtkbtacx.inf
+Provider Name:      Mediatek Inc.
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/02/2026 1.6.0.48
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem50.inf
+Original Name:      mtkbtacx.inf
+Provider Name:      Mediatek Inc.
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     06/08/2026 1.7.0.52
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem92.inf
+Original Name:      mtkbtfilter.inf
+Provider Name:      Mediatek Inc.
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     02/12/2026 1.1146.2.576
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem0.inf
+Original Name:      mtkbtfilter.inf
+Provider Name:      Mediatek Inc.
+Class Name:         Bluetooth
+Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+Driver Version:     07/24/2026 1.1147.2.620
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem47.inf
+Original Name:      mtkmbim7_x64.inf
+Provider Name:      MediaTek Inc.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/07/2015 2.15.19.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem56.inf
+Original Name:      mtkmbimv_x64.inf
+Provider Name:      MediaTek Inc.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/07/2015 2.15.19.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem61.inf
+Original Name:      mtkmbimx_x64.inf
+Provider Name:      MediaTek Inc.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/07/2015 2.15.19.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem53.inf
+Original Name:      mtkwl6ex.inf
+Provider Name:      MediaTek, Inc.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     07/29/2026 3.6.2.1438
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem91.inf
+Original Name:      mtkwl6ex.inf
+Provider Name:      MediaTek, Inc.
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/02/2026 3.5.2.1383
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem54.inf
+Original Name:      ovwrap2.inf
+Provider Name:      Realtek
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     03/19/2025 11.0.6000.50
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem76.inf
+Original Name:      ovwrapn.inf
+Provider Name:      Realtek
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     03/31/2025 11.0.6000.51
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem66.inf
+Original Name:      prnms006.inf
+Provider Name:      Microsoft
+Class Name:         Printer
+Class GUID:         {4d36e979-e325-11ce-bfc1-08002be10318}
+Class Version:      4.0
+Driver Version:     11/29/2016 16.0.7629.4000
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem88.inf
+Original Name:      prnms009.inf
+Provider Name:      Microsoft
+Class Name:         Printer
+Class GUID:         {4d36e979-e325-11ce-bfc1-08002be10318}
+Class Version:      4.0
+Driver Version:     06/21/2006 10.0.26100.4484
+Signer Name:        Microsoft Windows
+Attributes:         Legacy
+WHCP Version:       Unknown
+
+Published Name:     oem15.inf
+Original Name:      realtekapo.inf
+Provider Name:      Realtek
+Class Name:         AudioProcessingObject
+Class GUID:         {5989fce8-9cd0-467d-8a6a-5419e31529d4}
+Driver Version:     07/10/2025 13.0.6000.1905
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem4.inf
+Original Name:      realtekasio.inf
+Provider Name:      Realtek
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     08/28/2024 1.0.13.1
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem32.inf
+Original Name:      realtekhsa.inf
+Provider Name:      Realtek
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     08/28/2025 11.0.6000.376
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem75.inf
+Original Name:      realtekservice.inf
+Provider Name:      Realtek
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     09/02/2025 1.0.894.8
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem81.inf
+Original Name:      realtekuapo2.inf
+Provider Name:      Realtek
+Class Name:         AudioProcessingObject
+Class GUID:         {5989fce8-9cd0-467d-8a6a-5419e31529d4}
+Driver Version:     09/02/2025 13.3449.1929.630
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem43.inf
+Original Name:      rtu53cx22x64sta.inf
+Provider Name:      Realtek
+Class Name:         Net
+Class GUID:         {4d36e972-e325-11ce-bfc1-08002be10318}
+Driver Version:     03/27/2024 1153.15.20.327
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem30.inf
+Original Name:      tas2xxx.inf
+Provider Name:      Texas Instruments
+Class Name:         MEDIA
+Class GUID:         {4d36e96c-e325-11ce-bfc1-08002be10318}
+Driver Version:     05/08/2025 3.1.52.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem95.inf
+Original Name:      u0206236.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         Display
+Class GUID:         {4d36e968-e325-11ce-bfc1-08002be10318}
+Driver Version:     11/19/2026 32.0.32029.2010
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem97.inf
+Original Name:      uwppair.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     03/23/2026 32.2620.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem34.inf
+Original Name:      uwppair.inf
+Provider Name:      Advanced Micro Devices, Inc.
+Class Name:         SoftwareComponent
+Class GUID:         {5c4c3332-344d-483c-8739-259e934c9cc8}
+Driver Version:     10/15/2024 32.2510.0.0
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Declarative
+WHCP Version:       Unknown
+
+Published Name:     oem8.inf
+Original Name:      voiceclarityep_audio_component.inf
+Provider Name:      Microsoft Corporation
+Class Name:         AudioProcessingObject
+Class GUID:         {5989fce8-9cd0-467d-8a6a-5419e31529d4}
+Driver Version:     10/16/2026 1.0.4.55794
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+
+Published Name:     oem3.inf
+Original Name:      voiceclarityep_audio_component.inf
+Provider Name:      Microsoft Corporation
+Class Name:         AudioProcessingObject
+Class GUID:         {5989fce8-9cd0-467d-8a6a-5419e31529d4}
+Driver Version:     06/16/2026 1.0.4.7057
+Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+Attributes:         Universal
+WHCP Version:       Unknown
+

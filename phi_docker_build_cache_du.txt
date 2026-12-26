@@ -1,0 +1,2511 @@
+ID:           t1am35qj6c3de9h32ikoq3gt0
+Parents:
+ - 96ek2uxirmvjtawu6i1peuyfk
+Created at:   2026-12-22 00:35:40.075714645 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         8.285kB
+Description:  [2/4] WORKDIR /app
+Usage count:  3
+Last used:    4 days ago
+Type:         regular
+
+ID:           6a3a0gzgs4jt7z8eu57l4rp7z
+Parents:
+ - wu23507gt8c33zqxbse32s3qf
+Created at:   2026-12-22 14:39:15.407357227 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         13.08kB
+Description:  [4/5] COPY ultima_astra_stack/phi_address.json /app/phi_address.json
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           x2h5xyix7nrhdrtp3rk8jcnp1
+Parents:
+ - ivumt7bqj79sspxnzagz2z0rx
+Created at:   2026-12-22 00:35:40.285628587 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         13.25kB
+Description:  [4/4] COPY ultima_astra_stack/clock_service.py /app/clock_service.py
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           96ek2uxirmvjtawu6i1peuyfk
+Parents:
+ - k4m4jgsicg7mbzvgb51bmz25r
+Created at:   2026-12-22 00:35:35.491785084 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         16.63kB
+Description:  pulled from docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           o2mb0gdsxa4fsirlw60rbyknh
+Parents:
+ - n3pnwnn0dqe54uhg43vnblo44
+Created at:   2026-12-22 00:35:40.523006745 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         18.12kB
+Description:  [5/5] COPY ultima_astra_stack/worker_service.py /app/worker_service.py
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           zfffkasgxy7yznmsqxzu0k0n6
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 00:35:40.171057049 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         18.5kB
+Description:  [3/5] COPY ultima_astra_stack/phi_core.py /app/phi_core.py
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           ivumt7bqj79sspxnzagz2z0rx
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 00:35:40.166769121 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         18.5kB
+Description:  [3/4] COPY ultima_astra_stack/nucleus_clock.py /app/nucleus_clock.py
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           wu23507gt8c33zqxbse32s3qf
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 14:39:15.268397394 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         18.74kB
+Description:  [3/5] COPY ultima_astra_stack/visualizer_service.py /app/visualizer_service.py
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           715vqi3n1nna77aooxhpx3qes
+Parents:
+ - 6a3a0gzgs4jt7z8eu57l4rp7z
+Created at:   2026-12-22 14:39:15.515783093 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         22.46kB
+Description:  [5/5] COPY ultima_astra_stack/shaders /app/shaders
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           n3pnwnn0dqe54uhg43vnblo44
+Parents:
+ - zfffkasgxy7yznmsqxzu0k0n6
+Created at:   2026-12-22 00:35:40.2897131 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         29.3kB
+Description:  [4/5] COPY ultima_astra_stack/phi_graham_auth.py /app/phi_graham_auth.py
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           ug5ho1hqhe6q8373hrgcw2k5m
+Parents:
+ - wge35uv4fnxllp7xc2jqqgsvj
+Created at:   2026-12-22 00:35:40.333457503 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         320.4kB
+Description:  [4/4] COPY *.html /app/
+Usage count:  3
+Last used:    3 days ago
+Type:         regular
+
+ID:           rb18pmwnyy298vbgph3bqhixp
+Parents:
+ - jz40dk10dxhqv08rpvsxdq55e
+Created at:   2026-12-22 12:17:27.736267764 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           s18l1r1vtd4xdbuqhrmk0dyy3
+Parents:
+ - xacgozpn1i3o5te9qrgndz8au
+Created at:   2026-12-22 12:49:53.207695502 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    2 days ago
+Type:         regular
+
+ID:           468ob4g3y059nom40wbmsk312
+Parents:
+ - illmveek0mh2m4d631gucilx3
+Created at:   2026-12-22 12:04:12.637493068 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           e1fwduxfkurox70q0bisagimv
+Parents:
+ - pie0tn0lcf689zz14qct46nqm
+Created at:   2026-12-22 12:28:51.031729073 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    2 days ago
+Type:         regular
+
+ID:           ma6v0dze3vsqgwcwkk9ptlcyr
+Parents:
+ - aopdrw2m5bvkpy1bie9d0emxq
+Created at:   2026-12-22 12:24:59.242498802 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           mrq9iml06i6055qkxcysd0za9
+Parents:
+ - kpbv4ugjxgd9xhpgymi6xeg5p
+Created at:   2026-12-22 12:46:09.946189958 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    2 days ago
+Type:         regular
+
+ID:           o3xhmmlo51wamlexdyoy26q5b
+Parents:
+ - o9v8rrtiihojz2labqz8ppx9g
+Created at:   2026-12-22 12:42:25.363689661 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    2 days ago
+Type:         regular
+
+ID:           v18sc0ro84rk6pvxa16n8n36z
+Parents:
+ - 20b7ow8tu4ggxgj6nyapbs8tj
+Created at:   2026-12-22 12:55:25.677619055 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           0u4n3suejyu2lfj4polvi30e4
+Parents:
+ - a5mqrrn7y00jbpjs9h75duq21
+Created at:   2026-12-22 11:42:10.663465772 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           8gl6qtiap194uz5ymew7rs2fx
+Parents:
+ - wt56oawkffuo8pgfjbpxw9hox
+Created at:   2026-12-22 11:44:40.261574279 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         330.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           b99yyuwcasf7o8fb68cccwtvv
+Parents:
+ - ec20132lr9vfhkcc4n6zenovp
+Created at:   2026-12-22 13:28:57.304279516 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         336.8kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           f6biguzkiyivhda204078no06
+Parents:
+ - ec20132lr9vfhkcc4n6zenovp
+Created at:   2026-12-22 13:38:53.329675458 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         337kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           rtkwntbkzcwwvalt22vkava0g
+Parents:
+ - ec20132lr9vfhkcc4n6zenovp
+Created at:   2026-12-22 13:34:32.55734392 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         337kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           vqptd4hc6v75tc72cf7vtua6c
+Parents:
+ - gp1235eyw570l4w3vzi7sypfk
+Created at:   2026-12-22 13:55:42.75505166 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         348.4kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           q49e2nbjykdvi4dbnas8ht828
+Parents:
+ - it9sikwk806z48mtt42fjxp9b
+Created at:   2026-12-22 13:59:29.117450902 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         348.4kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           o9ewr3uk3fbyu5a1d1p99zcry
+Parents:
+ - pgqo48hdcu268r4jvw5klathm
+Created at:   2026-12-22 14:18:50.738430582 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         374.4kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           oa9iqgodfvcqis6hhq18wle5b
+Parents:
+ - pgqo48hdcu268r4jvw5klathm
+Created at:   2026-12-22 14:14:24.807011245 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         374.4kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ssvaryg1x1h9eqtio3e823tg0
+Parents:
+ - rxsvo7w0em7tbxdf8hwhwbht1
+Created at:   2026-12-22 14:51:55.449648228 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         376kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           0abvwjugbiplbsynfmanqsqkd
+Parents:
+ - wni0okcxu43943g1yg853dz5t
+Created at:   2026-12-22 15:46:44.912085197 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         376kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ii97s83teii7xw2ikj4pk0e9g
+Parents:
+ - 4psk6xocz6ycmsit8j9kvk2bo
+Created at:   2026-12-22 15:53:31.403480578 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         376kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           nr9ak1adxa1nu50zcq93la48s
+Parents:
+ - k9ih5mcyv0tgz53v1bwiw8e2p
+Created at:   2026-12-22 15:48:07.335504909 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         376kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           814rjilr5gn3qct7gnkx90h3a
+Parents:
+ - c1nw1ef4jayr882e9qyh1kofx
+Created at:   2026-12-22 14:39:16.889430511 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         376kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           kkt0niq9n7pubwu7bb8td0zvq
+Parents:
+ - hb8ci9hsofazcstu3k1dpgtrh
+Created at:   2026-12-23 01:04:33.784724831 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           kry83b64ai9eyn4twpluu9yja
+Parents:
+ - cu4e1waixz5we7tigmb6o1kd9
+Created at:   2026-12-23 01:30:06.614013818 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           sstr39h9bq0ml7nje4zen7kop
+Parents:
+ - 9j1wnedp5rjlvg1xcnustpgzj
+Created at:   2026-12-23 00:15:25.463295662 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           w84bdbcck5kqk7i8h2n4dfya6
+Parents:
+ - 9f7x1dsyfkdg8owc4q3dvcbkb
+Created at:   2026-12-23 00:07:49.861407464 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           8ihikrp909kzh1hnp0palooio
+Parents:
+ - bx64qkjngmw7y5akh9n09sq9w
+Created at:   2026-12-23 00:13:59.950017168 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           aqi0s03peofd62zzxohw4h0qb
+Parents:
+ - z70fzuxph9c9rfv8gkzyupnsy
+Created at:   2026-12-23 01:45:02.820603401 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           equu99zxul5cm8v8zvmiicgad
+Parents:
+ - x3cvi1fdc39t26qjpptq342j2
+Created at:   2026-12-23 00:52:40.054805316 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           f6gbfopf4ubvf4ixhhn5ymr13
+Parents:
+ - vbjdhwhqubrzm66awx8yb0kvi
+Created at:   2026-12-23 00:28:27.680902487 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           i1ogrjph9ep2qjfgqz0iwp53y
+Parents:
+ - tq52i4eyteyw3wr1mc2g1h3np
+Created at:   2026-12-23 00:16:52.212518834 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           iwr1a7w85v8ugklqjvdl737fp
+Parents:
+ - s9tlcd4axiy0hw3uoo8cpd39g
+Created at:   2026-12-23 01:17:14.63322439 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           kjomub34eoqc3vcvc8b53hre2
+Parents:
+ - 4tcemm31b9ahx8tp3imq3y1hp
+Created at:   2026-12-23 00:01:37.492269079 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           lrb1itt5s4awlc79exptih6fo
+Parents:
+ - nljuuj60y1uwvksfd0rycb44e
+Created at:   2026-12-23 00:47:19.334530655 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           n73i5u0arzga3t7c2whvt5od9
+Parents:
+ - n31z9jogxe42js6c47gxca7rq
+Created at:   2026-12-23 00:30:32.733996842 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           pzgwrtmqiupkhwi2cb63b0xez
+Parents:
+ - g0gfs8zso2hhhw2qtywm46b4o
+Created at:   2026-12-23 01:19:23.484294103 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           r4faakluixknz3m2l1pytfmsa
+Parents:
+ - 3fadsktceg72ow3u6bwjrvrm3
+Created at:   2026-12-23 00:54:15.336301339 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           uryl4yo9fmlnrmu54cwsr7c0m
+Parents:
+ - vvio2neprgs00lyq90bxcpsgg
+Created at:   2026-12-23 00:26:18.167625715 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           zh657k1j3yiq6unqlb8andk9g
+Parents:
+ - p6r41ci4df8ch1uuapx9rfp7g
+Created at:   2026-12-23 00:10:02.212734917 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           zvutkfglnl6fr2xvf8fgzer72
+Parents:
+ - zh2s8z3oz9web5vlrouct1o5k
+Created at:   2026-12-23 00:23:47.976361493 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.5kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           r8wb9ou2haoxhne3jfvkbf1rc
+Parents:
+ - xyi4ljf6cppdwcxcnzu801j2u
+Created at:   2026-12-22 16:12:00.578940164 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           slj2y9iln6c08mq45jiv0dbr3
+Parents:
+ - 4psk6xocz6ycmsit8j9kvk2bo
+Created at:   2026-12-22 15:56:25.770308726 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         385.6kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           bdqbmhx0pw57wcg1r8d5cq9va
+Parents:
+ - ur00gzjtify8l0za7ma3ln02j
+Created at:   2026-12-23 02:10:29.926762725 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         386kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           pv548y509ba93m7lgml67u2dt
+Parents:
+ - zdngekn4lwatgf0ygh9q4knlx
+Created at:   2026-12-23 03:17:49.449231108 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         391.1kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           5xvy98qbkjmrzit11gjmxpl5m
+Parents:
+ - w0bptlnpn6daaeqnqnxjnf28h
+Created at:   2026-12-23 03:05:50.12398262 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         391.1kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           kbr1maw0efnc95ljoei5ct5u0
+Parents:
+ - qd48yuxa3ht3jyf7iqzq2wuud
+Created at:   2026-12-23 03:59:26.547086229 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         391.2kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           semgl5f2jvndsxcxx6j9mxdrv
+Parents:
+ - t5lms4ufsc383d83ondg56lnm
+Created at:   2026-12-23 03:24:09.231589521 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         391.2kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           ywh6dlgwmjjpyfjhnivwg5d8u
+Parents:
+ - v53rueayubltfoj5yrghln729
+Created at:   2026-12-23 03:38:10.886127612 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         391.2kB
+Description:  [4/7] COPY *.html /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           qjpu910d7u6pwjqfyouypmg9z
+Parents:
+ - 8ihikrp909kzh1hnp0palooio
+Created at:   2026-12-23 00:14:03.99156449 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           47mdsg81bxbhbywyaww8pgbdu
+Parents:
+ - nr9ak1adxa1nu50zcq93la48s
+Created at:   2026-12-22 15:48:13.606558289 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           dsamjdfrf6djly2udz22lkt3m
+Parents:
+ - uryl4yo9fmlnrmu54cwsr7c0m
+Created at:   2026-12-23 00:26:22.57432829 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           2f52panrtf7r3q620dphb06ps
+Parents:
+ - oa9iqgodfvcqis6hhq18wle5b
+Created at:   2026-12-22 14:14:32.729035978 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           fyoti1hvdn0j73zztu738o21k
+Parents:
+ - n73i5u0arzga3t7c2whvt5od9
+Created at:   2026-12-23 00:30:36.632054976 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           kb5w8eyg90arao10rpu58i8yk
+Parents:
+ - kkt0niq9n7pubwu7bb8td0zvq
+Created at:   2026-12-23 01:04:37.795210016 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ntuzkjs429ryewa3ufcp3fiwv
+Parents:
+ - r8wb9ou2haoxhne3jfvkbf1rc
+Created at:   2026-12-22 16:12:10.685851487 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           rur917dmiqg25nz8yt9489hnn
+Parents:
+ - ii97s83teii7xw2ikj4pk0e9g
+Created at:   2026-12-22 15:53:36.431092473 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           ae57vfllegmtb70xx8fqk003z
+Parents:
+ - b99yyuwcasf7o8fb68cccwtvv
+Created at:   2026-12-22 13:29:03.443204934 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           n2zrno1i7vntqn08y7a97b1ts
+Parents:
+ - 0abvwjugbiplbsynfmanqsqkd
+Created at:   2026-12-22 15:46:49.659073671 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           r77xb2yi60zxy9dky99l8f9uo
+Parents:
+ - o9ewr3uk3fbyu5a1d1p99zcry
+Created at:   2026-12-22 14:18:59.577213641 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           y8n5j1usynxgblt8tteuvfoxl
+Parents:
+ - zh657k1j3yiq6unqlb8andk9g
+Created at:   2026-12-23 00:10:06.606688777 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ygdidr8fb876b5gwh3a1r8xw4
+Parents:
+ - sstr39h9bq0ml7nje4zen7kop
+Created at:   2026-12-23 00:15:29.660091841 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           z6pxcjxhsw91lexizjczfzt1b
+Parents:
+ - equu99zxul5cm8v8zvmiicgad
+Created at:   2026-12-23 00:52:44.843309712 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           pq6gdotpca4iializwciwqeqa
+Parents:
+ - zvutkfglnl6fr2xvf8fgzer72
+Created at:   2026-12-23 00:23:52.018215677 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           qgm144c2um5dcahnmhcfm9ec5
+Parents:
+ - vqptd4hc6v75tc72cf7vtua6c
+Created at:   2026-12-22 13:55:52.856117112 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           5na3a0pixap18ubgd3uy4rni2
+Parents:
+ - ssvaryg1x1h9eqtio3e823tg0
+Created at:   2026-12-22 14:52:07.414230516 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           d8sf52cnty9k8fs92royuze45
+Parents:
+ - q49e2nbjykdvi4dbnas8ht828
+Created at:   2026-12-22 13:59:38.065667674 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           kccncv743qf3ymusjnyvxqw46
+Parents:
+ - w84bdbcck5kqk7i8h2n4dfya6
+Created at:   2026-12-23 00:07:54.252436091 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           xiea6nnm8fj693yocm3vgsgtr
+Parents:
+ - lrb1itt5s4awlc79exptih6fo
+Created at:   2026-12-23 00:47:24.573628224 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           jpngax74ui8lw09byg07c2qfm
+Parents:
+ - rtkwntbkzcwwvalt22vkava0g
+Created at:   2026-12-22 13:34:44.536741819 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           n7wn7xi54mukdjk29c2wr6q1d
+Parents:
+ - r4faakluixknz3m2l1pytfmsa
+Created at:   2026-12-23 00:54:19.4496455 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           rab7qei0yv4yfam2m6m3eaop1
+Parents:
+ - f6gbfopf4ubvf4ixhhn5ymr13
+Created at:   2026-12-23 00:28:32.457369659 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           3ngphvhp2ml1x2ehamm2bzacw
+Parents:
+ - i1ogrjph9ep2qjfgqz0iwp53y
+Created at:   2026-12-23 00:16:56.486361845 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ppz6loaz1mgb02g7l2qsxc3vl
+Parents:
+ - kjomub34eoqc3vcvc8b53hre2
+Created at:   2026-12-23 00:01:41.586732441 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           fyacmfzdiejy8e26v1lwm2gf5
+Parents:
+ - v18sc0ro84rk6pvxa16n8n36z
+Created at:   2026-12-22 12:55:33.273890381 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           m75bjstmkw7nga4jdqyjsl5hs
+Parents:
+ - slj2y9iln6c08mq45jiv0dbr3
+Created at:   2026-12-22 15:56:31.290086971 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           mzlbmnxccybfm0glqvfbi017t
+Parents:
+ - f6biguzkiyivhda204078no06
+Created at:   2026-12-22 13:39:05.387652104 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           lt2m8em1nrrp0ho985ogkvevz
+Parents:
+ - 814rjilr5gn3qct7gnkx90h3a
+Created at:   2026-12-22 14:39:30.174182245 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.002MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1     && rm -rf /var/lib/apt/lists/*
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           wge35uv4fnxllp7xc2jqqgsvj
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 00:35:40.22133662 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.589MB
+Description:  [3/4] COPY *.py /app/
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           nsnik3x4620t9n3amwotbmkv4
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 11:34:24.946980655 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.808MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           a5mqrrn7y00jbpjs9h75duq21
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 11:42:10.598412967 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.813MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           wt56oawkffuo8pgfjbpxw9hox
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 11:44:40.208063365 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.813MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           illmveek0mh2m4d631gucilx3
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 12:04:12.538963464 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.818MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           jz40dk10dxhqv08rpvsxdq55e
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 12:17:27.677553598 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.818MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           aopdrw2m5bvkpy1bie9d0emxq
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 12:24:59.173683067 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.818MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           pie0tn0lcf689zz14qct46nqm
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 12:28:50.969835457 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.818MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           o9v8rrtiihojz2labqz8ppx9g
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 12:42:25.272899896 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.818MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           kpbv4ugjxgd9xhpgymi6xeg5p
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 12:46:09.782044484 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.818MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           xacgozpn1i3o5te9qrgndz8au
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 12:49:53.135236942 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.823MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           20b7ow8tu4ggxgj6nyapbs8tj
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 12:55:25.602657281 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.823MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ec20132lr9vfhkcc4n6zenovp
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 13:28:57.226569169 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.838MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  3
+Last used:    3 days ago
+Type:         regular
+
+ID:           k9ih5mcyv0tgz53v1bwiw8e2p
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 15:48:07.270389177 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.855MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           wni0okcxu43943g1yg853dz5t
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 15:46:44.837650581 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.855MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           it9sikwk806z48mtt42fjxp9b
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 13:59:29.003290258 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.856MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           gp1235eyw570l4w3vzi7sypfk
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 13:55:42.632139466 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.856MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           xyi4ljf6cppdwcxcnzu801j2u
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 16:12:00.310658326 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.86MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           4psk6xocz6ycmsit8j9kvk2bo
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 15:53:31.334454527 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.865MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           pgqo48hdcu268r4jvw5klathm
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 14:14:24.700060422 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.871MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  2
+Last used:    3 days ago
+Type:         regular
+
+ID:           c1nw1ef4jayr882e9qyh1kofx
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 14:39:16.746525522 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.881MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           rxsvo7w0em7tbxdf8hwhwbht1
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-22 14:51:55.289677088 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         2.881MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           4tcemm31b9ahx8tp3imq3y1hp
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:01:37.436612958 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.024MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           9f7x1dsyfkdg8owc4q3dvcbkb
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:07:49.8066403 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.024MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           p6r41ci4df8ch1uuapx9rfp7g
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:10:02.156538695 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.024MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           bx64qkjngmw7y5akh9n09sq9w
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:13:59.896585831 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.025MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           9j1wnedp5rjlvg1xcnustpgzj
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:15:25.410054494 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.025MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           tq52i4eyteyw3wr1mc2g1h3np
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:16:52.159339091 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.025MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           zh2s8z3oz9web5vlrouct1o5k
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:23:47.917473888 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.035MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           vvio2neprgs00lyq90bxcpsgg
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:26:18.099876056 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.039MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           vbjdhwhqubrzm66awx8yb0kvi
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:28:27.618481918 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.039MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           n31z9jogxe42js6c47gxca7rq
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:30:32.677998099 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.039MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           nljuuj60y1uwvksfd0rycb44e
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:47:19.254596828 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.054MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           3fadsktceg72ow3u6bwjrvrm3
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:54:15.275009517 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.054MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           x3cvi1fdc39t26qjpptq342j2
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 00:52:39.986213177 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.054MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           hb8ci9hsofazcstu3k1dpgtrh
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 01:04:33.731379572 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.064MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           g0gfs8zso2hhhw2qtywm46b4o
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 01:19:23.421319175 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.098MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           s9tlcd4axiy0hw3uoo8cpd39g
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 01:17:14.566354929 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.098MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           cu4e1waixz5we7tigmb6o1kd9
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 01:30:06.540014856 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.099MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           z70fzuxph9c9rfv8gkzyupnsy
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 01:45:02.719894909 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.103MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ur00gzjtify8l0za7ma3ln02j
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 02:10:29.828999642 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.109MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           zdngekn4lwatgf0ygh9q4knlx
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 03:17:49.357770738 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.161MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           w0bptlnpn6daaeqnqnxjnf28h
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 03:05:50.048173363 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.161MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           t5lms4ufsc383d83ondg56lnm
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 03:24:09.159755026 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.161MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           v53rueayubltfoj5yrghln729
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 03:38:10.793770048 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         3.161MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           qd48yuxa3ht3jyf7iqzq2wuud
+Parents:
+ - t1am35qj6c3de9h32ikoq3gt0
+Created at:   2026-12-23 03:59:26.465851621 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         3.166MB
+Description:  [3/7] COPY *.py /app/
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           oltpg3jbz6kr7pjr77kvpg81f
+Parents:
+ - 9xu89mzf7dhcs62qycicjogxb
+Created at:   2026-12-22 00:35:35.416522327 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         6.042MB
+Description:  pulled from docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           k4m4jgsicg7mbzvgb51bmz25r
+Parents:
+ - oltpg3jbz6kr7pjr77kvpg81f
+Created at:   2026-12-22 00:35:35.463886978 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         53.54MB
+Description:  pulled from docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           9xu89mzf7dhcs62qycicjogxb
+Created at:   2026-12-22 00:35:35.392472994 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         117.9MB
+Description:  pulled from docker.io/library/python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+Usage count:  1
+Last used:    4 days ago
+Type:         regular
+
+ID:           adx5a1pnfoi6vpef30opgbrwq
+Parents:
+ - pzgwrtmqiupkhwi2cb63b0xez
+Created at:   2026-12-23 01:19:34.337254626 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           20evcv9olyr0cnc9psshg8sgk
+Parents:
+ - iwr1a7w85v8ugklqjvdl737fp
+Created at:   2026-12-23 01:17:26.285757541 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           tn6zd0zl7r5hoxm3h7qg4mj1u
+Parents:
+ - semgl5f2jvndsxcxx6j9mxdrv
+Created at:   2026-12-23 03:24:21.018020639 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           wye63de58p6an40ab9cvpx65b
+Parents:
+ - aqi0s03peofd62zzxohw4h0qb
+Created at:   2026-12-23 01:45:20.841885277 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ubdy3yexdi7zrffgzhv91nipa
+Parents:
+ - ywh6dlgwmjjpyfjhnivwg5d8u
+Created at:   2026-12-23 03:38:23.542266593 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           v1gbuuz2xh6za0r11s5ozfol7
+Parents:
+ - 5xvy98qbkjmrzit11gjmxpl5m
+Created at:   2026-12-23 03:06:02.678777484 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           ev47yeskvhx8fid387cc8lv40
+Parents:
+ - kry83b64ai9eyn4twpluu9yja
+Created at:   2026-12-23 01:30:16.822209093 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           09hld8vw8ex7xagobqxvbto5a
+Parents:
+ - bdqbmhx0pw57wcg1r8d5cq9va
+Created at:   2026-12-23 02:10:41.518773119 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           tjfu9m7c598ai504dyj5xghe7
+Parents:
+ - kbr1maw0efnc95ljoei5ct5u0
+Created at:   2026-12-23 03:59:40.362133358 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           p019nd3uhj0u2kzqfzl91cp6u
+Parents:
+ - pv548y509ba93m7lgml67u2dt
+Created at:   2026-12-23 03:18:03.142250199 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         141.7MB
+Description:  mount / from exec /bin/sh -c apt-get update && apt-get install -y --no-install-recommends libgomp1 git     && rm -rf /var/lib/apt/lists/*
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           7zr6gt1jbilgjvjchv9y9mp6p
+Parents:
+ - s49qz0y7mcsaknepgmto7szvw
+Created at:   2026-12-23 03:06:33.115291807 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  2
+Last used:    2 days ago
+Type:         regular
+
+ID:           qxeprgufsbhq0chy15f4tgscp
+Parents:
+ - de58jqn6p4k9krqfzhkfwcqkx
+Created at:   2026-12-23 00:26:50.693225548 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           uyt6tcekhv23fkqk65gu2zzy7
+Parents:
+ - u7pttye2iokw34uzw2ctrmuzm
+Created at:   2026-12-23 00:15:54.611391862 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           tqbauf2e946rhdjjuzihkxv4v
+Parents:
+ - ndzah9rdi1hfx0105jsvqpen9
+Created at:   2026-12-23 01:30:45.065926459 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           07w9nr5n09vgy939ywbs1e4lv
+Parents:
+ - nhn4qmxroj351bg0pyz88g2xm
+Created at:   2026-12-23 01:45:52.125822914 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           n6y6vpzb7pwva1uzgf94opw0b
+Parents:
+ - 2hauwnia1w72tt88y5coi5b10
+Created at:   2026-12-23 00:31:02.094147893 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           w7th88dtnjj76ey9y8vr3s8la
+Parents:
+ - v3dui0ory2f9gu8fbpxshas2p
+Created at:   2026-12-23 00:14:30.24055461 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           nh8jldnx5vm6jn35h2q31lu87
+Parents:
+ - vps3n8iuuqlj0t9f60d3150xk
+Created at:   2026-12-23 04:00:12.705388539 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           uprevna6tpnqaxq946wqsyc0p
+Parents:
+ - gwz6u6u7z2opvww9al4cqi0nk
+Created at:   2026-12-23 00:29:00.089801201 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ven6wansqr4tj612kle5ybk1e
+Parents:
+ - kcv1ssaxy9uirkyoiyfga97h3
+Created at:   2026-12-23 00:08:21.588416213 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           bgd01qyj9u0quqn0mus7w9dct
+Parents:
+ - g80pcmg6tltkkwtpnxkl2e15f
+Created at:   2026-12-23 03:24:52.00684283 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           xhgbo8wannalyqa84vok5b3uq
+Parents:
+ - yp89hvgz6yw010tq1xpyvfix6
+Created at:   2026-12-23 00:10:33.674918548 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           l0vik7l00vcjt05jvtqvd7g96
+Parents:
+ - 8au7e5b7awnlgj39dougpkxf2
+Created at:   2026-12-23 00:17:22.848080668 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ihnuyr86d3ev4rfxqs83r3722
+Parents:
+ - qzl3nmyzr6jr1u7k0maz10a3p
+Created at:   2026-12-23 01:05:04.549110316 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           nuzaxyriev6m6vdxy3aj0x07p
+Parents:
+ - bugbe1byfwjhiybjy8sopbszq
+Created at:   2026-12-23 00:24:17.755235989 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           aktogzpn8ijqwze4pvalhfbke
+Parents:
+ - q4wzkf4yvlb5qifsjit6e6g3c
+Created at:   2026-12-23 02:11:12.239868443 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           hmg15e35w1hjxfu9lq0rh2zn3
+Parents:
+ - uj25dqfbs9s8v96p3tzsr4av9
+Created at:   2026-12-23 00:47:51.323902373 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           077oo9le39n0s7hqwqn89kpo4
+Parents:
+ - zj7kij38ac0d7zzy8g7u3t9m6
+Created at:   2026-12-23 01:17:57.243170244 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           5si1hqroodhqiydk741xhmrf3
+Parents:
+ - nvgs19vgg7yn5h63y7lhd1rgd
+Created at:   2026-12-23 03:18:38.744613164 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           ye243hy2kwwrkrhwpwg01b8i1
+Parents:
+ - x8f755oouz5f7909bub179g5j
+Created at:   2026-12-23 01:20:04.241160944 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           detmvfnyj4eznj1rzjf4pcroa
+Parents:
+ - k1c0993im1xluigui9rtcw0zz
+Created at:   2026-12-23 00:53:13.099816723 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           n5r6d4ie0jhl4871jxddu2t13
+Parents:
+ - utjtbm6qydx3lx5re2dx6ch3b
+Created at:   2026-12-23 03:38:59.585581822 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           ncb3mqhom5wn8cnhk48zcxpfu
+Parents:
+ - l4buz9yhcwlaqj03enin1ndpz
+Created at:   2026-12-23 00:54:48.958415209 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         281.5MB
+Description:  mount / from exec /bin/sh -c python -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           bugbe1byfwjhiybjy8sopbszq
+Parents:
+ - pq6gdotpca4iializwciwqeqa
+Created at:   2026-12-23 00:24:10.013150428 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           u7pttye2iokw34uzw2ctrmuzm
+Parents:
+ - ygdidr8fb876b5gwh3a1r8xw4
+Created at:   2026-12-23 00:15:46.628117392 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           yp89hvgz6yw010tq1xpyvfix6
+Parents:
+ - y8n5j1usynxgblt8tteuvfoxl
+Created at:   2026-12-23 00:10:25.135098906 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           qzl3nmyzr6jr1u7k0maz10a3p
+Parents:
+ - kb5w8eyg90arao10rpu58i8yk
+Created at:   2026-12-23 01:04:56.520554584 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           nhn4qmxroj351bg0pyz88g2xm
+Parents:
+ - wye63de58p6an40ab9cvpx65b
+Created at:   2026-12-23 01:45:42.71487082 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           gwz6u6u7z2opvww9al4cqi0nk
+Parents:
+ - rab7qei0yv4yfam2m6m3eaop1
+Created at:   2026-12-23 00:28:51.514991319 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           g80pcmg6tltkkwtpnxkl2e15f
+Parents:
+ - tn6zd0zl7r5hoxm3h7qg4mj1u
+Created at:   2026-12-23 03:24:41.318107418 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           v3dui0ory2f9gu8fbpxshas2p
+Parents:
+ - qjpu910d7u6pwjqfyouypmg9z
+Created at:   2026-12-23 00:14:21.811902653 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           uj25dqfbs9s8v96p3tzsr4av9
+Parents:
+ - xiea6nnm8fj693yocm3vgsgtr
+Created at:   2026-12-23 00:47:43.618993094 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           zj7kij38ac0d7zzy8g7u3t9m6
+Parents:
+ - 20evcv9olyr0cnc9psshg8sgk
+Created at:   2026-12-23 01:17:48.346630644 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           vps3n8iuuqlj0t9f60d3150xk
+Parents:
+ - tjfu9m7c598ai504dyj5xghe7
+Created at:   2026-12-23 04:00:03.084228682 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       true
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           l4buz9yhcwlaqj03enin1ndpz
+Parents:
+ - n7wn7xi54mukdjk29c2wr6q1d
+Created at:   2026-12-23 00:54:38.589317382 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           s49qz0y7mcsaknepgmto7szvw
+Parents:
+ - v1gbuuz2xh6za0r11s5ozfol7
+Created at:   2026-12-23 03:06:24.866587367 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           x8f755oouz5f7909bub179g5j
+Parents:
+ - adx5a1pnfoi6vpef30opgbrwq
+Created at:   2026-12-23 01:19:52.931387843 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           de58jqn6p4k9krqfzhkfwcqkx
+Parents:
+ - dsamjdfrf6djly2udz22lkt3m
+Created at:   2026-12-23 00:26:41.909715219 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           2hauwnia1w72tt88y5coi5b10
+Parents:
+ - fyoti1hvdn0j73zztu738o21k
+Created at:   2026-12-23 00:30:54.237495786 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           k1c0993im1xluigui9rtcw0zz
+Parents:
+ - z6pxcjxhsw91lexizjczfzt1b
+Created at:   2026-12-23 00:53:05.091237799 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           kcv1ssaxy9uirkyoiyfga97h3
+Parents:
+ - kccncv743qf3ymusjnyvxqw46
+Created at:   2026-12-23 00:08:13.303480263 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           utjtbm6qydx3lx5re2dx6ch3b
+Parents:
+ - ubdy3yexdi7zrffgzhv91nipa
+Created at:   2026-12-23 03:38:49.107191364 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           8au7e5b7awnlgj39dougpkxf2
+Parents:
+ - 3ngphvhp2ml1x2ehamm2bzacw
+Created at:   2026-12-23 00:17:14.75542123 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           ndzah9rdi1hfx0105jsvqpen9
+Parents:
+ - ev47yeskvhx8fid387cc8lv40
+Created at:   2026-12-23 01:30:36.951583077 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    3 days ago
+Type:         regular
+
+ID:           nvgs19vgg7yn5h63y7lhd1rgd
+Parents:
+ - p019nd3uhj0u2kzqfzl91cp6u
+Created at:   2026-12-23 03:18:28.217623167 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+ID:           q4wzkf4yvlb5qifsjit6e6g3c
+Parents:
+ - 09hld8vw8ex7xagobqxvbto5a
+Created at:   2026-12-23 02:11:03.036409158 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         618.9MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir numpy faster-whisper==1.2.1 piper-tts==1.9.2 lameenc==1.9.0
+Usage count:  1
+Last used:    2 days ago
+Type:         regular
+
+Shared:		1.223GB
+Private:	21.29GB
+Reclaimable:	22.52GB
+Total:		22.52GB

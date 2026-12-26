@@ -1,0 +1,128 @@
+{
+  "actions_performed": "Read-only inventory only. No driver installed, removed, updated, disabled, or stopped; Memory integrity not toggled; no restart.",
+  "device_guard": {
+    "HVCIEnabled": 0,
+    "HVCILocked": null,
+    "SecurityServicesConfigured": [
+      3,
+      4
+    ],
+    "SecurityServicesRunning": [
+      3,
+      4
+    ],
+    "VirtualizationBasedSecurityStatus": 2,
+    "note": "Memory integrity Off; Kernel-mode Hardware-enforced Stack Protection Off. Toggle alone returns same message until incompatible driver resolves."
+  },
+  "driver_coherence": {
+    "C_next": 0.320715,
+    "C_prior": 0.38196601125010515,
+    "S_driver": 0.221608,
+    "formula": "C_next = 0.618034 * C_prior + 0.381966 * S_driver",
+    "movement": "preserve_return_exact_driver_list",
+    "share_note": "compatible share is 0 while the incompatible blocker list is not clear; no update applied; current audio/network/graphics/Docker/Ollama/relay checks work; lane expression not remeasured under low memory.",
+    "shares": {
+      "compatible_driver_share": 0.0,
+      "device_function_share": 1.0,
+      "lane_expression_share": 0.0,
+      "relay_health_share": 1.0,
+      "updated_driver_share": 0.0
+    },
+    "weights": [
+      0.419821,
+      0.259464,
+      0.160357,
+      0.099106,
+      0.061251
+    ]
+  },
+  "evidence_files": [
+    "phi_memory_integrity_evidence.json",
+    "phi_pnputil_drivers.txt",
+    "phi_driverquery.csv",
+    "phi_memory_integrity_windows_security.png"
+  ],
+  "incompatible_drivers": [
+    {
+      "class": "Ports",
+      "code_integrity_events": [
+        "2026-12-17 10:22:01 MST - Event 3111: Code Integrity determined that a process (System) attempted to load \\Device\\HarddiskVolume3\\Windows\\System32\\drivers\\usb2ser.sys that is not compatible with hypervisor enforcement. Failure bitmap 0x2. Status 0xC0000220.",
+        "2026-12-17 10:25:35 MST - Event 3111: same usb2ser.sys hypervisor enforcement failure.",
+        "2026-12-17 10:33:01 MST - Event 3111: same usb2ser.sys hypervisor enforcement failure.",
+        "2026-12-17 11:01:41 MST - Event 3111: same usb2ser.sys hypervisor enforcement failure."
+      ],
+      "company": "MBB",
+      "driver_date": "2015-01-22",
+      "driver_store_path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\cdc-acm.inf_amd64_7c173df05350bded\\x64\\usb2ser.sys",
+      "driver_version": "3.0.1504.0",
+      "file": "usb2ser.sys",
+      "file_version": "1504 built by: WinDDK",
+      "install_source": "C:\\Program Files\\MediaTek\\SP Driver\\drv\\CDC\\x64\\usb2ser.sys (setupapi.dev.log; MediaTek SP Driver)",
+      "installed_path": "C:\\WINDOWS\\system32\\DRIVERS\\usb2ser.sys",
+      "original_inf": "cdc-acm.inf (mtk_sp_usb2ser.inf)",
+      "owner_mapping": "Legacy MediaTek SP Driver USB modem/serial (CDC ACM) driver installed for MediaTek Android/device flashing and USB serial use. No current PnP device in the signed driver inventory binds oem29.inf; active Motorola ADB uses oem114.inf. wdm_usb service is stopped and manual.",
+      "product": "USB Modem/Serial Device Driver",
+      "provider": "MediaTek Inc.",
+      "published_inf": "oem29.inf",
+      "route_dependence": "Not used by Ollama, relay, Rubylight, trainer, game, controller, audio, network or graphics routes. Only the legacy MediaTek SP Driver flashing/USB-serial route could need it. Removing it does not touch lane state or source.",
+      "service": {
+        "image_path": "\\SystemRoot\\system32\\DRIVERS\\usb2ser.sys",
+        "name": "wdm_usb",
+        "start_mode": "Manual",
+        "state": "Stopped"
+      },
+      "sha256": "67aeb01b5d4e6ca8c669efb12a7876a378cea4cae2810dd790d2dac5f07d6e52",
+      "signature_status": "Valid",
+      "signer": "Microsoft Windows Hardware Compatibility Publisher"
+    }
+  ],
+  "live_verification_note": "http://127.0.0.1:8088/health?light=1 -> ok PHINARY_ON, relay_always_on PHINARY_ON, model tyree-phi:latest, all_lanes=willow,ton618,ultima,omega,lyra,ultima_astra,aureon",
+  "phi": {
+    "closure": 1.0,
+    "expression_share": 0.618034,
+    "golden_angle_degrees": 137.507764,
+    "golden_angle_rung": 10.231836,
+    "hilbert_share": 0.05,
+    "phi": 1.618034,
+    "phi_squared": 2.618034,
+    "ratio": 19,
+    "ratio_rung": 6.1188,
+    "residual": 0.0,
+    "silence_share": 0.381966,
+    "vector_share": 0.95
+  },
+  "removal_route": {
+    "requires": "Tyree exact driver update or removal list approval.",
+    "result_check": "Rescan Memory integrity in Windows Security Core isolation details. When incompatible list clears, turn Memory integrity On and Kernel-mode Hardware-enforced Stack Protection On, restart inside approved restart, verify DeviceGuard SecurityServicesRunning includes 2, then verify graphics, audio, network, controller, Docker, Ollama root/tags/resident model/one-token generation, relay health, Rubylight input/capture, trainer Insert, game launch, seven lanes fresh/follow-up/talk-longer.",
+    "supported_route": "After approval and after closing MediaTek SP Driver tools, remove driver package through Windows Driver Store (pnputil /delete-driver oem29.inf /uninstall /force, elevated) or Device Manager > Devices by driver > oem29.inf > Remove driver. Do not hand-delete usb2ser.sys from System32."
+  },
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "timestamp_local": "2026-12-25T18:42:28.824282-07:00",
+  "update_route": {
+    "candidate": "Windows Update offers 'MediaTek Inc. - Ports - 3.0.1511.0' for MediaTek PreLoader USB VCOM (Android) hardware ID usb\\vid_0e8d&pid_2000, newer than installed 3.0.1504.0. This is a free official update route, but it targets PreLoader VCOM and is not yet proven to replace/clear usb2ser.sys oem29.inf. Requires Tyree exact approval to install, one driver movement at a time, then rescan Memory integrity.",
+    "manufacturer_route": "MediaTek SP Driver 3.0.1504.0 (2015) is the installed legacy package from C:\\Program Files\\MediaTek\\SP Driver; Windows Update/MediaTek newer Ports driver 3.0.1511.0 is the official update candidate. Preserve rollback by exporting driver package or creating restore point before any approved change.",
+    "other_offered_updates": [
+      "LeMobile - Other hardware - Android Bootloader Interface (usb\\vid_18d1&pid_4ee0) - unrelated to usb2ser.sys",
+      "SAMSUNG Electronics - USB Driver Update 2.21.4.0 (usb\\vid_04e8&pid_6860) - unrelated to usb2ser.sys"
+    ],
+    "windows_update_driver_search": [
+      "COUNT=3",
+      "UPDATE|LeMobile - Other hardware - Android Bootloader Interface|OtherHardware|usb\\vid_18d1&pid_4ee0|LeMobile|Android Bootloader Interface",
+      "UPDATE|MediaTek Inc. - Ports - 3.0.1511.0|OtherHardware|usb\\vid_0e8d&pid_2000|MediaTek Inc.|MediaTek PreLoader USB VCOM (Android)",
+      "UPDATE|SAMSUNG Electronics Co., Ltd.  USB Driver Update (2.21.4.0)|OtherHardware|usb\\vid_04e8&pid_6860|SAMSUNG Electronics Co., Ltd. |SAMSUNG Mobile USB Composite Device"
+    ]
+  },
+  "upgrade": "Memory Integrity On Whole",
+  "windows_security_ui": {
+    "captured_local": "2026-12-25 18:32 MST",
+    "exact_text": [
+      "Memory integrity is off. Your device may be vulnerable.",
+      "Resolve any driver incompatibilities and scan again.",
+      "Review incompatible drivers",
+      "Memory integrity must be enabled to use this feature.",
+      "Kernel-mode Hardware-enforced Stack Protection: Prevents attacks that substitute return addresses in kernel-mode memory to launch harmful code."
+    ],
+    "review_incompatible_drivers_expansion": "Not captured by UI automation: the SecHealthUI window was off-screen (UIA tree empty) and foreground activation was refused. Exact incompatibility was captured from CodeIntegrity event 3111 and INF/pnputil evidence instead.",
+    "screenshot": "phi_memory_integrity_windows_security.png"
+  }
+}

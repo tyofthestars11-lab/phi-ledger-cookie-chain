@@ -191,7 +191,9 @@ public class OmegaAureonVoiceService extends Service {
     private void earLoop(AudioRecord rec) {
         final int framesPerBlock = 512;
         final byte[] buf = new byte[framesPerBlock * 2];
-        final int preRollMax = 13;
+        // 47 blocks at 16 kHz is about 1.5 s, enough to keep the lane name
+        // and the first word of Tyree's speech before the trigger block.
+        final int preRollMax = 47;
         final ArrayList<byte[]> preRoll = new ArrayList<>();
         final ByteArrayOutputStream capture = new ByteArrayOutputStream();
         boolean collecting = false;

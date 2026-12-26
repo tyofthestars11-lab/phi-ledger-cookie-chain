@@ -1,0 +1,5716 @@
+{
+  "Drivers": [
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "SWD\\MSRRAS\\MS_NDISWANBH",
+      "DeviceName": "WAN Miniport (Network Monitor)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "netrasa.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "SWD\\MSRRAS\\MS_NDISWANIPV6",
+      "DeviceName": "WAN Miniport (IPv6)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "netrasa.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "SWD\\MSRRAS\\MS_NDISWANIP",
+      "DeviceName": "WAN Miniport (IP)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "netrasa.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "SWD\\MSRRAS\\MS_PPPOEMINIPORT",
+      "DeviceName": "WAN Miniport (PPPOE)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "netrasa.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "SWD\\MSRRAS\\MS_PPTPMINIPORT",
+      "DeviceName": "WAN Miniport (PPTP)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "netrasa.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "SWD\\MSRRAS\\MS_L2TPMINIPORT",
+      "DeviceName": "WAN Miniport (L2TP)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "netrasa.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "SWD\\MSRRAS\\MS_AGILEVPNMINIPORT",
+      "DeviceName": "WAN Miniport (IKEv2)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "netavpna.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "SWD\\MSRRAS\\MS_SSTPMINIPORT",
+      "DeviceName": "WAN Miniport (SSTP)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "netsstpa.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWAREDEVICE",
+      "DeviceID": "SWD\\MSRRAS\\{5E259276-BC7E-40E3-B93B-8F89B5F3ABC0}",
+      "DeviceName": "Generic software device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "c_swdevice.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "ROOT\\VMS_VSMP\\0000",
+      "DeviceName": "Hyper-V Virtual Switch Extension Adapter",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "wvms_mp_windows.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PRINTQUEUE",
+      "DeviceID": "SWD\\PRINTENUM\\{7C87B628-8052-4256-A132-2B2DB1CA0144}",
+      "DeviceName": "Local Print Queue",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "printqueue.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PRINTQUEUE",
+      "DeviceID": "SWD\\PRINTENUM\\{90B93EEA-926E-476B-A91D-803D602BC765}",
+      "DeviceName": "Local Print Queue",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "printqueue.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PRINTQUEUE",
+      "DeviceID": "SWD\\PRINTENUM\\PRINTQUEUES",
+      "DeviceName": "Local Print Queue",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "printqueue.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SCSIADAPTER",
+      "DeviceID": "SWD\\XVDDENUM\\XVDDROOTDEVICE_INSTANCE",
+      "DeviceName": "Xvdd SCSI Miniport",
+      "DriverDate": "/Date(1796428800000)/",
+      "DriverProviderName": "Xbox",
+      "DriverVersion": "10.0.22030.2",
+      "InfName": "oem13.inf",
+      "IsSigned": true,
+      "Manufacturer": "Xbox",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SENSOR",
+      "DeviceID": "SWD\\SENSORSWDEVICEENUMERATOR\\SDO#{00000000-0000-0000-FFFF-FFFFFFFFFFFF}#0000#5",
+      "DeviceName": "Generic software device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "c_swdevice.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWAREDEVICE",
+      "DeviceID": "SWD\\MMDEVAPI\\MICROSOFTGSWAVETABLESYNTH",
+      "DeviceName": "Generic software device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "c_swdevice.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWAREDEVICE",
+      "DeviceID": "SWD\\MSDAS\\{CE958E9A-424F-4C88-86F4-11314821E75A}",
+      "DeviceName": "Generic software device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "c_swdevice.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWAREDEVICE",
+      "DeviceID": "SWD\\RADIO\\{399D28AB-53E0-4EC7-A0FD-F8826BBD0189}",
+      "DeviceName": "Generic software device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "c_swdevice.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWAREDEVICE",
+      "DeviceID": "SWD\\RADIO\\BLUETOOTH_08F97E52C6F2",
+      "DeviceName": "Generic software device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "c_swdevice.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWAREDEVICE",
+      "DeviceID": "SWD\\RADIO\\{3DB5895D-CC28-44B3-AD3D-6F01A782B8D2}",
+      "DeviceName": "Generic software device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "c_swdevice.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "AUDIOPROCESSINGOBJECT",
+      "DeviceID": "SWD\\DRIVERENUM\\{96BEDF2C-18CB-4A15-B821-5E95ED0FEA61}#VOCAEFFECTPACK&1&79BD474&0",
+      "DeviceName": "Voice Clarity",
+      "DriverDate": "/Date(1792108800000)/",
+      "DriverProviderName": "Microsoft Corporation",
+      "DriverVersion": "1.0.4.55794",
+      "InfName": "oem8.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft Corporation",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "COMPUTER",
+      "DeviceID": "SWD\\COMPUTER\\MFG_ASUSTEK_COMPUTER_INC.&FAM_ROG_XBOX_ALLY_X&PROD_ROG_XBOX_ALLY_X_RC73XA_RC73XA",
+      "DeviceName": "Computer Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "compdev.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\RDPBUS\\0000",
+      "DeviceName": "Remote Desktop Device Redirector Bus",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "rdpbus.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\SYSTEM\\0002",
+      "DeviceName": "ACSEHIDRemap Device",
+      "DriverDate": "/Date(1772409600000)/",
+      "DriverProviderName": "ASUSTeK COMPUTER INC.",
+      "DriverVersion": "1.0.0.19",
+      "InfName": "oem21.inf",
+      "IsSigned": true,
+      "Manufacturer": "ASUSTeK COMPUTER INC.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\SYSTEM\\0001",
+      "DeviceName": "ACSEVirtualBus Device",
+      "DriverDate": "/Date(1772409600000)/",
+      "DriverProviderName": "ASUSTeK COMPUTER INC.",
+      "DriverVersion": "1.0.0.19",
+      "InfName": "oem1.inf",
+      "IsSigned": true,
+      "Manufacturer": "ASUSTeK COMPUTER INC.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\SYSTEM\\0000",
+      "DeviceName": "Plug and Play Software Device Enumerator",
+      "DriverDate": "/Date(1747958400000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.4202",
+      "InfName": "swenum.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\MSSMBIOS\\0000",
+      "DeviceName": "Microsoft System Management BIOS Driver",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "mssmbios.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\NDISVIRTUALBUS\\0000",
+      "DeviceName": "NDIS Virtual Network Adapter Enumerator",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "ndisvirtualbus.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\AMDLOG\\0000",
+      "DeviceName": "AMD Crash Defender",
+      "DriverDate": "/Date(1793059200000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "26.20.0.3",
+      "InfName": "oem98.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\STORVSP\\0000",
+      "DeviceName": "Microsoft Hyper-V Virtual Disk Server",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "wstorvsp.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\BASICRENDER\\0000",
+      "DeviceName": "Microsoft Basic Render Driver",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "basicrender.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\VPCIVSP\\0000",
+      "DeviceName": "Microsoft Hyper-V PCI Server",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "wvpcivsp.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "FIRMWARE",
+      "DeviceID": "UEFI\\RES_{CBF5A488-F654-3FCE-B3FC-8A1D94EAD498}\\0",
+      "DeviceName": "ITE PD",
+      "DriverDate": "/Date(1791158400000)/",
+      "DriverProviderName": "ASUSTeK COMPUTER INC.",
+      "DriverVersion": "10.1.2.20",
+      "InfName": "oem12.inf",
+      "IsSigned": true,
+      "Manufacturer": "ITE",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "FIRMWARE",
+      "DeviceID": "UEFI\\RES_{68E0FA36-5D2A-5046-91C6-E0BFE84F77F3}\\0",
+      "DeviceName": "ROG Xbox Ally X UEFI",
+      "DriverDate": "/Date(1790121600000)/",
+      "DriverProviderName": "ASUSTeK COMPUTER INC.",
+      "DriverVersion": "10.1.2.319",
+      "InfName": "oem78.inf",
+      "IsSigned": true,
+      "Manufacturer": "ASUSTeK COMPUTER INC.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "FIRMWARE",
+      "DeviceID": "UEFI\\RES_{22CC2999-E6FD-3EA9-800C-CFF443D45585}\\0",
+      "DeviceName": "Device Firmware",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.4768",
+      "InfName": "c_firmware.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "FIRMWARE",
+      "DeviceID": "UEFI\\RES_{222A79D6-D2AA-358B-B1AC-8771FAF8FEC0}\\0",
+      "DeviceName": "NOVATEK TouchPanel",
+      "DriverDate": "/Date(1761868800000)/",
+      "DriverProviderName": "ASUSTeK COMPUTER INC.",
+      "DriverVersion": "10.1.2.2002",
+      "InfName": "oem31.inf",
+      "IsSigned": true,
+      "Manufacturer": "NOVATEK",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI_HAL\\UEFI\\0",
+      "DeviceName": "Microsoft UEFI-Compliant System",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "uefi.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI000A\\1",
+      "DeviceName": "AMD Micro PEP Device",
+      "DriverDate": "/Date(1722211200000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "1.0.44.0",
+      "InfName": "oem89.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "UCM",
+      "DeviceID": "ACPI\\USBC000\\0",
+      "DeviceName": "UCM-UCSI ACPI Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "ucmucsiacpiclient.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\THERMALZONE\\TZ01",
+      "DeviceName": "ACPI Thermal Zone",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\AMDDRTM&3&2B156EF8&0",
+      "DeviceName": "Generic software component",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "c_swcomponent.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\DRTM0001\\0",
+      "DeviceName": "AMD DRTM Boot Driver",
+      "DriverDate": "/Date(1792108800000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc",
+      "DriverVersion": "1.0.20.1",
+      "InfName": "oem9.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C14\\AOD",
+      "DeviceName": "Microsoft Windows Management Interface for ACPI",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1150",
+      "InfName": "wmiacpi.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SECURITYDEVICES",
+      "DeviceID": "ACPI\\MSFT0201\\1",
+      "DeviceName": "Microsoft Pluton security processor",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "PlutonHsp2.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI0103\\0",
+      "DeviceName": "AMD PMF",
+      "DriverDate": "/Date(1778198400000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "26.10.11.0",
+      "InfName": "oem24.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI0104\\2&DABA3FF&0",
+      "DeviceName": "AMD Workload Profiling Scheduling",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "AMD Workload Profiling Scheduling Device",
+      "DriverVersion": "10.0.26100.1150",
+      "InfName": "amdwps.inf",
+      "IsSigned": true,
+      "Manufacturer": "AMD Workload Profiling Scheduling Device",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\F",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\E",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\D",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\C",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\B",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\A",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\9",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\8",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\7",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\6",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\5",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\4",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\3",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\2",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\1",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "PROCESSOR",
+      "DeviceID": "ACPI\\AUTHENTICAMD_-_AMD64_FAMILY_26_MODEL_36_-_AMD_RYZEN_AI_Z2_EXTREME________________________\\0",
+      "DeviceName": "AMD Processor",
+      "DriverDate": "/Date(1240272000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cpu.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\ACPI0010\\1",
+      "DeviceName": "ACPI Processor Container Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C02\\90",
+      "DeviceName": "Motherboard resources",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C14\\SARDEV",
+      "DeviceName": "Microsoft Windows Management Interface for ACPI",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1150",
+      "InfName": "wmiacpi.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\ASUS9001\\2&DABA3FF&0",
+      "DeviceName": "Armoury Crate Control Interface",
+      "DriverDate": "/Date(1772409600000)/",
+      "DriverProviderName": "ASUSTek Computer Inc.",
+      "DriverVersion": "1.2.0.2",
+      "InfName": "oem35.inf",
+      "IsSigned": true,
+      "Manufacturer": "ASUS",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\ASUS2018\\2&DABA3FF&0",
+      "DeviceName": "ASUS System Control Interface v3",
+      "DriverDate": "/Date(1792368000000)/",
+      "DriverProviderName": "ASUSTeK COMPUTER INC.",
+      "DriverVersion": "3.1.73.0",
+      "InfName": "oem11.inf",
+      "IsSigned": true,
+      "Manufacturer": "ASUS",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C0B\\0",
+      "DeviceName": "ACPI Fan",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C14\\ATK",
+      "DeviceName": "Microsoft Windows Management Interface for ACPI",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1150",
+      "InfName": "wmiacpi.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\THERMALZONE\\THRM",
+      "DeviceName": "ACPI Thermal Zone",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\THERMALZONE\\THZ0",
+      "DeviceName": "ACPI Thermal Zone",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SECURITYDEVICES",
+      "DeviceID": "ACPI\\MSFT0101\\1",
+      "DeviceName": "Trusted Platform Module 2.0",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "tpm.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "MEDIA",
+      "DeviceID": "ACPI\\TXNW2781\\0",
+      "DeviceName": "TI Smart Amplifier Driver for Speakers",
+      "DriverDate": "/Date(1746662400000)/",
+      "DriverProviderName": "Texas Instruments",
+      "DriverVersion": "3.1.52.0",
+      "InfName": "oem30.inf",
+      "IsSigned": true,
+      "Manufacturer": "Texas Instruments",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI0010\\3",
+      "DeviceName": "AMD I2C Controller",
+      "DriverDate": "/Date(1788912000000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "1.2.0.133",
+      "InfName": "oem6.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI0010\\2",
+      "DeviceName": "AMD I2C Controller",
+      "DriverDate": "/Date(1788912000000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "1.2.0.133",
+      "InfName": "oem6.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SENSOR",
+      "DeviceID": "ACPI\\BOSC0200\\1",
+      "DeviceName": "Bosch Accelerometer",
+      "DriverDate": "/Date(1749513600000)/",
+      "DriverProviderName": "Bosch Sensortec",
+      "DriverVersion": "2.0.4.1",
+      "InfName": "oem33.inf",
+      "IsSigned": true,
+      "Manufacturer": "Bosch Sensortec",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI0010\\1",
+      "DeviceName": "AMD I2C Controller",
+      "DriverDate": "/Date(1788912000000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "1.2.0.133",
+      "InfName": "oem6.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\NVTK0603&COL02\\4&1F1D96E&0&0001",
+      "DeviceName": "HID-compliant device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\NVTK0603&COL01\\4&1F1D96E&0&0000",
+      "DeviceName": "HID-compliant touch screen",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "ACPI\\NVTK0603\\1",
+      "DeviceName": "I2C HID Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "hidi2c.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI0010\\0",
+      "DeviceName": "AMD I2C Controller",
+      "DriverDate": "/Date(1788912000000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "1.2.0.133",
+      "InfName": "oem6.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI0052\\2&DABA3FF&0",
+      "DeviceName": "AMD Provisioning Packages",
+      "DriverDate": "/Date(1782604800000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "8.0.0.64",
+      "InfName": "oem58.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\AMDI0030\\0",
+      "DeviceName": "AMD GPIO Controller",
+      "DriverDate": "/Date(1762732800000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc",
+      "DriverVersion": "2.2.0.136",
+      "InfName": "oem73.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C02\\0",
+      "DeviceName": "Motherboard resources",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\CONVERTEDDEVICE&COL03\\5&2CF12849&0&0002",
+      "DeviceName": "HID-compliant system controller",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\CONVERTEDDEVICE&COL02\\5&2CF12849&0&0001",
+      "DeviceName": "HID-compliant consumer control device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "hidserv.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "KEYBOARD",
+      "DeviceID": "HID\\CONVERTEDDEVICE&COL01\\5&2CF12849&0&0000",
+      "DeviceName": "HID Keyboard Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "keyboard.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard keyboards)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "BUTTONCONVERTER\\CONVERTEDDEVICE\\4&10F15609&0&0",
+      "DeviceName": "Converted Portable Device Control device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.4484",
+      "InfName": "buttonconverter.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\ACPI0011\\3&30BE55&0&0000",
+      "DeviceName": "Portable Device Control device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.4484",
+      "InfName": "buttonconverter.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "ACPI\\ACPI0011\\2&DABA3FF&0",
+      "DeviceName": "HID Button over Interrupt Driver",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1150",
+      "InfName": "hidinterrupt.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C0C\\2&DABA3FF&0",
+      "DeviceName": "ACPI Power Button",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0103\\3&11583659&0",
+      "DeviceName": "High precision event timer",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C02\\700",
+      "DeviceName": "Motherboard resources",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_16FF&SUBSYS_00000000&REV_00\\3&11583659&0&C7",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_16FE&SUBSYS_00000000&REV_00\\3&11583659&0&C6",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_16FD&SUBSYS_00000000&REV_00\\3&11583659&0&C5",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_16FC&SUBSYS_00000000&REV_00\\3&11583659&0&C4",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_16FB&SUBSYS_00000000&REV_00\\3&11583659&0&C3",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_16FA&SUBSYS_00000000&REV_00\\3&11583659&0&C2",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_16F9&SUBSYS_00000000&REV_00\\3&11583659&0&C1",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_16F8&SUBSYS_00000000&REV_00\\3&11583659&0&C0",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "KEYBOARD",
+      "DeviceID": "ACPI\\ATK3001\\4&37FE62B1&0",
+      "DeviceName": "PC/AT Enhanced PS/2 Keyboard (101/102-Key)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "keyboard.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard keyboards)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "BATTERY",
+      "DeviceID": "ACPI\\PNP0C0A\\0",
+      "DeviceName": "Microsoft ACPI-Compliant Control Method Battery",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cmbatt.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "BATTERY",
+      "DeviceID": "ACPI\\ACPI0003\\5&2896F960&0",
+      "DeviceName": "Microsoft AC Adapter",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "cmbatt.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C09\\4&37FE62B1&0",
+      "DeviceName": "Microsoft ACPI-Compliant Embedded Controller",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0100\\4&37FE62B1&0",
+      "DeviceName": "System timer",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0800\\4&37FE62B1&0",
+      "DeviceName": "System speaker",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0B00\\4&37FE62B1&0",
+      "DeviceName": "System CMOS/real time clock",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0000\\4&37FE62B1&0",
+      "DeviceName": "Programmable interrupt controller",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C04\\4&37FE62B1&0",
+      "DeviceName": "Numeric data processor",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0200\\4&37FE62B1&0",
+      "DeviceName": "Direct memory access controller",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_790E&SUBSYS_13841043&REV_51\\3&11583659&0&A3",
+      "DeviceName": "PCI standard ISA bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_790B&SUBSYS_13841043&REV_71\\3&11583659&0&A0",
+      "DeviceName": "AMD SMBUS",
+      "DriverDate": "/Date(1739404800000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc",
+      "DriverVersion": "2.0.0.23",
+      "InfName": "oem27.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "USB4\\ROOT_DEVICE_ROUTER&VID_1022&PID_151C\\5&38559665&0&0",
+      "DeviceName": "USB4 Root Router",
+      "DriverDate": "/Date(1794355200000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "usb4devicerouter.inf",
+      "IsSigned": true,
+      "Manufacturer": "Generic USB4 Device Router",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": null,
+      "DeviceID": "USB4\\VIRTUAL_POWER_PDO\\5&38559665&0&0",
+      "DeviceName": "USB4 Virtual power coordination device",
+      "DriverDate": null,
+      "DriverProviderName": null,
+      "DriverVersion": null,
+      "InfName": null,
+      "IsSigned": null,
+      "Manufacturer": null,
+      "Signer": null
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "PCI\\VEN_1022&DEV_151C&SUBSYS_20AF1043&REV_00&USB4_MS_CM\\4&108AA3AE&0&0543",
+      "DeviceName": "USB4(TM) Host Router (Microsoft)",
+      "DriverDate": "/Date(1794355200000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "usb4hostrouter.inf",
+      "IsSigned": true,
+      "Manufacturer": "Generic USB4 Host Router",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "ANDROIDUSBDEVICECLASS",
+      "DeviceID": "USB\\VID_22B8&PID_2E76&MI_01\\7&91C78EF&0&0001",
+      "DeviceName": "Motorola ADB Interface",
+      "DriverDate": "/Date(1373155200000)/",
+      "DriverProviderName": "Motorola",
+      "DriverVersion": "2.0.2.0",
+      "InfName": "oem114.inf",
+      "IsSigned": true,
+      "Manufacturer": "Motorola",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "WPD",
+      "DeviceID": "USB\\VID_22B8&PID_2E76&MI_00\\7&91C78EF&0&0000",
+      "DeviceName": "moto g play (XT2413V)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "wpdmtp.inf",
+      "IsSigned": true,
+      "Manufacturer": "motorola",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "USB\\VID_22B8&PID_2E76\\ZY22KX9CZJ",
+      "DeviceName": "USB Composite Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usb.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard USB Host Controller)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "USB\\ROOT_HUB30\\5&2FAF532D&0&0",
+      "DeviceName": "USB Root Hub (USB 3.0)",
+      "DriverDate": "/Date(1796342400000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usbhub3.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard USB HUBs)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "PCI\\VEN_1022&DEV_151B&SUBSYS_201F1043&REV_00\\4&108AA3AE&0&0443",
+      "DeviceName": "USB xHCI Compliant Host Controller",
+      "DriverDate": "/Date(1796342400000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usbxhci.inf",
+      "IsSigned": true,
+      "Manufacturer": "Generic USB xHCI Host Controller",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "USB\\ROOT_HUB30\\5&35D91462&0&0",
+      "DeviceName": "USB Root Hub (USB 3.0)",
+      "DriverDate": "/Date(1796342400000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usbhub3.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard USB HUBs)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "PCI\\VEN_1022&DEV_151A&SUBSYS_201F1043&REV_00\\4&108AA3AE&0&0343",
+      "DeviceName": "USB xHCI Compliant Host Controller",
+      "DriverDate": "/Date(1796342400000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usbxhci.inf",
+      "IsSigned": true,
+      "Manufacturer": "Generic USB xHCI Host Controller",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "BIOMETRIC",
+      "DeviceID": "USB\\VID_2808&PID_A78A\\1234567890ABCDEF",
+      "DeviceName": "FocalTech Fingerprint Reader",
+      "DriverDate": "/Date(1752537600000)/",
+      "DriverProviderName": "FocalTech Electronics Co.,Ltd",
+      "DriverVersion": "4.5.7901.6066",
+      "InfName": "oem49.inf",
+      "IsSigned": true,
+      "Manufacturer": "FocalTech Electronics Co.,Ltd",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_05&IG_00\\8&2BE06C40&0&0000",
+      "DeviceName": "HID-compliant game controller",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "USB\\VID_0B05&PID_1B4C&MI_05\\7&1F2FAD3&0&0005",
+      "DeviceName": "ROG Xbox Ally Device Gamepad",
+      "DriverDate": "/Date(1220227200000)/",
+      "DriverProviderName": "ASUSTeK Computer Inc.",
+      "DriverVersion": "2.0.9999.0",
+      "InfName": "oem57.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "FIRMWARE",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_04\\8&375BE77&0&0000",
+      "DeviceName": "ASUS Component Firmware Update",
+      "DriverDate": "/Date(1785456000000)/",
+      "DriverProviderName": "ASUSTek COMPUTER INC.",
+      "DriverVersion": "10.82.0.25",
+      "InfName": "oem94.inf",
+      "IsSigned": true,
+      "Manufacturer": "ASUSTek COMPUTER INC.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "USB\\VID_0B05&PID_1B4C&MI_04\\7&1F2FAD3&0&0004",
+      "DeviceName": "USB Input Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "KEYBOARD",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_03\\8&16A5DAB5&0&0000",
+      "DeviceName": "HID Keyboard Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "keyboard.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard keyboards)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "USB\\VID_0B05&PID_1B4C&MI_03\\7&1F2FAD3&0&0003",
+      "DeviceName": "USB Input Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_02&COL04\\8&29D5F6F3&0&0003",
+      "DeviceName": "HID-compliant vendor-defined device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_02&COL03\\8&29D5F6F3&0&0002",
+      "DeviceName": "HID-compliant vendor-defined device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_02&COL02\\8&29D5F6F3&0&0001",
+      "DeviceName": "HID-compliant consumer control device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "hidserv.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_02&COL01\\8&29D5F6F3&0&0000",
+      "DeviceName": "HID-compliant vendor-defined device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "USB\\VID_0B05&PID_1B4C&MI_02\\7&1F2FAD3&0&0002",
+      "DeviceName": "USB Input Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "MOUSE",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_01\\8&16B492A&0&0000",
+      "DeviceName": "HID-compliant mouse",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "msmouse.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "USB\\VID_0B05&PID_1B4C&MI_01\\7&1F2FAD3&0&0001",
+      "DeviceName": "USB Input Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "HID\\VID_0B05&PID_1B4C&MI_00\\8&38943C83&0&0000",
+      "DeviceName": "HID-compliant device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "USB\\VID_0B05&PID_1B4C&MI_00\\7&1F2FAD3&0&0000",
+      "DeviceName": "USB Input Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10068",
+      "InfName": "input.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "USB\\VID_0B05&PID_1B4C\\6&A61A827&0&4",
+      "DeviceName": "USB Composite Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usb.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard USB Host Controller)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "BLUETOOTH",
+      "DeviceID": "BTH\\MS_BTHLE\\8&1C332A51&0&3",
+      "DeviceName": "Microsoft Bluetooth LE Enumerator",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "bthleenum.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "BTH\\MS_BTHPAN\\8&1C332A51&0&2",
+      "DeviceName": "Bluetooth Device (Personal Area Network)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "bthpan.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "BLUETOOTH",
+      "DeviceID": "BTHENUM\\DEV_146408C7C519\\9&10F6D75A&0&BLUETOOTHDEVICE_146408C7C519",
+      "DeviceName": "Bluetooth Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "bth.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "BLUETOOTH",
+      "DeviceID": "BTHENUM\\{00001200-0000-1000-8000-00805F9B34FB}_VID&00021A2C_PID&7FFF\\9&10F6D75A&0&146408C7C519_C00000000",
+      "DeviceName": "Device Identification Service",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "bth.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "HIDCLASS",
+      "DeviceID": "BTHENUM\\{00001124-0000-1000-8000-00805F9B34FB}_VID&00021A2C_PID&7FFF\\9&10F6D75A&0&146408C7C519_C00000000",
+      "DeviceName": "Bluetooth HID Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "hidbth.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "BLUETOOTH",
+      "DeviceID": "BTH\\MS_BTHBRB\\8&1C332A51&0&1",
+      "DeviceName": "Microsoft Bluetooth Enumerator",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "bth.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "BLUETOOTH",
+      "DeviceID": "BTH\\MS_RFCOMM\\8&1C332A51&0&0",
+      "DeviceName": "Bluetooth Device (RFCOMM Protocol TDI)",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "tdibth.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "MEDIA",
+      "DeviceID": "SWD\\DRIVERENUM\\MTKBTACX&8&1C332A51&0",
+      "DeviceName": "MediaTek Bluetooth Audio Device",
+      "DriverDate": "/Date(1780876800000)/",
+      "DriverProviderName": "Mediatek Inc.",
+      "DriverVersion": "1.7.0.52",
+      "InfName": "oem50.inf",
+      "IsSigned": true,
+      "Manufacturer": "Mediatek Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "BLUETOOTH",
+      "DeviceID": "USB\\VID_0489&PID_E0F5&MI_00\\7&1EE52E8E&0&0000",
+      "DeviceName": "MediaTek Bluetooth Adapter",
+      "DriverDate": "/Date(1784851200000)/",
+      "DriverProviderName": "Mediatek Inc.",
+      "DriverVersion": "1.1147.2.620",
+      "InfName": "oem0.inf",
+      "IsSigned": true,
+      "Manufacturer": "Mediatek Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "USB\\VID_0489&PID_E0F5\\000000000",
+      "DeviceName": "USB Composite Device",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usb.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard USB Host Controller)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "USB\\ROOT_HUB30\\5&28362F5C&0&0",
+      "DeviceName": "USB Root Hub (USB 3.0)",
+      "DriverDate": "/Date(1796342400000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usbhub3.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard USB HUBs)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "USB",
+      "DeviceID": "PCI\\VEN_1022&DEV_151F&SUBSYS_201F1043&REV_00\\4&108AA3AE&0&0043",
+      "DeviceName": "USB xHCI Compliant Host Controller",
+      "DriverDate": "/Date(1796342400000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "usbxhci.inf",
+      "IsSigned": true,
+      "Manufacturer": "Generic USB xHCI Host Controller",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_150C&SUBSYS_150C1022&REV_00\\3&11583659&0&43",
+      "DeviceName": "PCI Express Root Port",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "pci.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "COMPUTEACCELERATOR",
+      "DeviceID": "PCI\\VEN_1022&DEV_17F0&SUBSYS_20CF1043&REV_10\\4&23445453&0&0142",
+      "DeviceName": "NPU Compute Accelerator Device",
+      "DriverDate": "/Date(1790985600000)/",
+      "DriverProviderName": "AMD",
+      "DriverVersion": "32.0.20102.4480",
+      "InfName": "oem103.inf",
+      "IsSigned": true,
+      "Manufacturer": "AMD",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_150D&SUBSYS_150D1022&REV_00\\4&23445453&0&0042",
+      "DeviceName": "AMD PCI",
+      "DriverDate": "/Date(1739404800000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc",
+      "DriverVersion": "2.0.0.23",
+      "InfName": "oem27.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_150C&SUBSYS_150C1022&REV_00\\3&11583659&0&42",
+      "DeviceName": "PCI Express Root Port",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "pci.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0C02\\4&35FE04F8&0",
+      "DeviceName": "Motherboard resources",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "AUDIOENDPOINT",
+      "DeviceID": "SWD\\MMDEVAPI\\{0.0.1.00000000}.{70B010F5-9C07-4C42-9F28-1807110BCD03}",
+      "DeviceName": "Audio Endpoint",
+      "DriverDate": "/Date(1711843200000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "audioendpoint.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "AUDIOENDPOINT",
+      "DeviceID": "SWD\\MMDEVAPI\\{0.0.0.00000000}.{FCD4A463-3128-4BDD-BF8B-BBDF0628022B}",
+      "DeviceName": "Audio Endpoint",
+      "DriverDate": "/Date(1711843200000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "audioendpoint.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKSRV&6&BBBA3BD&0",
+      "DeviceName": "Realtek Audio Universal Service",
+      "DriverDate": "/Date(1756771200000)/",
+      "DriverProviderName": "Realtek",
+      "DriverVersion": "1.0.894.8",
+      "InfName": "oem75.inf",
+      "IsSigned": true,
+      "Manufacturer": "Realtek",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKOVWRAP2&6&BBBA3BD&0",
+      "DeviceName": "Realtek OVWrap2 Component",
+      "DriverDate": "/Date(1742342400000)/",
+      "DriverProviderName": "Realtek",
+      "DriverVersion": "11.0.6000.50",
+      "InfName": "oem54.inf",
+      "IsSigned": true,
+      "Manufacturer": "Realtek",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "AUDIOPROCESSINGOBJECT",
+      "DeviceID": "SWD\\DRIVERENUM\\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKINTAPO&6&BBBA3BD&0",
+      "DeviceName": "Realtek Audio Effects Component",
+      "DriverDate": "/Date(1756771200000)/",
+      "DriverProviderName": "Realtek",
+      "DriverVersion": "13.3449.1929.630",
+      "InfName": "oem81.inf",
+      "IsSigned": true,
+      "Manufacturer": "Realtek",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKHSA&6&BBBA3BD&0",
+      "DeviceName": "Realtek Hardware Support Application",
+      "DriverDate": "/Date(1756339200000)/",
+      "DriverProviderName": "Realtek",
+      "DriverVersion": "11.0.6000.376",
+      "InfName": "oem32.inf",
+      "IsSigned": true,
+      "Manufacturer": "Realtek",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKASIO&6&BBBA3BD&0",
+      "DeviceName": "Realtek Asio Component",
+      "DriverDate": "/Date(1724803200000)/",
+      "DriverProviderName": "Realtek",
+      "DriverVersion": "1.0.13.1",
+      "InfName": "oem4.inf",
+      "IsSigned": true,
+      "Manufacturer": "Realtek",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "AUDIOPROCESSINGOBJECT",
+      "DeviceID": "SWD\\DRIVERENUM\\{C3A63EDD-2D27-4B66-B155-5E94B43D926A}#REALTEKAPO&6&BBBA3BD&0",
+      "DeviceName": "Realtek Audio Effects Component",
+      "DriverDate": "/Date(1756771200000)/",
+      "DriverProviderName": "Realtek",
+      "DriverVersion": "13.3449.1929.630",
+      "InfName": "oem81.inf",
+      "IsSigned": true,
+      "Manufacturer": "Realtek",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\{25C1BC6B-97B1-465A-A9FF-A003EBFC2259}#DOLBYAPO_DAX3HSA_DOLBYACCESS&6&BBBA3BD&0",
+      "DeviceName": "DolbyAPO Software Device (HSA)",
+      "DriverDate": "/Date(1764892800000)/",
+      "DriverProviderName": "Dolby",
+      "DriverVersion": "3.30900.900.0",
+      "InfName": "oem18.inf",
+      "IsSigned": true,
+      "Manufacturer": "Dolby",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "AUDIOPROCESSINGOBJECT",
+      "DeviceID": "SWD\\DRIVERENUM\\{25C1BC6B-97B1-465A-A9FF-A003EBFC2259}#DOLBYAPO_DAX3APOSVC&6&BBBA3BD&0",
+      "DeviceName": "DolbyAPO SWC Device",
+      "DriverDate": "/Date(1776124800000)/",
+      "DriverProviderName": "Dolby",
+      "DriverVersion": "3.31000.1011.0",
+      "InfName": "oem59.inf",
+      "IsSigned": true,
+      "Manufacturer": "Dolby",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "MEDIA",
+      "DeviceID": "HDAUDIO\\FUNC_01&VEN_10EC&DEV_0294&SUBSYS_10431384&REV_1000\\5&C322871&0&0001",
+      "DeviceName": "Realtek High Definition Audio",
+      "DriverDate": "/Date(1756771200000)/",
+      "DriverProviderName": "Realtek Semiconductor Corp.",
+      "DriverVersion": "6.0.9882.1",
+      "InfName": "oem16.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_15E3&SUBSYS_13841043&REV_00\\4&35FE04F8&0&0641",
+      "DeviceName": "High Definition Audio Controller",
+      "DriverDate": "/Date(1796428800000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "hdaudbus.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "MEDIA",
+      "DeviceID": "ACP\\DEVTYPE_0004&DEVREV_0001&VEN_1022&DEV_15E2&SUBSYS_10431384&REV_70\\5&8707AC7&0&05",
+      "DeviceName": "AMD Bluetooth Audio Device",
+      "DriverDate": "/Date(1782172800000)/",
+      "DriverProviderName": "AMD",
+      "DriverVersion": "7.2620.2.0",
+      "InfName": "oem104.inf",
+      "IsSigned": true,
+      "Manufacturer": "AMD",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": null,
+      "DeviceID": "ACP\\DEVTYPE_0001&DEVREV_0000&VEN_1022&DEV_15E2&SUBSYS_10431384&REV_70\\5&8707AC7&0&01",
+      "DeviceName": "ACP HDA Node",
+      "DriverDate": null,
+      "DriverProviderName": null,
+      "DriverVersion": null,
+      "InfName": null,
+      "IsSigned": null,
+      "Manufacturer": null,
+      "Signer": null
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_15E2&SUBSYS_13841043&REV_70\\4&35FE04F8&0&0541",
+      "DeviceName": "AMD Audio CoProcessor",
+      "DriverDate": "/Date(1791504000000)/",
+      "DriverProviderName": "AMD",
+      "DriverVersion": "7.2620.2.3",
+      "InfName": "oem105.inf",
+      "IsSigned": true,
+      "Manufacturer": "AMD",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SECURITYDEVICES",
+      "DeviceID": "PCI\\VEN_1022&DEV_17E0&SUBSYS_17E01022&REV_00\\4&35FE04F8&0&0241",
+      "DeviceName": "AMD PSP 11.0 Device",
+      "DriverDate": "/Date(1741651200000)/",
+      "DriverProviderName": "Advanced Micro Devices Inc.",
+      "DriverVersion": "5.39.0.0",
+      "InfName": "oem80.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "MEDIA",
+      "DeviceID": "HDAUDIO\\FUNC_01&VEN_1002&DEV_AA01&SUBSYS_00AA0100&REV_1009\\5&365B936B&0&0001",
+      "DeviceName": "AMD High Definition Audio Device",
+      "DriverDate": "/Date(1748217600000)/",
+      "DriverProviderName": "Advanced Micro Devices",
+      "DriverVersion": "10.0.1.41",
+      "InfName": "oem7.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1002&DEV_1640&SUBSYS_16401002&REV_00\\4&35FE04F8&0&0141",
+      "DeviceName": "High Definition Audio Controller",
+      "DriverDate": "/Date(1796428800000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "hdaudbus.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "MONITOR",
+      "DeviceID": "DISPLAY\\BOE0C33\\5&56474D9&0&UID256",
+      "DeviceName": "Generic PnP Monitor",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "monitor.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard monitor types)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\AMDWIN&5&56474D9&0",
+      "DeviceName": "AMD-Windows Support Components",
+      "DriverDate": "/Date(1795046400000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "32.0.32029.2010",
+      "InfName": "oem102.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\AMDVLK&5&56474D9&0",
+      "DeviceName": "AMD-Vulkan User Mode Driver",
+      "DriverDate": "/Date(1795046400000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "32.0.32029.2010",
+      "InfName": "oem101.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\AMDUWP&5&56474D9&0",
+      "DeviceName": "AMD-UWP Version Control",
+      "DriverDate": "/Date(1774224000000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "32.2620.0.0",
+      "InfName": "oem97.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\AMDOGL&5&56474D9&0",
+      "DeviceName": "AMD-OpenGL User Mode Driver",
+      "DriverDate": "/Date(1795046400000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "32.0.32029.2010",
+      "InfName": "oem100.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SOFTWARECOMPONENT",
+      "DeviceID": "SWD\\DRIVERENUM\\AMDOCL&5&56474D9&0",
+      "DeviceName": "AMD-OpenCL User Mode Driver",
+      "DriverDate": "/Date(1795046400000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "32.0.32029.2010",
+      "InfName": "oem99.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "DISPLAY",
+      "DeviceID": "PCI\\VEN_1002&DEV_150E&SUBSYS_33591043&REV_C7\\4&35FE04F8&0&0041",
+      "DeviceName": "AMD Radeon(TM) 890M Graphics",
+      "DriverDate": "/Date(1795046400000)/",
+      "DriverProviderName": "Advanced Micro Devices, Inc.",
+      "DriverVersion": "32.0.32029.2010",
+      "InfName": "oem95.inf",
+      "IsSigned": true,
+      "Manufacturer": "Advanced Micro Devices, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_150C&SUBSYS_150C1022&REV_00\\3&11583659&0&41",
+      "DeviceName": "PCI Express Root Port",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "pci.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_1509&SUBSYS_00000000&REV_00\\3&11583659&0&40",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_1509&SUBSYS_00000000&REV_00\\3&11583659&0&18",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\\VWIFIMP_WFD\\5&C0669A1&0&12",
+      "DeviceName": "Microsoft Wi-Fi Direct Virtual Adapter",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "netvwifimp.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\\VWIFIMP_WFD\\5&C0669A1&0&11",
+      "DeviceName": "Microsoft Wi-Fi Direct Virtual Adapter",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "netvwifimp.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "PCI\\VEN_14C3&DEV_0616&SUBSYS_E0DE105B&REV_00\\4&1DD7FA98&0&0013",
+      "DeviceName": "MediaTek Wi-Fi 6E MT7922 (RZ616) 160MHz Wireless LAN Card",
+      "DriverDate": "/Date(1785283200000)/",
+      "DriverProviderName": "MediaTek, Inc.",
+      "DriverVersion": "3.6.2.1438",
+      "InfName": "oem53.inf",
+      "IsSigned": true,
+      "Manufacturer": "MediaTek, Inc.",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_150B&SUBSYS_13841043&REV_00\\3&11583659&0&13",
+      "DeviceName": "PCI Express Root Port",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "pci.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "MTD",
+      "DeviceID": "PCI\\VEN_17A0&DEV_9767&SUBSYS_20DF1043&REV_04\\4&3091AB3D&0&0012",
+      "DeviceName": "Genesys Logic PCIE card reader device",
+      "DriverDate": "/Date(1766966400000)/",
+      "DriverProviderName": "Genesys Logic",
+      "DriverVersion": "1.2.31.0",
+      "InfName": "oem14.inf",
+      "IsSigned": true,
+      "Manufacturer": "Genesys Logic",
+      "Signer": "Microsoft Windows Hardware Compatibility Publisher"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_150B&SUBSYS_13841043&REV_00\\3&11583659&0&12",
+      "DeviceName": "PCI Express Root Port",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "pci.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "DISKDRIVE",
+      "DeviceID": "SCSI\\DISK&VEN_NVME&PROD_BIWIN_CE980Q41R0\\5&1A6A1A66&0&000000",
+      "DeviceName": "Disk drive",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "disk.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard disk drives)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SCSIADAPTER",
+      "DeviceID": "PCI\\VEN_1DEE&DEV_2682&SUBSYS_26821DEE&REV_03\\4&7B091DB&0&0011",
+      "DeviceName": "Standard NVM Express Controller",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "stornvme.inf",
+      "IsSigned": true,
+      "Manufacturer": "Standard NVM Express Controller",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_150B&SUBSYS_13841043&REV_00\\3&11583659&0&11",
+      "DeviceName": "PCI Express Root Port",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "pci.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_1509&SUBSYS_00000000&REV_00\\3&11583659&0&10",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_150A&SUBSYS_150A1022&REV_00\\3&11583659&0&09",
+      "DeviceName": "PCI Express Root Port",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "pci.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_1509&SUBSYS_00000000&REV_00\\3&11583659&0&08",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "PCI\\VEN_1022&DEV_1507&SUBSYS_15071022&REV_00\\3&11583659&0&00",
+      "DeviceName": "PCI standard host CPU bridge",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9974",
+      "InfName": "machine.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI\\PNP0A08\\0",
+      "DeviceName": "PCI Express Root Complex",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "pci.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ACPI_HAL\\PNP0C08\\0",
+      "DeviceName": "Microsoft ACPI-Compliant System",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "acpi.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "COMPUTER",
+      "DeviceID": "ROOT\\ACPI_HAL\\0000",
+      "DeviceName": "ACPI x64-based PC",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1",
+      "InfName": "hal.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard computers)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\CAD\\0000",
+      "DeviceName": "Charge Arbitration Driver",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "ChargeArbitration.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard system devices)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\UMBUS\\0000",
+      "DeviceName": "UMBus Root Bus Enumerator",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1150",
+      "InfName": "umbus.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "NET",
+      "DeviceID": "ROOT\\KDNIC\\0000",
+      "DeviceName": "Microsoft Kernel Debug Network Adapter",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.8521",
+      "InfName": "kdnic.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SCSIADAPTER",
+      "DeviceID": "ROOT\\SPACEPORT\\0000",
+      "DeviceName": "Microsoft Storage Spaces Controller",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "spaceport.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SCSIADAPTER",
+      "DeviceID": "{8E7BD593-6E6C-4C52-86A6-77175494DD8E}\\MSVHDHBA\\1&3030E83&0&01",
+      "DeviceName": "Microsoft VHD Loopback Controller",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "vhdmp.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\VDRVROOT\\0000",
+      "DeviceName": "Microsoft Virtual Drive Enumerator",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1591",
+      "InfName": "vdrvroot.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\COMPOSITEBUS\\0000",
+      "DeviceName": "Composite Bus Enumerator",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.1150",
+      "InfName": "compositebus.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\VID\\0000",
+      "DeviceName": "Microsoft Hyper-V Virtualization Infrastructure Driver",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "wvid.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\HVSERVICE\\0000",
+      "DeviceName": "Microsoft Hypervisor Service",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "hvservice.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\BASICDISPLAY\\0000",
+      "DeviceName": "Microsoft Basic Display Driver",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "basicdisplay.inf",
+      "IsSigned": true,
+      "Manufacturer": "(Standard display types)",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\VMBUS\\0000",
+      "DeviceName": "Microsoft Hyper-V Virtual Machine Bus Provider",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.10248",
+      "InfName": "wvmbusr.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "VOLUME",
+      "DeviceID": "STORAGE\\VOLUME\\{6102FB3A-F915-11F0-8F8E-806E6F6E6963}#000000EE67600000",
+      "DeviceName": "Volume",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.5074",
+      "InfName": "volume.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "VOLUME",
+      "DeviceID": "STORAGE\\VOLUME\\{6102FB3A-F915-11F0-8F8E-806E6F6E6963}#000000EE25C00000",
+      "DeviceName": "Volume",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.5074",
+      "InfName": "volume.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "VOLUME",
+      "DeviceID": "STORAGE\\VOLUME\\{6102FB3A-F915-11F0-8F8E-806E6F6E6963}#000000001D300000",
+      "DeviceName": "Volume",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.5074",
+      "InfName": "volume.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "VOLUME",
+      "DeviceID": "STORAGE\\VOLUME\\{6102FB3A-F915-11F0-8F8E-806E6F6E6963}#000000001C300000",
+      "DeviceName": "Volume",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.5074",
+      "InfName": "volume.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "VOLUME",
+      "DeviceID": "STORAGE\\VOLUME\\{6102FB3A-F915-11F0-8F8E-806E6F6E6963}#0000000000100000",
+      "DeviceName": "Volume",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.5074",
+      "InfName": "volume.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": "SYSTEM",
+      "DeviceID": "ROOT\\VOLMGR\\0000",
+      "DeviceName": "Volume Manager",
+      "DriverDate": "/Date(1150848000000)/",
+      "DriverProviderName": "Microsoft",
+      "DriverVersion": "10.0.26100.9818",
+      "InfName": "volmgr.inf",
+      "IsSigned": true,
+      "Manufacturer": "Microsoft",
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": null,
+      "DeviceID": "HTREE\\ROOT\\0",
+      "DeviceName": null,
+      "DriverDate": null,
+      "DriverProviderName": null,
+      "DriverVersion": null,
+      "InfName": null,
+      "IsSigned": null,
+      "Manufacturer": null,
+      "Signer": null
+    },
+    {
+      "DeviceClass": null,
+      "DeviceID": "OneNote (Desktop)",
+      "DeviceName": null,
+      "DriverDate": null,
+      "DriverProviderName": null,
+      "DriverVersion": "2:10.0,2:6.3,2:6.2,2:6.1,2:6.0,2:5.2,2:5.1",
+      "InfName": null,
+      "IsSigned": true,
+      "Manufacturer": null,
+      "Signer": "Microsoft Windows"
+    },
+    {
+      "DeviceClass": null,
+      "DeviceID": "Microsoft Print to PDF",
+      "DeviceName": null,
+      "DriverDate": null,
+      "DriverProviderName": null,
+      "DriverVersion": "2:10.0,2:6.3,2:6.2,2:6.1,2:6.0,2:5.2,2:5.1",
+      "InfName": null,
+      "IsSigned": true,
+      "Manufacturer": null,
+      "Signer": "Microsoft Windows"
+    }
+  ],
+  "HVCIEnabled": 0,
+  "HVCILocked": null,
+  "SecurityServicesConfigured": [
+    3,
+    4
+  ],
+  "SecurityServicesRunning": [
+    3,
+    4
+  ],
+  "Source": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "SystemDrivers": [
+    {
+      "DisplayName": "1394 OHCI Compliant Host Controller",
+      "Name": "1394ohci",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\1394ohci.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "3ware",
+      "Name": "3ware",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\3ware.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft ACPI Driver",
+      "Name": "ACPI",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ACPI.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "ACPI Audio Compositor Driver",
+      "Name": "AcpiAudioCompositorInbox",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\acpiaudiocompositor.inf_amd64_6a560a2a98af0259\\AcpiAudioCompositor.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ACPI Devices driver",
+      "Name": "AcpiDev",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\AcpiDev.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft ACPIEx Driver",
+      "Name": "acpiex",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\acpiex.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "ACPI Processor Aggregator Driver",
+      "Name": "acpipagr",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\acpipagr.inf_amd64_d1093347a27ff89c\\acpipagr.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ACPI Power Meter Driver",
+      "Name": "AcpiPmi",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\acpipmi.inf_amd64_3ced06eb61dcc792\\acpipmi.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ACPI Wake Alarm Driver",
+      "Name": "acpitime",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\acpitime.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ACSEHIDRemap Service",
+      "Name": "ACSEHIDRemap",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ACSEHIDRemap.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "ACSEVirtualBus Service",
+      "Name": "ACSEVirtualBus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ACSEVirtualBus.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Acx01000",
+      "Name": "Acx01000",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Acx01000.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "ADP80XX",
+      "Name": "ADP80XX",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ADP80XX.SYS",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Ancillary Function Driver for Winsock",
+      "Name": "AFD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\afd.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "afunix",
+      "Name": "afunix",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\afunix.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Application Compatibility Cache",
+      "Name": "ahcache",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\ahcache.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD Bluetooth Audio Device",
+      "Name": "AMDAcpBtAudioService",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\amdacpbtacx.inf_amd64_9404cec030fc55d4\\amdacpbtacx.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Audio Coprocessr Driver For AAF Framework",
+      "Name": "amdacpbus",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\amdacpbus2.inf_amd64_9d405b8397bb2f37\\amdacpbus2.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD Crash Defender Driver",
+      "Name": "amdfendr",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\amdfendr.inf_amd64_0288bf46e63c035a\\amdfendr.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD Crash Defender Manager Driver",
+      "Name": "amdfendrmgr",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\amdfendr.inf_amd64_0288bf46e63c035a\\amdfendrmgr.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD GPIO Client Driver",
+      "Name": "amdgpio2",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\amdgpio2.inf_amd64_e3ba65168b9dbb29\\amdgpio2.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD I2C Controller Service",
+      "Name": "amdi2c",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\amdi2c.inf_amd64_87478ae9faa4e3e9\\amdi2c.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD K8 Processor Driver",
+      "Name": "AmdK8",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdk8.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "AMD Micro PEP Device",
+      "Name": "AmdMicroPEP",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\AmdMicroPEP.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD PMF Kernel Driver",
+      "Name": "amdpmf",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdpmf.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD Provisioning Packages",
+      "Name": "AmdPpkg",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\amdppkg.inf_amd64_5de082bdfbbc4790\\AmdPpkg.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD Processor Driver",
+      "Name": "AmdPPM",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdppm.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD PSP Service",
+      "Name": "amdpsp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdpsp.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "amdsata",
+      "Name": "amdsata",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdsata.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "amdsbs",
+      "Name": "amdsbs",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdsbs.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "AMD Sensor Fusion Hub",
+      "Name": "amdsfhkmdf",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdsfhkmdf.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "amduw23g-206236-19ec2a11",
+      "Name": "amduw23g-206236-19ec2a11",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\u0206236.inf_amd64_e6168b290ea6ac7c\\B026806\\amdkmdag.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "AMD Workload Profiling Scheduling Driver",
+      "Name": "amdwps",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdwps.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "amdxata",
+      "Name": "amdxata",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\amdxata.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "AppID Driver",
+      "Name": "AppID",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\appid.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Apple Solid State Drive Device",
+      "Name": "AppleSSD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\AppleSSD.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Smartlocker Filter Driver",
+      "Name": "applockerfltr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\applockerfltr.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Adaptec SAS/SATA-II RAID Storport's Miniport Driver",
+      "Name": "arcsas",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\arcsas.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "RAS Asynchronous Media Driver",
+      "Name": "AsyncMac",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\asyncmac.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "IDE Channel",
+      "Name": "atapi",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\atapi.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "AMD Function Driver for HD Audio Service",
+      "Name": "AtiHDAudioService",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\atihdwt6.inf_amd64_7a7031d15c801b8c\\AtihdWT6.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "ATKWMIACPI Driver",
+      "Name": "ATKWMIACPIIO",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\asussci2.inf_amd64_01a5341a45b84f7d\\ASUSOptimization\\AsusWmiAcpi.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "QLogic Network Adapter VBD",
+      "Name": "b06bdrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bxvbda.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Background Activity Moderator Driver",
+      "Name": "bam",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bam.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "BasicDisplay",
+      "Name": "BasicDisplay",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\basicdisplay.inf_amd64_0861091c1cbe863a\\BasicDisplay.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "BasicRender",
+      "Name": "BasicRender",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\basicrender.inf_amd64_827ea113451a5f31\\BasicRender.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "bcmfn2 Service",
+      "Name": "bcmfn2",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bcmfn2.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Beep",
+      "Name": "Beep",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Beep.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Brokering File System",
+      "Name": "bfs",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bfs.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Windows Bind Filter Driver",
+      "Name": "bindflt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bindflt.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Browser",
+      "Name": "bowser",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\bowser.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Bluetooth A2dp driver",
+      "Name": "BthA2dp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\BthA2dp.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Bluetooth Enumerator Service",
+      "Name": "BthEnum",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\BthEnum.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Bluetooth Hands-Free Profile driver",
+      "Name": "BthHFEnum",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bthhfenum.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Bluetooth Low Energy Driver",
+      "Name": "BthLEEnum",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Microsoft.Bluetooth.Legacy.LEEnumerator.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Bluetooth Radio Driver",
+      "Name": "BthMini",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\BTHMINI.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Bluetooth Modem Communications Driver",
+      "Name": "BTHMODEM",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bthmodem.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Bluetooth Device (Personal Area Network)",
+      "Name": "BthPan",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bthpan.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Bluetooth Port Driver",
+      "Name": "BTHPORT",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\BTHport.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Bluetooth Radio USB Driver",
+      "Name": "BTHUSB",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\BTHUSB.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Hyper-V VHDPMEM BTT Filter",
+      "Name": "bttflt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bttflt.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Service for Portable Device Control devices",
+      "Name": "buttonconverter",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\buttonconverter.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Charge Arbitration Driver",
+      "Name": "CAD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\CAD.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Canonical Display Driver",
+      "Name": "CDD",
+      "PathName": "C:\\WINDOWS\\system32\\cdd.dll",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "CD/DVD File System Reader",
+      "Name": "cdfs",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\cdfs.sys",
+      "StartMode": "Disabled",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "CD-ROM Driver",
+      "Name": "cdrom",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\cdrom.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "cht4iscsi",
+      "Name": "cht4iscsi",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\cht4sx64.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Chelsio Virtual Bus Driver",
+      "Name": "cht4vbd",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\cht4vx64.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "CimFS",
+      "Name": "CimFS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\CimFS.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Consumer IR Devices",
+      "Name": "circlass",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\circlass.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Windows Cloud Files Filter Driver",
+      "Name": "CldFlt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\cldflt.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Common Log (CLFS)",
+      "Name": "CLFS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\CLFS.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft ACPI Control Method Battery Driver",
+      "Name": "CmBatt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\CmBatt.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "CNG",
+      "Name": "CNG",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\cng.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "CNG Hardware Assist algorithm provider",
+      "Name": "cnghwassist",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\cnghwassist.sys",
+      "StartMode": "Disabled",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Composite Bus Enumerator Driver",
+      "Name": "CompositeBus",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\compositebus.inf_amd64_8cf6fa9d3afdfa25\\CompositeBus.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Console Driver",
+      "Name": "condrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\condrv.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Desktop Activity Moderator Driver",
+      "Name": "dam",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\dam.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Usermode Device Mapper Service",
+      "Name": "devmap",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\devmap.inf_amd64_ee0c210553d0d6ed\\devmap.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "DFS Namespace Client Driver",
+      "Name": "Dfsc",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\dfsc.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Disk Driver",
+      "Name": "disk",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\disk.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft DisplayMux",
+      "Name": "DisplayMux",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\displaymux.inf_amd64_da65a70f0c3ce0f3\\DisplayMux.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "dmvsc",
+      "Name": "dmvsc",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\dmvsc.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Trusted Audio Drivers",
+      "Name": "drmkaud",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\drmkaud.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "DRTMNull",
+      "Name": "DRTMNull",
+      "PathName": "C:\\WINDOWS\\system32\\DRTMNull2.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "LDDM Graphics Subsystem",
+      "Name": "DXGKrnl",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\dxgkrnl.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "QLogic 10 Gigabit Ethernet Adapter VBD",
+      "Name": "ebdrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\evbda.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "QLogic Legacy Ethernet Adapter VBD",
+      "Name": "ebdrv0",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\evbd0a.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Enhanced Storage Filter Driver",
+      "Name": "EhStorClass",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\EhStorClass.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft driver for storage devices supporting IEEE 1667 and TCG protocols",
+      "Name": "EhStorTcgDrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\EhStorTcgDrv.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Hardware Error Device Driver",
+      "Name": "ErrDev",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\errdev.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "CPU Scheduler for High Performance I/O",
+      "Name": "ExecutionContext",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\ExecutionContext.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "exFAT File System Driver",
+      "Name": "exfat",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\exfat.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "FAT12/16/32 File System Driver",
+      "Name": "fastfat",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\fastfat.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Floppy Disk Controller Driver",
+      "Name": "fdc",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\fdc.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "FileCrypt",
+      "Name": "FileCrypt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\filecrypt.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "File Information FS MiniFilter",
+      "Name": "FileInfo",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\fileinfo.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Filetrace",
+      "Name": "Filetrace",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\filetrace.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Floppy Disk Driver",
+      "Name": "flpydisk",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\flpydisk.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "FltMgr",
+      "Name": "FltMgr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\fltmgr.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "File System Dependency Minifilter",
+      "Name": "FsDepends",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\FsDepends.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Flow steering engine",
+      "Name": "fse",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\fse.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "BitLocker Drive Encryption Filter Driver",
+      "Name": "fvevol",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\fvevol.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "gameflt",
+      "Name": "gameflt",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\gameflt.inf_amd64_211ff7358cc65133\\gameflt.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Hyper-V Generation Counter",
+      "Name": "gencounter",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmgencounter.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Generic USB Function Class",
+      "Name": "genericusbfn",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\genericusbfn.inf_amd64_71c810ddc0116541\\genericusbfn.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft GenPass Driver",
+      "Name": "GenPass",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\genpass.inf_amd64_0c82d80c9252c9bd\\genpass.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Genesys Logic PCIE card reader Service",
+      "Name": "GlPciSD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\GlPciSD.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft GPIO Class Extension Driver",
+      "Name": "GPIOClx0101",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\msgpioclx.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft 1.1 UAA Function Driver for High Definition Audio Service",
+      "Name": "HdAudAddService",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\HdAudio.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft UAA Bus Driver for High Definition Audio",
+      "Name": "HDAudBus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\HDAudBus.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "HID UPS Battery Driver",
+      "Name": "HidBatt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\HidBatt.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Bluetooth HID Miniport",
+      "Name": "HidBth",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hidbth.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "HID Gamepad",
+      "Name": "hidgamepad",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\hidgamepad.inf_amd64_b7574ae538b22a20\\hidgamepad.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft I2C HID Miniport Driver",
+      "Name": "hidi2c",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hidi2c.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Common Driver for HID Buttons implemented with interrupts",
+      "Name": "hidinterrupt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hidinterrupt.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Infrared HID Driver",
+      "Name": "HidIr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hidir.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft SPI HID Miniport Driver",
+      "Name": "hidspi",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hidspi.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "HidSpi KMDF Class Extension",
+      "Name": "HidSpiCx",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\HidSpiCx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft HID Class Driver",
+      "Name": "HidUsb",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hidusb.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "HNS WFP Driver",
+      "Name": "hnswfpdriver",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hnswfpdriver.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "HpSAMD",
+      "Name": "HpSAMD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\HpSAMD.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Pluton Service",
+      "Name": "Hsp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Hsp.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "HTTP Service",
+      "Name": "HTTP",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\HTTP.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "hvcrash",
+      "Name": "hvcrash",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hvcrash.sys",
+      "StartMode": "Disabled",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Hypervisor Service Driver",
+      "Name": "hvservice",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hvservice.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "hvsocketcontrol",
+      "Name": "hvsocketcontrol",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hvsocketcontrol.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Hardware Notifications Class Extension Driver",
+      "Name": "HwNClx0101",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\mshwnclx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Hardware Policy Driver",
+      "Name": "hwpolicy",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hwpolicy.sys",
+      "StartMode": "Boot",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "hyperkbd",
+      "Name": "hyperkbd",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\hyperkbd.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "HyperVideo",
+      "Name": "HyperVideo",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\HyperVideo.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "I3C Host Controller Service",
+      "Name": "I3CHost",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\i3chost.inf_amd64_41ec5d21fa16797a\\i3chost.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "i8042 Keyboard and PS/2 Mouse Port Driver",
+      "Name": "i8042prt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\i8042prt.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Intel Serial IO GPIO Controller Driver",
+      "Name": "iagpio",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iagpio.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO I2C Host Controller",
+      "Name": "iai2c",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iai2c.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO GPIO Driver v2",
+      "Name": "iaLPSS2i_GPIO2",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSS2i_GPIO2.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO GPIO Driver v2",
+      "Name": "iaLPSS2i_GPIO2_BXT_P",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSS2i_GPIO2_BXT_P.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO GPIO Driver v2",
+      "Name": "iaLPSS2i_GPIO2_CNL",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSS2i_GPIO2_CNL.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO GPIO Driver v2",
+      "Name": "iaLPSS2i_GPIO2_GLK",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSS2i_GPIO2_GLK.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO I2C Driver v2",
+      "Name": "iaLPSS2i_I2C",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSS2i_I2C.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO I2C Driver v2",
+      "Name": "iaLPSS2i_I2C_BXT_P",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSS2i_I2C_BXT_P.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO I2C Driver v2",
+      "Name": "iaLPSS2i_I2C_CNL",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSS2i_I2C_CNL.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO I2C Driver v2",
+      "Name": "iaLPSS2i_I2C_GLK",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSS2i_I2C_GLK.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO GPIO Controller Driver",
+      "Name": "iaLPSSi_GPIO",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSSi_GPIO.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Serial IO I2C Controller Driver",
+      "Name": "iaLPSSi_I2C",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaLPSSi_I2C.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel Chipset SATA RAID Controller",
+      "Name": "iaStorAVC",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaStorAVC.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel RAID Controller Windows 7",
+      "Name": "iaStorV",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iaStorV.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Mellanox InfiniBand Bus/AL (Filter Driver)",
+      "Name": "ibbus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ibbus.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Indirect Displays Kernel-Mode Driver",
+      "Name": "IndirectKmd",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\IndirectKmd.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Service for Realtek HD Audio (WDM)",
+      "Name": "IntcAzAudAddService",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\hdxacpasus.inf_amd64_2700fbbe63555ca9\\RTKVHD64.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "intelide",
+      "Name": "intelide",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\intelide.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Power Engine Plug-in Driver",
+      "Name": "intelpep",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\intelpep.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Intel(R) Dynamic Device Peak Power Manager Driver",
+      "Name": "intelpmax",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\intelpmax.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Intel(R) Platform Monitoring Technology Service",
+      "Name": "IntelPMT",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\IntelPMT.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Intel Processor Driver",
+      "Name": "intelppm",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\intelppm.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Disk I/O Rate Filter Driver",
+      "Name": "iorate",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\iorate.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "IP Traffic Filter Driver",
+      "Name": "IpFilterDriver",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\ipfltdrv.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "IPMIDRV",
+      "Name": "IPMIDRV",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\IPMIDrv.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "IP Network Address Translator",
+      "Name": "IPNAT",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ipnat.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "IPT",
+      "Name": "IPT",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ipt.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "IpuMcdmDriver",
+      "Name": "IpuMcdmDriver",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\kipudrv.inf_amd64_04579b33a73b2d98\\ipustack.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "isapnp",
+      "Name": "isapnp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\isapnp.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "iScsiPort Driver",
+      "Name": "iScsiPrt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\msiscsi.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ItSas35i",
+      "Name": "ItSas35i",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ItSas35i.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Keyboard Class Driver",
+      "Name": "kbdclass",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\kbdclass.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Keyboard HID Driver",
+      "Name": "kbdhid",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\kbdhid.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Kernel Debug Network Miniport",
+      "Name": "kdnic",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\kdnic.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Kernel Debug Network Miniport (NDIS 6.20)",
+      "Name": "kdnic_legacy",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\kdnic_legacy.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "KSecDD",
+      "Name": "KSecDD",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\ksecdd.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "KSecPkg",
+      "Name": "KSecPkg",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\ksecpkg.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "KslD",
+      "Name": "KslD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wd\\KslD.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Kernel Streaming Thunks",
+      "Name": "ksthunk",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ksthunk.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Nested Network Virtualization",
+      "Name": "l1vhlwf",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\l1vhlwf.sys",
+      "StartMode": "Auto",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Bridge Driver",
+      "Name": "l2bridge",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\l2bridge.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Link-Layer Topology Discovery Mapper I/O Driver",
+      "Name": "lltdio",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\lltdio.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "LSI_SAS",
+      "Name": "LSI_SAS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\lsi_sas.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "LSI_SAS2i",
+      "Name": "LSI_SAS2i",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\lsi_sas2i.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "LSI_SAS3i",
+      "Name": "LSI_SAS3i",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\lsi_sas3i.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "UAC File Virtualization",
+      "Name": "luafv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\luafv.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "lxss",
+      "Name": "lxss",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\lxss.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "MA-USB Host Controller Driver",
+      "Name": "mausbhost",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mausbhost.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "MA-USB IP Filter Driver",
+      "Name": "mausbip",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mausbip.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "MBB Network Adapter Class Extension",
+      "Name": "MbbCx",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\MbbCx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "megasas2i",
+      "Name": "megasas2i",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\MegaSas2i.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "megasas35i",
+      "Name": "megasas35i",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\megasas35i.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "megasr",
+      "Name": "megasr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\megasr.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Bluetooth Avrcp Transport Driver",
+      "Name": "Microsoft_Bluetooth_AvrcpTransport",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Microsoft.Bluetooth.AvrcpTransport.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Mellanox ConnectX Bus Enumerator",
+      "Name": "mlx4_bus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mlx4_bus.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Multimedia Class Scheduler",
+      "Name": "MMCSS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mmcss.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Modem",
+      "Name": "Modem",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\modem.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Monitor Class Function Driver Service",
+      "Name": "monitor",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\monitor.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Mouse Class Driver",
+      "Name": "mouclass",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mouclass.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Mouse HID Driver",
+      "Name": "mouhid",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mouhid.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Mount Point Manager",
+      "Name": "mountmgr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mountmgr.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "mpi3drvi",
+      "Name": "mpi3drvi",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mpi3drvi.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Windows Defender Firewall Authorization Driver",
+      "Name": "mpsdrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mpsdrv.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "WebDav Client Redirector Driver",
+      "Name": "MRxDAV",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mrxdav.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SMB MiniRedirector Wrapper and Engine",
+      "Name": "mrxsmb",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\mrxsmb.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "SMB 2.0 MiniRedirector",
+      "Name": "mrxsmb20",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\mrxsmb20.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft MAC Bridge",
+      "Name": "MsBridge",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\bridge.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Msfs",
+      "Name": "Msfs",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Msfs.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Common Driver for Buttons, DockMode and Laptop/Slate Indicator",
+      "Name": "msgpiowin32",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\msgpiowin32.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Pass-through HID to KMDF Filter Driver",
+      "Name": "mshidkmdf",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mshidkmdf.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Pass-through HID to UMDF Driver",
+      "Name": "mshidumdf",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mshidumdf.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "msisadrv",
+      "Name": "msisadrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\msisadrv.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Streaming Service Proxy",
+      "Name": "MSKSSRV",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\MSKSSRV.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Link-Layer Discovery Protocol",
+      "Name": "MsLldp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mslldp.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Streaming Clock Proxy",
+      "Name": "MSPCLOCK",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\MSPCLOCK.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Streaming Quality Manager Proxy",
+      "Name": "MSPQM",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\MSPQM.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "MsQuic",
+      "Name": "MsQuic",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\msquic.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "MSQUIC",
+      "Name": "MsQuicPrev",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\msquicprev.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "MsRPC",
+      "Name": "MsRPC",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\MsRPC.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft System Management BIOS Driver",
+      "Name": "mssmbios",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mssmbios.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Streaming Tee/Sink-to-Sink Converter",
+      "Name": "MSTEE",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\MSTEE.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Input Configuration Driver",
+      "Name": "MTConfig",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\MTConfig.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "MediaTek Bluetooth Audio Device",
+      "Name": "mtkbtacx",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\mtkbtacx.inf_amd64_a841265ccc48248a\\mtkbtacx.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "MTK BT Filter Driver",
+      "Name": "MTKBTFilterX64",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\mtkbtfilter.inf_amd64_c69ced2da9200404\\mtkbtfilterx.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Mediatek PCI LE Extensible Wireless LAN Card Driver",
+      "Name": "mtkwlex",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\mtkwl6ex.inf_amd64_584401f745f44128\\mtkwl6ex.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Mup",
+      "Name": "Mup",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\mup.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "mvumis",
+      "Name": "mvumis",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\mvumis.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "NativeWiFi Filter",
+      "Name": "NativeWifiP",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\nwifi.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "NetworkDirect Service",
+      "Name": "ndfltr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ndfltr.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "NDIS System Driver",
+      "Name": "NDIS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ndis.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft NDIS Capture",
+      "Name": "NdisCap",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ndiscap.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Network Adapter Multiplexor Protocol",
+      "Name": "NdisImPlatform",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\NdisImPlatform.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Remote Access NDIS TAPI Driver",
+      "Name": "NdisTapi",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\ndistapi.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "NDIS Usermode I/O Protocol",
+      "Name": "Ndisuio",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ndisuio.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Virtual Network Adapter Enumerator",
+      "Name": "NdisVirtualBus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\NdisVirtualBus.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Remote Access NDIS WAN Driver",
+      "Name": "NdisWan",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ndiswan.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Remote Access LEGACY NDIS WAN Driver",
+      "Name": "ndiswanlegacy",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\ndiswan.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "NDKPerf Driver",
+      "Name": "NDKPerf",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\NDKPerf.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "NDKPing Driver",
+      "Name": "NDKPing",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\NDKPing.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "NDIS Proxy Driver",
+      "Name": "ndproxy",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\NDProxy.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Windows Network Data Usage Monitoring Driver",
+      "Name": "Ndu",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Ndu.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Network Adapter WDF Class Extension Library",
+      "Name": "NetAdapterCx",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\netadaptercx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "NetBIOS Interface",
+      "Name": "NetBIOS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\netbios.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "NetBT",
+      "Name": "NetBT",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\netbt.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "netvsc",
+      "Name": "netvsc",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\netvsc.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Network Privacy Policy Service",
+      "Name": "NetworkPrivacyPolicy",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\networkprivacypolicy.inf_amd64_2bb4f88eeb3f7139\\NetworkPrivacyPolicy.sys",
+      "StartMode": "Auto",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Npfs",
+      "Name": "Npfs",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Npfs.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Named pipe service trigger provider",
+      "Name": "npsvctrig",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\npsvctrig.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "NSI Proxy Service Driver",
+      "Name": "nsiproxy",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\nsiproxy.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Ntfs",
+      "Name": "Ntfs",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Ntfs.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Null",
+      "Name": "Null",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Null.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft NVDIMM device driver",
+      "Name": "nvdimm",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\nvdimm.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft NVMe disk driver",
+      "Name": "nvmedisk",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\nvmedisk.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "nvraid",
+      "Name": "nvraid",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\nvraid.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "nvstor",
+      "Name": "nvstor",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\nvstor.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Plan 9 Redirector Driver",
+      "Name": "P9Rdr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\p9rdr.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Parallel port driver",
+      "Name": "Parport",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\parport.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Partition driver",
+      "Name": "partmgr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\partmgr.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "PassthroughParser",
+      "Name": "passthruparser",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\passthruparser.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "PCI Bus Driver",
+      "Name": "pci",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pci.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "pciide",
+      "Name": "pciide",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pciide.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "pcmcia",
+      "Name": "pcmcia",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pcmcia.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Performance Counters for Windows Driver",
+      "Name": "pcw",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pcw.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "pdc",
+      "Name": "pdc",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pdc.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "PEAUTH",
+      "Name": "PEAUTH",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\peauth.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "percsas2i",
+      "Name": "percsas2i",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\percsas2i.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "percsas3i",
+      "Name": "percsas3i",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\percsas3i.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Packet Monitor Driver",
+      "Name": "PktMon",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\PktMon.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Packet Monitor Export Driver",
+      "Name": "PktMonApi",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\PktMonApi.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Pluton Security Service",
+      "Name": "PlutonHeci",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\pluton-heci.inf_amd64_4a3082c89369deb3\\pluton-heci.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Pluton Service",
+      "Name": "PlutonHsp2",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\plutonhsp2.inf_amd64_c3407663fcc88c71\\PlutonHsp2.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft persistent memory disk driver",
+      "Name": "pmem",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pmem.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Memory Module Driver",
+      "Name": "PNPMEM",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pnpmem.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "portcfg",
+      "Name": "portcfg",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\portcfg.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "WAN Miniport (PPTP)",
+      "Name": "PptpMiniport",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\raspptp.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft PRM Driver",
+      "Name": "PRM",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\prm.inf_amd64_7c38475757a1f016\\PRM.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Processor Driver",
+      "Name": "Processor",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\processr.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "QoS Packet Scheduler",
+      "Name": "Psched",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pacer.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "pvhdparser",
+      "Name": "pvhdparser",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pvhdparser.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "pvscsi Storage Controller Driver",
+      "Name": "pvscsi",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\pvscsii.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "QWAVE driver",
+      "Name": "QWAVEdrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\qwavedrv.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Windows RAM Disk Driver",
+      "Name": "Ramdisk",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ramdisk.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Remote Access Auto Connection Driver",
+      "Name": "RasAcd",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\rasacd.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "WAN Miniport (IKEv2)",
+      "Name": "RasAgileVpn",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\AgileVpn.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "WAN Miniport (L2TP)",
+      "Name": "Rasl2tp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\rasl2tp.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Remote Access PPPOE Driver",
+      "Name": "RasPppoe",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\raspppoe.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "WAN Miniport (SSTP)",
+      "Name": "RasSstp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\rassstp.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Redirected Buffering Sub System",
+      "Name": "rdbss",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\rdbss.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Remote Desktop Device Redirector Bus Driver",
+      "Name": "rdpbus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\rdpbus.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Remote Desktop Device Redirector Driver",
+      "Name": "RDPDR",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\rdpdr.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ReadyBoost",
+      "Name": "rdyboost",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\rdyboost.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "ReFS",
+      "Name": "ReFS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ReFS.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ReFSv1",
+      "Name": "ReFSv1",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ReFSv1.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Bluetooth Device (RFCOMM Protocol TDI)",
+      "Name": "RFCOMM",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\rfcomm.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Resource Hub proxy driver",
+      "Name": "rhproxy",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\rhproxy.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ROG Keyboard",
+      "Name": "ROGKB",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\rogkb.inf_amd64_06b2ad96a4d5ed32\\ROGKB.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "ROG Mouse",
+      "Name": "ROGMS",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\rogms.inf_amd64_3662b6ec6533ed67\\ROGMS.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Link-Layer Topology Discovery Responder",
+      "Name": "rspndr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\rspndr.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "s3cap",
+      "Name": "s3cap",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vms3cap.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SBP-2 Transport/Protocol Bus Driver",
+      "Name": "sbp2port",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\sbp2port.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Smart card PnP Class Filter Driver",
+      "Name": "scfilter",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\scfilter.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Storage Class Memory Bus Driver",
+      "Name": "scmbus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\scmbus.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "sdbus",
+      "Name": "sdbus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\sdbus.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SoundWire HID Driver",
+      "Name": "SdcaHidInbox",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\sdcahid.inf_amd64_c10601764fa5eebb\\SdcaHid.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SoundWire Audio Multifunction Driver",
+      "Name": "SdcaMfdInbox",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\sdcamfd.inf_amd64_fc6ebc71164c1da2\\SdcaMfd.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SD Storage Port Driver",
+      "Name": "sdstor",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\sdstor.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Serial UART Support Library",
+      "Name": "SerCx",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\SerCx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Serial UART Support Library",
+      "Name": "SerCx2",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\SerCx2.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Serenum Filter Driver",
+      "Name": "Serenum",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\serenum.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Serial port driver",
+      "Name": "Serial",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\serial.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Serial Mouse Driver",
+      "Name": "sermouse",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\sermouse.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "High-Capacity Floppy Disk Drive",
+      "Name": "sfloppy",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\sfloppy.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SiSRaid2",
+      "Name": "SiSRaid2",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\SiSRaid2.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SiSRaid4",
+      "Name": "SiSRaid4",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\sisraid4.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SmartSAMD",
+      "Name": "SmartSAMD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\SmartSAMD.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "spaceparser",
+      "Name": "spaceparser",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\spaceparser.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Storage Spaces Driver",
+      "Name": "spaceport",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\spaceport.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Simple Peripheral Bus Support Library",
+      "Name": "SpbCx",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\SpbCx.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Server SMB 2.xxx Driver",
+      "Name": "srv2",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\srv2.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "srvnet",
+      "Name": "srvnet",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\srvnet.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "stexstor",
+      "Name": "stexstor",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\stexstor.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Standard SATA AHCI Driver",
+      "Name": "storahci",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\storahci.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Hyper-V Storage Accelerator",
+      "Name": "storflt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmstorfl.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Standard NVM Express Driver",
+      "Name": "stornvme",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\stornvme.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Storage QoS Filter Driver",
+      "Name": "storqosflt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\storqosflt.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Universal Flash Storage (UFS) Driver",
+      "Name": "storufs",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\storufs.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "storvsc",
+      "Name": "storvsc",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\storvsc.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "storvsp",
+      "Name": "storvsp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\storvsp.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Software Bus Driver",
+      "Name": "swenum",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\swenum.inf_amd64_8b9dd76f362e3ec6\\swenum.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "TAS2781 Service",
+      "Name": "TAS2781",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\TAS2xxx.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "TCP/IP Protocol Driver",
+      "Name": "Tcpip",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\tcpip.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "@todo.dll,-100;Microsoft IPv6 Protocol Driver",
+      "Name": "Tcpip6",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\tcpip.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "@%SystemRoot%\\System32\\drivers\\tcpipreg.sys,-10110,",
+      "Name": "tcpipreg",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\tcpipreg.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "NetIO Legacy TDI Support Driver",
+      "Name": "tdx",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\tdx.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Remote Desktop Input Driver",
+      "Name": "terminpt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\terminpt.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Thermal Filter Driver",
+      "Name": "ThermalFilter",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\c_thermal.inf_amd64_e0d493d14cb4dd11\\ThermalFilter.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "TPM",
+      "Name": "TPM",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\tpm.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Remote Desktop USB Hub Class Filter Driver",
+      "Name": "TsUsbFlt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\tsusbflt.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Remote Desktop Generic USB Device",
+      "Name": "TsUsbGD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\TsUsbGD.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Tunnel Miniport Adapter Driver",
+      "Name": "tunnel",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\tunnel.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB Attached SCSI (UAS) Driver",
+      "Name": "UASPStor",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\uaspstor.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB Connector Manager KMDF Class Extension",
+      "Name": "UcmCx0101",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\UcmCx.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "UCM-TCPCI KMDF Class Extension",
+      "Name": "UcmTcpciCx0101",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\UcmTcpciCx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "UCM-UCSI ACPI Client",
+      "Name": "UcmUcsiAcpiClient",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\UcmUcsiAcpiClient.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "UCM-UCSI KMDF Class Extension",
+      "Name": "UcmUcsiCx0101",
+      "PathName": "C:\\WINDOWS\\system32\\Drivers\\UcmUcsiCx.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "UCPD",
+      "Name": "UCPD",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\UCPD.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "USB Host Support Library",
+      "Name": "Ucx01000",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ucx01000.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "USB Device Emulation Support Library",
+      "Name": "UdeCx",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\udecx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "udfs",
+      "Name": "udfs",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\udfs.sys",
+      "StartMode": "Disabled",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft UEFI Driver",
+      "Name": "UEFI",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\uefi.inf_amd64_3da9b4f73a33895b\\UEFI.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "USB Function Class Extension",
+      "Name": "Ufx01000",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ufx01000.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB Chipidea Controller",
+      "Name": "UfxChipidea",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\ufxchipidea.inf_amd64_6e8bb2ed82835828\\UfxChipidea.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB Synopsys Controller",
+      "Name": "ufxsynopsys",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ufxsynopsys.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft UIO Mapper Driver Service",
+      "Name": "uiomap",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\uiomap.inf_amd64_16bca85dc6b65e2c\\uiomap.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "UMBus Enumerator Driver",
+      "Name": "umbus",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\umbus.inf_amd64_914dd46b4b013b1b\\umbus.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft UMPass Driver",
+      "Name": "UmPass",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\umpass.inf_amd64_06e016c9ffecbf73\\umpass.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "UnionFS",
+      "Name": "UnionFS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\UnionFS.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Chipidea USB Role-Switch Driver",
+      "Name": "UrsChipidea",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\urschipidea.inf_amd64_37fb14618bce547b\\urschipidea.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB Role-Switch Support Library",
+      "Name": "UrsCx01000",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\urscx01000.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Synopsys USB Role-Switch Driver",
+      "Name": "UrsSynopsys",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\urssynopsys.inf_amd64_ef0be23d0f063014\\urssynopsys.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Usb Platform Detection Driver",
+      "Name": "usb-platformdetection",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\usb-platformdetection.inf_amd64_0b9cf7319ab9c54a\\usb-platformdetection.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB4 Device Router Service",
+      "Name": "Usb4DeviceRouter",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\usb4devicerouter.inf_amd64_f6f45e312302d2df\\Usb4DeviceRouter.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "USB4 Host Router Service",
+      "Name": "Usb4HostRouter",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\usb4hostrouter.inf_amd64_7a94a6c59dc12f81\\Usb4HostRouter.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "USB Audio Driver (WDM)",
+      "Name": "usbaudio",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbaudio.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB Audio 2.0 Service",
+      "Name": "usbaudio2",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbaudio2.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft USB Generic Parent Driver",
+      "Name": "usbccgp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbccgp.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "eHome Infrared Receiver (USBCIR)",
+      "Name": "usbcir",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbcir.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft USB 2.0 Enhanced Host Controller Miniport Driver",
+      "Name": "usbehci",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbehci.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft USB Standard Hub Driver",
+      "Name": "usbhub",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbhub.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "SuperSpeed Hub",
+      "Name": "USBHUB3",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\UsbHub3.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft USB Open Host Controller Miniport Driver",
+      "Name": "usbohci",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbohci.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft USB PRINTER Class",
+      "Name": "usbprint",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbprint.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft USB Serial Driver",
+      "Name": "usbser",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbser.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB Mass Storage Driver",
+      "Name": "USBSTOR",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\USBSTOR.SYS",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft USB Universal Host Controller Miniport Driver",
+      "Name": "usbuhci",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\usbuhci.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "USB xHCI Compliant Host Controller",
+      "Name": "USBXHCI",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\USBXHCI.SYS",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Virtual Drive Enumerator",
+      "Name": "vdrvroot",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vdrvroot.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Driver Verifier Extension",
+      "Name": "VerifierExt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\VerifierExt.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Azure VFP Switch Filter Extension",
+      "Name": "VfpExt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vfpext.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "vhdmp",
+      "Name": "vhdmp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vhdmp.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "vhdparser",
+      "Name": "vhdparser",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vhdparser.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Virtual HID Framework (VHF) Driver",
+      "Name": "vhf",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vhf.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Vid",
+      "Name": "Vid",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Vid.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "VirtualRender",
+      "Name": "VirtualRender",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\vrd.inf_amd64_4dd0e6d66a75bb7e\\vrd.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Virtual Machine Bus",
+      "Name": "vmbus",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmbus.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "VMBusHID",
+      "Name": "VMBusHID",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\VMBusHID.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "vmbusproxy",
+      "Name": "vmbusproxy",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmbusproxy.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Virtual Machine Bus Provider",
+      "Name": "vmbusr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmbusr.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Hyper-V Guest Infrastructure Driver",
+      "Name": "vmgid",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmgid.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "VmSwitch NIC Proxy Driver",
+      "Name": "VMSNPXY",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\VmsProxyHNic.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "VmSwitch Protocol Driver",
+      "Name": "VMSP",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmswitch.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "VmSwitch Proxy Driver",
+      "Name": "VmsProxy",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\VmsProxy.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "VmSwitch Extensibility Filter",
+      "Name": "VMSVSF",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmswitch.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "VmSwitch Extensibility Protocol",
+      "Name": "VMSVSP",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmswitch.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Volume Manager Driver",
+      "Name": "volmgr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\volmgr.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Dynamic Volume Manager",
+      "Name": "volmgrx",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\volmgrx.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Volume Shadow Copy driver",
+      "Name": "volsnap",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\volsnap.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Volume driver",
+      "Name": "volume",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\volume.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Hyper-V Virtual PCI Bus",
+      "Name": "vpci",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vpci.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Hyper-V PCI Server",
+      "Name": "vpcivsp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vpcivsp.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "vsmraid",
+      "Name": "vsmraid",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vsmraid.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "VIA StorX Storage RAID Controller Windows Driver",
+      "Name": "VSTXRAID",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vstxraid.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Virtual Wireless Bus Driver",
+      "Name": "vwifibus",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\netvwifibus.inf_amd64_ab4e111fe8221178\\vwifibus.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Virtual WiFi Filter Driver",
+      "Name": "vwififlt",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vwififlt.sys",
+      "StartMode": "System",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Virtual WiFi Miniport Service",
+      "Name": "vwifimp",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\netvwifimp.inf_amd64_5b4e660dcf69b651\\vwifimp.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Wacom Serial Pen HID Driver",
+      "Name": "WacomPen",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wacompen.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Remote Access IP ARP Driver",
+      "Name": "wanarp",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\wanarp.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Remote Access IPv6 ARP Driver",
+      "Name": "wanarpv6",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\wanarp.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Windows Container Isolation",
+      "Name": "wcifs",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wcifs.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft WdAiNisDrv Driver",
+      "Name": "WdAiNisDrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wd\\WdAiNisDrv.sys",
+      "StartMode": "Disabled",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Defender Antivirus Boot Driver",
+      "Name": "WdBoot",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wd\\WdBoot.sys",
+      "StartMode": "Boot",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Kernel Mode Driver Frameworks service",
+      "Name": "Wdf01000",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Wdf01000.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Defender Antivirus Mini-Filter Driver",
+      "Name": "WdFilter",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wd\\WdFilter.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "WDI Driver Framework",
+      "Name": "wdiwifi",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\wdiwifi.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "WdmCompanionFilter",
+      "Name": "WdmCompanionFilter",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WdmCompanionFilter.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "wdm_usb",
+      "Name": "wdm_usb",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\usb2ser.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Defender Antivirus Network Inspection System Driver",
+      "Name": "WdNisDrv",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wd\\WdNisDrv.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "wesp",
+      "Name": "wesp",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wesp.sys",
+      "StartMode": "Boot",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "wespelam",
+      "Name": "wespelam",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wesp_elam.sys",
+      "StartMode": "Boot",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Windows Filtering Platform",
+      "Name": "WFPLWFS",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wfplwfs.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Wifi Network Adapter Class Extension",
+      "Name": "Wificx",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WifiCx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "WIMMount",
+      "Name": "WIMMount",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wimmount.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Accelerator Class Extension Driver",
+      "Name": "WinAccelCx0101",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WinAccelCx.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Windows Trusted Execution Environment Class Extension",
+      "Name": "WindowsTrustedRT",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WindowsTrustedRT.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Microsoft Windows Trusted Runtime Secure Service",
+      "Name": "WindowsTrustedRTProxy",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WindowsTrustedRTProxy.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Generic driver for I3C Target Devices",
+      "Name": "wini3ctarget",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\wini3ctarget.inf_amd64_c002dfdb9ee6b2d1\\wini3ctarget.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "WinMad Service",
+      "Name": "WinMad",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\winmad.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Windows NAT Driver",
+      "Name": "WinNat",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\winnat.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Generic driver for USB devices",
+      "Name": "WINUSB",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WinUSB.SYS",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "WinVerbs Service",
+      "Name": "WinVerbs",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\winverbs.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Microsoft Windows Management Interface for ACPI",
+      "Name": "WmiAcpi",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wmiacpi.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Windows Overlay File System Filter Driver",
+      "Name": "Wof",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\Wof.sys",
+      "StartMode": "Boot",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "WPD Upper Class Filter Driver",
+      "Name": "WpdUpFltr",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WpdUpFltr.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Winsock IFS Driver",
+      "Name": "ws2ifsl",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\ws2ifsl.sys",
+      "StartMode": "Disabled",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "wtd",
+      "Name": "wtd",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\wtd.sys",
+      "StartMode": "Auto",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "User Mode Driver Frameworks Platform Driver",
+      "Name": "WudfPf",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WudfPf.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "Windows Driver Foundation - User-mode Driver Framework Reflector",
+      "Name": "WUDFRd",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\WUDFRd.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "WUDFWpdMtp",
+      "Name": "WUDFWpdMtp",
+      "PathName": "C:\\WINDOWS\\system32\\DRIVERS\\WUDFRd.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "Xbox Game Input Protocol Driver",
+      "Name": "xboxgip",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\xboxgip.sys",
+      "StartMode": "Manual",
+      "State": "Stopped"
+    },
+    {
+      "DisplayName": "XINPUT HID Filter Driver",
+      "Name": "xinputhid",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\xinputhid.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "XVDD Port Driver",
+      "Name": "Xvdd",
+      "PathName": "C:\\WINDOWS\\system32\\DriverStore\\FileRepository\\xvdd.inf_amd64_d36bdcd849c03a79\\xvdd.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    },
+    {
+      "DisplayName": "VMSMP",
+      "Name": "VMSMP",
+      "PathName": "C:\\WINDOWS\\system32\\drivers\\vmswitch.sys",
+      "StartMode": "Manual",
+      "State": "Running"
+    }
+  ],
+  "Timestamp": "2026-12-25T18:23:51.8756286-07:00",
+  "VirtualizationBasedSecurityStatus": 2
+}

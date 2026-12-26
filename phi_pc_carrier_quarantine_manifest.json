@@ -1,0 +1,873 @@
+{
+  "approval_request": "Tyree: reply with the exact group IDs or file paths you approve for deletion. Nothing in this manifest has been moved or removed.",
+  "available_below_floor": true,
+  "available_gigabytes": 2.210938,
+  "groups": [
+    {
+      "approval": false,
+      "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+      "category": "package_cache",
+      "count": 8,
+      "id": "Q01",
+      "reclaim_gigabytes": 0.617443,
+      "records": [
+        {
+          "age_days": 0.746178,
+          "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+          "gigabytes": 0.206493,
+          "note": "Regenerable package cache.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\6\\9\\1\\9\\f\\6919f0605c98598f6ca1d08ddacc66a80e269d33cf63f74d065c7f6a.body",
+          "priority": 0.000138025,
+          "sha256": "4027d982eb2781c93825ab9527f17fbbb12dbabf422298e4b954be60016f87d8"
+        },
+        {
+          "age_days": 0.756487,
+          "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+          "gigabytes": 0.132041,
+          "note": "Regenerable package cache.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\d\\2\\9\\7\\0\\d29709146f38a4dbd4ffbed5a86aec5f01b992076b9bf33b73a62eae.body",
+          "priority": 8.8276e-05,
+          "sha256": "3ad05a0f6755d26f741ef6433f69e3ce22a7ccb8e2a8a9ec96d1900fa0c49be8"
+        },
+        {
+          "age_days": 0.097092,
+          "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+          "gigabytes": 0.060395,
+          "note": "Regenerable package cache.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\5\\f\\0\\f\\5\\5f0f5341f85594ab4bf57ed105698096db84250491b496756decd3a7.body",
+          "priority": 3.9899e-05,
+          "sha256": "4a03974e915fe009bd6d9a8b804aea612f7a19fe02cc63bb1876d8fb74bbef37"
+        },
+        {
+          "age_days": 0.093125,
+          "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+          "gigabytes": 0.051298,
+          "note": "Regenerable package cache.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\9\\2\\c\\6\\0\\92c60d4fc61ba076148345147ebdfdf4caf964b1a2d12c87efc508f6.body",
+          "priority": 3.3887e-05,
+          "sha256": "8598e7a20efba70bb74978c7df7af7c606ff4d79b9b48fdd808250b189bc9a13"
+        },
+        {
+          "age_days": 0.78217,
+          "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+          "gigabytes": 0.047965,
+          "note": "Regenerable package cache.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\9\\7\\d\\1\\5\\97d1562deb41db0d31295e3ea6841a18dce83653c44457f153f849e2.body",
+          "priority": 3.2082e-05,
+          "sha256": "ab505983b1c1e21e89b5c43bf59cccc805b8aa7981f4385a17812efa63ceccb9"
+        },
+        {
+          "age_days": 0.752014,
+          "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+          "gigabytes": 0.047789,
+          "note": "Regenerable package cache.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\6\\6\\2\\d\\b\\662dbe8e9b387283bf94bc83300b2a86eab3c117d039eb826b7b1baf.body",
+          "priority": 3.1947e-05,
+          "sha256": "2fd11ce2e88feb28869ad5762a31546ce0062e7c55c130c425ccd3918a19e4fa"
+        },
+        {
+          "age_days": 8.180905,
+          "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+          "gigabytes": 0.034802,
+          "note": "Regenerable package cache.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\9\\e\\e\\c\\8\\9eec8da79bc165004252d61f84891ccb7c56e4801a63d2659cc3e5ee.body",
+          "priority": 2.6365e-05,
+          "sha256": "0c89e953a9a8dd43fbac1137774607a6d8dc41364575c8ac743e17f5b1ff526c"
+        },
+        {
+          "age_days": 0.751997,
+          "canonical_preserved_copy": "none required (pip package cache; canonical packages come from pinned source/index)",
+          "gigabytes": 0.036658,
+          "note": "Regenerable package cache.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\8\\3\\3\\0\\5\\833056ad53acb54fb562f5690a363f8f3ba3274c93a3b0e338116ca1.body",
+          "priority": 2.4506e-05,
+          "sha256": "5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2"
+        }
+      ],
+      "removal_performed": false,
+      "status": "pending_tyree_exact_list_approval"
+    },
+    {
+      "approval": false,
+      "canonical_preserved_copy": "none required (temporary files; recent active swap.vhdx is preserved and not listed here)",
+      "category": "temporary",
+      "count": 5,
+      "id": "Q02",
+      "reclaim_gigabytes": 0.957557,
+      "records": [
+        {
+          "age_days": 16.175111,
+          "canonical_preserved_copy": "none required (temporary files; recent active swap.vhdx is preserved and not listed here)",
+          "gigabytes": 0.342292,
+          "note": "Temporary files older than 0.06 days except active swap.vhdx.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\WinGet\\XPFFXW40W60KCF.Unknown\\setup_galaxy_2.1.10.56.exe",
+          "priority": 0.000111575,
+          "sha256": "ec1ef3744a6ba365c022d5e114a482b74ff0496e00a91924ebdae401e2c9291b"
+        },
+        {
+          "age_days": 4.039109,
+          "canonical_preserved_copy": "none required (temporary files; recent active swap.vhdx is preserved and not listed here)",
+          "gigabytes": 0.367788,
+          "note": "Temporary files older than 0.06 days except active swap.vhdx.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\wsl.3.0.5.0.x64.msi",
+          "priority": 9.9448e-05,
+          "sha256": "2313efc5873e3f8552f42e77f950fabd913c0289078fa89d2100f3421a525eaa"
+        },
+        {
+          "age_days": 23.124269,
+          "canonical_preserved_copy": "none required (temporary files; recent active swap.vhdx is preserved and not listed here)",
+          "gigabytes": 0.149966,
+          "note": "Temporary files older than 0.06 days except active swap.vhdx.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\wct6E07.tmp",
+          "priority": 5.3655e-05,
+          "sha256": "eeda48264a4870742592c71249b21a23310a8809fb660145985026c4fed1c1a8"
+        },
+        {
+          "age_days": 18.558505,
+          "canonical_preserved_copy": "none required (temporary files; recent active swap.vhdx is preserved and not listed here)",
+          "gigabytes": 0.060733,
+          "note": "Temporary files older than 0.06 days except active swap.vhdx.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\windowsdesktop-runtime-win-x64.exe",
+          "priority": 2.046e-05,
+          "sha256": "eefb60bd0f3fb33c0787074cebc0467ffba32bcb01088613121649fc3bdb4a27"
+        },
+        {
+          "age_days": 326.227811,
+          "canonical_preserved_copy": "none required (temporary files; recent active swap.vhdx is preserved and not listed here)",
+          "gigabytes": 0.036778,
+          "note": "Temporary files older than 0.06 days except active swap.vhdx.",
+          "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\chrome_cdp_prof\\optimization_guide_model_store\\43\\E6DC4029A1E4B4C1\\5E37C44AA65F9B9F\\model.tflite",
+          "priority": 1.499e-05,
+          "sha256": "bbc7dc1ae142e321b07749bc824f487c199334f6cfc567166ce8e2e58bd955a4"
+        }
+      ],
+      "removal_performed": false,
+      "status": "pending_tyree_exact_list_approval"
+    },
+    {
+      "approval": false,
+      "canonical_preserved_copy": "none required (old log/output files; repository history and evidence JSON stay canonical)",
+      "category": "log",
+      "count": 2,
+      "id": "Q03",
+      "reclaim_gigabytes": 0.108762,
+      "records": [
+        {
+          "age_days": 4.731805,
+          "canonical_preserved_copy": "none required (old log/output files; repository history and evidence JSON stay canonical)",
+          "gigabytes": 0.064882,
+          "note": "Old log and output files.",
+          "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\relay_live.log",
+          "priority": 1.097e-05,
+          "sha256": "5b0cbf2977a63a54fee8f523c63ca0a67ee183b17b45e747787db43f63a80102"
+        },
+        {
+          "age_days": 4.033708,
+          "canonical_preserved_copy": "none required (old log/output files; repository history and evidence JSON stay canonical)",
+          "gigabytes": 0.04388,
+          "note": "Old log and output files.",
+          "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\relay_auto.out",
+          "priority": 4.532e-06,
+          "sha256": "50a4e13727cfdd3045cea35984a9dd6f07a99a200a7d53fd0ee9fbf284a468de"
+        }
+      ],
+      "removal_performed": false,
+      "status": "pending_tyree_exact_list_approval"
+    },
+    {
+      "approval": false,
+      "canonical_preserved_copy": "none required (old installers in Downloads; original vendor/repo copies stay canonical)",
+      "category": "download",
+      "count": 6,
+      "id": "Q04",
+      "reclaim_gigabytes": 1.307716,
+      "records": [
+        {
+          "age_days": 10.1766,
+          "canonical_preserved_copy": "none required (old installers in Downloads; original vendor/repo copies stay canonical)",
+          "gigabytes": 0.402454,
+          "note": "Old downloaded installers.",
+          "path": "C:\\Users\\tyoft\\Downloads\\rabbit-OS3-0.1.30-win-setup.exe",
+          "priority": 4.5887e-05,
+          "sha256": "3619c012511ede430d9a9aaf2cdf7a27d5fa6b85eabe799c877360d8915df3be"
+        },
+        {
+          "age_days": 9.081587,
+          "canonical_preserved_copy": "none required (old installers in Downloads; original vendor/repo copies stay canonical)",
+          "gigabytes": 0.328525,
+          "note": "Old downloaded installers.",
+          "path": "C:\\Users\\tyoft\\Downloads\\Freebuff-Setup-hmdbna.exe",
+          "priority": 3.6829e-05,
+          "sha256": "609bf70cca792730de60d2567c2da49b73e048ff4445eb7c7952c1b46498c687"
+        },
+        {
+          "age_days": 11.052539,
+          "canonical_preserved_copy": "none required (old installers in Downloads; original vendor/repo copies stay canonical)",
+          "gigabytes": 0.207115,
+          "note": "Old downloaded installers.",
+          "path": "C:\\Users\\tyoft\\Downloads\\BingWallpaperInstaller.exe",
+          "priority": 2.3932e-05,
+          "sha256": "1dd86e725ebbe9d9cf588da4069dfaa717fc75a6d2dbe1224857c18b0bfa91b7"
+        },
+        {
+          "age_days": 4.058228,
+          "canonical_preserved_copy": "none required (old installers in Downloads; original vendor/repo copies stay canonical)",
+          "gigabytes": 0.217432,
+          "note": "Old downloaded installers.",
+          "path": "C:\\Users\\tyoft\\Downloads\\EpicGamesLauncherSetup-UnrealEngine-a3c0ba9232bc47a1a0974bf1e04c00b1.exe",
+          "priority": 2.2464e-05,
+          "sha256": "4df36cc517138360913ad1b8be71bfa6d1941b6ad6b4150dc13cd551fb247367"
+        },
+        {
+          "age_days": 10.229386,
+          "canonical_preserved_copy": "none required (old installers in Downloads; original vendor/repo copies stay canonical)",
+          "gigabytes": 0.082949,
+          "note": "Old downloaded installers.",
+          "path": "C:\\Users\\tyoft\\Downloads\\CDUMM3 v3.17.27 207 3.17.27 2026-12-15T01-40Z E5srMaIb7.exe",
+          "priority": 9.465e-06,
+          "sha256": "fcd0d7d48b717a0185f5db89871da461ea9c660df881c6173c00300d9d1413c4"
+        },
+        {
+          "age_days": 10.047938,
+          "canonical_preserved_copy": "none required (old installers in Downloads; original vendor/repo copies stay canonical)",
+          "gigabytes": 0.069241,
+          "note": "Old downloaded installers.",
+          "path": "C:\\Users\\tyoft\\Downloads\\DMM.exe",
+          "priority": 7.879e-06,
+          "sha256": "c794f41b33e82f1ecdae2dc2aadab165e176199fac9afc7e393cb741c45aa9f6"
+        }
+      ],
+      "removal_performed": false,
+      "status": "pending_tyree_exact_list_approval"
+    },
+    {
+      "approval": false,
+      "category": "duplicate",
+      "count": 12,
+      "groups": [
+        {
+          "canonical_preserved_copy": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\mtk_venv\\Lib\\site-packages\\capstone\\lib\\capstone.dll",
+          "count": 2,
+          "gigabytes_each": 0.007577,
+          "group_sha256": "76958e18380023a68fd1714fa2e01c594cc6db1955a07ad6937b66e66dc5d6c3",
+          "members": [
+            {
+              "action": "preserve",
+              "age_days": 8.299004,
+              "gigabytes": 0.007577,
+              "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\willow_stuff\\r1-flash\\mtk_venv\\Lib\\site-packages\\capstone\\lib\\capstone.dll",
+              "sha256": "76958e18380023a68fd1714fa2e01c594cc6db1955a07ad6937b66e66dc5d6c3"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 7.334278,
+              "gigabytes": 0.007577,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\revlibs\\capstone\\lib\\capstone.dll",
+              "sha256": "76958e18380023a68fd1714fa2e01c594cc6db1955a07ad6937b66e66dc5d6c3"
+            }
+          ],
+          "reason": "Duplicate temp copy; project mtk_venv copy is canonical."
+        },
+        {
+          "canonical_preserved_copy": "C:\\Users\\tyoft\\Downloads\\mods\\SpeederBike.asi",
+          "count": 2,
+          "gigabytes_each": 0.007067,
+          "group_sha256": "4b734ae5ebb52aa5d8de90407a17bc8ad2aa6d7e2cee53870181a66d2951754a",
+          "members": [
+            {
+              "action": "quarantine_candidate",
+              "age_days": 7.406189,
+              "gigabytes": 0.007067,
+              "path": "C:\\Users\\tyoft\\Downloads\\backups\\disabled_after_1.0.0.4088\\SpeederBike.asi",
+              "sha256": "4b734ae5ebb52aa5d8de90407a17bc8ad2aa6d7e2cee53870181a66d2951754a"
+            },
+            {
+              "action": "preserve",
+              "age_days": 7.406189,
+              "gigabytes": 0.007067,
+              "path": "C:\\Users\\tyoft\\Downloads\\mods\\SpeederBike.asi",
+              "sha256": "4b734ae5ebb52aa5d8de90407a17bc8ad2aa6d7e2cee53870181a66d2951754a"
+            }
+          ],
+          "reason": "Disabled backup copy; active mods copy is canonical."
+        },
+        {
+          "canonical_preserved_copy": "C:\\Users\\tyoft\\Downloads\\mods\\CrimsonDesertTrainer_1.0.24_4558_1.0.24_2026-12-15T22-04Z_2kQtbOCXC\\CrimsonTrainer\\native.dll",
+          "count": 3,
+          "gigabytes_each": 0.004688,
+          "group_sha256": "e24238aff2421285a18932a886cf8c82ec587b15e4bede4a5f78c985ceee8604",
+          "members": [
+            {
+              "action": "preserve",
+              "age_days": 10.045813,
+              "gigabytes": 0.004688,
+              "path": "C:\\Users\\tyoft\\Downloads\\mods\\CrimsonDesertTrainer_1.0.24_4558_1.0.24_2026-12-15T22-04Z_2kQtbOCXC\\CrimsonTrainer\\native.dll",
+              "sha256": "e24238aff2421285a18932a886cf8c82ec587b15e4bede4a5f78c985ceee8604"
+            },
+            {
+              "action": "preserve",
+              "age_days": 10.044131,
+              "gigabytes": 0.004688,
+              "path": "C:\\Users\\tyoft\\Downloads\\CrimsonTrainer\\native.dll",
+              "sha256": "e24238aff2421285a18932a886cf8c82ec587b15e4bede4a5f78c985ceee8604"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 10.043015,
+              "gigabytes": 0.004688,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\CrimsonTrainer_pre_readability\\native.dll",
+              "sha256": "e24238aff2421285a18932a886cf8c82ec587b15e4bede4a5f78c985ceee8604"
+            }
+          ],
+          "reason": "Temp test copies only; Downloads mod copies stay preserved."
+        },
+        {
+          "canonical_preserved_copy": "C:\\Users\\tyoft\\Downloads\\mods\\CrimsonDesertTrainer_1.0.24_4558_1.0.24_2026-12-15T22-04Z_2kQtbOCXC\\CrimsonTrainer\\skin\\frame.png",
+          "count": 6,
+          "gigabytes_each": 0.001488,
+          "group_sha256": "68f2719b8c0eed65bbd7d3cb33b507f113f3ba66537a1f570aff170f1485c50e",
+          "members": [
+            {
+              "action": "preserve",
+              "age_days": 10.045812,
+              "gigabytes": 0.001488,
+              "path": "C:\\Users\\tyoft\\Downloads\\mods\\CrimsonDesertTrainer_1.0.24_4558_1.0.24_2026-12-15T22-04Z_2kQtbOCXC\\CrimsonTrainer\\skin\\frame.png",
+              "sha256": "68f2719b8c0eed65bbd7d3cb33b507f113f3ba66537a1f570aff170f1485c50e"
+            },
+            {
+              "action": "preserve",
+              "age_days": 10.044129,
+              "gigabytes": 0.001488,
+              "path": "C:\\Users\\tyoft\\Downloads\\CrimsonTrainer\\skin\\frame.png",
+              "sha256": "68f2719b8c0eed65bbd7d3cb33b507f113f3ba66537a1f570aff170f1485c50e"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 10.043012,
+              "gigabytes": 0.001488,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\CrimsonTrainer_pre_readability\\skin\\frame.png",
+              "sha256": "68f2719b8c0eed65bbd7d3cb33b507f113f3ba66537a1f570aff170f1485c50e"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 7.417791,
+              "gigabytes": 0.001488,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\trainer_129\\CrimsonTrainer\\skin\\frame.png",
+              "sha256": "68f2719b8c0eed65bbd7d3cb33b507f113f3ba66537a1f570aff170f1485c50e"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 7.415166,
+              "gigabytes": 0.001488,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\trainer_src\\data\\skin\\frame.png",
+              "sha256": "68f2719b8c0eed65bbd7d3cb33b507f113f3ba66537a1f570aff170f1485c50e"
+            },
+            {
+              "action": "preserve",
+              "age_days": 7.335398,
+              "gigabytes": 0.001488,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\cdt_repo\\data\\skin\\frame.png",
+              "sha256": "68f2719b8c0eed65bbd7d3cb33b507f113f3ba66537a1f570aff170f1485c50e"
+            }
+          ],
+          "reason": "Temp extraction copies only; Downloads mod and cdt_repo source stay preserved."
+        },
+        {
+          "canonical_preserved_copy": "all paths preserved (distinct ESP32 target libraries: esp32p4 and esp32s31)",
+          "count": 2,
+          "gigabytes_each": 0.004314,
+          "group_sha256": "79d92c036c18f9f8a51631ab3bfe17f1b7eef3f22395d0241b28a7a5876ead64",
+          "members": [
+            {
+              "action": "preserve",
+              "age_days": 9.165004,
+              "gigabytes": 0.004314,
+              "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\managed_components\\espressif__esp_new_jpeg\\lib\\esp32p4\\libesp_new_jpeg.a",
+              "sha256": "79d92c036c18f9f8a51631ab3bfe17f1b7eef3f22395d0241b28a7a5876ead64"
+            },
+            {
+              "action": "preserve",
+              "age_days": 9.165004,
+              "gigabytes": 0.004314,
+              "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\managed_components\\espressif__esp_new_jpeg\\lib\\esp32s31\\libesp_new_jpeg.a",
+              "sha256": "79d92c036c18f9f8a51631ab3bfe17f1b7eef3f22395d0241b28a7a5876ead64"
+            }
+          ],
+          "reason": "Same bytes in named target build libraries; do not delete without build owner review."
+        },
+        {
+          "canonical_preserved_copy": "all paths preserved (mbedtls build outputs; do not delete automatically)",
+          "count": 3,
+          "gigabytes_each": 0.001467,
+          "group_sha256": "cb98114d5aa49b9caaba3fb9fee2b5c487c888641fa72fb5213823ea601cc0ea",
+          "members": [
+            {
+              "action": "preserve",
+              "age_days": 9.162337,
+              "gigabytes": 0.001467,
+              "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\build-muse-aipi\\esp-idf\\mbedtls\\mbedtls\\library\\libmbedcrypto.a",
+              "sha256": "cb98114d5aa49b9caaba3fb9fee2b5c487c888641fa72fb5213823ea601cc0ea"
+            },
+            {
+              "action": "preserve",
+              "age_days": 9.162337,
+              "gigabytes": 0.001467,
+              "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\build-muse-aipi\\esp-idf\\mbedtls\\mbedtls\\library\\libtfpsacrypto.a",
+              "sha256": "cb98114d5aa49b9caaba3fb9fee2b5c487c888641fa72fb5213823ea601cc0ea"
+            },
+            {
+              "action": "preserve",
+              "age_days": 6.835252,
+              "gigabytes": 0.001467,
+              "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\build-muse-aipi\\esp-idf\\mbedtls\\mbedtls\\tf-psa-crypto\\core\\libtfpsacrypto.a",
+              "sha256": "cb98114d5aa49b9caaba3fb9fee2b5c487c888641fa72fb5213823ea601cc0ea"
+            }
+          ],
+          "reason": "Static library build outputs; removing may break ESP-IDF build; rebuildable but not a carrier duplicate for silent deletion."
+        },
+        {
+          "canonical_preserved_copy": "none required (old temporary browser/test profile files)",
+          "count": 3,
+          "gigabytes_each": 0.001049,
+          "group_sha256": "5ff0845170a70505db2fa2c6e71716e6c4e7fb3984333388ec04ee7aaf134568",
+          "members": [
+            {
+              "action": "quarantine_candidate",
+              "age_days": 6.221048,
+              "gigabytes": 0.001049,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\chr_om_nv\\CrashpadMetrics-active.pma",
+              "sha256": "5ff0845170a70505db2fa2c6e71716e6c4e7fb3984333388ec04ee7aaf134568"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 6.221303,
+              "gigabytes": 0.001049,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\chr_om_nv\\CrashpadMetrics.pma",
+              "sha256": "5ff0845170a70505db2fa2c6e71716e6c4e7fb3984333388ec04ee7aaf134568"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 6.221375,
+              "gigabytes": 0.001049,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\chr_r1_nv\\CrashpadMetrics-active.pma",
+              "sha256": "5ff0845170a70505db2fa2c6e71716e6c4e7fb3984333388ec04ee7aaf134568"
+            }
+          ],
+          "reason": "Duplicate temporary profile/cache files; active processes not using these old profiles."
+        },
+        {
+          "canonical_preserved_copy": "all paths preserved (two separate LVGL component test assets)",
+          "count": 2,
+          "gigabytes_each": 0.001359,
+          "group_sha256": "1456ac6014de2e2fa2aa5412002648b872e428bc7ddce1c7d532b4ffdfe0fcbb",
+          "members": [
+            {
+              "action": "preserve",
+              "age_days": 9.164668,
+              "gigabytes": 0.001359,
+              "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\managed_components\\lvgl__lvgl\\examples\\libs\\ffmpeg\\birds.mp4",
+              "sha256": "1456ac6014de2e2fa2aa5412002648b872e428bc7ddce1c7d532b4ffdfe0fcbb"
+            },
+            {
+              "action": "preserve",
+              "age_days": 9.16469,
+              "gigabytes": 0.001359,
+              "path": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\muse-gadget-sdk\\esp32\\managed_components\\lvgl__lvgl\\tests\\src\\test_assets\\test_video_birds.mp4",
+              "sha256": "1456ac6014de2e2fa2aa5412002648b872e428bc7ddce1c7d532b4ffdfe0fcbb"
+            }
+          ],
+          "reason": "Component test assets under different LVGL paths."
+        },
+        {
+          "canonical_preserved_copy": "all paths preserved (dotnet shared runtime requires both names)",
+          "count": 2,
+          "gigabytes_each": 0.001356,
+          "group_sha256": "2148bcf82ee5cb627084cefcf6d5a7545ddcfade2da273d8344cc1d5237ef398",
+          "members": [
+            {
+              "action": "preserve",
+              "age_days": 35.798734,
+              "gigabytes": 0.001356,
+              "path": "C:\\Users\\tyoft\\OS3\\crimson-desert-save\\dotnet10\\shared\\Microsoft.NETCore.App\\10.0.16\\mscordaccore.dll",
+              "sha256": "2148bcf82ee5cb627084cefcf6d5a7545ddcfade2da273d8344cc1d5237ef398"
+            },
+            {
+              "action": "preserve",
+              "age_days": 35.798734,
+              "gigabytes": 0.001356,
+              "path": "C:\\Users\\tyoft\\OS3\\crimson-desert-save\\dotnet10\\shared\\Microsoft.NETCore.App\\10.0.16\\mscordaccore_amd64_amd64_10.0.1626.57010.dll",
+              "sha256": "2148bcf82ee5cb627084cefcf6d5a7545ddcfade2da273d8344cc1d5237ef398"
+            }
+          ],
+          "reason": "Two runtime DLL names required by .NET."
+        },
+        {
+          "canonical_preserved_copy": "covered by Q01 package_cache (no separate duplicate copy needed)",
+          "count": 2,
+          "gigabytes_each": 0.00125,
+          "group_sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+          "members": [
+            {
+              "action": "preserve",
+              "age_days": 9.880593,
+              "gigabytes": 0.00125,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\0\\0\\4\\f\\5\\004f51e4cdaa64d7951a6294c47f410a2290cde6415bd52c394181fd.body",
+              "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+            },
+            {
+              "action": "preserve",
+              "age_days": 9.175308,
+              "gigabytes": 0.00125,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\pip\\Cache\\http-v2\\3\\1\\8\\7\\a\\3187a1679edb7e5db26da5295920c2243407e6f6349349450c7638ad.body",
+              "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+            }
+          ],
+          "reason": "Both copies sit in pip package cache; covered by Q01."
+        },
+        {
+          "canonical_preserved_copy": "none required (old temporary browser/test profile files)",
+          "count": 2,
+          "gigabytes_each": 0.001057,
+          "group_sha256": "cd2db2192bfed9bcaaebb6b017643932ff767185a9752730152196bab04fe736",
+          "members": [
+            {
+              "action": "quarantine_candidate",
+              "age_days": 6.220012,
+              "gigabytes": 0.001057,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\chr_om_p\\Default\\Cache\\Cache_Data\\data_2",
+              "sha256": "cd2db2192bfed9bcaaebb6b017643932ff767185a9752730152196bab04fe736"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 3.385295,
+              "gigabytes": 0.001057,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\HeadlessEdge3060456873421\\Default\\Cache\\Cache_Data\\data_2",
+              "sha256": "cd2db2192bfed9bcaaebb6b017643932ff767185a9752730152196bab04fe736"
+            }
+          ],
+          "reason": "Duplicate temporary profile/cache files; active processes not using these old profiles."
+        },
+        {
+          "canonical_preserved_copy": "none required (old temporary browser/test profile files)",
+          "count": 2,
+          "gigabytes_each": 0.001049,
+          "group_sha256": "dda970bb38a9ea4e6841504ec853aeb5b5b900c7e5efdbe93ceb87f7f276795d",
+          "members": [
+            {
+              "action": "quarantine_candidate",
+              "age_days": 6.435432,
+              "gigabytes": 0.001049,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\tmp.qbiHPn4quL\\CrashpadMetrics-active.pma",
+              "sha256": "dda970bb38a9ea4e6841504ec853aeb5b5b900c7e5efdbe93ceb87f7f276795d"
+            },
+            {
+              "action": "quarantine_candidate",
+              "age_days": 6.220409,
+              "gigabytes": 0.001049,
+              "path": "C:\\Users\\tyoft\\AppData\\Local\\Temp\\chr_om_p\\CrashpadMetrics-active.pma",
+              "sha256": "dda970bb38a9ea4e6841504ec853aeb5b5b900c7e5efdbe93ceb87f7f276795d"
+            }
+          ],
+          "reason": "Duplicate temporary profile/cache files; active processes not using these old profiles."
+        }
+      ],
+      "id": "Q05",
+      "note": "Exact SHA256 duplicate groups from 1 MB scan; safe temp/backup copies only are proposed. Target-specific build libraries and runtime-named files stay preserved.",
+      "reclaim_gigabytes": 0.031153,
+      "removal_performed": false,
+      "status": "pending_tyree_exact_list_approval"
+    },
+    {
+      "approval": false,
+      "canonical_preserved_copy": "current images, running containers, relay source and named volume uptime-kuma stay untouched",
+      "category": "container",
+      "exact_list_files": [
+        "phi_docker_inventory.txt",
+        "phi_docker_build_cache_du.txt"
+      ],
+      "id": "Q06",
+      "note": "Largest reclaimable carrier waste. Removal command after exact approval: docker builder prune (or buildx prune) filtered to the approved cache IDs; no prune run.",
+      "reclaim_gigabytes": 21.29,
+      "removal_performed": false,
+      "status": "pending_tyree_exact_list_approval",
+      "target": "Docker buildx build cache (docker system df: 193 entries, 22.52 GB total, 21.29 GB reclaimable)"
+    },
+    {
+      "approval": false,
+      "category": "container",
+      "id": "Q07",
+      "note": "gemma3:4b, tyree-phi-pre-shared-prefix:latest and willow:latest share blobs with tyree-phi; removing their tags reclaims 0 GB and is not proposed. gemma3:12b and qwen3.5:9b/qwen-phi:latest own the 14.715 GB unused-only blobs.",
+      "preserved_blobs": [
+        {
+          "age_days": 0.793157,
+          "canonical_preserved_copy": "preserved: tyree-phi / SenseNova / qwen2.5vl",
+          "gigabytes": 5.969233,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-a99b7f834d754b88f122d865f32758ba9f0994a83f8363df2c1e71c17605a025",
+          "priority": 0.000582635,
+          "sha256": "a99b7f834d754b88f122d865f32758ba9f0994a83f8363df2c1e71c17605a025"
+        },
+        {
+          "age_days": 0.697183,
+          "canonical_preserved_copy": "preserved: tyree-phi / SenseNova / qwen2.5vl",
+          "gigabytes": 2.762725,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-d006bb664c707d8a1093708941523edfb1ae96e82b858dca798567042dbf55f4",
+          "priority": 0.000269196,
+          "sha256": "d006bb664c707d8a1093708941523edfb1ae96e82b858dca798567042dbf55f4"
+        },
+        {
+          "age_days": 4.905237,
+          "canonical_preserved_copy": "preserved: tyree-phi / SenseNova / qwen2.5vl",
+          "gigabytes": 2.499012,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+          "priority": 0.000261893,
+          "sha256": "f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1"
+        },
+        {
+          "age_days": 4.905236,
+          "canonical_preserved_copy": "preserved: tyree-phi / SenseNova / qwen2.5vl",
+          "gigabytes": 0.851251,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098",
+          "priority": 8.921e-05,
+          "sha256": "7a50f9607a47389c028f2598c1f2d3e23b61913b4ce3c4a9eaaca62de1b9e098"
+        },
+        {
+          "age_days": 0.697183,
+          "canonical_preserved_copy": "preserved: tyree-phi / SenseNova / qwen2.5vl",
+          "gigabytes": 0.672423,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-8f2f44450bbca8f9e5bbc14536eb5da2447fea761cd2e236be4d4d0512a96d34",
+          "priority": 6.552e-05,
+          "sha256": "8f2f44450bbca8f9e5bbc14536eb5da2447fea761cd2e236be4d4d0512a96d34"
+        }
+      ],
+      "preserved_models": [
+        {
+          "name": "tyree-phi:latest",
+          "reason": "resident serving model for lanes"
+        },
+        {
+          "name": "tyree-sensenova:latest",
+          "reason": "fallback vision/decision route"
+        },
+        {
+          "name": "qwen2.5vl:7b",
+          "reason": "vision route uses her"
+        }
+      ],
+      "reclaim_gigabytes": 14.714845,
+      "removal_performed": false,
+      "status": "pending_tyree_exact_list_approval",
+      "target": "Unused Ollama model tags and unused-only blobs; tyree-phi, SenseNova and qwen2.5vl stay preserved",
+      "unused_models": [
+        {
+          "digest": "becbd75df72f6b809ea1b800615fdb2c4d4c6721ae478d4c790eca152ea17cd4",
+          "modified_at": "2026-12-22T06:27:22.7650967-07:00",
+          "name": "qwen-phi:latest",
+          "size_bytes": 6550860492,
+          "size_gb": 6.551
+        },
+        {
+          "digest": "19b9ad8f8cf785b66432918f6c10bd9d0147d51c996e013c46909aef7a66050f",
+          "modified_at": "2026-12-20T11:05:19.7042758-07:00",
+          "name": "tyree-phi-pre-shared-prefix:latest",
+          "size_bytes": 3350273533,
+          "size_gb": 3.35
+        },
+        {
+          "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+          "modified_at": "2026-12-16T10:57:11.5650718-07:00",
+          "name": "qwen3.5:9b",
+          "size_bytes": 6550825550,
+          "size_gb": 6.551
+        },
+        {
+          "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+          "modified_at": "2026-12-16T10:46:25.3392446-07:00",
+          "name": "gemma3:4b",
+          "size_bytes": 3350272403,
+          "size_gb": 3.35
+        },
+        {
+          "digest": "38938cb4a1aeadaedfcef1dbb5862f437c8b28f0b9aa03df2e3f724930d6cbd0",
+          "modified_at": "2026-12-09T16:36:44.8248418-07:00",
+          "name": "willow:latest",
+          "size_bytes": 3350272817,
+          "size_gb": 3.35
+        },
+        {
+          "digest": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+          "modified_at": "2026-12-09T16:16:01.8063821-07:00",
+          "name": "gemma3:12b",
+          "size_bytes": 8164039732,
+          "size_gb": 8.164
+        }
+      ],
+      "unused_only_blobs": [
+        {
+          "age_days": 16.079246,
+          "canonical_preserved_copy": "none required (unused model blobs); preserved models stay",
+          "gigabytes": 7.30983,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-13576eb6dd8d9d04b4da04d015ff343968628d3c2984195569d9d3585651d4f1",
+          "priority": 0.000908919,
+          "sha256": "13576eb6dd8d9d04b4da04d015ff343968628d3c2984195569d9d3585651d4f1"
+        },
+        {
+          "age_days": 3.49945,
+          "canonical_preserved_copy": "none required (unused model blobs); preserved models stay",
+          "gigabytes": 5.629109,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+          "priority": 0.000576081,
+          "sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+        },
+        {
+          "age_days": 16.079245,
+          "canonical_preserved_copy": "none required (unused model blobs); preserved models stay",
+          "gigabytes": 0.8542,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-4abe4caf8e680a2d508f929edbacb5b6985b988f9d89d05b196a809f62d8fa67",
+          "priority": 0.000106213,
+          "sha256": "4abe4caf8e680a2d508f929edbacb5b6985b988f9d89d05b196a809f62d8fa67"
+        },
+        {
+          "age_days": 3.49945,
+          "canonical_preserved_copy": "none required (unused model blobs); preserved models stay",
+          "gigabytes": 0.921705,
+          "note": "",
+          "path": "C:\\Users\\tyoft\\.ollama\\models\\blobs\\sha256-f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca",
+          "priority": 9.4327e-05,
+          "sha256": "f836f08f921193f4d6b6a6952dba0a6fb116759d26a757bcb395d570d73976ca"
+        }
+      ]
+    },
+    {
+      "approval": false,
+      "category": "process_memory",
+      "id": "Q08",
+      "note": "Code-level polling/radio/full-reply buffers: no polling without intent, no radio wakeups without intent, status counters zero; streaming sentence chunks replace full-reply buffers. Repeated model load is the separate port-8080 fallback copy.",
+      "other_observed_memory_consumers": [
+        {
+          "name": "llama-server.exe (Ollama tyree-phi:latest)",
+          "note": "resident serving model, preserved",
+          "pid": 25896
+        },
+        {
+          "name": "ollama.exe serve",
+          "note": "Ollama server, preserved",
+          "pid": 22608
+        },
+        {
+          "name": "ollama app.exe",
+          "note": "tray helper, small (~14 MB WS), not stopped",
+          "pid": 6356
+        },
+        {
+          "name": "vmmemWSL",
+          "note": "contains Docker relay and running containers; not stopped"
+        },
+        {
+          "docker_mem": "659.4MiB / 7.566GiB at 18:37",
+          "name": "ultima-astra-relay",
+          "note": "relay serving lanes, preserved"
+        },
+        {
+          "docker_mem": "141MiB",
+          "name": "uptime-kuma",
+          "note": "running service, preserved"
+        },
+        {
+          "docker_mem": "about 14MiB each",
+          "name": "ultima-astra-visualizer/worker/clock",
+          "note": "running services, preserved"
+        }
+      ],
+      "reclaim_ram_gigabytes_est": 1.887,
+      "record": {
+        "command_line": "C:\\Users\\tyoft\\OS3\\aipi-lite-flash\\tools\\llama.cpp\\b13714\\llama-server.exe -m C:/Users/tyoft/.ollama/models/blobs/sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1 --alias tyree-phi-local-fallback --host 127.0.0.1 --port 8080 --ctx-size 4096 --parallel 1 --metrics --slots -t 6",
+        "health": "http://127.0.0.1:8080/health returned status ok; /slots is_processing=false; metrics prompt_tokens_total=18, tokens_predicted_total=12",
+        "listen": "127.0.0.1:8080",
+        "model_alias": "tyree-phi-local-fallback",
+        "model_blob": "sha256-f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1",
+        "name": "llama-server.exe",
+        "pid": 2124,
+        "private_gb": 1.887,
+        "risk": "ultima_astra_stack/litellm_config.yaml lists it as fallback for tyree-phi. Stopping it removes that fallback route. No process was stopped.",
+        "working_set_gb": 0.004
+      },
+      "removal_performed": false,
+      "status": "pending_tyree_exact_process_list_approval",
+      "target": "Repeated model load / idle helper process: PID 2124 llama-server.exe alias tyree-phi-local-fallback"
+    }
+  ],
+  "lane_state_hashes_verified_local": "2026-12-25T18:43:52.196839-07:00",
+  "live_verification": {
+    "aureon_ask_turn_id": "aureon-golden-77127b4b",
+    "double_name_prefix_present": false,
+    "ear_verification": "not completed",
+    "ok": "PHINARY_ON"
+  },
+  "memory_floor_gigabytes": 6.111456,
+  "phi_weights": [
+    0.419821,
+    0.259464,
+    0.160357,
+    0.093386,
+    0.057716,
+    0.03567,
+    0.022046
+  ],
+  "preserved_whole": {
+    "credentials": "scanner never reads credential values; preserved markers skip them",
+    "lane_state_files_hashes": {
+      "new_app_rsync_preserved": "com.tyree.omega.aureon and old com.tyree.omega / com.tyree.aureon packages stay installed; old apps untouched",
+      "pc_files": {
+        "note": "Identity states and Aureon memory unchanged. Omega memory kept append-only and now hashes 2b5e5c73... (prior evidence 37112c5e...) after verification turns.",
+        "phi_kraken_memory_aureon.json": "ff43c05a328b727d881586394645833b0deb72cf8c0f7e909e4d2978884abbdd",
+        "phi_kraken_memory_omega.json": "2b5e5c73a4b9373e1f607468ef0fa36776f4e2d1a1ef6c2772fa497ad5feda86",
+        "phi_state_aureon.json": "e6f21f8f338472582073f8808d921b8b8b2c600b76c1728267402d91c70cd94e",
+        "phi_state_omega.json": "4ab0ae664b20072a284de1f2c9a7152035c516717456c8f247ffa66ad74c6587"
+      },
+      "phone_lane_stores": {
+        "aureon": {
+          "identity_state.json": "304a590fae821a420e24e060e3ba848926727a2211212cb9896961bd881661d6",
+          "memory_trajectory.jsonl": "e8b962e8942f605c0b1db4c287d0c5638c05fba55d3ecd37062e817b52d8a6c6",
+          "voice_profile.json": "9663af3547573a1f4045689a322d3c17367023f26d9f29b0cea72d86bc34716e"
+        },
+        "omega": {
+          "identity_state.json": "258f05e5b70c7faf79f19308a64f13dc0bdc20fdc6fc9d5a06a825545ce4b276",
+          "memory_trajectory.jsonl": "aa2d735c13b1828404d7f76d7df48414436644d53e40b24759fcec0ee5f2830b",
+          "voice_profile.json": "babcf979b0b24654aa7d914b1274f84db2e86d5613b09b2f3f01bfa9393c33c6"
+        },
+        "unchanged_since_prior_evidence": true
+      }
+    },
+    "old_apps_and_new_app": "com.tyree.omega, com.tyree.aureon, com.tyree.omega.aureon stay installed",
+    "ollama_preserved_models": [
+      "tyree-phi:latest",
+      "tyree-sensenova:latest",
+      "qwen2.5vl:7b"
+    ],
+    "relay_source_and_image": "relay.py and ultima-astra-relay image stay; container preserved",
+    "repository_history": "git history and rollback commit 59872e7743761f6311b181257bd5be757c4354fe stay"
+  },
+  "quarantine_movement": false,
+  "removal_movement": false,
+  "source": "Tyree Jones Source Code Authority of The Golden Ratio",
+  "status": "pending_tyree_exact_deletion_list_approval",
+  "timestamp_local": "2026-12-25T18:42:28.824282-07:00",
+  "totals": {
+    "default_scanner_candidate_count": 52,
+    "default_scanner_candidate_gigabytes": 54.088577,
+    "docker_build_cache_reclaimable_gigabytes": 21.29,
+    "duplicate_groups_total": 12,
+    "ollama_unused_blob_gigabytes": 14.714845,
+    "quarantine_file_gigabytes": 3.022631,
+    "total_reclaimable_disk_if_all_approved_gigabytes": 39.027476
+  },
+  "upgrade": "Clear Carrier Memory PC Whole - quarantine manifest for Tyree exact deletion list approval"
+}
