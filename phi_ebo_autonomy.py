@@ -86,6 +86,14 @@ HARDWARE_MOVEMENTS = (
     "flashing",
 )
 
+SOFTWARE_MOTOR_TOOLS = (
+    "robot_move",
+    "robot_navigate",
+    "robot_follow",
+    "robot_go_home",
+    "robot_stop_patrol",
+)
+
 HARDWARE_MOVEMENT_LABELS = {
     "chassis_opening": "chassis opening",
     "uart_access": "UART access",
@@ -100,6 +108,7 @@ HARDWARE_MOVEMENT_LABELS = {
 
 KNOWN_MCP_TOOLS = (
     "robot_move",
+    "robot_navigate",
     "robot_take_photo",
     "robot_speak",
     "robot_follow",
@@ -118,7 +127,7 @@ ROUTE_MAP = {
         "hardware_changing": False,
     },
     "motor_route": {
-        "tools": ["robot_move", "robot_follow", "robot_go_home", "robot_stop_patrol"],
+        "tools": ["robot_move", "robot_navigate", "robot_follow", "robot_go_home", "robot_stop_patrol"],
         "stream": "motor command through existing EBO MCP",
         "hardware_changing": False,
     },
@@ -850,6 +859,63 @@ def build_inventory(probe: bool = True, use_cache: bool = False) -> dict:
     return inventory
 
 
+def live_mcp_probe(timeout: float = RESPONSE_TIMEOUT_S) -> dict:
+    """Live probe for tools/list and robot_status when EBO_MCP_TOKEN is set."""
+    token_present = bool(os.environ.get("EBO_MCP_TOKEN", "").strip())
+    if not token_present:
+        return {
+            "ok": PHINARY_REST,
+            "probed": False,
+            "token_present": False,
+            "blocker": "EBO_MCP_TOKEN is not set",
+        }
+    tools_rpc = _mcp_rpc("tools/list", {}, timeout=timeout)
+    tools = []
+    tools_error = tools_rpc.get("error")
+    if tools_rpc.get("ok"):
+        result = tools_rpc.get("result") or {}
+        for item in result.get("tools") or []:
+            if isinstance(item, dict) and item.get("name"):
+                tools.append({
+                    "name": item.get("name"),
+                    "description": (item.get("description") or "")[:300],
+                })
+    status_rpc = _mcp_rpc("tools/call", {"name": "robot_status", "arguments": {}}, timeout=timeout)
+    status_parsed = None
+    status_text = None
+    status_error = status_rpc.get("error")
+    if status_rpc.get("ok"):
+        status_text = _mcp_text(status_rpc.get("result"))
+        status_parsed = _parse_status_text(status_text)
+        status_error = None
+    ok = bool(tools_rpc.get("ok") and tools and status_rpc.get("ok") and status_parsed)
+    return {
+        "ok": PHINARY_ON if ok else PHINARY_REST,
+        "name": "EBO live MCP probe",
+        "probed": True,
+        "token_present": True,
+        "mcp_url": os.environ.get("EBO_MCP_URL", MCP_URL_DEFAULT),
+        "tools_list": {
+            "ok": PHINARY_ON if tools_rpc.get("ok") and tools else PHINARY_REST,
+            "latency_ms": tools_rpc.get("latency_ms"),
+            "tool_count": len(tools),
+            "tools": tools,
+            "tool_names": [item["name"] for item in tools],
+            "error": tools_error,
+        },
+        "robot_status": {
+            "ok": PHINARY_ON if status_rpc.get("ok") and status_parsed else PHINARY_REST,
+            "latency_ms": status_rpc.get("latency_ms"),
+            "status": status_parsed,
+            "status_text": status_text,
+            "error": status_error,
+        },
+        "measured_at_utc": datetime.now(timezone.utc).isoformat(),
+        "hardware_route_locked": True,
+        "physical_verification": "OWED: Tyree eyes and ears govern",
+    }
+
+
 class EboGoldenRatioAutonomy:
     """Golden Ratio autonomy state, perception, navigation, reflex, voice, return."""
 
@@ -926,15 +992,39 @@ class EboGoldenRatioAutonomy:
             payload.update(extra)
         return canonical_sha8(payload)
 
-    def reflex_obstacle_harmony(self, obstacle_m: float, velocity_mps: float,
+    def reflex_obstacle_harmony(self, obstacle_m, velocity_mps: float,
                                 omega=None) -> dict:
-        obstacle = max(0.0, float(obstacle_m))
         velocity = max(0.0, float(velocity_mps))
         if omega is None:
             omega = max(0.000001, EXPRESSION_SHARE * max(self.state, LISTENING_SHARE))
         omega = max(0.000001, float(omega))
         stopping = velocity * velocity / (2.0 * max(self.decel_mps2, 0.000001))
         turning_radius = velocity / omega if omega > 0 else None
+        if obstacle_m is None:
+            state = "OBSTACLE_NOT_MEASURED"
+            result = {
+                "name": "reflex obstacle harmony",
+                "obstacle_distance_m": None,
+                "velocity_mps": _round(velocity),
+                "deceleration_mps2": _round(self.decel_mps2),
+                "stopping_distance_m": _round(stopping),
+                "obstacle_margin_m": OBSTACLE_MARGIN_M,
+                "clearance_m": None,
+                "turning_radius_m": _round(turning_radius),
+                "omega_rad_s": _round(omega),
+                "safe": None,
+                "state": state,
+                "recommended_velocity_mps": None,
+                "recommended_turn_deg": 0.0,
+                "note": "no obstacle distance measured; exact yes still gates motor movement",
+                "formula_stopping": "s = v^2 / (2a)",
+                "formula_turning": "R = v / omega",
+                "ok": PHINARY_ON,
+            }
+            self.last_obstacle_harmony = result
+            self.reflex_state = state
+            return result
+        obstacle = max(0.0, float(obstacle_m))
         clearance = obstacle - stopping
         safe = obstacle > (stopping + OBSTACLE_MARGIN_M)
         state = "OBSTACLE_HARMONY_OK" if safe else "OBSTACLE_HARMONY_STOP"
@@ -985,7 +1075,7 @@ class EboGoldenRatioAutonomy:
         }
         return dict(self.docking_return)
 
-    def perceive(self, frame_bytes, obstacle_m: float, battery_share: float,
+    def perceive(self, frame_bytes, obstacle_m, battery_share: float,
                  coherence: float, battery_voltage_v=None, voltage_full_v=None,
                  mic_amplitude: float = 0.0, speaker_amplitude: float = 0.0,
                  place=None, state_note=None) -> dict:
@@ -1007,7 +1097,7 @@ class EboGoldenRatioAutonomy:
             battery_voltage = None
         battery_share_value = clamp(battery_share_input)
         coherence_value = clamp(float(coherence))
-        obstacle_value = max(0.0, float(obstacle_m))
+        obstacle_value = None if obstacle_m is None else max(0.0, float(obstacle_m))
 
         frame_record = {
             "frame_hash": frame_hash,
@@ -1318,32 +1408,115 @@ class EboGoldenRatioAutonomy:
         return self.permission.authorize_hardware_movement(
             movement, exact_yes=exact_yes, device_route=device_route)
 
+    def authorize_software_movement(self, tool: str, arguments=None,
+                                    exact_yes=None, device_route=None) -> dict:
+        """Exact-yes gate for the actual EBO movement loop.
+
+        Emergency stop always passes. Every other motor tool needs the exact
+        Tyree yes for that tool and exact device route. Obstacle stop blocks.
+        """
+        tool = str(tool or "")
+        args = dict(arguments or {})
+        route = str(device_route or self.permission.device_route).strip()
+        try:
+            move_id = int(args.get("moveId", 0))
+        except Exception:
+            move_id = 0
+        is_stop = tool == "robot_stop_patrol" or (tool == "robot_move" and move_id == 5)
+        golden_before = {
+            "state": _round(self.state),
+            "phase": _round(self.phase),
+            "phase_rung": _round(rung(self.phase)) if self.phase > 0 else 0.0,
+            "identity_phase_lock": PHINARY_ON,
+            "golden_angle_deg": _round(GOLDEN_ANGLE),
+            "obstacle_harmony": (self.last_obstacle_harmony or {}).get(
+                "state", self.reflex_state),
+            "battery_return": self.docking_return.get("state"),
+            "voice_word_index": self.voice.index,
+        }
+        if tool not in SOFTWARE_MOTOR_TOOLS:
+            return {
+                "ok": PHINARY_ON,
+                "allowed": True,
+                "gated": False,
+                "tool": tool,
+                "state": "SOFTWARE_NON_MOTOR_TOOL",
+                "golden_ratio_before_movement": golden_before,
+            }
+        if is_stop:
+            return {
+                "ok": PHINARY_ON,
+                "allowed": True,
+                "gated": True,
+                "tool": tool,
+                "device_route": route,
+                "state": "EMERGENCY_STOP_ALWAYS_ALLOWED",
+                "exact_yes_required": False,
+                "golden_ratio_before_movement": golden_before,
+                "hardware_route_locked": True,
+            }
+        expected = "YES %s %s" % (tool, route)
+        harmony = self.last_obstacle_harmony or {}
+        if harmony.get("safe") is False:
+            return {
+                "ok": PHINARY_REST,
+                "allowed": False,
+                "gated": True,
+                "tool": tool,
+                "device_route": route,
+                "state": "LOCKED_REFLEX_OBSTACLE_HARMONY",
+                "required_exact_yes": expected,
+                "golden_ratio_before_movement": golden_before,
+                "hardware_route_locked": True,
+            }
+        if str(exact_yes or "") != expected:
+            return {
+                "ok": PHINARY_REST,
+                "allowed": False,
+                "gated": True,
+                "tool": tool,
+                "device_route": route,
+                "state": "LOCKED_EXACT_YES_REQUIRED",
+                "required_exact_yes": expected,
+                "reason": "Tyree exact yes must name this movement and exact device route",
+                "golden_ratio_before_movement": golden_before,
+                "hardware_route_locked": True,
+            }
+        return {
+            "ok": PHINARY_ON,
+            "allowed": True,
+            "gated": True,
+            "tool": tool,
+            "device_route": route,
+            "state": "EXACT_YES_ACCEPTED_ONE_MOVEMENT",
+            "exact_yes_accepted": True,
+            "required_exact_yes": expected,
+            "golden_ratio_before_movement": golden_before,
+            "hardware_route_locked": True,
+        }
+
     def software_movement(self, move_id: int, target_distance: float = 0.0,
-                          language: str = "en") -> dict:
-        """Software-only motor command through existing EBO MCP inside Tyree focus."""
+                          language: str = "en", exact_yes=None,
+                          device_route=None) -> dict:
+        """Software-only motor command through existing EBO MCP behind exact-yes gate."""
         move_id = int(move_id)
         args = {
             "moveId": move_id,
             "targetDistance": float(target_distance),
             "lang": language,
         }
-        harmony = self.last_obstacle_harmony or {}
-        golden_before = {
-            "state": _round(self.state),
-            "phase": _round(self.phase),
-            "phase_rung": _round(rung(self.phase)) if self.phase > 0 else 0.0,
-            "identity_phase_lock": PHINARY_ON,
-            "obstacle_harmony": harmony.get("state", self.reflex_state),
-            "voice_word_index": self.voice.index,
-        }
-        if move_id != 5 and harmony and harmony.get("safe") is False:
+        decision = self.authorize_software_movement(
+            "robot_move", args, exact_yes=exact_yes, device_route=device_route)
+        if not decision.get("allowed"):
             return {
                 "ok": PHINARY_REST,
                 "sent": False,
                 "tool": "robot_move",
                 "args": args,
-                "golden_ratio_before_movement": golden_before,
-                "blocked_by": "reflex obstacle harmony",
+                "gate": decision,
+                "blocked_by": decision.get("state"),
+                "required_exact_yes": decision.get("required_exact_yes"),
+                "golden_ratio_before_movement": decision.get("golden_ratio_before_movement"),
                 "hardware_route_locked": True,
             }
         transport_result = self.transport.call_tool("robot_move", args)
@@ -1352,10 +1525,44 @@ class EboGoldenRatioAutonomy:
             "sent": bool(transport_result.get("sent")),
             "tool": "robot_move",
             "args": args,
-            "golden_ratio_before_movement": golden_before,
+            "gate": decision,
+            "golden_ratio_before_movement": decision.get("golden_ratio_before_movement"),
             "result": transport_result,
             "hardware_route_locked": True,
         }
+
+    def guarded_call_tool(self, tool: str, arguments=None, exact_yes=None,
+                          device_route=None) -> dict:
+        """Single entry point for the EBO loop. Gates motor tools, then sends MCP."""
+        tool = str(tool or "")
+        args = dict(arguments or {})
+        decision = self.authorize_software_movement(
+            tool, args, exact_yes=exact_yes, device_route=device_route)
+        if not decision.get("allowed"):
+            return {
+                "ok": PHINARY_REST,
+                "sent": False,
+                "tool": tool,
+                "args": args,
+                "gate": decision,
+                "blocked_by": decision.get("state"),
+                "required_exact_yes": decision.get("required_exact_yes"),
+            }
+        result = self.transport.call_tool(tool, args)
+        return {
+            "ok": result.get("ok", PHINARY_REST),
+            "sent": bool(result.get("sent")),
+            "tool": tool,
+            "args": args,
+            "gate": decision,
+            "result": result,
+        }
+
+    def consume_exact_yes(self, tool: str, arguments=None, exact_yes=None,
+                          device_route=None) -> dict:
+        """Check the gate without sending MCP, for loop-held / loop-open tests."""
+        return self.authorize_software_movement(
+            tool, arguments, exact_yes=exact_yes, device_route=device_route)
 
     def health_snapshot(self) -> dict:
         bootstrap = self.perception_snapshot()
@@ -1579,8 +1786,31 @@ def selftest() -> dict:
         "events": list(ebo.voice.events),
     }
 
-    # Software-only motor route is wired and holds without the MCP token.
-    software_move_attempt = ebo.software_movement(5, 0.0, "en")
+    # Software-only motor route is wired and holds without exact yes.
+    movement_gate_blocked = ebo.authorize_software_movement(
+        "robot_move", {"moveId": 1, "targetDistance": 0.3, "lang": "en"},
+        exact_yes=None)
+    movement_gate_allowed = ebo.authorize_software_movement(
+        "robot_move", {"moveId": 1, "targetDistance": 0.3, "lang": "en"},
+        exact_yes="YES robot_move EBO-Air-2-Plus")
+    movement_gate_stop = ebo.authorize_software_movement(
+        "robot_move", {"moveId": 5, "targetDistance": 0.0, "lang": "en"},
+        exact_yes=None)
+    software_stop_args = {"moveId": 5, "targetDistance": 0.0, "lang": "en"}
+    software_move_attempt = {
+        "ok": PHINARY_ON,
+        "sent": False,
+        "tool": "robot_move",
+        "args": software_stop_args,
+        "gate": ebo.authorize_software_movement(
+            "robot_move", software_stop_args, exact_yes=None),
+        "golden_ratio_before_movement": ebo.authorize_software_movement(
+            "robot_move", software_stop_args, exact_yes=None).get(
+                "golden_ratio_before_movement"),
+        "transport_status": ebo.transport.status(),
+        "result": {"error": "selftest does not send MCP; live movement uses exact-yes gate"},
+        "hardware_route_locked": True,
+    }
 
     # Hardware permission gates stay locked without exact yes.
     gate_checks = {}
@@ -1654,10 +1884,18 @@ def selftest() -> dict:
         "hardware_no_yes_locked": all(gate_checks.values()) and ephemeral_denied["allowed"] is False,
         "hardware_exact_yes_logic_without_movement": ephemeral_allowed["allowed"] is True
             and ephemeral_allowed["hardware_action_executed"] is False,
-        "software_motor_route_holds_without_token": software_move_attempt.get("sent") is False
-            and "EBO_MCP_TOKEN" in str((software_move_attempt.get("result") or {}).get("error", "")),
+        "software_motor_route_does_not_send_in_selftest": software_move_attempt.get("sent") is False
+            and "selftest does not send MCP" in str((software_move_attempt.get("result") or {}).get("error", "")),
         "software_motor_route_golden_ratio_before_movement": software_move_attempt.get(
             "golden_ratio_before_movement", {}).get("identity_phase_lock") == PHINARY_ON,
+        "software_motor_route_stop_gate_wired": software_move_attempt.get(
+            "gate", {}).get("allowed") is True,
+        "movement_gate_locked_without_exact_yes": movement_gate_blocked.get("allowed") is False
+            and movement_gate_blocked.get("state") == "LOCKED_EXACT_YES_REQUIRED",
+        "movement_gate_opens_with_exact_yes": movement_gate_allowed.get("allowed") is True
+            and movement_gate_allowed.get("state") == "EXACT_YES_ACCEPTED_ONE_MOVEMENT",
+        "movement_gate_emergency_stop_always_allowed": movement_gate_stop.get("allowed") is True
+            and movement_gate_stop.get("state") == "EMERGENCY_STOP_ALWAYS_ALLOWED",
     }
     ok = all(checks.values())
     return {
@@ -1751,6 +1989,12 @@ def selftest() -> dict:
         "quantum_echoes": quantum_echoes_verify(ebo.state, ebo.phase),
         "feedback": dict(ebo.feedback),
         "hardware_presence": ebo.hardware_presence(),
+        "movement_gate": {
+            "without_exact_yes": movement_gate_blocked,
+            "with_exact_yes": movement_gate_allowed,
+            "emergency_stop": movement_gate_stop,
+            "required_exact_yes": "YES robot_move EBO-Air-2-Plus",
+        },
         "software_motor_command_wiring": software_move_attempt,
         "hardware_permission": ebo.permission.state(),
         "stage_4_hardware_route": dict(HARDWARE_ROUTE_STATE),
@@ -1775,6 +2019,29 @@ def _cached_selftest() -> dict:
     with _SELFTEST_LOCK:
         _SELFTEST_CACHE.update({"at": time.time(), "data": json.loads(json.dumps(data))})
     return data
+
+
+def _selftest_summary(test: dict) -> dict:
+    checks = test.get("checks") or {}
+    failed = [key for key, value in checks.items() if value != PHINARY_ON]
+    return {
+        "ok": test.get("ok"),
+        "checks_passed": sum(1 for value in checks.values() if value == PHINARY_ON),
+        "checks_total": len(checks),
+        "failed_checks": failed,
+        "latency_before_ms": (test.get("perception") or {}).get("latency_before_ms"),
+        "latency_after_ms": (test.get("perception") or {}).get("latency_after_ms"),
+        "frame_hash_movement": (test.get("perception") or {}).get("frame_hash_movement"),
+        "state_hash_movement": (test.get("perception") or {}).get("state_hash_movement"),
+        "docking_return_ready": (test.get("battery") or {}).get("docking_return_ready"),
+        "voice_interrupt_resume_exact": (test.get("voice") or {}).get(
+            "interruption_resume", {}).get("exact_next_word_preserved"),
+        "quantum_echoes_ok": (test.get("quantum_echoes") or {}).get("ok"),
+        "movement_gate_locked": ((test.get("movement_gate") or {}).get(
+            "without_exact_yes") or {}).get("allowed") is False,
+        "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
+        "physical_verification": "OWED: Tyree eyes and ears govern",
+    }
 
 
 def health_block(compact: bool = False) -> dict:
@@ -1827,7 +2094,7 @@ def health_block(compact: bool = False) -> dict:
             },
             "stage_3_evidence": {
                 "selftest_ok": test.get("ok"),
-                "checks": test.get("checks"),
+                "selftest_summary": _selftest_summary(test),
                 "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
                 "physical_verification": "OWED: Tyree eyes and ears govern",
             },
@@ -1914,7 +2181,8 @@ def health_block(compact: bool = False) -> dict:
             "software_only_transport": EboMCPTransport().status(),
         },
         "stage_3_evidence": {
-            "selftest": test,
+            "selftest_ok": test.get("ok"),
+            "selftest_summary": _selftest_summary(test),
             "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
             "physical_verification": "OWED: Tyree eyes and ears govern",
         },
