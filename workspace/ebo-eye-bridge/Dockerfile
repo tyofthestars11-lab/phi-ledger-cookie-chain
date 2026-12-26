@@ -7,7 +7,7 @@ ENV LD_LIBRARY_PATH=/usr/local/lib/python3.11/site-packages/agora/agora_sdk
 ENV PYTHONUNBUFFERED=1
 WORKDIR /app
 
-COPY bridge.py ebo_cloud.py ebo_sign.py /app/
+COPY bridge.py ebo_cloud.py ebo_sign.py phi_core.py phi_echo.py /app/
 
 EXPOSE 8100
 CMD ["python", "-u", "/app/bridge.py"]

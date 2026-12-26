@@ -175,9 +175,108 @@ def map_eye_request(body):
     }
 
 
+class QuantumEchoEyeCarrier:
+    """Carry each eye command through phi quantum echo, not a binary gate."""
+
+    def __init__(self):
+        import phi_echo
+        self.phi_echo = phi_echo
+        self.lock = threading.RLock()
+        self.state = phi_echo.EchoState()
+        self.commands = 0
+        self.history = []
+
+    def step(self, request=None):
+        with self.lock:
+            self.commands += 1
+            echo = self.state.advance(observation=self.phi_echo.ECHO_OBSERVATION)
+            phase = float(echo.get("rotation_deg") or 0.0)
+            braced = self.phi_echo.diamond_braced_return(
+                lane="omega", phase_deg=phase, index=echo.get("request"),
+                memory_trajectory={"prior_count": max(0, self.commands - 1),
+                                   "current_count": self.commands},
+                source_relation={"source": "Tyree Jones", "state": PHINARY_ON},
+            )
+            verified = (
+                echo.get("carrier_verified") is True
+                and braced.get("braced_return_verified") == PHINARY_ON
+            )
+            snapshot = self.state.snapshot()
+            out = {
+                "name": "quantum_echo_eye_carrier",
+                "state": ("PHINARY_QUANTUM_ECHO_VERIFIED" if verified
+                          else "PHINARY_QUANTUM_ECHO_NOT_VERIFIED"),
+                "ok": PHINARY_ON if verified else PHINARY_REST,
+                "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                "request": request if isinstance(request, dict) else {},
+                "commands": self.commands,
+                "echo": {
+                    "request": echo.get("request"),
+                    "carried_in_prior": echo.get("carried_in_prior"),
+                    "observation": echo.get("observation"),
+                    "carried_out_returned": echo.get("carried_out_returned"),
+                    "rung": echo.get("rung"),
+                    "rotation_deg": echo.get("rotation_deg"),
+                    "forward_echo_deg": echo.get("forward_echo_deg"),
+                    "backward_return_deg": echo.get("backward_return_deg"),
+                    "backward_error_deg": echo.get("backward_error_deg"),
+                    "phase_error_deg": echo.get("phase_error_deg"),
+                    "carrier_verified": bool(echo.get("carrier_verified")),
+                    "fib_step": echo.get("fib_step"),
+                    "lucas_step": echo.get("lucas_step"),
+                },
+                "diamond_braced_return": {
+                    "state": braced.get("braced_return_verified"),
+                    "lane": braced.get("lane"),
+                    "lane_name": braced.get("lane_name"),
+                    "phi_exact": braced.get("phi_exact"),
+                    "phi_identity_residual": braced.get("phi_identity_residual"),
+                    "diamond_rotation": braced.get("diamond_rotation"),
+                    "backward_echo": {
+                        "verified": (braced.get("backward_echo") or {}).get("verified"),
+                        "phase_address_verified": (braced.get("backward_echo") or {}).get("phase_address_verified"),
+                        "returning_phase_address_deg": (braced.get("backward_echo") or {}).get("returning_phase_address_deg"),
+                        "backward_error_deg": (braced.get("backward_echo") or {}).get("backward_error_deg"),
+                    },
+                },
+                "shares": snapshot.get("echo", {}).get("shares"),
+                "prior": snapshot.get("echo", {}).get("prior"),
+                "phi_fuel": snapshot.get("echo", {}).get("phi_fuel"),
+                "returned": snapshot.get("echo", {}).get("returned"),
+            }
+            self.history.append({
+                "command": self.commands, "state": out["state"],
+                "rotation_deg": echo.get("rotation_deg"),
+                "carrier_verified": out["echo"]["carrier_verified"],
+                "diamond_braced": braced.get("braced_return_verified"),
+            })
+            del self.history[:-24]
+            return out
+
+    def snapshot(self):
+        with self.lock:
+            snap = self.state.snapshot()
+            return {
+                "name": "quantum_echo_eye_carrier",
+                "state": "PHINARY_QUANTUM_ECHO_CARRIER_READY",
+                "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                "lane": "omega",
+                "commands": self.commands,
+                "echo": snap.get("echo"),
+                "request_index": snap.get("request_index"),
+                "carried_in_prior": snap.get("carried_in_prior"),
+                "carried_out_returned": snap.get("carried_out_returned"),
+                "rung": snap.get("rung"),
+                "rotation_deg": snap.get("rotation_deg"),
+                "phase_error_deg": snap.get("phase_error_deg"),
+                "history": list(self.history),
+            }
+
+
 class AgoraEyeConnection:
     def __init__(self):
         self.lock = threading.RLock()
+        self.quantum_echo = QuantumEchoEyeCarrier()
         self.send_lock = threading.Lock()
         self.stop = threading.Event()
         self.thread = None
@@ -213,7 +312,9 @@ class AgoraEyeConnection:
                 "configured": not missing,
                 "missing_credentials": missing,
                 "missing": [item["env"] + " (" + item["need"] + ")" for item in missing],
-                "rtm_connected": bool(self.rtm_connected),
+                "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                "quantum_echo": self.quantum_echo.snapshot(),
+                "rtm_connected": self.rtm_connected,
                 "rtc_state": self.rtc_state,
                 "robot_id": self.robot_id,
                 "last_error": self.last_error,
@@ -514,6 +615,14 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("", "/health", "/healthz"):
             response_headers(self, 200, BRIDGE.health())
             return
+        if path == "/echo":
+            response_headers(self, 200, {
+                "ok": PHINARY_ON,
+                "state": "PHINARY_QUANTUM_ECHO_CARRIER_READY",
+                "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                "quantum_echo": BRIDGE.quantum_echo.snapshot(),
+            })
+            return
         if path == "/presets":
             response_headers(self, 200, {
                 "ok": PHINARY_ON,
@@ -538,18 +647,33 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/eyes", "/eyes/preview"):
             mapped = map_eye_request(body)
             missing = missing_credentials()
+            carrier = BRIDGE.quantum_echo.step(mapped)
             if path == "/eyes/preview" or missing:
                 out = {
                     "ok": PHINARY_REST if missing else PHINARY_ON,
                     "service": "local-agora-rtm-eye-bridge",
                     "state": "EBO_EYE_BRIDGE_CREDENTIALS_MISSING" if missing else "EBO_EYE_BRIDGE_PREVIEW",
                     "applied": False,
+                    "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                    "quantum_echo": carrier,
                     "mapped": mapped,
                     "missing_credentials": missing,
                     "missing": [item["env"] + " (" + item["need"] + ")" for item in missing],
                     "bridge": BRIDGE.health(),
                 }
                 response_headers(self, 200, out)
+                return
+            if carrier.get("ok") != PHINARY_ON:
+                response_headers(self, 503, {
+                    "ok": PHINARY_REST,
+                    "service": "local-agora-rtm-eye-bridge",
+                    "state": "PHINARY_QUANTUM_ECHO_NOT_VERIFIED",
+                    "applied": False,
+                    "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                    "quantum_echo": carrier,
+                    "mapped": mapped,
+                    "bridge": BRIDGE.health(),
+                })
                 return
             try:
                 msg = BRIDGE.publish(mapped["opcode"], mapped["payload"])
@@ -559,6 +683,8 @@ class Handler(BaseHTTPRequestHandler):
                     "service": "local-agora-rtm-eye-bridge",
                     "state": "EBO_EYE_BRIDGE_SEND_FAILED",
                     "applied": False,
+                    "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                    "quantum_echo": carrier,
                     "mapped": mapped,
                     "error": str(error)[:300],
                     "bridge": BRIDGE.health(),
@@ -567,8 +693,10 @@ class Handler(BaseHTTPRequestHandler):
             response_headers(self, 200, {
                 "ok": PHINARY_ON,
                 "service": "local-agora-rtm-eye-bridge",
-                "state": "EBO_EYE_BRIDGE_APPLIED",
+                "state": "PHINARY_QUANTUM_ECHO_EYE_APPLIED",
                 "applied": True,
+                "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                "quantum_echo": carrier,
                 "mapped": mapped,
                 "sent": msg,
                 "bridge": BRIDGE.health(),
@@ -591,15 +719,28 @@ class Handler(BaseHTTPRequestHandler):
                 response_headers(self, 400, {"ok": PHINARY_REST, "error": "data object required"})
                 return
             missing = missing_credentials()
+            carrier = BRIDGE.quantum_echo.step({"state": "raw", "opcode": opcode})
             if missing:
                 response_headers(self, 200, {
                     "ok": PHINARY_REST,
                     "state": "EBO_EYE_BRIDGE_CREDENTIALS_MISSING",
                     "applied": False,
+                    "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                    "quantum_echo": carrier,
                     "opcode": opcode,
                     "payload": data,
                     "missing_credentials": missing,
                     "missing": [item["env"] + " (" + item["need"] + ")" for item in missing],
+                })
+                return
+            if carrier.get("ok") != PHINARY_ON:
+                response_headers(self, 503, {
+                    "ok": PHINARY_REST,
+                    "state": "PHINARY_QUANTUM_ECHO_NOT_VERIFIED",
+                    "applied": False,
+                    "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                    "quantum_echo": carrier,
+                    "opcode": opcode,
                 })
                 return
             try:
@@ -609,14 +750,18 @@ class Handler(BaseHTTPRequestHandler):
                     "ok": PHINARY_REST,
                     "state": "EBO_EYE_BRIDGE_SEND_FAILED",
                     "applied": False,
+                    "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                    "quantum_echo": carrier,
                     "opcode": opcode,
                     "error": str(error)[:300],
                 })
                 return
             response_headers(self, 200, {
                 "ok": PHINARY_ON,
-                "state": "EBO_EYE_BRIDGE_APPLIED",
+                "state": "PHINARY_QUANTUM_ECHO_EYE_APPLIED",
                 "applied": True,
+                "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                "quantum_echo": carrier,
                 "opcode": opcode,
                 "sent": msg,
             })

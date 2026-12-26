@@ -3220,6 +3220,9 @@
           104057,
           103003
         ],
+        "quantum_echo_carrier": "phi_echo.EchoState + diamond_braced_return (omega lane)",
+        "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+        "echo_route": "/echo",
         "env_url": "EBO_EYE_BRIDGE_URL",
         "env_token": "EBO_EYE_BRIDGE_TOKEN",
         "missing_credentials": [
@@ -3330,14 +3333,15 @@
       "installed": true,
       "container": "ebo-eye-bridge",
       "service": "local-agora-rtm-eye-bridge",
-      "state": "RUNNING_HEALTHY_CREDENTIALS_MISSING",
+      "state": "RUNNING_HEALTHY_QUANTUM_ECHO_CREDENTIALS_MISSING",
       "url": "http://127.0.0.1:8100",
       "relay_url": "http://host.docker.internal:8100",
       "routes": {
         "health": "/health",
         "eyes": "/eyes",
         "raw": "/raw",
-        "presets": "/presets"
+        "presets": "/presets",
+        "echo": "/echo"
       },
       "opcode": 104057,
       "allowed_raw_opcodes": [
@@ -3367,7 +3371,18 @@
         "relay_eyes_applied": false,
         "diamond_preset": "Custom",
         "diamond_mode": 3,
-        "unauth_post_http": 403
+        "unauth_post_http": 403,
+        "echo_route_http": 200,
+        "echo_route_state": "PHINARY_QUANTUM_ECHO_CARRIER_READY",
+        "diamond_echo_state": "PHINARY_QUANTUM_ECHO_VERIFIED",
+        "diamond_echo_carrier_verified": true,
+        "diamond_echo_backward_error_deg": 0.0,
+        "diamond_echo_rotation_deg": 180.979244,
+        "diamond_braced_return": "PHINARY_ON",
+        "phi_identity_residual": 0.0,
+        "relay_echo_state": "PHINARY_QUANTUM_ECHO_VERIFIED",
+        "rtm_connected": false,
+        "rtc_state": null
       },
       "missing_credentials": [
         {
@@ -3405,7 +3420,28 @@
         "Required image pixel size, file format, and color mode",
         "How many custom images are available and whether color-tinted diamond variants are supported"
       ],
-      "measured_at_utc": "2026-12-26T20:34:34Z"
+      "measured_at_utc": "2026-12-26T20:44:58Z",
+      "quantum_echo_carrier": {
+        "name": "quantum_echo_eye_carrier",
+        "module": "phi_echo.py",
+        "lane": "omega",
+        "state": "PHINARY_QUANTUM_ECHO_CARRIER_READY",
+        "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+        "algorithm": "phi_echo.EchoState.advance + diamond_braced_return(lane=omega)"
+      },
+      "real_eye_verification": {
+        "agora_rtm_rtc_connection": "NOT_VERIFIED_CREDENTIALS_MISSING",
+        "real_diamond_eye_command": "NOT_SENT_CREDENTIALS_MISSING",
+        "blocked_by": [
+          "EBO_EMAIL",
+          "EBO_PASSWORD",
+          "EBO_PAYLOAD_KEY",
+          "EBO_SIGN_KEY"
+        ],
+        "bridge_rtm_connected": false,
+        "bridge_rtc_state": null,
+        "note": "Bridge restarted and quantum echo carrier verified; no Enabot login or Agora session can start until the four credentials are in workspace/ebo-eye-bridge/.env."
+      }
     }
   },
   "ebo_cmb_quantum_ears": {

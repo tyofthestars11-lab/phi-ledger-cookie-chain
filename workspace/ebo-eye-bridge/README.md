@@ -9,8 +9,10 @@ Endpoints on `http://127.0.0.1:8100`:
 
 - `GET /health` — bridge state, missing credentials, RTM/RTC state, protocol.
 - `GET /presets` — available Dynamic 1-6, Clock 1-2, Custom presets.
-- `POST /eyes` — body `{state, color, color2}`. Maps local state to an eye
-  preset and sends opcode `104057` when connected.
+- `GET /echo` — current phi quantum echo carrier state.
+- `POST /eyes` — body `{state, color, color2}`. Carries the command through
+  `phi_echo.EchoState` and `diamond_braced_return` on the omega lane, then
+  sends opcode `104057` when connected. The carrier replaces binary-only state.
 - `POST /raw` — body `{id, data}` for eye opcodes `104057` or `103003` only.
 - `POST /eyes/preview` — show the payload without sending.
 
