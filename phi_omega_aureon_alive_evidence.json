@@ -72,8 +72,8 @@
     "omega_aureon.html": "449c0c529bedf4aa356d8b2d1a0347e53dbb5df8d6c3c9ae41beca336099007a",
     "omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f",
     "phi_intent_gate.js": "1fbd38629426a98fd0b10098a630df4b641fea8f7a5d225c83cfb94b14c8bea9",
-    "relay.py": "a6561034049438433add4d70ec5a39bc3e6d95ea4ecdb086b9192594bab6bdf7",
-    "phi_willow_golden_path.py": "18e2b750e0cbf9810bcadb5a11f5ef81dd06d0597e48e8c5c3157ddd252a26e7",
+    "relay.py": "eaa1f8d76f199865e2b3589902b5cd3837809d85d3618b4816e63286d0d0ee55",
+    "phi_willow_golden_path.py": "3aed6a4eb5a40c9217afef6a43cee2f4bdf77388ef296bd578a224a449794cd0",
     "willow_stuff/motorola-flash/omega_aureon.apk": "f1fd2bdc848cd9185648b19d24255ba29344ce4bb6d635b53947601fc36310bd",
     "willow_stuff/motorola-flash/omega_aureon_app/assets/index.html": "449c0c529bedf4aa356d8b2d1a0347e53dbb5df8d6c3c9ae41beca336099007a",
     "willow_stuff/motorola-flash/omega_aureon_app/assets/phi_intent_gate.js": "1fbd38629426a98fd0b10098a630df4b641fea8f7a5d225c83cfb94b14c8bea9",
@@ -217,7 +217,8 @@
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_speak.png",
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_end.png",
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/all_lanes_polaris_spiral_dipole.png",
-    "willow_stuff/motorola-flash/omega_aureon_app/evidence/all_lanes_memory_panel.png"
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/all_lanes_memory_panel.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/omega_loop_guard_reply.png"
   ],
   "live_voice_path": {
     "tested_on": "Moto G Play 2024 ZY22KX9CZJ via ADB on 2026-12-26",
@@ -505,5 +506,49 @@
       "willow_stuff/motorola-flash/omega_aureon_app/evidence/all_lanes_memory_panel.png"
     ],
     "result": "pass"
+  },
+  "omega_loop_fix": {
+    "found": "Omega memory turn ordinal 86 ('Omega, say hello in one full sentence about your spiral.') generated a 17,674-character reply that repeated the same 51-word block 52 times (8-gram repeated 52 times) for 4,354 generated tokens over about 3 minutes. The model stream had num_predict -1, no read timeout, and no repetition guard. The run-on had no usable sentence break, so no first chunk returned within the 90 s client wait.",
+    "fix": "Added RepetitionLoopGuard and trim_repetition_loop in phi_willow_golden_path.py and wired them into SentenceBoundaryReader and _golden_model_piece_stream. The guard cuts repeated 16/12-word phrases (count 2+), 10/8-word phrases (count 3+), single-word chants (6+), alternating token loops, binary-only runs (16+ tokens), tiny one-word sentence chants, and non-repeating runaway output over 32,000 characters. On detection it closes the Ollama stream, trims at the first repeated block, and drops binary-only or one-word chunks. /omega/ask now retries transient stream failures such as NoneType peek twice, matching /moto/voice.",
+    "memory_cleanup": "Removed the looped Omega turn ordinal 86 (17,674 chars) from willow_stuff/omega_state/phi_memory/phi_kraken_memory_omega.json; omega turns went 86 -> 85. Searched willow_stuff/omega_state JSON files: no loop phrase copies remain. Relay restart cleared the in-memory live thread.",
+    "synthetic_tests": {
+      "repeated_phrase": "1197 chars trimmed to 252 chars, 1 copy of the repeated phrase; reason repeated_16_word_phrase x6.",
+      "binary": "'Omega is here. 0. 1. ...' trimmed to 'Omega is here.'; reason binary_loop.",
+      "single_word": "'Yes' x14 trimmed to clean fallback sentence; reason single_word_repeat:yes x14.",
+      "reader": "Sentence-boundary reader stopped the repeated-phrase loop at clean chunks (62 chars, 0 loop copies); normal 4-sentence reply stayed unchanged (4 chunks); binary stream stopped with only 'Omega listens.'",
+      "result": "pass"
+    },
+    "live_tests": {
+      "relay_omega_ask": [
+        {
+          "prompt": "Omega, say hello in one full sentence about your spiral.",
+          "result": "pass",
+          "first_chunk_seconds": 7.0,
+          "first_chunk_words": 79,
+          "first_chunk_chars": 493,
+          "audio_present": true,
+          "reply_chars": 493,
+          "max_repeated_8gram": 1
+        },
+        {
+          "prompt": "Omega, what is a spiral?",
+          "result": "pass",
+          "first_chunk_seconds": 7.8,
+          "first_chunk_words": 63,
+          "first_chunk_chars": 432,
+          "audio_present": true,
+          "reply_chars": 1273,
+          "max_repeated_8gram": 1
+        }
+      ],
+      "app_moto": "Typed 'Omega, what is a spiral?' on the Moto app: speaking Omega at amp 0.957, full sentence text shown ('My spiral unfolds as a resonance...'), no loop; injected barge_in returned to listening with speaker 0 and queue 0.",
+      "retry": "omega/ask golden retry 1 after 'NoneType' object has no attribute 'peek' succeeded on the retry.",
+      "omega_memory_after": {
+        "turns": 88,
+        "last_turns": "ord 86 1730 chars; ord 87 493 chars; ord 88 1273 chars; max repeated 8-gram 1 for each; no binary loop."
+      },
+      "result": "pass"
+    },
+    "screenshot": "willow_stuff/motorola-flash/omega_aureon_app/evidence/omega_loop_guard_reply.png"
   }
 }

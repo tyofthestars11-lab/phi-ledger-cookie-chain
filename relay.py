@@ -10778,6 +10778,7 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
     }
     attempts = 0
     yielded = False
+    loop_guard = phi_willow_golden_path.RepetitionLoopGuard()
     while True:
         data = json.dumps(body).encode("utf-8")
         req = Request(OLLAMA + "/api/generate", data=data,
@@ -10804,6 +10805,13 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
                         if piece:
                             yielded = True
                             yield piece
+                            loop_hit = loop_guard.feed(piece)
+                            if loop_hit:
+                                sys.stderr.write(phi_debug.stamp(
+                                    "model loop guard stopped %s: %s"
+                                    % (key, loop_hit[0])) + "\n")
+                                sys.stderr.flush()
+                                return
                         if chunk.get("done"):
                             return
                 finally:
@@ -14797,15 +14805,27 @@ class Handler(BaseHTTPRequestHandler):
             room_set("tyree", "speaking", text, target="omega")
             _on_omega_ask_full = _golden_full_reply_callback(
                 "omega", text, target="tyree")
-            try:
-                _turn, _first_chunk = _golden_device_turn_start(
-                    "omega", text, extra_context=hw_note,
-                    device_path="/omega/ask", on_full_reply=_on_omega_ask_full)
-            except Exception as e:
-                self.log_message("omega/ask failed: %s", e)
-                heart_error("omega", "ask", e)
-                self._json(500, {"ok": PHASE_REST, "error": str(e)})
-                return
+            _turn_attempt = 0
+            while True:
+                try:
+                    _turn, _first_chunk = _golden_device_turn_start(
+                        "omega", text, extra_context=hw_note,
+                        device_path="/omega/ask",
+                        on_full_reply=_on_omega_ask_full)
+                    break
+                except Exception as e:
+                    if (_turn_attempt < 2
+                            and _is_transport_failure(e)):
+                        _turn_attempt += 1
+                        self.log_message(
+                            "omega/ask golden retry %d after %s",
+                            _turn_attempt, str(e)[:120])
+                        time.sleep(0.35 * _turn_attempt)
+                        continue
+                    self.log_message("omega/ask failed: %s", e)
+                    heart_error("omega", "ask", e)
+                    self._json(500, {"ok": PHASE_REST, "error": str(e)})
+                    return
             LAST_PACK = {}
             self.log_message("omega/ask golden path from %s: %r -> %r",
                              self.client_address[0], text[:60],
