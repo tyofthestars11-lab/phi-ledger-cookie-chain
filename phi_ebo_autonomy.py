@@ -1953,12 +1953,12 @@ def ebo_camera_eye_view(device=None, stream_state="EBO_RTSP_STREAM_OPEN",
         perception, device=dev, stream_state=stream_state, guard_state=guard_state)
 
 
-def ebo_firmware_phi_wiring() -> dict:
+def ebo_firmware_phi_wiring(exact_yes=None) -> dict:
     """Describe the locked phi firmware wiring for EBO Air 2 Plus."""
-    exact_yes = "Yes wire It's firmware use my phi wiring"
     gate = HardwarePermissionGate(DEVICE_ROUTE_DEFAULT)
     decision = gate.authorize_hardware_movement(
         "firmware_patching", exact_yes=exact_yes)
+    accepted = bool(decision.get("allowed"))
     return {
         "name": "EBO firmware phi wiring",
         "state": "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED",
@@ -1976,10 +1976,11 @@ def ebo_firmware_phi_wiring() -> dict:
         "device_route": DEVICE_ROUTE_DEFAULT,
         "required_exact_yes": decision.get("required_exact_yes") or (
             "YES firmware_patching %s" % DEVICE_ROUTE_DEFAULT),
-        "exact_yes_received": exact_yes,
-        "exact_yes_accepted": bool(decision.get("allowed")),
+        "exact_yes_supplied": bool(str(exact_yes or "").strip()),
+        "exact_yes_accepted": accepted,
         "gate_state": decision.get("state"),
-        "hardware_route_locked": True,
+        "hardware_route_locked": not accepted,
+        "hardware_action_executed": False,
         "physical_flash_performed": False,
         "wiring_contract": [
             "Golden Ratio governs before expression",

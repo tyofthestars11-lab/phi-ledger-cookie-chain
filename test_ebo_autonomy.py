@@ -410,16 +410,132 @@ class EboAutonomyTests(unittest.TestCase):
                          "YES firmware_patching EBO-Air-2-Plus")
         self.assertFalse(block["exact_yes_accepted"])
         self.assertTrue(block["hardware_route_locked"])
+        self.assertFalse(block["hardware_action_executed"])
         self.assertFalse(block["physical_flash_performed"])
-        self.assertEqual(block["ghost_autonomy_lane"], "ebo")
+        self.assertNotIn("exact_yes_received", block)
+        source = (HERE / "phi_ebo_autonomy.py").read_text(encoding="utf-8")
+        self.assertIn("def ebo_firmware_phi_wiring(exact_yes=None)", source)
+        self.assertNotIn("exact_yes_received", source)
+        self.assertNotIn("exact_yes = ", source)
+
+        wrong = ebo.ebo_firmware_phi_wiring("YES robot_move EBO-Air-2-Plus")
+        self.assertFalse(wrong["exact_yes_accepted"])
+        self.assertTrue(wrong["hardware_route_locked"])
+        accepted = ebo.ebo_firmware_phi_wiring(
+            "YES firmware_patching EBO-Air-2-Plus")
+        self.assertTrue(accepted["exact_yes_accepted"])
+        self.assertFalse(accepted["hardware_route_locked"])
+        self.assertFalse(accepted["hardware_action_executed"])
+        self.assertFalse(accepted["physical_flash_performed"])
+
         compact = ebo.health_block(compact=True)
         self.assertEqual(
             compact["stage_2_wiring"]["firmware_phi_wiring_state"],
             "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED")
-        relay = (HERE / "relay.py").read_text(encoding="utf-8")
-        self.assertIn('_path == "/ebo/firmware"', relay)
-        self.assertIn("phi_ebo_autonomy.ebo_firmware_phi_wiring()", relay)
-        self.assertIn("firmware_required_exact_yes", relay)
+
+    def test_phi_flash_flow_uses_firmware_phi_contract_and_stays_locked(self):
+        import subprocess
+        flash = HERE / "workspace" / "ebo-phi-flash-buffy.py"
+        text = flash.read_text(encoding="utf-8")
+        self.assertIn("import phi_ebo_autonomy", text)
+        self.assertIn("phi_ebo_autonomy.ebo_firmware_phi_wiring(", text)
+        self.assertIn("exact_yes=FIRMWARE_EXACT_YES", text)
+        self.assertIn("EBO_MOVE_EXACT_YES", text)
+        self.assertIn("AUTONOMY.authorize_software_movement", text)
+        self.assertIn("MOVE_HOLD", text)
+        self.assertIn("EXACT_YES_CONSUMED_FOR_ONE_MOVEMENT", text)
+        self.assertIn("FIRMWARE_LOCKED", text)
+        self.assertIn("FIRMWARE_REQUIRED_EXACT_YES", text)
+        self.assertIn("FIRMWARE_CONTRACT", text)
+        env = dict(os.environ)
+        env.pop("EBO_EXACT_YES", None)
+        run = subprocess.run(
+            [sys.executable, str(flash)], capture_output=True, text=True,
+            timeout=15, env=env, cwd=str(HERE))
+        output = run.stdout + run.stderr
+        self.assertEqual(run.returncode, 2)
+        self.assertIn("FIRMWARE_LOCKED", output)
+        self.assertIn("YES firmware_patching EBO-Air-2-Plus", output)
+        self.assertNotIn("robot_status", output)
+
+    def test_phi_flash_robot_moves_require_own_exact_yes(self):
+        import contextlib
+        import importlib.util
+        import io
+        import subprocess
+        from unittest import mock
+
+        flash = HERE / "workspace" / "ebo-phi-flash-buffy.py"
+        spec = importlib.util.spec_from_file_location(
+            "ebo_phi_flash_buffy_gate_test", flash)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.FIRMWARE_CONTRACT = {
+            "exact_yes_accepted": True,
+            "hardware_route_locked": False,
+            "gate_state": "EXACT_YES_ACCEPTED_ONE_MOVEMENT",
+            "required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
+        }
+        module.MOVE_EXACT_YES = None
+        args = {"moveId": 3, "targetDistance": module.THETA}
+        fake = subprocess.CompletedProcess(
+            args=[], returncode=0, stdout="ok", stderr="")
+        with mock.patch("sys.stdin", io.StringIO("")):
+            with mock.patch.object(module.subprocess, "run",
+                                   return_value=fake) as run:
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    with self.assertRaises(SystemExit) as held:
+                        module.call_tool("robot_move", args)
+                self.assertEqual(held.exception.code, 3)
+                self.assertEqual(run.call_count, 0)
+                self.assertIn(
+                    "MOVE_HOLD robot_move YES robot_move EBO-Air-2-Plus",
+                    out.getvalue())
+
+                module.MOVE_EXACT_YES = "YES robot_move EBO-Air-2-Plus"
+                with contextlib.redirect_stdout(io.StringIO()):
+                    module.call_tool("robot_move", args)
+                self.assertEqual(run.call_count, 1)
+                self.assertIsNone(module.MOVE_EXACT_YES)
+
+                with contextlib.redirect_stdout(io.StringIO()):
+                    with self.assertRaises(SystemExit) as held_again:
+                        module.call_tool("robot_move", args)
+                self.assertEqual(held_again.exception.code, 3)
+                self.assertEqual(run.call_count, 1)
+
+    def test_firmware_route_is_real_http_and_stays_locked(self):
+        import threading
+        import urllib.request
+        from http.server import ThreadingHTTPServer
+        import relay
+
+        class QuietHandler(relay.Handler):
+            def log_message(self, fmt, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+        port = server.server_address[1]
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        with urllib.request.urlopen(
+                "http://127.0.0.1:%d/ebo/firmware" % port, timeout=5) as resp:
+            self.assertEqual(resp.status, 200)
+            block = json.loads(resp.read().decode("utf-8"))
+        self.assertEqual(block["name"], "EBO firmware phi wiring")
+        self.assertEqual(block["state"], "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED")
+        self.assertEqual(block["movement"], "firmware_patching")
+        self.assertEqual(block["device_route"], "EBO-Air-2-Plus")
+        self.assertEqual(block["required_exact_yes"],
+                         "YES firmware_patching EBO-Air-2-Plus")
+        self.assertFalse(block["exact_yes_accepted"])
+        self.assertFalse(block["exact_yes_supplied"])
+        self.assertTrue(block["hardware_route_locked"])
+        self.assertFalse(block["hardware_action_executed"])
+        self.assertFalse(block["physical_flash_performed"])
+        self.assertNotIn("exact_yes_received", block)
 
     def test_local_agora_eye_bridge_is_installed_and_wired(self):
         bridge_dir = HERE / "workspace" / "ebo-eye-bridge"
