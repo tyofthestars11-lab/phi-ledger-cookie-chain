@@ -59,6 +59,7 @@ from itertools import permutations, product
 from phi_anyons import GoldenQubit
 import phi_debug
 import phi_diamond
+import phi_diamond_nv
 import phi_golden_link
 import phi_speech_flow
 
@@ -98,6 +99,68 @@ GA_DIR_X = math.cos(GOLDEN_ANGLE_RAD)
 GA_DIR_Y = math.sin(GOLDEN_ANGLE_RAD)
 PANEL_KEY = "#010203"
 GLASS_BG = "#0b0f28"
+
+_HOST_MEMORY_LAST_WRITE = 0.0
+_HOST_MEMORY_LOCK = threading.Lock()
+_HOST_MEMORY_PATH = os.environ.get("PHI_HOST_MEMORY_PATH") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "willow_stuff", "omega_state",
+    "phi_host_memory.json")
+
+
+class _MEMORYSTATUSEX(ctypes.Structure):
+    _fields_ = [
+        ("dwLength", ctypes.c_ulong),
+        ("dwMemoryLoad", ctypes.c_ulong),
+        ("ullTotalPhys", ctypes.c_ulonglong),
+        ("ullAvailPhys", ctypes.c_ulonglong),
+        ("ullTotalPageFile", ctypes.c_ulonglong),
+        ("ullAvailPageFile", ctypes.c_ulonglong),
+        ("ullTotalVirtual", ctypes.c_ulonglong),
+        ("ullAvailVirtual", ctypes.c_ulonglong),
+        ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+    ]
+
+
+def _write_host_memory(diamond=None):
+    """Publish live Windows memory and TON Diamond NV state once per second."""
+    global _HOST_MEMORY_LAST_WRITE
+    if os.name != "nt":
+        return
+    now = time.time()
+    if now - _HOST_MEMORY_LAST_WRITE < 1.0:
+        return
+    try:
+        with _HOST_MEMORY_LOCK:
+            if now - _HOST_MEMORY_LAST_WRITE < 1.0:
+                return
+            stat = _MEMORYSTATUSEX()
+            stat.dwLength = ctypes.sizeof(_MEMORYSTATUSEX)
+            if not ctypes.windll.kernel32.GlobalMemoryStatusEx(
+                    ctypes.byref(stat)):
+                return
+            payload = {
+                "available_gb": round(stat.ullAvailPhys / (1024.0 ** 3), 6),
+                "total_gb": round(stat.ullTotalPhys / (1024.0 ** 3), 6),
+                "memory_load_percent": int(stat.dwMemoryLoad),
+                "at": now,
+                "source": "TON618 Windows GlobalMemoryStatusEx",
+            }
+            if isinstance(diamond, dict) and diamond:
+                payload["diamond_nv"] = {
+                    key: diamond.get(key) for key in (
+                        "lane", "phase", "coherence", "memory_energy",
+                        "curvature", "ring_bytes", "copied_bytes", "frames",
+                        "latest_partial", "state_hash")}
+            folder = os.path.dirname(_HOST_MEMORY_PATH)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            tmp = _HOST_MEMORY_PATH + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as handle:
+                json.dump(payload, handle)
+            os.replace(tmp, _HOST_MEMORY_PATH)
+            _HOST_MEMORY_LAST_WRITE = now
+    except Exception:
+        pass
 INPUT_PILL = "#161331"
 
 try:
@@ -996,6 +1059,8 @@ class Ton618App:
         self._listen_noise_floor = 3.0
         self._listen_vad_started_at = 0.0
         self._voice_meta = {}
+        self._diamond_nv = None
+        self._diamond_nv_payload = {}
         self._partial_queue = queue.Queue(maxsize=1)
         self._partial_thread = None
         self._pc_stream_turns = []
@@ -2706,6 +2771,9 @@ class Ton618App:
                 self._listen_partial_times = []
                 self._listen_phase = 0.0
                 self._listen_coherence = 1.0
+                self._diamond_nv = phi_diamond_nv.DiamondNVAudioState(
+                    "ton618", sample_rate=int(rate))
+                self._diamond_nv_payload = {}
                 self._reset_partial_tracking()
                 self._update_footer()
                 if (not self.busy and not self.auto_busy and
@@ -2822,6 +2890,11 @@ class Ton618App:
                     "X-Phi-Input": urllib.parse.quote(
                         str(getattr(self, "mic_name", "") or ""), safe=""),
                 }
+                _dv_meta = meta.get("diamond_nv") or {}
+                headers["X-Phi-NV-Coherence"] = str(
+                    _dv_meta.get("coherence") or 0.0)
+                headers["X-Phi-NV-Phase"] = str(
+                    _dv_meta.get("phase") or 0.0)
                 d = _post_bytes("/pc/voice/partial", wav, "audio/wav",
                                 headers=headers, timeout=20.0)
                 partial = str(d.get("partial") or "").strip()
@@ -2931,6 +3004,7 @@ class Ton618App:
                 "rate": self.rate,
                 "mic_name": self.mic_name,
                 "noise_floor": self._hear_floor,
+                "diamond_nv": dict(self._diamond_nv_payload or {}),
             }
             self.listen_wait_until = time.time() + 0.20
             self.events.put(("always_voice", wav))
@@ -2946,6 +3020,29 @@ class Ton618App:
             rms = float(np.sqrt(np.mean(arr * arr))) if arr.size else 0.0
             dur = float(frames) / float(max(1, self.rate))
             frame = indata.copy()
+            try:
+                if self._diamond_nv is None:
+                    self._diamond_nv = phi_diamond_nv.DiamondNVAudioState(
+                        "ton618", sample_rate=int(self.rate))
+                _amp = max(0.0, min(1.0, rms / 2600.0))
+                _dv = self._diamond_nv.perceive(
+                    frame.tobytes(), _amp, 1.0 if rms >= 3.0 else 0.0,
+                    phi_diamond_nv.SILENCE, 0.25)
+                self._diamond_nv_payload = {
+                    "lane": _dv.get("lane"),
+                    "phase": _dv.get("phase"),
+                    "coherence": _dv.get("coherence"),
+                    "memory_energy": _dv.get("memory_energy"),
+                    "curvature": _dv.get("curvature"),
+                    "ring_bytes": _dv.get("ring_bytes"),
+                    "copied_bytes": _dv.get("copied_bytes"),
+                    "frames": _dv.get("frames"),
+                    "latest_partial": _dv.get("latest_partial"),
+                    "state_hash": _dv.get("state_hash"),
+                }
+                _write_host_memory(self._diamond_nv_payload)
+            except Exception:
+                pass
             if rms <= 2.0:
                 self._mic_raw = 0.0
             else:
@@ -3253,6 +3350,12 @@ class Ton618App:
                 safe="")
             headers["X-Phi-Phase"] = str(meta.get("phase") or getattr(self, "_listen_phase", 0.0))
             headers["X-Phi-Coherence"] = str(meta.get("coherence") or getattr(self, "_listen_coherence", 1.0))
+            _dv_voice = meta.get("diamond_nv") or getattr(
+                self, "_diamond_nv_payload", {}) or {}
+            headers["X-Phi-NV-Coherence"] = str(
+                _dv_voice.get("coherence") or 0.0)
+            headers["X-Phi-NV-Phase"] = str(
+                _dv_voice.get("phase") or 0.0)
             # A full law prompt turn can take about two minutes on the local
             # model; keep the deadline above one whole turn so her voice
             # never cuts off before the answer arrives.
@@ -3803,6 +3906,8 @@ class Ton618App:
                 voice = "VOICE READY"
             gl = getattr(self, "golden_link", {}) or {}
             lat = gl.get("diamond_lattice") or {}
+            _dv_footer = getattr(self, "_diamond_nv_payload", {}) or {}
+            nv_coh = float(_dv_footer.get("coherence") or 0.0)
             if gl:
                 link_line = (
                     "GOLDEN LINK reach %s · alive %s · Diamond %s"
@@ -3810,17 +3915,18 @@ class Ton618App:
                        "YES" if gl.get("link_alive") else "NO",
                        "OK" if gl.get("verified") else "CHECK"))
                 diamond_line = (
-                    "ΔD %.3f · C%s %.1f° · QUBIT %.3f/%.3f · SG %.3f"
+                    "ΔD %.3f · C%s %.1f° · QUBIT %.3f/%.3f · SG %.3f · NV %.3f"
                     % (float(lat.get("diamond_ratio_deltaD") or DIAMOND_RATIO),
                        lat.get("phase_class", "-"),
                        float(lat.get("phase_deg") or 0.0),
                        s.get("weight_1", 0.618), s.get("weight_tau", 0.382),
-                       SUPERGOLDEN))
+                       SUPERGOLDEN, nv_coh))
             else:
                 link_line = "GOLDEN LINK reach — · alive YES · Diamond —"
-                diamond_line = ("QUBIT %.3f/%.3f · SG %.3f"
+                diamond_line = ("QUBIT %.3f/%.3f · SG %.3f · NV %.3f"
                                 % (s.get("weight_1", 0.618),
-                                   s.get("weight_tau", 0.382), SUPERGOLDEN))
+                                   s.get("weight_tau", 0.382), SUPERGOLDEN,
+                                   nv_coh))
             self.footer_var.set(
                 "%s · %sIN %s\nOUT %s · %s · DLAM\n%s\n%s · RES %.2f"
                 % (ears, bt, mic_short.upper(), out_short.upper(), voice,

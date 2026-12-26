@@ -28,7 +28,10 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
+
+import org.json.JSONObject;
 import java.util.concurrent.Executors;
 
 /**
@@ -54,6 +57,7 @@ public class OmegaAureonVoiceService extends Service {
         void onVoiceState(String state);
         void onVoiceResult(String json);
         void onVoiceLevel(float level);
+        void onDiamondState(String json);
     }
 
     private static volatile VoiceListener listener;
@@ -76,6 +80,9 @@ public class OmegaAureonVoiceService extends Service {
     private volatile long holdUntil = 0L;
     private volatile boolean bargeActive = false;
     private long lastLevelSentAt = 0L;
+    private volatile DiamondNVState diamondState = new DiamondNVState("omega_aureon", SAMPLE_RATE);
+    private long lastDiamondSentAt = 0L;
+    private long lastDiamondLogAt = 0L;
 
     public static void setListener(VoiceListener value) {
         listener = value;
@@ -164,6 +171,11 @@ public class OmegaAureonVoiceService extends Service {
         if (l != null) l.onVoiceLevel(level < 0f ? 0f : (level > 1f ? 1f : level));
     }
 
+    private void notifyDiamond(String state) {
+        VoiceListener l = listener;
+        if (l != null) l.onDiamondState(state);
+    }
+
     private void startEars() {
         if (running) return;
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
@@ -208,6 +220,9 @@ public class OmegaAureonVoiceService extends Service {
             holdUntil = 0L;
             bargeActive = false;
             BARGE.reset();
+            diamondState = new DiamondNVState("omega_aureon", SAMPLE_RATE);
+            lastDiamondSentAt = 0L;
+            lastDiamondLogAt = 0L;
             notifyLevel(0f);
             notifyState("ears");
             Log.i(TAG, "single microphone stream on");
@@ -327,6 +342,23 @@ public class OmegaAureonVoiceService extends Service {
                 long now = System.currentTimeMillis();
                 byte[] block = new byte[n];
                 System.arraycopy(buf, 0, block, 0, n);
+                double amp = Math.max(0.0, Math.min(1.0, rms / 2600.0));
+                JSONObject diamondPayload = diamondState.perceive(
+                        block, amp, collecting ? 1.0 : 0.0,
+                        DiamondNVState.SILENCE, 0.25);
+                if (now - lastDiamondSentAt >= 250) {
+                    lastDiamondSentAt = now;
+                    notifyDiamond(diamondPayload.toString());
+                }
+                if (now - lastDiamondLogAt >= 3000) {
+                    lastDiamondLogAt = now;
+                    try {
+                        Log.i(TAG, "diamond_nv coherence="
+                                + String.format(Locale.US, "%.6f", diamondState.coherence())
+                                + " ring=" + diamondPayload.optInt("ring_bytes")
+                                + " frames=" + diamondPayload.optLong("frames"));
+                    } catch (Exception ignored) {}
+                }
                 if (speaking && !bargeActive) {
                     // Live voice barge-in for every lane: keep one mic ear open
                     // while the lane speaks. Echo guard keeps lane speech out;
@@ -428,6 +460,10 @@ public class OmegaAureonVoiceService extends Service {
                     conn.setRequestMethod("POST");
                     conn.setDoOutput(true);
                     conn.setRequestProperty("Content-Type", "audio/wav");
+                    conn.setRequestProperty("X-Phi-NV-Coherence",
+                            String.format(Locale.US, "%.6f", diamondState.coherence()));
+                    conn.setRequestProperty("X-Phi-NV-Phase",
+                            String.format(Locale.US, "%.6f", diamondState.phase()));
                     conn.setFixedLengthStreamingMode(wav.length);
                     OutputStream os = conn.getOutputStream();
                     os.write(wav);

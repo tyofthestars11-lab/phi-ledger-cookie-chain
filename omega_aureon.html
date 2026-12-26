@@ -297,11 +297,23 @@
   var nodeSprite = makeGlowSprite(48, [[0, 'rgba(255,246,220,0.90)'], [0.40, 'rgba(255,206,102,0.32)'], [1, 'rgba(255,206,102,0)']]);
   var nvGreenSprite = makeGlowSprite(64, [[0, 'rgba(130,255,184,0.90)'], [0.40, 'rgba(80,232,154,0.30)'], [1, 'rgba(80,232,154,0)']]);
   var nvRedSprite = makeGlowSprite(64, [[0, 'rgba(255,110,134,0.90)'], [0.40, 'rgba(255,80,112,0.30)'], [1, 'rgba(255,80,112,0)']]);
+  var diamondNV = { ok: 'PHASE_WHOLE', name: 'phi_diamond_nv', lane: 'omega_aureon', phase: 137.507764, coherence: 0.618034, memory_energy: 0.381966, curvature: 0.278, ring_bytes: 0, copied_bytes: 0, frames: 0, latest_partial: '', state_hash: '', source: 'phone_voice_service' };
   function noteMicLevel(level){
     micTarget = clamp01(level);
     if (micTarget > 0.06) lastLoudAt = Date.now();
   }
   window.omegaNativeLevel = function(level){ noteMicLevel(level); };
+  window.omegaDiamondNV = function(jsonText){
+    try {
+      var d = (typeof jsonText === 'string') ? JSON.parse(jsonText) : jsonText;
+      if (d && typeof d === 'object') {
+        diamondNV = d;
+        if (d.ok === 'PHASE_WHOLE' && d.name === 'phi_diamond_nv') {
+          alive.update && alive.update({ diamond_nv: d });
+        }
+      }
+    } catch (e) {}
+  };
   window.omegaPartialTranscript = function(text){
     var clean = String(text || '');
     partialText = clean;
@@ -977,7 +989,8 @@
   function updateLiveReadout(){
     liveState = alive.snapshot();
     liveOmega = liveState.omega; liveAureon = liveState.aureon;
-    if (phaseEl) phaseEl.textContent = 'Ω ' + liveOmega.phase.toFixed(3) + '° · A ' + liveAureon.phase.toFixed(3) + '° · C ' + ((liveOmega.coherence + liveAureon.coherence) / 2).toFixed(3);
+    var nvCoherence = Number(diamondNV && diamondNV.coherence);
+    if (phaseEl) phaseEl.textContent = 'Ω ' + liveOmega.phase.toFixed(3) + '° · A ' + liveAureon.phase.toFixed(3) + '° · C ' + ((liveOmega.coherence + liveAureon.coherence) / 2).toFixed(3) + ' · NV ' + (isFinite(nvCoherence) ? nvCoherence.toFixed(3) : '0.000');
     if (!stateEl) return;
     if (window.__omegaErr) {
       setState('ERR ' + String(window.__omegaErr).replace(/\s+/g, ' ').slice(0, 180), 'error');
@@ -1690,6 +1703,7 @@
       latency_ms: lastLatencyMs,
       audio: { mic: Math.round(micSmooth * 1000) / 1000, speaker: Math.round(speakerAmp * 1000) / 1000, amp: Math.round(audioAmp * 1000) / 1000, battery: batteryLevel, thermal: thermal, power_save: powerSave },
       session_lanes: sessionLanes.slice(), alive: alive.snapshot(),
+      diamond_nv: diamondNV,
       h4: window.PhiGeometricShell ? window.PhiGeometricShell.counts : { vertices: H4.verts.length, edges: H4.edges.length, cells: H4.cells.length }
     };
   };

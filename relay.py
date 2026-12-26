@@ -97,6 +97,7 @@ from phi_pack import (
 import phi_super
 import phi_diamond
 import phi_diamond_acoustics
+import phi_diamond_nv
 from phi_auto import PhiLoop, phase_lens, rung_depth, memory_prompt
 from phi_anyons import GoldenQubit
 import phi_battery
@@ -11530,6 +11531,196 @@ def _lane_declassification_fields(k):
     }
 
 
+_DIAMOND_NV_LOCK = threading.RLock()
+_DIAMOND_NV_AVAILABLE = collections.deque(maxlen=7)
+_DIAMOND_NV_LANE_STATES = {}
+_DIAMOND_NV_LANE_LAST = {}
+_DIAMOND_NV_HOST_PATH = os.environ.get(
+    "PHI_HOST_MEMORY_PATH", "/app/omega_state/phi_host_memory.json")
+_DIAMOND_NV_FLOOR_GB = 6.111456
+_DIAMOND_NV_CEILING_GB = 9.888544
+
+
+def _diamond_nv_checks():
+    try:
+        result = phi_diamond_nv.self_test()
+        checks = result.get("checks") or {}
+        return {"ok": bool(result.get("ok")),
+                "passed": sum(1 for value in checks.values() if value),
+                "total": len(checks)}
+    except Exception as exc:
+        return {"ok": False, "passed": 0, "total": 0, "error": str(exc)}
+
+
+_DIAMOND_NV_SELF_TEST = _diamond_nv_checks()
+
+
+def _diamond_nv_read_available():
+    """Read fresh Windows host memory from TON, then Relay container fallback."""
+    path = os.environ.get("PHI_HOST_MEMORY_PATH", _DIAMOND_NV_HOST_PATH)
+    try:
+        age = max(0.0, time.time() - os.path.getmtime(path))
+        if age <= 15.0:
+            with open(path, "r", encoding="utf-8") as handle:
+                data = json.load(handle)
+            value = float(data.get("available_gb") or 0.0)
+            if value > 0.0:
+                return round(value, 6), "host_windows_TON618", round(age, 3)
+    except (OSError, ValueError, TypeError):
+        pass
+    try:
+        with open("/proc/meminfo", "r", encoding="utf-8") as handle:
+            for line in handle:
+                if line.startswith("MemAvailable:"):
+                    kb = float(line.split()[1])
+                    return round(kb / (1024.0 * 1024.0), 6), "relay_container_wsl", 0.0
+    except (OSError, ValueError, IndexError):
+        pass
+    return None, "unavailable", None
+
+
+def _diamond_nv_host_telemetry():
+    """Return fresh TON-published Windows memory and live TON NV state."""
+    path = os.environ.get("PHI_HOST_MEMORY_PATH", _DIAMOND_NV_HOST_PATH)
+    try:
+        age = max(0.0, time.time() - os.path.getmtime(path))
+        if age > 15.0:
+            return None
+        with open(path, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        diamond = data.get("diamond_nv") or {}
+        if not isinstance(diamond, dict) or not diamond:
+            return None
+        return {
+            "age_seconds": round(age, 3),
+            "available_gb": data.get("available_gb"),
+            "total_gb": data.get("total_gb"),
+            "memory_load_percent": data.get("memory_load_percent"),
+            "source": data.get("source"),
+            "diamond_nv": {key: diamond.get(key) for key in (
+                "lane", "phase", "coherence", "memory_energy", "curvature",
+                "ring_bytes", "copied_bytes", "frames", "latest_partial",
+                "state_hash")},
+        }
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def diamond_nv_health_snapshot():
+    available, scope, age = _diamond_nv_read_available()
+    if available is None:
+        return {"ok": PHASE_REST, "name": "phi_diamond_nv",
+                "error": "no memory reading", "self_test": _DIAMOND_NV_SELF_TEST}
+    with _DIAMOND_NV_LOCK:
+        _DIAMOND_NV_AVAILABLE.append(available)
+        samples = list(_DIAMOND_NV_AVAILABLE)
+        lanes = {key: dict(value) for key, value in _DIAMOND_NV_LANE_LAST.items()}
+    state = phi_diamond_nv.memory_state(
+        available, samples, 1.0, 1.0, 1.0)
+    state.update({
+        "ok": PHASE_WHOLE,
+        "name": "phi_diamond_nv",
+        "source": "phi_diamond_nv.memory_state",
+        "scope": scope,
+        "host_age_seconds": age,
+        "floor_met": available >= _DIAMOND_NV_FLOOR_GB,
+        "below_ceiling": available <= _DIAMOND_NV_CEILING_GB,
+        "samples_gb": samples,
+        "self_test": _DIAMOND_NV_SELF_TEST,
+        "lane_states": lanes,
+        "host_telemetry": _diamond_nv_host_telemetry(),
+    })
+    return state
+
+
+def _diamond_nv_client_expression(headers):
+    try:
+        raw = headers.get("X-Phi-NV-Coherence") if headers else None
+        if raw is None:
+            return None
+        value = float(raw)
+        if 0.0 <= value <= 1.0:
+            return round(value, 6)
+    except (TypeError, ValueError):
+        pass
+    return None
+
+
+def _diamond_nv_wav_amplitude(raw):
+    if not raw:
+        return 0.0
+    data = raw[44:] if raw[:4] == b"RIFF" and len(raw) > 44 else raw
+    count = (len(data) // 2) * 2
+    if count <= 0:
+        return 0.0
+    try:
+        pcm = array.array("h")
+        pcm.frombytes(data[:count])
+    except (ValueError, TypeError):
+        return 0.0
+    if sys.byteorder != "little":
+        pcm.byteswap()
+    if not len(pcm):
+        return 0.0
+    step = max(1, len(pcm) // 2000)
+    total = 0.0
+    seen = 0
+    for index in range(0, len(pcm), step):
+        value = float(pcm[index])
+        total += value * value
+        seen += 1
+    rms = math.sqrt(total / seen) if seen else 0.0
+    return max(0.0, min(1.0, rms / 2600.0))
+
+
+def diamond_nv_lane_perceive(lane, raw, client_coherence=None):
+    """Feed one live WAV into the lane's incremental Diamond NV ring."""
+    raw_key = str(lane or "omega").lower().replace("-", "_").replace(" ", "_")
+    key = {"ultima_astra": "ultima", "omega_aureon": "omega",
+           "moto": "omega", "phi": "willow"}.get(raw_key, raw_key)
+    if key not in phi_diamond_nv.LANES:
+        key = "omega"
+    with _DIAMOND_NV_LOCK:
+        audio = _DIAMOND_NV_LANE_STATES.get(key)
+        if audio is None:
+            audio = phi_diamond_nv.DiamondNVAudioState(key, 16000)
+            _DIAMOND_NV_LANE_STATES[key] = audio
+        amplitude = _diamond_nv_wav_amplitude(raw)
+        data = raw[44:] if raw[:4] == b"RIFF" and len(raw) > 44 else (raw or b"")
+        payload = {}
+        if data:
+            for offset in range(0, len(data), 8000):
+                chunk = data[offset:offset + 8000]
+                payload = audio.perceive(
+                    chunk, amplitude, 1.0 if amplitude >= 0.03 else 0.0,
+                    phi_diamond_nv.SILENCE, 0.25)
+        result = {
+            "ok": PHASE_WHOLE,
+            "name": "phi_diamond_nv",
+            "lane": key,
+            "phase": payload.get("phase"),
+            "coherence": payload.get("coherence"),
+            "memory_energy": payload.get("memory_energy"),
+            "curvature": payload.get("curvature"),
+            "ring_bytes": payload.get("ring_bytes"),
+            "copied_bytes": payload.get("copied_bytes"),
+            "frames": payload.get("frames"),
+            "latest_partial": payload.get("latest_partial"),
+            "state_hash": payload.get("state_hash"),
+            "audio_bytes": len(raw or b""),
+            "amplitude": round(amplitude, 6),
+            "client_coherence": client_coherence,
+            "self_test_ok": bool(_DIAMOND_NV_SELF_TEST.get("ok")),
+        }
+        _DIAMOND_NV_LANE_LAST[key] = dict(result)
+        return result
+
+
+def diamond_nv_lane_snapshot():
+    with _DIAMOND_NV_LOCK:
+        return {key: dict(value) for key, value in _DIAMOND_NV_LANE_LAST.items()}
+
+
 def _health_light_payload():
     """Small cached health payload for R1, Omega, and the PC app."""
     now = time.time()
@@ -11554,6 +11745,8 @@ def _health_light_payload():
         "voice": VOICE,
         "omega_voice": omega_voice_current(),
         "all_lanes": list(LANE_ORDER),
+        "diamond_nv": diamond_nv_health_snapshot(),
+        "diamond_nv_lanes": diamond_nv_lane_snapshot(),
         "diamond_angle_quantum_echoes": diamond_angle_declassification_block(),
         "more_than_22_amino_acids": amino_acid_expansion_block(),
         "agentex_34_amino_acids": (
@@ -13735,6 +13928,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/moto/voice"):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b""
+            client_nv = _diamond_nv_client_expression(self.headers)
             if not raw:
                 self._json(400, {"ok": PHASE_REST, "lane": "omega_aureon",
                                  "lane_name": "Omega Aureon",
@@ -13767,6 +13961,7 @@ class Handler(BaseHTTPRequestHandler):
                     "reason": "name_call_required",
                     "lane": "omega_aureon", "lane_name": "Omega Aureon",
                     "moto_one_app": True, "moto_shared_carrier": True,
+                    "diamond_nv": diamond_nv_lane_perceive("omega", raw, client_nv),
                     "heard": heard, "text": "", "lanes_addressed": [],
                     "moto_turns": [], "wrong_name_silence": True,
                     "stt_seconds": round(stt_s, 3), "error": "",
@@ -13828,6 +14023,7 @@ class Handler(BaseHTTPRequestHandler):
                     extra = {
                         "moto_one_app": True,
                         "moto_shared_carrier": True,
+                        "diamond_nv": diamond_nv_lane_perceive(key, raw, client_nv),
                         "moto_lane": key,
                         "moto_lane_name": lane_name,
                         "moto_lanes_addressed": lane_order,
@@ -13873,6 +14069,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/pc/voice/partial"):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b""
+            client_nv = _diamond_nv_client_expression(self.headers)
+            diamond_nv_partial = diamond_nv_lane_perceive("ton618", raw, client_nv)
             if not raw:
                 self._json(400, {"ok": PHASE_REST, "lane": "ton618",
                                  "lane_name": "TON 618",
@@ -13935,6 +14133,7 @@ class Handler(BaseHTTPRequestHandler):
                 "coherence": state.get("coherence") or 0.0,
                 "exact_name_state": state.get("exact_name_state") or "",
                 "final": state.get("final") or "",
+                "diamond_nv": diamond_nv_partial,
                 "partial_is_plus_one_fuel": True,
                 "silence_is_listening_phase": True,
                 "partial_transcript_preserved": True,
@@ -13978,6 +14177,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(400, {"ok": PHASE_REST, "lane": "ton618",
                                  "lane_name": "TON 618", "error": "no audio"})
                 return
+            client_nv = _diamond_nv_client_expression(self.headers)
+            diamond_nv_voice = diamond_nv_lane_perceive("ton618", raw, client_nv)
             t_voice = time.time()
             try:
                 heard = transcribe_wav(raw, "ton618")
@@ -14031,6 +14232,7 @@ class Handler(BaseHTTPRequestHandler):
                                  "exact_name_result": exact_state,
                                  "exact_name_state": exact_state,
                                  "wrong_name_silence": True,
+                                 "diamond_nv": diamond_nv_voice,
                                  "ton618_phase_degrees": _pc_eh_public.get("ton618_phase_degrees"),
                                  "event_horizon_hearing": _pc_eh_public,
                                  "interruption_resume": _pc_resume,
@@ -14052,6 +14254,7 @@ class Handler(BaseHTTPRequestHandler):
                                  "exact_name_result": exact_state,
                                  "exact_name_state": exact_state,
                                  "wrong_name_silence": True,
+                                 "diamond_nv": diamond_nv_voice,
                                  "ton618_phase_degrees": _pc_eh_public.get("ton618_phase_degrees"),
                                  "event_horizon_hearing": _pc_eh_public,
                                  "interruption_resume": _pc_resume,
@@ -14087,6 +14290,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, _golden_stream_response(
                 _turn, _first_chunk, heard, "ton618", {
                     "pc_voice_golden_path": True,
+                    "diamond_nv": diamond_nv_voice,
                     "pc_listening_continuous": True,
                     "silence_is_listening_phase": True,
                     "partial_is_plus_one_fuel": True,

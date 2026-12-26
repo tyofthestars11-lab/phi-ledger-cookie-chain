@@ -103,6 +103,11 @@ public class OmegaAureonActivity extends Activity {
                     @Override public void run() { evalJs("window.omegaNativeLevel && window.omegaNativeLevel(" + clean + ")"); }
                 });
             }
+            @Override public void onDiamondState(final String json) {
+                runOnUiThread(new Runnable() {
+                    @Override public void run() { evalJs("window.omegaDiamondNV && window.omegaDiamondNV(" + JSONObject.quote(json) + ")"); }
+                });
+            }
         });
 
         String url = "file:///android_asset/index.html?relay=" + Uri.encode(currentRelay);

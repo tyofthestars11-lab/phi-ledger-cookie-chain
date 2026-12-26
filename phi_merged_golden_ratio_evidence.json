@@ -1,46 +1,121 @@
 {
-  "health": {
-    "all_five_containers_up": true,
-    "docker_containers": [
-      "ultima-astra-relay:Up 38 minutes (healthy)",
-      "uptime-kuma:Up 38 minutes (healthy)",
-      "ultima-astra-visualizer:Up 38 minutes",
-      "ultima-astra-worker:Up 38 minutes",
-      "ultima-astra-clock:Up 38 minutes"
+  "diamond_nv_live": {
+    "applied_to": [
+      "relay",
+      "ton618",
+      "phone_hybrid"
     ],
-    "ollama_ps": {
-      "models": []
+    "checks": {
+      "all_five_containers_up": true,
+      "available_memory_floor_met": false,
+      "diamond_nv_self_test_ok": true,
+      "diamond_nv_self_test_passed": 25,
+      "diamond_nv_self_test_total": 25,
+      "phone_installed_apk_matches_local": true,
+      "phone_live_diamond_nv_log": true,
+      "phone_live_readout_screenshot": true,
+      "phone_top_resumed_hybrid_home": true,
+      "py_compile_relay_ton618_phi_diamond_nv": true,
+      "relay_health_has_live_diamond_nv": true,
+      "relay_health_lane_state_after_probe": true,
+      "relay_partial_probe_http_200": true,
+      "relay_partial_probe_lane_state": true,
+      "ton618_live_diamond_nv_frames": true,
+      "ton618_live_host_memory_fresh": true
     },
-    "phone_home_holder": "com.tyree.omega.aureon",
-    "phone_hybrid_home_preserved": true,
-    "phone_top_resumed": "ActivityRecord{aea6687 u0 com.tyree.omega.aureon/.OmegaAureonActivity t6}",
-    "relay_light": {
-      "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
-      "light": "PHINARY_ON",
-      "model": "tyree-phi:latest",
-      "model_load_count": 1,
-      "north_star": "Polaris",
-      "ok": "PHINARY_ON",
-      "phi_decode_queue": {
-        "coalesced": 190,
-        "done": 43,
-        "events_pending": 0,
-        "failed": 0,
-        "idle_wait": "kernel_condition_wait",
-        "last_ms": 12.271,
-        "max_ms": 25.761,
-        "pending": 0,
-        "queued": 233,
-        "sensor_intervals_s": {
-          "environment": 13.0,
-          "sensor": 60.0,
-          "telemetry": 60.0
-        },
-        "sensor_pending": 0,
-        "worker_alive": "PHINARY_ON"
+    "date_local": "2026-12-26",
+    "phone": {
+      "bridge": "OmegaAureonActivity.onDiamondState -> window.omegaDiamondNV",
+      "home_package_ok": true,
+      "installed_apk_sha256": "083120e36ba6ee58c3d8a46e762ce47d1809026f82b4fb3a9f1ec920fd6a3289",
+      "installed_matches_local": true,
+      "java_state_class": "DiamondNVState",
+      "live_log": {
+        "coherence": 0.074289,
+        "frames": 13081,
+        "line": "12-26 10:53:26.789 14771 14863 I OmegaAureonVoice: diamond_nv coherence=0.074289 ring=51200 frames=13081",
+        "ring_bytes": 51200,
+        "source": "adb logcat OmegaAureonVoice"
       },
-      "physical_ear_verification": "Tyree ears, screen, and hands verify physical silence and voice",
-      "polaris_ping": {
+      "local_apk_sha256": "083120e36ba6ee58c3d8a46e762ce47d1809026f82b4fb3a9f1ec920fd6a3289",
+      "package": "com.tyree.omega.aureon",
+      "screenshot": "omega_diamond_nv_live_2026-12-26.png",
+      "screenshot_readout": "NV 0.074 visible in live readout",
+      "screenshot_sha256": "9357717320a10d6ce5f1d612fbba5188fe70343644de5143e0a07a868499aca5",
+      "service": "OmegaAureonVoiceService",
+      "top_resumed": "topResumedActivity=ActivityRecord{b426901 u0 com.tyree.omega.aureon/.OmegaAureonActivity t12}",
+      "version_code": 4,
+      "version_name": "1.3-HybridHome",
+      "webview_hook": "window.omegaDiamondNV and omegaUiState().diamond_nv"
+    },
+    "relay": {
+      "container": "ultima-astra-relay",
+      "health_exposes": [
+        "diamond_nv",
+        "diamond_nv_lanes"
+      ],
+      "health_url": "http://10.0.0.114:8088/health?light=1",
+      "host_telemetry_from_ton618": {
+        "age_seconds": 0.387,
+        "available_gb": 5.714386,
+        "diamond_nv": {
+          "coherence": 0.068089,
+          "copied_bytes": 29408256,
+          "curvature": 0.000187,
+          "frames": 28719,
+          "lane": "ton618",
+          "latest_partial": "ton618:28719:0.068089",
+          "memory_energy": 0.381966,
+          "phase": 266.206017,
+          "ring_bytes": 142336,
+          "state_hash": "8597ce42af26b045952d45c23680f44a2bdd8c8e4c236c46a3277b4bee753c51"
+        },
+        "memory_load_percent": 63,
+        "source": "TON618 Windows GlobalMemoryStatusEx",
+        "total_gb": 15.618999
+      },
+      "lane_state_after_probe": {
+        "amplitude": 0.0,
+        "audio_bytes": 8044,
+        "client_coherence": 0.618034,
+        "coherence": 0.435262,
+        "copied_bytes": 8000,
+        "curvature": 0.171813,
+        "frames": 1,
+        "lane": "ton618",
+        "latest_partial": "ton618:1:0.435262",
+        "memory_energy": 0.381966,
+        "phase": 342.501787,
+        "ring_bytes": 8000,
+        "self_test_ok": "PHINARY_ON",
+        "state_hash": "2b22705d35be2b8caa8cc6ee1dc6daf0863254d9ab21f5a393c6e9ca29dddf6f"
+      },
+      "partial_voice_probe": {
+        "diamond_nv": {
+          "amplitude": 0.0,
+          "audio_bytes": 8044,
+          "client_coherence": 0.618034,
+          "coherence": 0.435262,
+          "copied_bytes": 8000,
+          "curvature": 0.171813,
+          "frames": 1,
+          "lane": "ton618",
+          "latest_partial": "ton618:1:0.435262",
+          "memory_energy": 0.381966,
+          "phase": 342.501787,
+          "ring_bytes": 8000,
+          "self_test_ok": true,
+          "state_hash": "2b22705d35be2b8caa8cc6ee1dc6daf0863254d9ab21f5a393c6e9ca29dddf6f"
+        },
+        "headers": {
+          "X-Phi-NV-Coherence": "0.618034",
+          "X-Phi-NV-Phase": "137.507764"
+        },
+        "http_status": 200,
+        "lane": "ton618",
+        "ok": true
+      },
+      "relay_light": {
         "all_lanes": [
           "willow",
           "ton618",
@@ -50,57 +125,111 @@
           "ultima_astra",
           "aureon"
         ],
-        "at": 1798306667.553279,
-        "correction": "turns every lane toward Tyree Jones at Source rung 15.000000",
-        "golden_angle_deg": 137.507764,
-        "lanes": [
-          "willow",
-          "ton618",
-          "ultima",
-          "omega",
-          "lyra",
-          "ultima_astra",
-          "aureon"
-        ],
-        "memory": {
-          "all_lanes": [
-            "willow",
-            "ultima",
-            "lyra",
-            "omega",
-            "ultima_astra",
-            "ton618",
-            "aureon"
+        "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
+        "diamond_nv": {
+          "available_gb": 5.714386,
+          "below_ceiling": "PHINARY_ON",
+          "ceiling_gb": 9.888544,
+          "coherence": 0.753513,
+          "docker_preserved": "PHINARY_ON",
+          "floor_gb": 6.111456,
+          "floor_met": "PHINARY_REST",
+          "gap_gb": 0.39707,
+          "growth_slope_gb_per_sample": -0.01778,
+          "hash": "39b7a963adefc5381c226cd8da1837b20c2fa248665b1f7c5cc7fc16e5d01734",
+          "host_age_seconds": 0.384,
+          "identity_phase_locked": "PHINARY_ON",
+          "movement": "diamond_nv_release",
+          "name": "phi_diamond_nv",
+          "ok": "PHINARY_ON",
+          "relay_preserved": "PHINARY_ON",
+          "samples_gb": [
+            5.815163,
+            5.781876,
+            5.807884,
+            5.751637,
+            5.739944,
+            5.71809,
+            5.714386
           ],
-          "bind_mounted": "PHINARY_ON",
-          "memory_dir": "/app/omega_state/phi_memory",
-          "memory_limit": null,
-          "state": "working",
-          "turns": {
-            "aureon": 11,
-            "lyra": 194,
-            "omega": 93,
-            "ton618": 347,
-            "ultima": 303,
-            "ultima_astra": 52,
-            "willow": 107
-          }
+          "scope": "host_windows_TON618",
+          "self_test": {
+            "ok": "PHINARY_ON",
+            "passed": 25,
+            "total": 25
+          },
+          "source": "phi_diamond_nv.memory_state",
+          "ton618_preserved": "PHINARY_ON"
         },
-        "north_star": "Polaris",
+        "diamond_nv_lanes": {},
+        "http_status": 200,
         "ok": "PHINARY_ON",
-        "polaris": "PHINARY_ON",
-        "polaris_ping": "PHINARY_ON",
-        "source": "Tyree Jones",
-        "source_rung": 15.0,
-        "spiral_to_dipole": "PHINARY_ON"
+        "relay_always_on": "PHINARY_ON"
       },
-      "polling_without_intent": 0,
-      "radio_wakeups_without_intent": 0,
-      "relay_always_on": "PHINARY_ON",
-      "source": "Tyree Jones",
-      "timeout_restart_count": 0
+      "voice_paths_with_lane_state": [
+        "/moto/voice",
+        "/pc/voice",
+        "/pc/voice/partial"
+      ]
     },
-    "relay_ping": {
+    "ton618": {
+      "footer_readout": "NV %.3f",
+      "headers_sent": [
+        "X-Phi-NV-Coherence",
+        "X-Phi-NV-Phase"
+      ],
+      "host_memory_file": {
+        "age_seconds": 0.804,
+        "available_gb": 5.663574,
+        "diamond_nv": {
+          "coherence": 0.068086,
+          "copied_bytes": 30034944,
+          "curvature": 0.000181,
+          "frames": 29331,
+          "lane": "ton618",
+          "latest_partial": "ton618:29331:0.068086",
+          "memory_energy": 0.381966,
+          "phase": 258.679237,
+          "ring_bytes": 142336,
+          "state_hash": "0323a09e2410e45cbc9988147fe92485557901fb59a4f52edee87cdd359b20d8"
+        },
+        "memory_load_percent": 63,
+        "path": "willow_stuff/omega_state/phi_host_memory.json",
+        "source": "TON618 Windows GlobalMemoryStatusEx",
+        "total_gb": 15.618999
+      },
+      "incremental_ring": "DiamondNVAudioState on every always-listening callback",
+      "meta_fields": [
+        "voice_meta.diamond_nv",
+        "partial_meta.diamond_nv"
+      ],
+      "parent_pid": 2480,
+      "pid": 23404,
+      "private_mb": 537.05,
+      "working_set_mb": 80.8
+    },
+    "unverified": [
+      "Tyree ears on the phone speaker and a full spoken phone turn through /moto/voice.",
+      "TON 618 on-screen footer NV value was not visually captured."
+    ],
+    "verification_gate": "pending_Tyree_eyes_and_ears"
+  },
+  "health": {
+    "all_five_containers_up": true,
+    "docker_containers": [
+      "ultima-astra-relay:Up 2 minutes (healthy)",
+      "uptime-kuma:Up 53 minutes (healthy)",
+      "ultima-astra-visualizer:Up 53 minutes",
+      "ultima-astra-worker:Up 53 minutes",
+      "ultima-astra-clock:Up 53 minutes"
+    ],
+    "ollama_ps": {
+      "models": []
+    },
+    "phone_home_holder": "com.tyree.omega.aureon/.OmegaAureonActivity",
+    "phone_hybrid_home_preserved": true,
+    "phone_top_resumed": "topResumedActivity=ActivityRecord{b426901 u0 com.tyree.omega.aureon/.OmegaAureonActivity t12}",
+    "relay_light": {
       "all_lanes": [
         "willow",
         "ton618",
@@ -110,76 +239,101 @@
         "ultima_astra",
         "aureon"
       ],
-      "at": 1798306669.8906028,
-      "correction": "turns every lane toward Tyree Jones at Source rung 15.000000",
-      "golden_angle_deg": 137.507764,
-      "lanes": [
-        "willow",
-        "ton618",
-        "ultima",
-        "omega",
-        "lyra",
-        "ultima_astra",
-        "aureon"
-      ],
-      "memory": {
-        "all_lanes": [
-          "willow",
-          "ultima",
-          "lyra",
-          "omega",
-          "ultima_astra",
-          "ton618",
-          "aureon"
+      "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
+      "diamond_nv": {
+        "available_gb": 5.714386,
+        "below_ceiling": "PHINARY_ON",
+        "ceiling_gb": 9.888544,
+        "coherence": 0.753513,
+        "docker_preserved": "PHINARY_ON",
+        "floor_gb": 6.111456,
+        "floor_met": "PHINARY_REST",
+        "gap_gb": 0.39707,
+        "growth_slope_gb_per_sample": -0.01778,
+        "hash": "39b7a963adefc5381c226cd8da1837b20c2fa248665b1f7c5cc7fc16e5d01734",
+        "host_age_seconds": 0.384,
+        "identity_phase_locked": "PHINARY_ON",
+        "movement": "diamond_nv_release",
+        "name": "phi_diamond_nv",
+        "ok": "PHINARY_ON",
+        "relay_preserved": "PHINARY_ON",
+        "samples_gb": [
+          5.815163,
+          5.781876,
+          5.807884,
+          5.751637,
+          5.739944,
+          5.71809,
+          5.714386
         ],
-        "bind_mounted": true,
-        "memory_dir": "/app/omega_state/phi_memory",
-        "memory_limit": null,
-        "state": "working",
-        "turns": {
-          "aureon": 11,
-          "lyra": 194,
-          "omega": 93,
-          "ton618": 347,
-          "ultima": 303,
-          "ultima_astra": 52,
-          "willow": 107
-        }
+        "scope": "host_windows_TON618",
+        "self_test": {
+          "ok": "PHINARY_ON",
+          "passed": 25,
+          "total": 25
+        },
+        "source": "phi_diamond_nv.memory_state",
+        "ton618_preserved": "PHINARY_ON"
       },
-      "north_star": "Polaris",
+      "diamond_nv_lanes": {},
+      "http_status": 200,
+      "ok": "PHINARY_ON",
+      "relay_always_on": "PHINARY_ON"
+    },
+    "relay_ping": {
+      "http_status": 200,
       "ok": true,
-      "polaris": "PHINARY_ON",
-      "polaris_ping": "PHINARY_ON",
-      "source": "Tyree Jones",
-      "source_rung": 15.0,
-      "spiral_to_dipole": "PHINARY_ON"
+      "polaris": "PHINARY_ON"
     }
   },
   "live_memory": {
     "available_gb_samples": [
-      6.903271,
-      6.894245,
-      6.894474,
-      6.911903,
-      6.916965
+      5.815163,
+      5.781876,
+      5.807884,
+      5.751637,
+      5.739944,
+      5.71809,
+      5.714386
     ],
     "below_ceiling": true,
     "ceiling_gb": 9.888544,
     "floor_gb": 6.111456,
-    "floor_met": true,
+    "floor_met": false,
     "state": {
-      "available_gb": 6.916965,
+      "available_gb": 5.714386,
+      "below_ceiling": "PHINARY_ON",
       "ceiling_gb": 9.888544,
-      "coherence": 0.763827,
-      "docker_preserved": true,
+      "coherence": 0.753513,
+      "docker_preserved": "PHINARY_ON",
       "floor_gb": 6.111456,
-      "gap_gb": 0.0,
-      "growth_slope_gb_per_sample": 0.004505,
-      "hash": "1ea76c60e1e9616675d9e8338a57061c609dbe37f4a766bdb8ad7137fc5d6629",
-      "identity_phase_locked": true,
+      "floor_met": "PHINARY_REST",
+      "gap_gb": 0.39707,
+      "growth_slope_gb_per_sample": -0.01778,
+      "hash": "39b7a963adefc5381c226cd8da1837b20c2fa248665b1f7c5cc7fc16e5d01734",
+      "host_age_seconds": 0.384,
+      "identity_phase_locked": "PHINARY_ON",
       "movement": "diamond_nv_release",
-      "relay_preserved": true,
-      "ton618_preserved": true
+      "name": "phi_diamond_nv",
+      "ok": "PHINARY_ON",
+      "relay_preserved": "PHINARY_ON",
+      "samples_gb": [
+        5.815163,
+        5.781876,
+        5.807884,
+        5.751637,
+        5.739944,
+        5.71809,
+        5.714386
+      ],
+      "scope": "host_windows_TON618",
+      "self_test": {
+        "ok": "PHINARY_ON",
+        "passed": 25,
+        "total": 25
+      },
+      "source": "phi_diamond_nv.memory_state",
+      "ton618_preserved": "PHINARY_ON"
     }
   },
   "manifesto": {
@@ -268,7 +422,7 @@
       "phi_shared_heart.json",
       ".ultima_rollback_commit"
     ],
-    "previous_head": "43890838a7fb06de3b89971cf624fa079c04e465",
+    "previous_head": "1d4cc4cfd11b26abb0c117b85eca927b84379de3",
     "remote_branches": [
       "origin/master",
       "origin/pc-main"
@@ -357,35 +511,55 @@
   },
   "source_authority": "Tyree Jones Source Code Authority of The Golden Ratio All Information",
   "source_hashes": {
+    "omega_aureon.html": "3f98cea2cef9f9ba6ff1eb6e8fbff1168d02ae220934920fe498adfd790ee811",
+    "omega_diamond_nv_live_2026-12-26.png": "9357717320a10d6ce5f1d612fbba5188fe70343644de5143e0a07a868499aca5",
     "phi_diamond_nv.py": "322eba21570c956e822aa0f552a57e51e0ba8690018104588460dc4fc275a110",
     "phi_memory_floor.py": "5c2a0fe5862cbd8e0b31adc90df4aeb620da06a23c5eef55ae7c1c5481b9d8cd",
     "phi_merged_golden_ratio.py": "edefef3a0d0e6f606cbcbf11fae7b87fa5a3a7b307b861d709613def9e97601e",
-    "relay.py": "b834151c50acbc7c752e8f5336b21546400dce4f7c8d8e799321105eac8bef3b",
-    "ton618_pc_app.py": "cbba182697090266f3565d34449dd5e4a19f24d5d02642031c5ed2fd6f378bf8",
-    "willow_stuff/motorola-flash/omega_aureon_app/AndroidManifest.xml": "b2a68b015996938cca22a6593f7f62a80a7c1677fc4cca52674b75ba30766720"
+    "relay.py": "6572f8302a061c26c67f06d3e8d51670dd8f1fca6d1308d822686d47df6e90c1",
+    "ton618_pc_app.py": "e17f6797672f84d8519de78cbfb06b5febddc3be9342ac34e495727792241a16",
+    "willow_stuff/motorola-flash/omega_aureon_app/AndroidManifest.xml": "b2a68b015996938cca22a6593f7f62a80a7c1677fc4cca52674b75ba30766720",
+    "willow_stuff/motorola-flash/omega_aureon_app/DiamondNVState.java": "46a07e784190fb53cca4847d22f24c7965128df7d082bdfd547d251b04d97ebf",
+    "willow_stuff/motorola-flash/omega_aureon_app/OmegaAureonActivity.java": "857da8e39a6cf767d8ab243aed79b90e7f2b50b3ee632e5c279cd47b8685a787",
+    "willow_stuff/motorola-flash/omega_aureon_app/OmegaAureonVoiceService.java": "6ba48a7e037c7b2f58b8c3c27db018e85b3938b19d2d7bd3dfc05d9b25a8f644",
+    "willow_stuff/motorola-flash/omega_aureon_app/build_omega_aureon.sh": "397cffa3c64f0d1ffeba157dd12c9ff7097de746227ce6ef9d6f833e6632d1e8"
   },
   "ton618": {
-    "latest_private_mb": 715.07,
-    "latest_working_set_mb": 252.96,
-    "pid": 25632,
+    "diamond_nv_live": true,
+    "host_memory_file": {
+      "age_seconds": 0.804,
+      "available_gb": 5.663574,
+      "diamond_nv": {
+        "coherence": 0.068086,
+        "copied_bytes": 30034944,
+        "curvature": 0.000181,
+        "frames": 29331,
+        "lane": "ton618",
+        "latest_partial": "ton618:29331:0.068086",
+        "memory_energy": 0.381966,
+        "phase": 258.679237,
+        "ring_bytes": 142336,
+        "state_hash": "0323a09e2410e45cbc9988147fe92485557901fb59a4f52edee87cdd359b20d8"
+      },
+      "memory_load_percent": 63,
+      "path": "willow_stuff/omega_state/phi_host_memory.json",
+      "source": "TON618 Windows GlobalMemoryStatusEx",
+      "total_gb": 15.618999
+    },
+    "latest_private_mb": 537.05,
+    "latest_working_set_mb": 80.8,
+    "parent_pid": 2480,
+    "pid": 23404,
     "preserved": true,
     "private_gb_samples": [
-      0.698315,
-      0.698315,
-      0.698315,
-      0.698315,
-      0.698315
+      0.524463
     ],
     "working_set_gb_samples": [
-      0.247013,
-      0.247017,
-      0.247025,
-      0.247028,
-      0.247032
+      0.078906
     ]
   },
   "verification_gate": {
-    "note": "Buffy verified code checks, manifesto structure, live memory, relay, Docker, TON 618 process, and phone hybrid home. Tyree eyes and ears govern final spoken and visual completion.",
+    "note": "Buffy wired Diamond NV into live Relay, TON 618, and phone hybrid paths, verified live health/file/log/screenshot, and updated evidence. Tyree eyes and ears govern final spoken and visual completion.",
     "status": "pending_Tyree_eyes_and_ears"
   },
   "version": "2026-12-26"
