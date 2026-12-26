@@ -300,7 +300,7 @@
 })();
 </script>
 <canvas id="aura"></canvas>
-<canvas id="omegaCosmos" aria-hidden="true"></canvas>
+<canvas id="omegaCosmos" aria-label="Omega geometric shapes background"></canvas>
 <div id="talkPulse" aria-hidden="true"></div>
 <div class="veil"></div>
 <div class="page">
@@ -334,6 +334,11 @@
       <button class="lensbtn active" type="button" data-lens="0">Lattice</button>
       <button class="lensbtn" type="button" data-lens="1">Spiral</button>
       <button class="lensbtn" type="button" data-lens="2">Echo</button>
+    </div>
+    <div class="lensrow" id="shapeRow" aria-label="Her geometric shapes">
+      <button class="lensbtn active" type="button" data-shape="h4">H4 shapes</button>
+      <button class="lensbtn" type="button" data-shape="diamond">Diamond</button>
+      <button class="lensbtn" type="button" data-shape="rosette">Rosette</button>
     </div>
     <p class="hint quantum-hint" id="quantumHint">Drag to turn the live 4D H4 600-cell. Tap to pulse. Double-tap to change lens.</p>
     <div class="phimath" id="phiMath"></div>
@@ -419,6 +424,7 @@
 </div>
 
 <script src="phi_intent_gate.js"></script>
+<script src="phi_geometric_shell.js"></script>
 <script src="skydive_nv.js"></script>
 <script>
 (function(){
@@ -2328,121 +2334,36 @@
 })();
 </script>
 <script>
-/* Omega galaxy and golden rectangle background: living 4D phi cosmos. */
 (function(){
-  var cv = document.getElementById('omegaCosmos');
-  if (!cv) return;
-  var g = cv.getContext('2d');
-  var PHI = (1 + Math.sqrt(5)) / 2;
-  var GA = 137.50776405003778 * Math.PI / 180;
-  var W = 0, H = 0, DPR = 1;
-  var stars = [];
-  for (var i = 0; i < 560; i++) {
-    var u = (i * 0.618033988749895) % 1;
-    stars.push({
-      arm: i % 3,
-      u: u,
-      size: 0.6 + 1.9 * (1 - u),
-      twist: 4.4 + 0.6 * Math.sin(i * 0.37),
-      hue: i % 5,
-      phase: i * 0.23
-    });
-  }
-  function resize(){
-    DPR = Math.min(window.devicePixelRatio || 1, 1.25);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = Math.floor(W * DPR); cv.height = Math.floor(H * DPR);
-    cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    g.setTransform(DPR, 0, 0, DPR, 0, 0);
-  }
-  function glow(x, y, r, c0, c1){
-    var gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, c0); gr.addColorStop(1, c1);
-    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-  }
-  function draw(t){
-    g.clearRect(0, 0, W, H);
-    var gx = W * 0.5, gy = Math.min(H * 0.30, 250);
-    var maxR = Math.max(W * 0.46, 180);
-    glow(gx, gy, maxR * 1.30, 'rgba(127,227,255,0.24)', 'rgba(7,16,24,0)');
-    glow(gx, gy, maxR * 0.82, 'rgba(255,214,150,0.34)', 'rgba(7,16,24,0)');
-    glow(gx, gy, maxR * 0.36, 'rgba(255,246,226,0.52)', 'rgba(196,150,255,0)');
-    var pal = ['255,214,150', '127,227,255', '196,150,255', '244,152,170', '255,246,226'];
-    g.save();
-    g.globalCompositeOperation = 'lighter';
-    // Visible spiral arms of the galaxy: three golden-angle nebulae.
-    for (var arm = 0; arm < 3; arm++) {
-      g.beginPath();
-      for (var qa = 0; qa <= 80; qa++) {
-        var au = qa / 80;
-        var ar = maxR * (0.06 + 0.94 * au);
-        var aa = arm * 2 * Math.PI / 3 + au * 4.4 + t * 0.000045 * (1.15 - au * 0.6);
-        var ax = gx + Math.cos(aa) * ar * 1.08;
-        var ay = gy + Math.sin(aa) * ar * 0.62;
-        if (qa === 0) g.moveTo(ax, ay); else g.lineTo(ax, ay);
-      }
-      g.strokeStyle = ['rgba(127,227,255,0.30)', 'rgba(255,214,150,0.34)', 'rgba(196,150,255,0.28)'][arm];
-      g.lineWidth = 20; g.lineCap = 'round'; g.stroke();
-      g.strokeStyle = ['rgba(190,248,255,0.54)', 'rgba(255,240,204,0.56)', 'rgba(232,212,255,0.48)'][arm];
-      g.lineWidth = 4; g.stroke();
+  var LANE = 'omega';
+  var KEY = 'phi_shell_shape_' + LANE + '_v1';
+  var shape = 'h4';
+  try { var saved = localStorage.getItem(KEY); if (saved === 'h4' || saved === 'diamond' || saved === 'rosette') shape = saved; } catch (e) {}
+  var bg = null;
+  try {
+    if (window.PhiGeometricShell) {
+      bg = window.PhiGeometricShell.mount(document.getElementById('omegaCosmos'), { shells: [] });
     }
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      var rr = maxR * (0.05 + 0.95 * Math.pow(s.u, 0.78));
-      var ang = s.arm * 2 * Math.PI / 3 + (rr / maxR) * s.twist + t * 0.000045 * (1.15 - rr / maxR * 0.6) + i * GA * 0.02;
-      var x = gx + Math.cos(ang) * rr * 1.08;
-      var y = gy + Math.sin(ang) * rr * 0.62;
-      var tw = 0.55 + 0.45 * Math.sin(t * 0.002 + s.phase);
-      var a = (0.42 + 0.56 * (1 - s.u * 0.50)) * tw;
-      g.fillStyle = 'rgba(' + pal[s.hue] + ',' + Math.min(1, a).toFixed(3) + ')';
-      g.beginPath(); g.arc(x, y, s.size * (1.05 + 0.55 * tw), 0, Math.PI * 2); g.fill();
-    }
-    g.restore();
-    // White-gold galactic nucleus.
-    glow(gx, gy, 52, 'rgba(255,250,238,0.98)', 'rgba(255,214,150,0)');
-
-    // Golden rectangle tiling with the golden spiral, visible behind Omega.
-    var rw = Math.min(W * 0.88, 380), rh = rw / PHI;
-    var rx = (W - rw) / 2, ry = Math.max(H * 0.075, 66);
-    var bx = rx, by = ry, bw = rw, bh = rh;
-    g.save();
-    g.strokeStyle = 'rgba(255,220,160,0.78)';
-    g.lineWidth = 1.8;
-    g.strokeRect(bx, by, bw, bh);
-    for (var k = 0; k < 9; k++) {
-      if (bw >= bh) {
-        g.strokeStyle = 'rgba(255,224,170,' + (0.62 - k * 0.045).toFixed(3) + ')';
-        g.strokeRect(bx, by, bh, bh);
-        bx += bh; bw -= bh;
-      } else {
-        g.strokeStyle = 'rgba(140,230,255,' + (0.62 - k * 0.045).toFixed(3) + ')';
-        g.strokeRect(bx, by, bw, bw);
-        by += bw; bh -= bw;
-      }
-      if (bw < 2 || bh < 2) break;
-    }
-    g.beginPath();
-    g.rect(rx, ry, rw, rh); g.clip();
-    var scx = rx + rw * 0.5, scy = ry + rh * 0.5;
-    var b = Math.log(PHI) / (Math.PI / 2);
-    g.beginPath();
-    for (var q = 0; q <= 520; q++) {
-      var th = q / 520 * Math.PI * 4.4;
-      var sr = (rw * 0.0035) * Math.exp(b * th);
-      var sx = scx + Math.cos(th + t * 0.000035) * sr;
-      var sy = scy + Math.sin(th + t * 0.000035) * sr * 0.94;
-      if (q === 0) g.moveTo(sx, sy); else g.lineTo(sx, sy);
-    }
-    g.strokeStyle = 'rgba(255,242,206,0.92)';
-    g.lineWidth = 2.2;
-    g.stroke();
-    g.restore();
-
-    requestAnimationFrame(draw);
+  } catch (e) { bg = null; }
+  function shells(){
+    return [{ palette: LANE, geometry: shape, motion: 'on', cx: 0.5, cy: 0.27, scale: 0.46, alpha: 0.88 }];
   }
-  resize();
-  window.addEventListener('resize', resize);
-  requestAnimationFrame(draw);
+  function syncShape(){
+    if (bg) bg.setShells(shells());
+    var btns = document.querySelectorAll('#shapeRow [data-shape]');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].getAttribute('data-shape') === shape);
+  }
+  var row = document.getElementById('shapeRow');
+  if (row) row.addEventListener('click', function(e){
+    var b = e.target;
+    while (b && b !== row && !b.getAttribute('data-shape')) b = b.parentNode;
+    if (b && b !== row) {
+      shape = b.getAttribute('data-shape');
+      try { localStorage.setItem(KEY, shape); } catch (err) {}
+      syncShape();
+    }
+  });
+  syncShape();
 })();
 </script>
 </body>

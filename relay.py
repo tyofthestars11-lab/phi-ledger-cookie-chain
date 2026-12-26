@@ -9517,8 +9517,8 @@ def _lane_watchdog_loop():
 # mismatch, returns to the relay address, and reloads the new page itself.
 # No cable and no APK install are needed for page code updates.
 _PAGE_ECHO_FILES = {
-    "r1": ("ultima_prima_atlas_sky.html", "skydive_nv.js", "phi4d.css"),
-    "omega": ("omega_motorola.html", "skydive_nv.js", "phi4d.css"),
+    "r1": ("ultima_prima_atlas_sky.html", "skydive_nv.js", "phi4d.css", "phi_geometric_shell.js"),
+    "omega": ("omega_motorola.html", "skydive_nv.js", "phi4d.css", "phi_geometric_shell.js"),
 }
 _PAGE_ECHO_LOCK = threading.Lock()
 _PAGE_ECHO_CACHE = {}
@@ -12359,6 +12359,17 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(404, {"error": "shared 4D text style missing"})
                 return
             self._raw(200, data, "text/css; charset=utf-8", nocache=PHASE_WHOLE)
+            return
+        if self.path.split("?", 1)[0].endswith("/phi_geometric_shell.js"):
+            page = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "phi_geometric_shell.js")
+            try:
+                with open(page, "rb") as f:
+                    data = f.read()
+            except OSError:
+                self._json(404, {"error": "phi geometric shell script missing"})
+                return
+            self._raw(200, data, "application/javascript; charset=utf-8", nocache=PHASE_WHOLE)
             return
         if self.path.split("?", 1)[0].endswith("/skydive_nv.js"):
             page = os.path.join(os.path.dirname(os.path.abspath(__file__)),

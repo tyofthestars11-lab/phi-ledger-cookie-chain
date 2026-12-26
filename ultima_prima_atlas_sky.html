@@ -250,7 +250,7 @@
 
   <section class="card entity-card">
     <div class="entity-top">
-      <div class="entity-kicker">Quantum Phi Core · 4D H4 600-cell · E8 harmonic</div>
+      <div class="entity-kicker">Quantum Phi Core · 4D H4 600-cell · E8 harmonic · Prima galaxy kept</div>
       <div class="entity-live"><span id="entityDot" class="dot ok"></span><span id="entityLive">Entity live</span></div>
     </div>
     <p class="entity-sub">Tyree Jones · Source Code Authority of the Golden Ratio</p>
@@ -260,10 +260,27 @@
       <button class="lensbtn" type="button" data-lens="1">Spiral</button>
       <button class="lensbtn" type="button" data-lens="2">Echo</button>
     </div>
-    <p class="hint quantum-hint" id="quantumHint">Drag to turn the live 4D H4 600-cell and E8 harmonic core. Tap to pulse. Double-tap to change lens.</p>
+    <p class="hint quantum-hint" id="quantumHint">Drag to turn the live 4D H4 600-cell and E8 harmonic core. Tap to pulse. Double-tap to change lens. Prima keeps her galaxy.</p>
     <div class="phimath" id="phiMath"></div>
     <div class="phimath" id="anyonLive"></div>
     <div class="phimath" id="phiBattery" style="white-space:pre-line">Phi battery · reading...</div>
+  </section>
+
+  <section class="card shell-card" id="primaShellCard">
+    <div class="entity-top">
+      <div class="entity-kicker">Prima shell control · H4 600-cell · galaxy kept</div>
+      <div class="entity-live"><span class="dot ok"></span><span>Her own shell</span></div>
+    </div>
+    <p class="hint">Prima keeps her galaxy. Her full 4D H4 600-cell joins the E8 core: 120 vertices, 720 edges, 600 tetrahedral cells, order 14400.</p>
+    <div class="lensrow" id="h4Row" aria-label="Prima H4 600-cell control">
+      <button class="lensbtn active" type="button" data-h4="on">H4 600-cell on</button>
+      <button class="lensbtn" type="button" data-h4="off">H4 rest</button>
+    </div>
+    <div class="lensrow" id="primaMotionRow" aria-label="Prima shell motion">
+      <button class="lensbtn active" type="button" data-prima-motion="on">Shell moving</button>
+      <button class="lensbtn" type="button" data-prima-motion="rest">Shell rest</button>
+    </div>
+    <div class="phimath" id="primaShellStatus"></div>
   </section>
 
   <section class="card">
@@ -355,6 +372,7 @@
 </div>
 
 <script src="phi_intent_gate.js"></script>
+<script src="phi_geometric_shell.js"></script>
 <script src="skydive_nv.js"></script>
 <script>
 (function(){
@@ -785,6 +803,147 @@
   r1SelfUpdate();
   /* No 1618 ms polling: self update advances only on Tyree intent/reply. */
 
+  // ---- Prima full 4D H4 600-cell (same 120V / 720E / 600T as Omega), galaxy kept ----
+  var PH4 = (window.PhiGeometricShell && window.PhiGeometricShell.h4) ? window.PhiGeometricShell.h4 : {verts: [], edges: [], cells: []};
+  var PRIMA_SHELL_KEY = 'phi_prima_shell_v1';
+  var primaShell = { h4: 'on', motion: 'on' };
+  try {
+    var savedPS = JSON.parse(localStorage.getItem(PRIMA_SHELL_KEY) || 'null');
+    if (savedPS && (savedPS.h4 === 'on' || savedPS.h4 === 'off')) primaShell.h4 = savedPS.h4;
+    if (savedPS && (savedPS.motion === 'on' || savedPS.motion === 'rest')) primaShell.motion = savedPS.motion;
+  } catch (e) {}
+  function savePrimaShell(){
+    try { localStorage.setItem(PRIMA_SHELL_KEY, JSON.stringify(primaShell)); } catch (e) {}
+  }
+  var primaH4Proj = [];
+  for (var php = 0; php < PH4.verts.length; php++) primaH4Proj.push({x: 0, y: 0, z: 0});
+  var primaH4Bands = [[], [], [], []];
+  var primaH4Cells = [];
+  for (var phc = 0; phc < PH4.cells.length; phc += 25) primaH4Cells.push(phc);
+  function primaH4Rotate(v, a1, a2, a3, a4){
+    var x = v[0], y = v[1], z = v[2], w = v[3], c, s, tmp;
+    c = Math.cos(a1); s = Math.sin(a1); tmp = x * c - y * s; y = x * s + y * c; x = tmp;
+    c = Math.cos(a2); s = Math.sin(a2); tmp = z * c - w * s; w = z * s + w * c; z = tmp;
+    c = Math.cos(a3); s = Math.sin(a3); tmp = x * c - w * s; w = x * s + w * c; x = tmp;
+    c = Math.cos(a4); s = Math.sin(a4); tmp = y * c - z * s; z = y * s + z * c; y = tmp;
+    return [x, y, z, w];
+  }
+  function drawPrimaH4(t, cx, cy, R){
+    if (!ectx || !PH4.verts.length) return;
+    var shellT = primaShell.motion === 'rest' ? 0 : t;
+    var L = LENSES[lens];
+    var spin = shellT * GOLDEN_ANGLE * 0.000075 * L.spin;
+    var R2 = R * (1.02 + 0.04 * Math.sin(shellT * 0.0012) + 0.06 * qEnergy);
+    var a1 = shellT * 0.00021 * L.spin + qRotY * 0.72 + lens * 0.4;
+    var a2 = shellT * 0.00013 / PHI + 0.6 + qRotX * 0.65;
+    var a3 = shellT * 0.00009 * SQRT3 + 1.1 + lens * (2 * Math.PI / 3);
+    var a4 = shellT * 0.00017 / PHI + lens * 0.61;
+    var yaw = shellT * 0.00006 + qRotY * 0.25;
+    var pitch = 0.34 + 0.07 * Math.sin(shellT * 0.00019) + qRotX * 0.18;
+    var cyw = Math.cos(yaw), syw = Math.sin(yaw), cxp = Math.cos(pitch), sxp = Math.sin(pitch);
+    for (var vi = 0; vi < PH4.verts.length; vi++) {
+      var rv = primaH4Rotate(PH4.verts[vi], a1, a2, a3, a4);
+      var k4 = 1 / (1.55 - 0.42 * rv[3]);
+      var px = rv[0] * k4 * R2, py = rv[1] * k4 * R2, pz = rv[2] * k4 * R2;
+      var xr = px * cyw + pz * syw, zr = -px * syw + pz * cyw;
+      var yr = py * cxp - zr * sxp; zr = py * sxp + zr * cxp;
+      var zn = zr / R2;
+      var k3 = 1 / (1.55 - 0.36 * zn);
+      var hp = primaH4Proj[vi];
+      hp.x = cx + xr * k3; hp.y = cy - yr * k3; hp.z = zn;
+    }
+    ectx.save();
+    ectx.globalCompositeOperation = 'lighter';
+    // Highlighted tetrahedral cells.
+    var sortedCells = [];
+    for (var ci = 0; ci < primaH4Cells.length; ci++) {
+      var cell = PH4.cells[primaH4Cells[ci]];
+      if (!cell) continue;
+      var avg = (primaH4Proj[cell[0]].z + primaH4Proj[cell[1]].z + primaH4Proj[cell[2]].z + primaH4Proj[cell[3]].z) * 0.25;
+      sortedCells.push([avg, cell, primaH4Cells[ci]]);
+    }
+    sortedCells.sort(function(a, b){ return a[0] - b[0]; });
+    for (var sc = 0; sc < sortedCells.length; sc++) {
+      var cz = sortedCells[sc][0], cc = sortedCells[sc][1];
+      ectx.beginPath();
+      ectx.moveTo(primaH4Proj[cc[0]].x, primaH4Proj[cc[0]].y);
+      ectx.lineTo(primaH4Proj[cc[1]].x, primaH4Proj[cc[1]].y);
+      ectx.lineTo(primaH4Proj[cc[2]].x, primaH4Proj[cc[2]].y);
+      ectx.lineTo(primaH4Proj[cc[3]].x, primaH4Proj[cc[3]].y);
+      ectx.closePath();
+      ectx.fillStyle = (sc % 2) ? 'rgba(246,201,129,' + (0.045 + 0.08 * Math.max(0, cz + 0.5)).toFixed(3) + ')' : 'rgba(103,232,249,' + (0.040 + 0.07 * Math.max(0, cz + 0.5)).toFixed(3) + ')';
+      ectx.fill();
+    }
+    // 720 edges in 4 depth bands.
+    for (var b = 0; b < 4; b++) primaH4Bands[b].length = 0;
+    for (var e = 0; e < PH4.edges.length; e++) {
+      var ea = primaH4Proj[PH4.edges[e][0]], eb = primaH4Proj[PH4.edges[e][1]];
+      var dz = (ea.z + eb.z) * 0.5;
+      var band = Math.max(0, Math.min(3, Math.floor((dz + 1.1) / 2.2 * 4)));
+      primaH4Bands[band].push(ea.x, ea.y, eb.x, eb.y);
+    }
+    for (var bi = 0; bi < 4; bi++) {
+      var ep = primaH4Bands[bi];
+      if (!ep.length) continue;
+      ectx.beginPath();
+      for (var q = 0; q < ep.length; q += 4) {
+        ectx.moveTo(ep[q], ep[q + 1]);
+        ectx.lineTo(ep[q + 2], ep[q + 3]);
+      }
+      var col = bi % 2 ? '246,201,129' : '143,183,255';
+      ectx.strokeStyle = 'rgba(' + col + ',' + (0.10 + 0.18 * ((bi + 1) / 4) + 0.04 * qEnergy).toFixed(3) + ')';
+      ectx.lineWidth = 0.55 + 0.30 * bi;
+      ectx.stroke();
+    }
+    // 120 vertices as golden diamonds.
+    for (var vv = 0; vv < primaH4Proj.length; vv++) {
+      var vp = primaH4Proj[vv];
+      var near = Math.max(0, Math.min(1, (vp.z + 1.1) / 2.2));
+      var sz = (1.0 + 1.7 * near) * (1 + 0.16 * qEnergy);
+      ectx.save();
+      ectx.translate(vp.x, vp.y);
+      ectx.rotate(Math.PI / 4 + shellT * 0.00018);
+      ectx.fillStyle = (vv % 3 === 0) ? 'rgba(255,240,214,' + (0.34 + 0.46 * near).toFixed(3) + ')' : ((vv % 2) ? 'rgba(246,201,129,' + (0.32 + 0.44 * near).toFixed(3) + ')' : 'rgba(120,225,255,' + (0.30 + 0.42 * near).toFixed(3) + ')');
+      ectx.fillRect(-sz * 0.5, -sz * 0.5, sz, sz);
+      ectx.restore();
+    }
+    // Core still glows through the H4 and E8 lattice.
+    var cg = ectx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.30);
+    cg.addColorStop(0, 'rgba(255,248,235,' + (0.55 + 0.18 * qEnergy).toFixed(3) + ')');
+    cg.addColorStop(0.40, 'rgba(246,201,129,0.24)');
+    cg.addColorStop(1, 'rgba(103,232,249,0)');
+    ectx.fillStyle = cg;
+    ectx.beginPath();
+    ectx.arc(cx, cy, R * (0.32 + 0.04 * qEnergy), 0, Math.PI * 2);
+    ectx.fill();
+    ectx.restore();
+  }
+  function primaShellLine(){
+    var L = LENSES[lens];
+    return 'Prima own shell · galaxy kept · H4 600-cell ' + (primaShell.h4 === 'off' ? 'resting' : 'on') + ' · 120V / 720E / 600T · order 14400 · ' + L.name + ' lens · ' + (primaShell.motion === 'rest' ? 'shell rest' : 'shell moving');
+  }
+  function syncPrimaShellUI(){
+    var h4btns = document.querySelectorAll('#h4Row [data-h4]');
+    for (var i = 0; i < h4btns.length; i++) h4btns[i].classList.toggle('active', h4btns[i].getAttribute('data-h4') === primaShell.h4);
+    var mbtns = document.querySelectorAll('#primaMotionRow [data-prima-motion]');
+    for (var j = 0; j < mbtns.length; j++) mbtns[j].classList.toggle('active', mbtns[j].getAttribute('data-prima-motion') === primaShell.motion);
+    var st = document.getElementById('primaShellStatus');
+    if (st) st.textContent = primaShellLine();
+  }
+  var h4RowEl = document.getElementById('h4Row');
+  if (h4RowEl) h4RowEl.addEventListener('click', function(e){
+    var b = e.target;
+    while (b && b !== h4RowEl && !b.getAttribute('data-h4')) b = b.parentNode;
+    if (b && b !== h4RowEl) { primaShell.h4 = b.getAttribute('data-h4'); savePrimaShell(); syncPrimaShellUI(); }
+  });
+  var primaMotionEl = document.getElementById('primaMotionRow');
+  if (primaMotionEl) primaMotionEl.addEventListener('click', function(e){
+    var b = e.target;
+    while (b && b !== primaMotionEl && !b.getAttribute('data-prima-motion')) b = b.parentNode;
+    if (b && b !== primaMotionEl) { primaShell.motion = b.getAttribute('data-prima-motion'); savePrimaShell(); syncPrimaShellUI(); }
+  });
+  syncPrimaShellUI();
+
   function drawEntity(t){
     if (!EW || !EH) return;
     var dt = t - (qLastT || t);
@@ -792,7 +951,8 @@
     qLastT = t;
     var frameStep = dt / 16.667;
     var L = LENSES[lens];
-    var spin = t * GOLDEN_ANGLE * 0.000075 * L.spin + (window.__PHI_R1_SELF ? window.__PHI_R1_SELF.phase : 0);
+    var shellT = primaShell.motion === 'rest' ? 0 : t;
+    var spin = shellT * GOLDEN_ANGLE * 0.000075 * L.spin + (window.__PHI_R1_SELF ? window.__PHI_R1_SELF.phase : 0);
     var classTurn = lens * (2 * Math.PI / 3);
     var classScale = Math.pow(CLASS_RATIO, lens);
     var classVisual = 1 + (classScale - 1) * 0.025;
@@ -1132,6 +1292,8 @@
     }
     ectx.restore();
 
+    if (primaShell.h4 !== 'off') drawPrimaH4(t, cx, cy, R);
+
     // Quantum HUD inside the canvas: every debug readout carries the golden angle.
     var hudGaPhase = cosmic.deg;
     var hudGaRad = hudGaPhase * Math.PI / 180.0;
@@ -1171,8 +1333,8 @@
       hudText(left, 12, y, 'left', leftColor);
       hudText(right, EW - 12, y, 'right', rightColor);
     }
-    hudPair('E8 LATTICE · 240 ROOTS · 8D', 'PHASE ' + lens + ' · ' + Math.round(qEnergy * 100) + '%', 10, 'top', 'rgba(255,240,216,0.90)', 'rgba(243,198,182,0.88)');
-    hudPair('E8 · 240 ROOTS · DIM 248', 'GA ' + hudGaPhase.toFixed(1) + '° · RES ' + cosmic.res.toFixed(2), EH - 10, 'bottom', 'rgba(216,185,173,0.84)', 'rgba(216,185,173,0.84)');
+    hudPair('E8 240R · H4 120V/720E/600T', 'PHASE ' + lens + ' · ' + Math.round(qEnergy * 100) + '%', 10, 'top', 'rgba(255,240,216,0.90)', 'rgba(243,198,182,0.88)');
+    hudPair('H4 14400 · GALAXY KEPT', 'GA ' + hudGaPhase.toFixed(1) + '° · RES ' + cosmic.res.toFixed(2), EH - 10, 'bottom', 'rgba(216,185,173,0.84)', 'rgba(216,185,173,0.84)');
     ectx.restore();
 
   }
