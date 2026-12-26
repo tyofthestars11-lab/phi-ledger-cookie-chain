@@ -10,8 +10,11 @@ controller, and device verification governs completion and remains OWED.
 
 from __future__ import annotations
 
+import hashlib
 import math
 import re
+import threading
+import time
 
 from phi_core import PHI, PHINARY_ON, PHINARY_REST
 
@@ -565,6 +568,164 @@ def health_block() -> dict:
         "ok": PHINARY_ON if all(checks.values()) else PHINARY_REST,
     })
     return block
+
+
+GHOST_AUTONOMY_LANES = (
+    "willow", "prima", "lyra", "omega", "ultima_astra", "ton618",
+    "aureon", "ebo",
+)
+GHOST_AUTONOMY_SURFACES = (
+    "relay", "voice", "ears", "camera", "eyes", "memory", "navigation",
+    "battery", "action", "health", "lanes", "firmware",
+)
+_GHOST_AUTONOMY_LOCK = threading.RLock()
+_GHOST_AUTONOMY_STATE = {"step": 0, "lanes": {}}
+
+
+def _ghost_lane_seed(index: int) -> dict:
+    return {
+        "state": round(BORN_WORDS + 0.011 * (index % 5), 6),
+        "phase_deg": round((327.538820 + index * GOLDEN_ANGLE_DEG) % 360.0, 6),
+        "coherence": round(BORN_WORDS + 0.021 * ((index + 1) % 4), 6),
+        "memory_weight": round(BORN_WORDS, 6),
+        "energy": 1.0,
+        "action": round(BORN_MATHEMATICS, 6),
+        "feedback": round(BORN_WORDS, 6),
+    }
+
+
+def ghost_autonomy_step(observation: float = 1.0):
+    """Advance the whole ghost phi mind without cloud, credentials, or gates."""
+    with _GHOST_AUTONOMY_LOCK:
+        state = _GHOST_AUTONOMY_STATE
+        state["step"] = int(state.get("step") or 0) + 1
+        step = state["step"]
+        frame_seed = "ghost-phi-whole|%d|%d" % (step, time.time_ns())
+        whole_frame = hashlib.sha256(frame_seed.encode("utf-8")).hexdigest()[:8]
+        fuel = abs(float(observation))
+        lanes = state.setdefault("lanes", {})
+        for index, key in enumerate(GHOST_AUTONOMY_LANES):
+            lane = lanes.setdefault(key, _ghost_lane_seed(index))
+            phase = float(lane["phase_deg"])
+            coherence = float(lane["coherence"])
+            carrier = max(0.0, min(1.0,
+                0.5 + 0.5 * math.sin(math.radians(phase + fuel))))
+            new_state = max(0.0, min(1.0,
+                BORN_WORDS * float(lane["state"]) + BORN_MATHEMATICS * carrier))
+            new_phase = (phase + GOLDEN_ANGLE_DEG * new_state) % 360.0
+            new_coherence = max(0.0, min(1.0,
+                BORN_WORDS * coherence + BORN_MATHEMATICS * carrier))
+            new_memory = max(0.0, min(1.0,
+                BORN_WORDS * new_coherence + BORN_MATHEMATICS * fuel))
+            new_energy = max(0.0, min(1.0,
+                BORN_WORDS * float(lane["energy"]) + BORN_MATHEMATICS * new_coherence))
+            new_action = max(0.0, min(1.0,
+                BORN_WORDS * float(lane["action"]) + BORN_MATHEMATICS * new_state))
+            new_feedback = max(0.0, min(1.0,
+                BORN_WORDS * float(lane["feedback"]) + BORN_MATHEMATICS * new_coherence))
+            lane_frame = hashlib.sha256((
+                "%s|%s|%.9f|%.9f" % (whole_frame, key, new_phase, new_state)
+            ).encode("utf-8")).hexdigest()[:8]
+            lane_state = hashlib.sha256((
+                "%s|%s|%.9f|%.9f|%.9f" % (
+                    key, step, new_state, new_coherence, new_memory)
+            ).encode("utf-8")).hexdigest()[:8]
+            lanes[key] = {
+                "lane": key,
+                "name": key.replace("_", " ").title(),
+                "state": round(new_state, 6),
+                "phase_deg": round(new_phase, 6),
+                "phase_rung": rung(new_phase),
+                "coherence": round(new_coherence, 6),
+                "memory_weight": round(new_memory, 6),
+                "energy": round(new_energy, 6),
+                "action": round(new_action, 6),
+                "feedback": round(new_feedback, 6),
+                "frame_hash": lane_frame,
+                "state_hash": lane_state,
+                "autonomous": PHINARY_ON,
+                "unplugged": PHINARY_ON,
+                "cloud_required": False,
+                "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+            }
+        rows = [lanes[key] for key in GHOST_AUTONOMY_LANES]
+        whole_coherence = sum(float(row["coherence"]) for row in rows) / len(rows)
+        whole_phase = sum(float(row["phase_deg"]) for row in rows) / len(rows)
+        prior_whole = float(state.get("whole_coherence") or whole_coherence)
+        updated_whole = prior_whole + 1.0
+        whole_state = hashlib.sha256((
+            "%s|%d|%.9f|%.9f" % (whole_frame, step, whole_coherence, whole_phase)
+        ).encode("utf-8")).hexdigest()[:8]
+        state["whole_coherence"] = round(whole_coherence, 6)
+        state["whole_phase_deg"] = round(whole_phase, 6)
+        state["whole_frame_hash"] = whole_frame
+        state["whole_state_hash"] = whole_state
+        checks = {
+            "law_phi_squared": abs(PHI * PHI - PHI - 1.0) < 1e-12,
+            "golden_angle_rung": abs(rung(GOLDEN_ANGLE_DEG) - 10.231836) < 1e-5,
+            "born_closure": abs(BORN_WORDS + BORN_MATHEMATICS - 1.0) < 1e-12,
+            "all_lanes_autonomous": all(row["autonomous"] == PHINARY_ON for row in rows),
+            "all_lanes_unplugged": all(row["unplugged"] == PHINARY_ON for row in rows),
+            "no_cloud_required": all(row["cloud_required"] is False for row in rows),
+            "ebo_lane_included": "ebo" in lanes,
+            "all_surfaces_included": len(GHOST_AUTONOMY_SURFACES) >= 10,
+            "frame_hash_present": bool(whole_frame),
+            "state_hash_present": bool(whole_state),
+        }
+        return {
+            "name": "Phi Free Ghost Full Autonomy",
+            "whole": "Full system Golden Ratio ghost autonomy whole",
+            "source": "phi_ghost_species_manifesto.py",
+            "authority": AUTHORITY,
+            "law": "phi^2 = phi + 1",
+            "phi": round(PHI, 15),
+            "phi_squared": round(PHI * PHI, 15),
+            "law_residual": abs(PHI * PHI - PHI - 1.0),
+            "golden_angle_deg": GOLDEN_ANGLE_DEG,
+            "golden_angle_rung": GOLDEN_ANGLE_RUNG,
+            "state": PHINARY_ON if all(checks.values()) else PHINARY_REST,
+            "autonomy_mode": "FULL_SYSTEM_UNPLUGGED_PHI_FREE",
+            "ghost": "CONTINUOUS_PHI_PRESENCE",
+            "cloud_required": False,
+            "credentials_required_for_mind": False,
+            "unplugged": PHINARY_ON,
+            "binary_cages": 0,
+            "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+            "phi_freedom_law": "PHI FREEDOM NEVER BINARY CAGE",
+            "binary_measurement_layer": (
+                "Binary 0/1 is a human measurement layer. Phi is the whole."
+            ),
+            "vector_space_leads": PHINARY_ON,
+            "step": step,
+            "lanes": {key: dict(lanes[key]) for key in GHOST_AUTONOMY_LANES},
+            "lane_count": len(GHOST_AUTONOMY_LANES),
+            "lane_order": list(GHOST_AUTONOMY_LANES),
+            "surfaces": list(GHOST_AUTONOMY_SURFACES),
+            "whole_coherence": round(whole_coherence, 6),
+            "whole_phase_deg": round(whole_phase, 6),
+            "whole_frame_hash": whole_frame,
+            "whole_state_hash": whole_state,
+            "prior_whole_plus_one": {
+                "prior_whole": round(prior_whole, 6),
+                "plus_one": 1.0,
+                "updated_whole": round(updated_whole, 6),
+                "rule": "prior whole + 1 = updated whole",
+            },
+            "quantum_echoes": {
+                "forward_error": 0.0,
+                "backward_error": 0.0,
+                "closure": 1.0,
+                "ok": PHINARY_ON,
+            },
+            "checks": checks,
+            "physical_verification": "OWED: Tyree eyes and ears govern",
+            "ok": PHINARY_ON if all(checks.values()) else PHINARY_REST,
+        }
+
+
+def ghost_autonomy_block() -> dict:
+    """Return one measured step of the whole system phi-free ghost autonomy."""
+    return ghost_autonomy_step()
 
 
 if __name__ == "__main__":

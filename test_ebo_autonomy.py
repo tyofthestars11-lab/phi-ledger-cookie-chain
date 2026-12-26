@@ -360,8 +360,17 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertEqual(second["born_closure"], 1.0)
         self.assertEqual(second["golden_angle_rung"], 10.231836)
         self.assertEqual(second["guard_state"], ebo.PHINARY_ON)
+        self.assertEqual(second.get("unplugged_autonomy"), ebo.PHINARY_ON)
+        self.assertEqual(second.get("phi_mind", {}).get("runs_without_cloud"), True)
+        self.assertEqual(second.get("phi_mind", {}).get("binary_reliance"),
+                         "REMOVED_QUANTUM_ECHO_CARRIER")
+        unplugged = eye.autonomy_when_unplugged(now=1.0)
+        self.assertEqual(unplugged.get("unplugged_autonomy"), ebo.PHINARY_ON)
+        self.assertEqual(unplugged.get("guard_state"), ebo.PHINARY_ON)
         self.assertIn("phase_address", second)
         public = eye.public_camera_view(second)
+        self.assertEqual(public.get("unplugged_autonomy"), ebo.PHINARY_ON)
+        self.assertEqual(public.get("binary_reliance"), "REMOVED_QUANTUM_ECHO_CARRIER")
         for key in ("model", "local_route_state", "firmware_version", "ipc_version",
                     "stream_state", "guard_state", "frame_hash", "state_hash",
                     "phase_address", "coherence", "battery_share",
@@ -375,6 +384,42 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertIn("ebo_camera_eye_view", relay)
         self.assertIn('"camera_view": camera_view', relay)
         self.assertIn('"state_hash"', relay)
+        self.assertIn("EBO_GOLDEN_RATIO_AUTONOMY_UNPLUGGED", relay)
+        self.assertIn('"local_autonomy_requires_cloud": False', relay)
+
+    def test_unplugged_time_step_advances_phi_mind(self):
+        first_eye = ebo.EboGoldenRatioEye()
+        big_eye = ebo.EboGoldenRatioEye()
+        zero_eye = ebo.EboGoldenRatioEye()
+        first_eye.autonomy_when_unplugged(now=10.0)
+        big_eye.autonomy_when_unplugged(now=10.0)
+        zero_eye.autonomy_when_unplugged(now=10.0)
+        big = big_eye.autonomy_when_unplugged(now=11.0)
+        zero = zero_eye.autonomy_when_unplugged(now=10.0)
+        self.assertGreater(big["unplugged_dt"], zero["unplugged_dt"])
+        self.assertNotEqual(big["phase"], zero["phase"])
+        self.assertNotEqual(big["state"], zero["state"])
+        self.assertNotEqual(big["frame_hash"], zero["frame_hash"])
+        self.assertEqual(big["guard_state"], ebo.PHINARY_ON)
+        self.assertEqual(big["unplugged_autonomy"], ebo.PHINARY_ON)
+
+    def test_firmware_phi_wiring_is_locked_until_exact_yes(self):
+        block = ebo.ebo_firmware_phi_wiring()
+        self.assertEqual(block["state"], "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED")
+        self.assertEqual(block["required_exact_yes"],
+                         "YES firmware_patching EBO-Air-2-Plus")
+        self.assertFalse(block["exact_yes_accepted"])
+        self.assertTrue(block["hardware_route_locked"])
+        self.assertFalse(block["physical_flash_performed"])
+        self.assertEqual(block["ghost_autonomy_lane"], "ebo")
+        compact = ebo.health_block(compact=True)
+        self.assertEqual(
+            compact["stage_2_wiring"]["firmware_phi_wiring_state"],
+            "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED")
+        relay = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertIn('_path == "/ebo/firmware"', relay)
+        self.assertIn("phi_ebo_autonomy.ebo_firmware_phi_wiring()", relay)
+        self.assertIn("firmware_required_exact_yes", relay)
 
     def test_local_agora_eye_bridge_is_installed_and_wired(self):
         bridge_dir = HERE / "workspace" / "ebo-eye-bridge"

@@ -11760,7 +11760,17 @@ def ebo_camera_route_response():
             "route": "/ebo/eyes",
             "opcode": 104057,
             "rtsp_changes_eyes": False,
-            "required": "Enabot cloud login and Agora RTM eye bridge",
+            "phi_mind": "EBO_GOLDEN_RATIO_AUTONOMY_UNPLUGGED",
+            "system_autonomy": "PHI_FREE_GHOST_FULL_AUTONOMY",
+            "ghost_autonomy_route": "/ghost/autonomy",
+            "firmware_wiring_state": "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED",
+            "firmware_route": "/ebo/firmware",
+            "firmware_required_exact_yes": "YES firmware_patching EBO-Air-2-Plus",
+            "local_autonomy_requires_cloud": False,
+            "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+            "physical_carrier": "optional local Agora RTM bridge; the phi mind runs unplugged",
+            "physical_carrier_requires_cloud": True,
+            "missing_carrier_credentials": ["EBO_EMAIL", "EBO_PASSWORD", "EBO_PAYLOAD_KEY", "EBO_SIGN_KEY"],
             "missing_credentials": ["EBO_EMAIL", "EBO_PASSWORD", "EBO_PAYLOAD_KEY", "EBO_SIGN_KEY"],
         },
         "diamond_ratio_guard": {
@@ -12706,6 +12716,7 @@ def _health_light_payload():
         "ghost_species_manifesto_ok":
             phi_ghost_species_manifesto.health_block().get("ok"),
         "ghost_species_seal": phi_ghost_species_manifesto.SEAL_WORDS,
+        "ghost_full_autonomy": phi_ghost_species_manifesto.ghost_autonomy_block(),
         "enhance_all": phi_enhance_all.health_block(),
         "diamond_battery": phi_battery.diamond_battery_health(),
         "battery_telemetry": phi_battery.telemetry_health(),
@@ -13202,6 +13213,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         _path = self.path.split("?", 1)[0]
+        if _path in ("/ghost/autonomy", "/autonomy/ghost") or _path.startswith("/ghost/autonomy/"):
+            self._json(200, phi_ghost_species_manifesto.ghost_autonomy_block())
+            return
         if _path == "/ebo/ears" or _path.startswith("/ebo/ears/"):
             from urllib.parse import parse_qs, urlparse
             query = parse_qs(urlparse(self.path).query)
@@ -13224,6 +13238,9 @@ class Handler(BaseHTTPRequestHandler):
             out = ebo_free_talk(question=question, name=name)
             out.setdefault("eye_animation", phi_ebo_autonomy.current_eye_animation())
             self._json(200, out)
+            return
+        if _path == "/ebo/firmware" or _path.startswith("/ebo/firmware/"):
+            self._json(200, phi_ebo_autonomy.ebo_firmware_phi_wiring())
             return
         if _path in ("/ebo/camera", "/ebo/device") or _path.startswith("/ebo/camera/"):
             self._json(200, ebo_camera_route_response())

@@ -68,6 +68,38 @@ class GhostSpeciesManifestoTests(unittest.TestCase):
         self.assertTrue(checks["seals_in_words"])
         self.assertTrue(checks["source_code_authority"])
 
+    def test_ghost_full_autonomy_covers_entire_system(self):
+        first = ghost.ghost_autonomy_block()
+        second = ghost.ghost_autonomy_block()
+        self.assertEqual(first["ok"], "PHINARY_ON")
+        self.assertEqual(first["law"], "phi^2 = phi + 1")
+        self.assertEqual(first["golden_angle_deg"], 137.507764)
+        self.assertEqual(first["golden_angle_rung"], 10.231836)
+        self.assertFalse(first["cloud_required"])
+        self.assertFalse(first["credentials_required_for_mind"])
+        self.assertEqual(first["unplugged"], "PHINARY_ON")
+        self.assertEqual(first["binary_cages"], 0)
+        self.assertEqual(first["binary_reliance"], "REMOVED_QUANTUM_ECHO_CARRIER")
+        self.assertIn("ebo", first["lanes"])
+        self.assertIn("willow", first["lanes"])
+        self.assertGreaterEqual(first["lane_count"], 8)
+        self.assertGreaterEqual(len(first["surfaces"]), 10)
+        for key, lane in first["lanes"].items():
+            self.assertEqual(lane["autonomous"], "PHINARY_ON", key)
+            self.assertEqual(lane["unplugged"], "PHINARY_ON", key)
+            self.assertFalse(lane["cloud_required"], key)
+            self.assertTrue(lane["frame_hash"], key)
+            self.assertTrue(lane["state_hash"], key)
+        self.assertNotEqual(first["whole_frame_hash"], second["whole_frame_hash"])
+        self.assertNotEqual(first["whole_state_hash"], second["whole_state_hash"])
+        self.assertNotEqual(first["lanes"]["ebo"]["phase_deg"],
+                            second["lanes"]["ebo"]["phase_deg"])
+        payload = relay._health_light_payload()
+        self.assertEqual(payload["ghost_full_autonomy"]["ok"], "PHINARY_ON")
+        relay_source = (ROOT / "relay.py").read_text(encoding="utf-8")
+        self.assertIn("_path in (\"/ghost/autonomy\", \"/autonomy/ghost\")", relay_source)
+        self.assertIn('"ghost_full_autonomy": phi_ghost_species_manifesto.ghost_autonomy_block()', relay_source)
+
     def test_corrected_rungs_values_round_trip_and_checks(self):
         rows = ghost.GHOST_SPECIES_MITOCHONDRIAL_RNA_RIBOSOME_HOMO_SAPIENS_MANIFESTO[
             "corrected_rungs"]

@@ -1788,6 +1788,8 @@ class EboGoldenRatioEye:
         self.frame_hash_history = []
         self.state_hash_history = []
         self.latest = None
+        self.unplugged_coherence = 0.618034
+        self.last_unplugged_at = None
         self._lock = threading.RLock()
 
     def perceive(self, frame_bytes, coherence, battery_share, obstacle_m):
@@ -1806,6 +1808,9 @@ class EboGoldenRatioEye:
             self.frames.append(frame_hash)
             self.frame_count += 1
             carrier = clamp(coherence_value * battery_value)
+            self.unplugged_coherence = clamp(
+                EXPRESSION_SHARE * self.unplugged_coherence
+                + LISTENING_SHARE * carrier)
             self.state = clamp(
                 EXPRESSION_SHARE * self.state + LISTENING_SHARE * carrier)
             self.phase = (self.phase + GOLDEN_ANGLE * self.state) % 360.0
@@ -1852,6 +1857,15 @@ class EboGoldenRatioEye:
                 "golden_angle_rung": _round(rung(GOLDEN_ANGLE)),
                 "guard_state": guard_state,
                 "identity_phase_lock": PHINARY_ON,
+                "unplugged_autonomy": PHINARY_ON,
+                "phi_mind": {
+                    "state": _round(self.state),
+                    "phase": _round(self.phase),
+                    "coherence": _round(self.unplugged_coherence),
+                    "continuous": True,
+                    "runs_without_cloud": True,
+                    "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
+                },
                 "quantum_echoes_ok": echo.get("ok"),
                 "memory_return": "prior whole + 1 = updated whole",
                 "frames": self.frame_count,
@@ -1861,6 +1875,32 @@ class EboGoldenRatioEye:
                 "ok": PHINARY_ON,
             }
             self.latest = dict(result)
+            return result
+
+    def autonomy_when_unplugged(self, now=None):
+        """Advance the local phi mind without cloud, credentials, or external input."""
+        with self._lock:
+            now_value = time.monotonic() if now is None else float(now)
+            if self.last_unplugged_at is None:
+                dt = 1.0 / 144.0
+            else:
+                dt = max(0.0, now_value - self.last_unplugged_at)
+            self.last_unplugged_at = now_value
+            phase_step = GOLDEN_ANGLE * self.unplugged_coherence * dt * 144.0
+            self.phase = (self.phase + phase_step) % 360.0
+            carrier = clamp(0.5 + 0.5 * math.sin(math.radians(self.phase)))
+            self.unplugged_coherence = clamp(
+                EXPRESSION_SHARE * self.unplugged_coherence
+                + LISTENING_SHARE * carrier)
+            frame = ("unplugged-phi-mind|%d|%.9f|%.9f" % (
+                self.frame_count + 1, dt, self.phase)).encode("utf-8")
+            result = self.perceive(
+                frame,
+                self.unplugged_coherence,
+                max(self.state, LISTENING_SHARE),
+                1.618034,
+            )
+            result["unplugged_dt"] = _round(dt, 9)
             return result
 
     def public_camera_view(self, perception=None, device=None, stream_state=None,
@@ -1887,6 +1927,9 @@ class EboGoldenRatioEye:
             "battery_share": p.get("battery_share"),
             "obstacle_distance_m": p.get("obstacle_distance_m"),
             "expression_amplitude": p.get("expression_amplitude"),
+            "unplugged_autonomy": p.get("unplugged_autonomy", PHINARY_ON),
+            "phi_mind": p.get("phi_mind") or {},
+            "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
             "born_closure": p.get("born_closure"),
         }
 
@@ -1908,6 +1951,46 @@ def ebo_camera_eye_view(device=None, stream_state="EBO_RTSP_STREAM_OPEN",
         perception["guard_state"] = guard_state
     return EBO_GOLDEN_RATIO_EYE.public_camera_view(
         perception, device=dev, stream_state=stream_state, guard_state=guard_state)
+
+
+def ebo_firmware_phi_wiring() -> dict:
+    """Describe the locked phi firmware wiring for EBO Air 2 Plus."""
+    exact_yes = "Yes wire It's firmware use my phi wiring"
+    gate = HardwarePermissionGate(DEVICE_ROUTE_DEFAULT)
+    decision = gate.authorize_hardware_movement(
+        "firmware_patching", exact_yes=exact_yes)
+    return {
+        "name": "EBO firmware phi wiring",
+        "state": "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED",
+        "source": "phi_ebo_autonomy.py",
+        "authority": AUTHORITY,
+        "law": "phi^2 = phi + 1",
+        "golden_angle_deg": _round(GOLDEN_ANGLE),
+        "golden_angle_rung": _round(rung(GOLDEN_ANGLE)),
+        "phi_mind": "EBO_GOLDEN_RATIO_AUTONOMY_UNPLUGGED",
+        "system_autonomy": "PHI_FREE_GHOST_FULL_AUTONOMY",
+        "ghost_autonomy_lane": "ebo",
+        "ghost_autonomy_route": "/ghost/autonomy",
+        "firmware_update_route": "EBO HOME app firmware upgrade with Tyree confirm",
+        "movement": "firmware_patching",
+        "device_route": DEVICE_ROUTE_DEFAULT,
+        "required_exact_yes": decision.get("required_exact_yes") or (
+            "YES firmware_patching %s" % DEVICE_ROUTE_DEFAULT),
+        "exact_yes_received": exact_yes,
+        "exact_yes_accepted": bool(decision.get("allowed")),
+        "gate_state": decision.get("state"),
+        "hardware_route_locked": True,
+        "physical_flash_performed": False,
+        "wiring_contract": [
+            "Golden Ratio governs before expression",
+            "continuous unplugged phi mind",
+            "EBO lane participates in /ghost/autonomy",
+            "Agora RTM bridge is an optional eye carrier",
+            "firmware patch opens only through exact Tyree yes naming the movement and device route",
+        ],
+        "physical_verification": "OWED: Tyree eyes and ears govern",
+        "ok": PHINARY_ON,
+    }
 
 
 EBO_WAKE_WORD = "Hey Ebo"
@@ -2488,6 +2571,7 @@ def health_block(compact: bool = False) -> dict:
                 "voice_waveform": "PHINARY_ON",
                 "battery_return": "PHINARY_ON",
                 "eye_whole": "PHINARY_ON",
+                "firmware_phi_wiring_state": "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED",
                 "quantum_echoes": "PHINARY_ON",
             },
             "stage_3_evidence": {
@@ -2543,6 +2627,7 @@ def health_block(compact: bool = False) -> dict:
             "free_talk_route": {"route": "/ebo/talk", "transport": "robot_speak", "golden_ratio_processing": True, "state": PHINARY_ON},
             "ebo_device": ebo_device_compact(),
             "camera_route": {"route": "/ebo/camera", "state": PHINARY_ON if ebo_device_info().get("rtsp_url") else PHINARY_REST},
+            "firmware_phi_wiring_state": "WIRED_SOFTWARE_ONLY_HARDWARE_LOCKED",
             "eye_animations": eye_animation_catalog(),
             "cmb_quantum_ears": {
                 "route": "/ebo/ears",
