@@ -11638,6 +11638,58 @@ def ebo_ears_route_response(transcript="", params=None, lane="omega"):
         transcript=transcript, features=features, lane=lane or "omega")
 
 
+def _ebo_eye_bridge_request(path, body=None, timeout=4.0):
+    import urllib.error
+    import urllib.request
+    base = os.environ.get(
+        "EBO_EYE_BRIDGE_URL", "http://host.docker.internal:8100").strip().rstrip("/")
+    token = os.environ.get("EBO_EYE_BRIDGE_TOKEN", "").strip()
+    if not base:
+        return {
+            "ok": PHASE_REST, "state": "EBO_EYE_BRIDGE_NOT_CONFIGURED",
+            "reachable": False, "configured": False, "applied": False,
+            "missing": ["EBO_EYE_BRIDGE_URL"], "url": "",
+        }
+    headers = {"Accept": "application/json"}
+    if token:
+        headers["X-Eye-Bridge-Token"] = token
+    data = None
+    method = "GET"
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+        method = "POST"
+    req = urllib.request.Request(base + path, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            status = resp.getcode()
+            raw = resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as err:
+        status = err.code
+        try:
+            raw = err.read().decode("utf-8", "replace")
+        except Exception:
+            raw = ""
+    except Exception as err:
+        return {
+            "ok": PHASE_REST, "state": "EBO_EYE_BRIDGE_UNREACHABLE",
+            "reachable": False, "configured": True, "applied": False,
+            "error": str(err)[:160], "url": base,
+            "missing": ["Local eye bridge container ebo-eye-bridge on " + base],
+        }
+    try:
+        payload = json.loads(raw or "{}")
+    except Exception:
+        payload = {"error": raw[:160]}
+    out = dict(payload) if isinstance(payload, dict) else {}
+    out["reachable"] = True
+    out["relay_configured"] = True
+    out.setdefault("configured", True)
+    out["http_status"] = status
+    out["url"] = base
+    return out
+
+
 def ebo_eye_route_response(state="", frame=0, color="", color2=""):
     try:
         frame_i = max(0, int(frame or 0))
@@ -11655,7 +11707,52 @@ def ebo_eye_route_response(state="", frame=0, color="", color2=""):
     else:
         out = phi_ebo_autonomy.current_eye_animation(frame=frame_i)
     if isinstance(out, dict):
-        out["physical_route"] = phi_ebo_autonomy.eye_animation_catalog()["physical_route"]
+        physical = dict(phi_ebo_autonomy.eye_animation_catalog()["physical_route"])
+        health = _ebo_eye_bridge_request("/health", timeout=2.0)
+        physical["mcp_state"] = physical.get("state")
+        physical["local_agora_rtm_bridge"] = {
+            "configured": bool(health.get("configured")),
+            "reachable": bool(health.get("reachable")),
+            "state": health.get("state"),
+            "url": health.get("url"),
+            "http_status": health.get("http_status"),
+            "rtm_connected": bool(health.get("rtm_connected")),
+            "rtc_state": health.get("rtc_state"),
+            "last_error": health.get("last_error"),
+            "missing_credentials": health.get("missing_credentials") or [],
+            "missing": health.get("missing") or [],
+        }
+        wants_apply = bool(str(state or "").strip() or color or color2)
+        if wants_apply and not out.get("error"):
+            applied = _ebo_eye_bridge_request("/eyes", {
+                "state": out.get("state") or "idle",
+                "color": out.get("color") or "",
+                "color2": out.get("color2") or "",
+            }, timeout=6.0)
+            physical["state"] = (
+                "LOCAL_AGORA_RTM_BRIDGE_APPLIED" if applied.get("applied")
+                else "LOCAL_AGORA_RTM_BRIDGE_NOT_APPLIED")
+            apply_summary = {
+                "applied": bool(applied.get("applied")),
+                "state": applied.get("state"),
+                "reachable": bool(applied.get("reachable")),
+                "http_status": applied.get("http_status"),
+                "opcode": (applied.get("mapped") or {}).get("opcode", 104057),
+                "mapped": applied.get("mapped"),
+                "error": applied.get("error") or applied.get("last_error"),
+                "missing_credentials": applied.get("missing_credentials") or [],
+                "missing": applied.get("missing") or health.get("missing") or [],
+                "mcp_can_change_real_eyes": False,
+            }
+            physical["real_eye_apply"] = apply_summary
+            out["physical_apply"] = dict(
+                out.get("physical_apply") or {},
+                state=physical["state"],
+                bridge=apply_summary,
+                mcp_can_change_real_eyes=False,
+                hardware_route_locked=True,
+            )
+        out["physical_route"] = physical
     return out
 
 

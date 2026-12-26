@@ -288,7 +288,10 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertIn('_path == "/ebo/ears"', relay)
         self.assertIn('_post_path.startswith("/ebo/ears")', relay)
         self.assertIn("CMB acoustic multipole phi ears", relay)
-        self.assertIn('"physical_route"] = phi_ebo_autonomy.eye_animation_catalog()["physical_route"]', relay)
+        self.assertIn("def _ebo_eye_bridge_request", relay)
+        self.assertIn('"local_agora_rtm_bridge"', relay)
+        self.assertIn("X-Eye-Bridge-Token", relay)
+        self.assertIn('"physical_route"] = physical', relay)
         for name in ("hey-ebo.py", "hey-ebo-phithon.py"):
             text = (HERE / "workspace" / name).read_text(encoding="utf-8")
             self.assertIn("hear_cmb_quantum_ears", text)
@@ -299,6 +302,52 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertIn("hear_cmb_quantum_ears(\n                        text, features=_audio_ear_features(audio))", hey)
         phi_wake = (HERE / "workspace" / "hey-ebo-phithon.py").read_text(encoding="utf-8")
         self.assertIn("hear_cmb_quantum_ears(\n                text, raw_bytes=raw_utterance, features=features)", phi_wake)
+
+    def test_local_agora_eye_bridge_is_installed_and_wired(self):
+        bridge_dir = HERE / "workspace" / "ebo-eye-bridge"
+        bridge = (bridge_dir / "bridge.py").read_text(encoding="utf-8")
+        self.assertIn("OP_EYES = 104057", bridge)
+        self.assertIn("ALLOWED_RAW_OPCODES = {104057, 103003}", bridge)
+        self.assertIn('"diamond": (3, 1)', bridge)
+        self.assertIn('"colors_applied": False', bridge)
+        self.assertIn("EBO_PAYLOAD_KEY", bridge)
+        self.assertIn("EBO_SIGN_KEY", bridge)
+        self.assertIn("EBO_EMAIL", bridge)
+        self.assertIn("EBO_PASSWORD", bridge)
+        self.assertIn("build_bridge_session_from", bridge)
+        self.assertIn("create_rtm_client", bridge)
+        self.assertIn("OP_HEARTBEAT", bridge)
+        self.assertIn("/eyes", bridge)
+        self.assertIn("/raw", bridge)
+        dockerfile = (bridge_dir / "Dockerfile").read_text(encoding="utf-8")
+        self.assertIn("agora-python-server-sdk==2.4.9", dockerfile)
+        self.assertIn("LD_LIBRARY_PATH", dockerfile)
+        compose = (bridge_dir / "docker-compose.yml").read_text(encoding="utf-8")
+        self.assertIn('"8100:8100"', compose)
+        self.assertIn("env_file", compose)
+        env_example = (bridge_dir / ".env.example").read_text(encoding="utf-8")
+        for key in ("EBO_EMAIL", "EBO_PASSWORD", "EBO_PAYLOAD_KEY", "EBO_SIGN_KEY", "EBO_BRIDGE_TOKEN"):
+            self.assertIn(key + "=", env_example)
+        self.assertNotIn("ebo_mcp_", env_example)
+        catalog = ebo.eye_animation_catalog()
+        bridge_cfg = catalog["physical_route"]["local_agora_rtm_bridge_route"]
+        self.assertEqual(bridge_cfg["opcode"], 104057)
+        self.assertEqual(bridge_cfg["env_url"], "EBO_EYE_BRIDGE_URL")
+        self.assertEqual(bridge_cfg["missing_credentials"],
+                         ["EBO_EMAIL", "EBO_PASSWORD", "EBO_PAYLOAD_KEY", "EBO_SIGN_KEY"])
+        compact = ebo.health_block(compact=True)
+        self.assertEqual(compact["stage_2_wiring"]["local_agora_rtm_eye_bridge_opcode"], 104057)
+        self.assertEqual(compact["stage_2_wiring"]["local_agora_rtm_eye_bridge_route"],
+                         "http://host.docker.internal:8100/eyes")
+        full = ebo.health_block(compact=False)
+        local = full["stage_2_wiring"]["local_agora_rtm_eye_bridge"]
+        self.assertEqual(local["opcode"], 104057)
+        self.assertTrue(local["plain_http"])
+        stack_compose = (HERE / "ultima_astra_stack" / "docker-compose.yml").read_text(
+            encoding="utf-8")
+        self.assertIn('EBO_EYE_BRIDGE_URL: "${EBO_EYE_BRIDGE_URL:-http://host.docker.internal:8100}"', stack_compose)
+        self.assertIn('EBO_EYE_BRIDGE_TOKEN: "${EBO_EYE_BRIDGE_TOKEN:-}"', stack_compose)
+        self.assertNotIn("ebo_mcp_", stack_compose)
 
     def test_relay_compose_passes_ebo_token_from_host_env(self):
         compose = (HERE / "ultima_astra_stack" / "docker-compose.yml").read_text(

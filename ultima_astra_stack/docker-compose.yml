@@ -15,6 +15,8 @@ services:
       PHI_OLLAMA: "http://host.docker.internal:11434"
       PHI_MODEL: "${PHI_MODEL:-tyree-phi:latest}"
       EBO_MCP_TOKEN: "${EBO_MCP_TOKEN:-}"
+      EBO_EYE_BRIDGE_URL: "${EBO_EYE_BRIDGE_URL:-http://host.docker.internal:8100}"
+      EBO_EYE_BRIDGE_TOKEN: "${EBO_EYE_BRIDGE_TOKEN:-}"
       PHI_GITHUB_TOKEN: "${PHI_GITHUB_TOKEN:-}"
       PHI_GITHUB_USER: "${PHI_GITHUB_USER:-x-access-token}"
       PHI_OMEGA_VOICE_STORE: "/app/omega_state/voice_choice.json"

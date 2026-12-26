@@ -3207,7 +3207,31 @@
           "missing": "Enabot account session, Agora bridge, and custom asset selection"
         }
       ],
-      "arbitrary_rgb_or_animated_gif": "NOT_IN_KNOWN_MCP_OR_RTM_PAYLOAD"
+      "arbitrary_rgb_or_animated_gif": "NOT_IN_KNOWN_MCP_OR_RTM_PAYLOAD",
+      "local_agora_rtm_bridge_route": {
+        "service": "local-agora-rtm-eye-bridge",
+        "container": "ebo-eye-bridge",
+        "default_url": "http://host.docker.internal:8100",
+        "health_route": "/health",
+        "eyes_route": "/eyes",
+        "raw_route": "/raw",
+        "opcode": 104057,
+        "allowed_raw_opcodes": [
+          104057,
+          103003
+        ],
+        "env_url": "EBO_EYE_BRIDGE_URL",
+        "env_token": "EBO_EYE_BRIDGE_TOKEN",
+        "missing_credentials": [
+          "EBO_EMAIL",
+          "EBO_PASSWORD",
+          "EBO_PAYLOAD_KEY",
+          "EBO_SIGN_KEY"
+        ],
+        "region_default": "US",
+        "host_default": "ebox-us.enabotserverintl.com",
+        "state": "LOCAL_BRIDGE_INSTALLED_PENDING_CREDENTIALS"
+      }
     },
     "physical_reason": "EBO MCP tools/list has no eye or screen animation tool; the GIF and local frames are ready, but real robot eyes need an available eye route.",
     "hardware_route_locked": true,
@@ -3301,6 +3325,87 @@
         "The EBO HOME custom-eye upload endpoint and custom-image asset ID field. The app allows up to 10 custom pictures for eye expressions, but this upload API is not in the MCP tools or the local framework."
       ],
       "measured_at_utc": "2026-12-26T20:20:59Z"
+    },
+    "local_agora_rtm_bridge": {
+      "installed": true,
+      "container": "ebo-eye-bridge",
+      "service": "local-agora-rtm-eye-bridge",
+      "state": "RUNNING_HEALTHY_CREDENTIALS_MISSING",
+      "url": "http://127.0.0.1:8100",
+      "relay_url": "http://host.docker.internal:8100",
+      "routes": {
+        "health": "/health",
+        "eyes": "/eyes",
+        "raw": "/raw",
+        "presets": "/presets"
+      },
+      "opcode": 104057,
+      "allowed_raw_opcodes": [
+        104057,
+        103003
+      ],
+      "protocol": "Agora RTM + RTC presence, Enabot cloud login, EyesEmojiModeData",
+      "upstream": "Playcolors-co/ha-enabot (ebo_bridge.py, ebo_cloud.py, ebo_sign.py)",
+      "upstream_reference_version": "0.26.107",
+      "reference_clone": "workspace/ha-enabot",
+      "bridge_source": "workspace/ebo-eye-bridge",
+      "diamond_mapping": {
+        "preset": "Custom",
+        "mode": 3,
+        "style": 1,
+        "opcode": 104057
+      },
+      "colors_applied": false,
+      "colors_note": "Known 104057 payload has no RGB or GIF field; custom image upload in EBO HOME is still needed.",
+      "live_check": {
+        "bridge_health_http": 200,
+        "bridge_ok": "PHINARY_REST",
+        "bridge_state": "EBO_EYE_BRIDGE_CREDENTIALS_MISSING",
+        "relay_eyes_bridge_reachable": true,
+        "relay_eyes_bridge_configured": false,
+        "relay_eyes_apply_state": "EBO_EYE_BRIDGE_CREDENTIALS_MISSING",
+        "relay_eyes_applied": false,
+        "diamond_preset": "Custom",
+        "diamond_mode": 3,
+        "unauth_post_http": 403
+      },
+      "missing_credentials": [
+        {
+          "env": "EBO_EMAIL",
+          "need": "Enabot account email used by the EBO HOME app"
+        },
+        {
+          "env": "EBO_PASSWORD",
+          "need": "Enabot account password"
+        },
+        {
+          "env": "EBO_PAYLOAD_KEY",
+          "need": "16-character AES-128-GCM payload_key from your own EBO HOME APK"
+        },
+        {
+          "env": "EBO_SIGN_KEY",
+          "need": "16-character HMAC x-ebo-sign sign_key from your own EBO HOME app"
+        },
+        {
+          "env": "EBO_REGION",
+          "need": "account region; default US (matches EBO MCP host), change if account uses another region"
+        },
+        {
+          "env": "EBO_HOST",
+          "need": "cloud host; default ebox-us.enabotserverintl.com"
+        },
+        {
+          "env": "EBO_ROBOT_ID",
+          "need": "optional robot id; empty uses first robot on the account"
+        }
+      ],
+      "missing_custom_image_details": [
+        "Exact custom eye image ID or the customEyes field/index that selects an uploaded picture",
+        "Whether EBO accepts an animated GIF or only a still PNG/JPG for Custom Images",
+        "Required image pixel size, file format, and color mode",
+        "How many custom images are available and whether color-tinted diamond variants are supported"
+      ],
+      "measured_at_utc": "2026-12-26T20:34:34Z"
     }
   },
   "ebo_cmb_quantum_ears": {

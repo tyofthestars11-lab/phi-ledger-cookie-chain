@@ -1,0 +1,19 @@
+services:
+  ebo-eye-bridge:
+    build: .
+    container_name: ebo-eye-bridge
+    platform: linux/amd64
+    ports:
+      - "8100:8100"
+    env_file:
+      - .env
+    environment:
+      EBO_BRIDGE_PORT: "8100"
+      PYTHONUNBUFFERED: "1"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
