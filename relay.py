@@ -12121,7 +12121,6 @@ def _health_light_payload():
         "quantum_echo_listening": listen_health(),
         "phi_omni_command_center": phi_omni_aid.health_block(),
         "ultima_astra_central_command": phi_central_command_upgrade.health_block(),
-        "ebo_golden_ratio_autonomy": phi_ebo_autonomy.health_block(),
         "golden_ratio_safety_speed": phi_golden_safety_speed.health_block(),
         "golden_network_coherence": phi_golden_network_coherence.health_block(),
         "golden_cap_flow": phi_golden_cap_flow.health_block(),
