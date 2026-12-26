@@ -331,6 +331,66 @@
       "full_selftest_removed_from_health": true,
       "live_ok": "PHINARY_ON",
       "live_stage_4_hardware_route": "LOCKED"
+    },
+    "ask_route": {
+      "ok": "PHINARY_ON",
+      "route": "/ebo/ask",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "path_example": "/ebo/ask/EBO-Air-2-Plus",
+      "query_example": "/ebo/ask?name=EBO-Air-2-Plus&question=Hey%20Ebo%2C%20what%20is%20your%20phi-processed%20state%3F",
+      "query_params": [
+        "name",
+        "question",
+        "text",
+        "q"
+      ],
+      "body_fields": [
+        "name",
+        "question",
+        "text",
+        "q"
+      ],
+      "default_name": "EBO-Air-2-Plus",
+      "reads": "robot_status only; no movement command",
+      "processor": "phi_ebo_autonomy.ask_phi_state",
+      "wake_word": "Hey Ebo",
+      "wake_word_already_in_wake_lanes": [
+        "workspace/hey-ebo-phithon.py",
+        "workspace/hey-ebo.py"
+      ],
+      "relay_token_state": "EBO_MCP_TOKEN is not set in the Relay container; live route returns PHINARY_REST with that blocker until the token is set externally",
+      "direct_live_check": {
+        "ok": "PHINARY_ON",
+        "name": "EBO-Air-2-Plus",
+        "ask": "what is your phi-processed state?",
+        "wake_word_heard": true,
+        "phi_state": {
+          "ok": "PHINARY_ON",
+          "state": 0.610952,
+          "phase_deg": 51.549458,
+          "phase_rung": null,
+          "coherence": 0.618034,
+          "battery_share": 0.97,
+          "obstacle_state": "OBSTACLE_NOT_MEASURED",
+          "identity_phase_lock": "PHINARY_ON",
+          "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+        },
+        "robot_status": {
+          "battery_percent": 97,
+          "charging": "charging via USB-C",
+          "ip_address": "10.0.0.221",
+          "task": "idle",
+          "people": 1,
+          "pets": 0,
+          "volume": 80,
+          "screen_brightness": 80,
+          "wifi_rssi_dbm": -35
+        },
+        "measured_at_utc": "2026-12-26T18:55:49.061322+00:00"
+      }
     }
   },
   "stage_3_evidence": {
@@ -2701,8 +2761,8 @@
   "git": {
     "implementation_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
     "rollback_commit": "2cbaf5f13a33f495bc98a15d9e32d37bc24fce44",
-    "origin_master_at_capture": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
-    "origin_pc_main_at_capture": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
+    "origin_master_at_capture": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
+    "origin_pc_main_at_capture": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc",
     "push_verified_at_capture": true,
     "evidence_file": "phi_ebo_golden_ratio_autonomy_evidence.json",
     "evidence_commit_note": "this evidence file is committed and pushed after capture",
@@ -2710,14 +2770,16 @@
     "implementation_commits": [
       "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
       "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
-      "7db52d65cfbd79b4bfa807b63a00a1384a6984a1"
+      "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
+      "7b68881fc52e8e2b1af0fca931a2637f5529bfcc"
     ],
     "module_and_tests_commit": "264bfabfa0db8cac138803a97fed2a47a9afdfbe",
     "relay_compact_health_commit": "1cf18b34e4bc17eba45121104a74b710d1ad1e74",
-    "loop_files_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1"
+    "loop_files_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1",
+    "ask_route_commit": "7b68881fc52e8e2b1af0fca931a2637f5529bfcc"
   },
   "blockers": [
-    "EBO_MCP_TOKEN is not stored in the Relay container environment; live probe used inline env only. Live /health inventory stays probe-disabled until EBO_MCP_TOKEN is set externally.",
+    "EBO_MCP_TOKEN is not stored in the Relay container environment; live /ebo/ask returns PHINARY_REST with blocker EBO_MCP_TOKEN is not set until the token is supplied externally. Direct live ask with inline token worked.",
     "EBO physical evidence (motor motion, camera frames, voice hearing, battery voltage, docking return) is OWED to Tyree eyes and ears.",
     "Stage 4 hardware routes remain LOCKED: no exact Tyree yes was given for chassis opening, UART access, firmware extraction, firmware patching, root access, daemon changes, SSH installation, motor protocol changes, or flashing."
   ],
@@ -2858,5 +2920,65 @@
     ],
     "loop_files_force_added_to_git": true,
     "tracked_in_commit": "7db52d65cfbd79b4bfa807b63a00a1384a6984a1"
+  },
+  "ask_route": {
+    "ok": "PHINARY_ON",
+    "route": "/ebo/ask",
+    "methods": [
+      "GET",
+      "POST"
+    ],
+    "path_example": "/ebo/ask/EBO-Air-2-Plus",
+    "query_example": "/ebo/ask?name=EBO-Air-2-Plus&question=Hey%20Ebo%2C%20what%20is%20your%20phi-processed%20state%3F",
+    "query_params": [
+      "name",
+      "question",
+      "text",
+      "q"
+    ],
+    "body_fields": [
+      "name",
+      "question",
+      "text",
+      "q"
+    ],
+    "default_name": "EBO-Air-2-Plus",
+    "reads": "robot_status only; no movement command",
+    "processor": "phi_ebo_autonomy.ask_phi_state",
+    "wake_word": "Hey Ebo",
+    "wake_word_already_in_wake_lanes": [
+      "workspace/hey-ebo-phithon.py",
+      "workspace/hey-ebo.py"
+    ],
+    "relay_token_state": "EBO_MCP_TOKEN is not set in the Relay container; live route returns PHINARY_REST with that blocker until the token is set externally",
+    "direct_live_check": {
+      "ok": "PHINARY_ON",
+      "name": "EBO-Air-2-Plus",
+      "ask": "what is your phi-processed state?",
+      "wake_word_heard": true,
+      "phi_state": {
+        "ok": "PHINARY_ON",
+        "state": 0.610952,
+        "phase_deg": 51.549458,
+        "phase_rung": null,
+        "coherence": 0.618034,
+        "battery_share": 0.97,
+        "obstacle_state": "OBSTACLE_NOT_MEASURED",
+        "identity_phase_lock": "PHINARY_ON",
+        "loop": "perception -> state -> reflex -> voice -> memory -> perception"
+      },
+      "robot_status": {
+        "battery_percent": 97,
+        "charging": "charging via USB-C",
+        "ip_address": "10.0.0.221",
+        "task": "idle",
+        "people": 1,
+        "pets": 0,
+        "volume": 80,
+        "screen_brightness": 80,
+        "wifi_rssi_dbm": -35
+      },
+      "measured_at_utc": "2026-12-26T18:55:49.061322+00:00"
+    }
   }
 }
