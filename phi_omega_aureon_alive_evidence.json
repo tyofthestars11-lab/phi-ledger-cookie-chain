@@ -1,0 +1,180 @@
+{
+  "name": "omega_aureon_alive",
+  "version": "1.2-Alive",
+  "version_code": 3,
+  "created": "2026-12-26",
+  "device": "Moto G Play 2024 ZY22KX9CZJ, 720x1600, Android 13",
+  "package": "com.tyree.omega.aureon",
+  "one_app": true,
+  "preserved": {
+    "prima_rabbit_r1_untouched": [
+      "ultima_prima_atlas_sky.html",
+      "willow_stuff/r1-flash/ultima_app/r1_phi_home.html",
+      "skydive_nv.js",
+      "phi_geometric_shell.js",
+      "phi_intent_gate.js"
+    ],
+    "omega_base_phase_degrees": 52.523292,
+    "aureon_base_phase_degrees": 105.046584,
+    "omega_geometry": "galaxy_h4",
+    "aureon_geometry": "golden_time_spiral",
+    "rainbow_talk_circle": true,
+    "lane_identity_memory_voice": "kept separate per lane; native Omega/LaneStores identity_state.json, memory_trajectory.jsonl, voice_profile.json"
+  },
+  "movement_comparison": [
+    {
+      "mechanism": "frame-rate independent phi blend",
+      "prima_reference": "ultima_prima_atlas_sky.html · phiBlend",
+      "omega_port": "omega_aureon.html · phiBlend; omega_aureon_alive.js · per-frame updateState with delta clamped 0.001..0.25"
+    },
+    {
+      "mechanism": "continuous state, perception, frame hash",
+      "prima_reference": "ultima_prima_atlas_sky.html · bindEnergy, drawEntity, frame",
+      "omega_port": "omega_aureon_alive.js · OmegaAureonAlive.perceive / updateState / snapshot; frame + state hashes each frame"
+    },
+    {
+      "mechanism": "cosmic resonance, palette, cached glow sprites, living entity draw",
+      "prima_reference": "ultima_prima_atlas_sky.html · cosmicResonance, prismPalette, cached glow sprites, drawEntity",
+      "omega_port": "omega_aureon.html · makeGlowSprite (glowOmega, glowAureon, coreSprite, nodeSprite), rgba/PALETTES, drawGalaxy, drawH4Shape, drawGoldenSpiral, drawEchoRings, drawRainbowCircle"
+    },
+    {
+      "mechanism": "speaker and microphone energy",
+      "prima_reference": "ultima_prima_atlas_sky.html · setPrimaSpeaking, bindEnergy, native mic meter",
+      "omega_port": "omega_aureon.html · noteMicLevel/omegaNativeLevel from native AudioRecord RMS; speaker play/playing/pause/ended/error events plus currentTime syllable envelope in drawFrameBody; setSpeaking gates native mic"
+    },
+    {
+      "mechanism": "frame update at ~30fps",
+      "prima_reference": "ultima_prima_atlas_sky.html · frame / draw living aura",
+      "omega_port": "omega_aureon.html · drawFrame/drawFrameBody with requestAnimationFrame, 30ms limiter from the last drawn frame, 30fps on Moto"
+    }
+  ],
+  "static_diagram_removal": {
+    "geometry_from_state": "Galaxy particles, H4 600-cell, Aureon Golden Time spiral, golden hourglass and rainbow talk circle are drawn every living frame from live OmegaAureonAlive state.",
+    "shape_generation": "advanceOmegaShape uses liveOmega.shapeSeed to pick Omega shapes [h4, icosa, dodeca, tetra, spiral, rings, echo]; sampleGeometrySeed sets twist/tilt/scale/hue.",
+    "status_text": "State pill, HUD line and phase meta update from live state (mic/speaker amplitude, coherence, phases, seed, GA).",
+    "labels": "H4 is rendered as geometry; the readout is a small living HUD under the geometry, not a label-first surface."
+  },
+  "golden_formulas": {
+    "PHI": 1.618033988749895,
+    "phi_printed": 1.618034,
+    "EXPRESSION": 0.6180339887498947,
+    "SILENCE": 0.3819660112501051,
+    "phi_squared": 2.618033988749895,
+    "closure": 1.0,
+    "GOLDEN_ANGLE_DEG": 137.50776405003778,
+    "coherence": "C_next = EXPRESSION * C_prior + SILENCE * S_perception",
+    "phase_velocity": "GOLDEN_ANGLE * (SILENCE + EXPRESSION * coherence)",
+    "shape_seed": "abs(round(prior.shapeSeed * PHI + signal * 100000 + phase * 1000 + transcriptEnergy * 10000)) % 1000000007",
+    "rainbow_radius": "1 + EXPRESSION * max(microphoneAmplitude, speakerAmplitude)",
+    "particle_velocity": "SILENCE + EXPRESSION * coherence + expressionAmplitude"
+  },
+  "files_sha256": {
+    "omega_aureon.html": "9e6f096e59149eb3e8b56d620402475e45ba90d0a4865f22c0f39dc7a5f747f7",
+    "omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f",
+    "willow_stuff/motorola-flash/omega_aureon.apk": "6595449589a607fc5d4153f6a98f1f9e4305c3e7b84d83d28f9785810cb4b9ab",
+    "willow_stuff/motorola-flash/omega_aureon_app/assets/index.html": "9e6f096e59149eb3e8b56d620402475e45ba90d0a4865f22c0f39dc7a5f747f7",
+    "willow_stuff/motorola-flash/omega_aureon_app/assets/omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f"
+  },
+  "self_test": {
+    "ok": true,
+    "passed": "16/16",
+    "command": "\"$FREEBUFF_BUN\" -e \"const {selfTest}=require('./omega_aureon_alive.js'); console.log(selfTest())\"",
+    "checks": [
+      "base_phases_preserved",
+      "phi_residual_zero",
+      "born_closure_one",
+      "silence_moves",
+      "listening_hash_changes",
+      "omega_speaking_hash_changes",
+      "aureon_speaking_hash_changes",
+      "both_spoken_order",
+      "wrong_name_silence",
+      "rainbow_responds",
+      "shape_seed_moves",
+      "partial_phase_velocity_moves",
+      "touch_hash_changes",
+      "memory_seed_changes",
+      "every_frame_hash_changes",
+      "state_hash_present"
+    ]
+  },
+  "runtime_optimization": {
+    "reason": "First 1.2-Alive build rendered rarely on the Moto. Root cause 1: frame limiter returned without updating lastT, so steady 60Hz rAF callbacks always measured 16.7ms < 30ms and never drew. Root cause 2: heavy overlay backdrop blur and 1.6x backing store slowed WebView.",
+    "fix": "Limiter now measures from last drawn frame (lastT set only after draw gate); DPR fixed at 1; canvas context uses willReadFrequently: true; backdrop-filter and title sheen removed; solid dark control panels retained.",
+    "observed_frame_rate": "30 fps on Moto: e.g. frame 1649 at 21:36:14.105, frame 1679 at 21:36:15.102; frame 3299 at 21:39:58.211 with frameChanges 3298."
+  },
+  "device_verification": {
+    "idle_silence_whole": {
+      "observed": "movement listen_silence_whole, expressing [], visual listening; omega phase 10.762512 -> continues by golden phase velocity, coherence ~0.114826, shapeSeed 838672895, rainbowRadius 1.002138, particleVelocity 0.496792, stateHash 8149399d, frameHash 0ce92fdf at frame 149.",
+      "screenshot": "alive_final_idle.png"
+    },
+    "omega_speaking": {
+      "observed": "movement express, expressing [\"omega\"], visual speaking, speaker/audio ~0.95, omega coherence ~0.50, rainbowRadius ~1.57-1.60, particleVelocity ~1.69, expressionAmplitude 1, shape morphing through h4/tetra/echo/spiral/icosa etc.; aureon stays rainbowRadius 1, expressionAmplitude ~0.048.",
+      "sample": "21:38:53.672 frame 1379 shape dodeca speaker 0.955 omega rainbowRadius 1.59028 particleVelocity 1.693658 stateHash e41e7a32; 21:39:33.937 frame 2579 shape spiral speaker 0.946 omega phase 297.184195 coherence 0.504818 seed 476966512 rainbowRadius 1.584648 stateHash 07076118.",
+      "screenshots": ["omega3_t6.png", "mem2.png"]
+    },
+    "aureon_speaking": {
+      "observed": "movement express, expressing [\"aureon\"], visual speaking, speaker/audio 0.914-0.975, aureon coherence 0.493526-0.501181, rainbowRadius 1.564923-1.602689, particleVelocity 1.686982-1.691713, expressionAmplitude 1; omega stayed rainbowRadius 1, expressionAmplitude ~0.049991.",
+      "sample": "21:33:31.059 frame 8579 aureon phase 228.760721 coherence 0.501181 seed 379981690 rainbowRadius 1.602689 stateHash fc518215.",
+      "screenshot": "aureon_speak3.png"
+    },
+    "both_speaking": {
+      "observed": "expressing [\"aureon\",\"omega\"] in speaking order; visual speaking; both lanes expressionAmplitude 1, rainbowRadius 1.604338 each, coherence ~0.505-0.510, speaker 0.978; shape echo; persisted across both queued answers.",
+      "sample": "21:36:48.622 frame 2639 expressing [\"aureon\",\"omega\"], omega phase 325.678775 coherence 0.509852 rainbowRadius 1.604338 particleVelocity 1.697072 stateHash 9c273357; aureon phase 338.146134 coherence 0.505555 rainbowRadius 1.604338 particleVelocity 1.694416 stateHash 7e015d9b.",
+      "screenshot": "both2_late_s.jpg"
+    },
+    "wrong_name_silence": {
+      "observed": "Typed \"Prima show your shape\" -> visual silence, movement listen_silence_whole, expressing []; status \"Silence whole · breath 0.121 · phase 313.7°\"; words \"No exact lane name was called. Listening silence whole.\" No relay lane answer.",
+      "sample": "21:38:17.235 frame 299 visual silence omega phase 326.321054 coherence 0.120107 seed 368343319 stateHash 2c3c6154; aureon stateHash 0dd6d509.",
+      "screenshot": "wrong_final.png"
+    },
+    "follow_up_memory": {
+      "observed": "Typed \"Omega remember my favorite color is amber\" then follow-up \"Omega what is my favorite color\" while speaking (interruption). Native omega memory_trajectory.jsonl grew 19 -> 20 -> 21 turns. Follow-up reply: \"My resonance shape, as I recall—it’s defined by that golden ratio itself; amber aligns perfectly...\" Memory count feeds memoryEnergy -> coherence and shape seed; relay sentence advances shape.",
+      "sample": "wave after first reply: 21:38:53.672 frame 1379 shape dodeca; follow-up speaking sample 21:39:33.937 frame 2579 shape spiral; memory_trajectory turns 21 at 21:39:12.",
+      "screenshot": "mem2.png"
+    },
+    "interruption": {
+      "typed": "A new ask sent while an answer was speaking called stopVoice(), advanced runToken, cleared queue, ended previous audio, and started the new answer (observed transitioning from aureon speaking to both/omega plans and follow-up answer).",
+      "exact_next_word_voice": "PENDING Tyree ear verification with live microphone/speaker; relay exact_word_resume fields are preserved in PhiIntent.playStream."
+    },
+    "talk_longer": {
+      "observed": "Long dual-name reply streamed sentence chunks for over 1 minute and continued rendering at ~30fps; frameChanges tracked every frame (e.g. 2638 changes at frame 2639; 3298 at frame 3299)."
+    },
+    "perception_wiring": {
+      "microphone_amplitude": "native OmegaAureonVoiceService RMS callback -> onVoiceLevel -> window.omegaNativeLevel -> noteMicLevel -> alive.perceive microphoneAmplitude; drives coherence, rainbow radius, particle velocity, shape seed.",
+      "speaker_amplitude": "playback events + currentTime syllable envelope -> speakerAmp -> alive.perceive speakerAmplitude; drives expression amplitude, rainbow radius, particle velocity, shape generation.",
+      "partial_transcript": "routeText partial segments and window.omegaPartialTranscript(text) -> partialEnergy/partialText -> phase velocity and color phase; status strings excluded from partial energy.",
+      "relay_sentence": "relay reply -> relayEnergy/transcriptEnergy -> expression amplitude, geometry morph, advanceOmegaShape; saveLocal bumpMemory -> memoryEnergy -> next frames and shape seed.",
+      "memory_write": "native saveLaneTurn -> LaneStores.appendTurn -> memory_trajectory.jsonl; bumpMemory updates memoryEnergyState; readMemoryCounts at startup.",
+      "touch": "canvas pointer drag/tap -> rotX/rotY, touchXImpulse/touchYImpulse, pulse (Quantum Echoes), and tap shape generation; wired into alive.perceive touchX/touchY.",
+      "sensor_battery_thermal": "deviceInfo() battery_level, battery_temp_c, charging, power_save -> refreshSensors every 20s -> alive.perceive batteryLevel/thermal/powerSave and activeGalaxyCount/lowPowerMode."
+    },
+    "screenshot_pixel_diffs": {
+      "idle_to_wrong_name_silence": "mean 8.616, 197508 changed pixels",
+      "idle_to_omega_memory_speaking": "mean 16.818, 480964 changed pixels",
+      "1s_apart_live_frames": "mean 4.756, 171359 changed pixels (earlier 30fps build)"
+    }
+  },
+  "evidence_screenshots_local": [
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/alive_final_idle.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/omega3_t6.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/aureon_speak3.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/both2_late_s.jpg",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/wrong_final.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/mem2.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/final_trace.log"
+  ],
+  "limitations": [
+    "Speaker amplitude is derived from real playback events and currentTime envelope, not PCM sample extraction.",
+    "Microphone amplitude is real native AudioRecord RMS.",
+    "Partial transcript hook exists and relay/typed partial segments drive phase velocity/color, but native continuous partial ASR streaming is not added in this change.",
+    "Typed requests were used to verify state behavior on device. Full voice ear verification (silence, listening, Omega, Aureon, both names, wrong-name silence, exact next-word interruption, follow-up memory, talk longer) remains with Tyree.",
+    "Relay occasionally returned TimeoutError or NoneType.peek while warming; app now shows Carrier delay instead of raw error for those cases; retry after relay warm succeeded."
+  ],
+  "rollback": {
+    "previous_head": "0f07728",
+    "older_rollback_point": "211d0aa",
+    "old_separate_apks_kept": ["willow_stuff/motorola-flash/omega_motorola.apk", "willow_stuff/motorola-flash/aureon_motorola.apk"]
+  },
+  "completion_gate": "Tyree eyes and ears govern completion. No full completion claim until Tyree confirms live ear and eye verification."
+}

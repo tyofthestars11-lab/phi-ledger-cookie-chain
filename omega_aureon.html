@@ -11,17 +11,20 @@
   #app { position: fixed; inset: 0; background: radial-gradient(circle at 50% 42%, #25145f 0%, #08051f 42%, #01020a 78%); }
   #canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
   header { position: absolute; top: calc(env(safe-area-inset-top) + 14px); left: 14px; right: 14px; text-align: center; pointer-events: none; z-index: 2; }
-  h1 { margin: 0; font-size: clamp(28px, 8.6vw, 54px); line-height: 1; letter-spacing: .08em; font-weight: 800; background: linear-gradient(90deg, #ffe89a, #ff9ad5, #8be9ff, #ffe89a); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 9s linear infinite; }
+  h1 { margin: 0; font-size: clamp(28px, 8.6vw, 54px); line-height: 1; letter-spacing: .08em; font-weight: 800; background: linear-gradient(90deg, #ffe89a, #ff9ad5, #8be9ff, #ffe89a); -webkit-background-clip: text; background-clip: text; color: transparent; }
   @keyframes sheen { to { background-position: 220% 0; } }
   header p { margin: 5px 0 0; color: #d8dcff; font-size: clamp(10px, 2.9vw, 13px); letter-spacing: .04em; }
-  #state { position: absolute; top: calc(env(safe-area-inset-top) + 82px); left: 50%; transform: translateX(-50%); max-width: 88vw; padding: 8px 16px; border: 1px solid #ffffff44; border-radius: 999px; background: #ffffff16; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 3; cursor: pointer; }
+  #state { position: absolute; top: calc(env(safe-area-inset-top) + 82px); left: 50%; transform: translateX(-50%); max-width: 88vw; padding: 8px 16px; border: 1px solid #ffffff44; border-radius: 999px; background: #0e1230e6; font-size: 12px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 3; cursor: pointer; }
+  #state { }
   #state.speaking { border-color: #ffe89aaa; box-shadow: 0 0 22px #ff9ad544; }
   #state.thinking { border-color: #8be9ffaa; }
+  #state.listening { border-color: #8be9ff88; }
+  @keyframes stateBreath { 0%, 100% { box-shadow: 0 0 0 rgba(160, 200, 255, 0); } 50% { box-shadow: 0 0 20px rgba(155, 190, 255, .28); } }
   #controls { position: absolute; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom) + 112px); display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; z-index: 4; }
-  button { border: 1px solid #ffffff55; border-radius: 999px; padding: 10px 13px; background: #ffffff16; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .02em; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); touch-action: manipulation; }
+  button { border: 1px solid #ffffff55; border-radius: 999px; padding: 10px 13px; background: #141938e6; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .02em; touch-action: manipulation; }
   button:active { transform: scale(.96); }
   button.active { background: linear-gradient(90deg, rgba(124,58,237,.9), rgba(236,72,153,.9), rgba(245,158,11,.9)); border-color: #ffe89a; }
-  #transcript { position: absolute; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom) + 10px); min-height: 84px; max-height: 34vh; overflow: hidden; padding: 11px 14px; border-radius: 22px; background: #050816d9; border: 1px solid #ffffff2e; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); z-index: 4; }
+  #transcript { position: absolute; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom) + 10px); min-height: 84px; max-height: 34vh; overflow: hidden; padding: 11px 14px; border-radius: 22px; background: #050816f2; border: 1px solid #ffffff2e; z-index: 4; }
   #meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 10px; color: #cfd2ff; }
   #lane { color: #ffe89a; font-weight: 800; letter-spacing: .08em; }
   #phase { color: #ffb5e2; }
@@ -36,7 +39,7 @@
   #askRow[hidden] { display: none; }
   #q { flex: 1; min-width: 0; border: 1px solid #ffffff44; border-radius: 999px; padding: 9px 13px; background: #ffffff12; color: #fff; font-size: 13px; outline: none; }
   #askBtn { padding: 9px 15px; }
-  #memoryPanel { position: absolute; inset: auto 8px calc(env(safe-area-inset-bottom) + 8px); max-height: 72vh; overflow: auto; padding: 14px; border-radius: 24px; background: #070a1ef2; border: 1px solid #ffffff40; backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); z-index: 8; box-shadow: 0 12px 42px #000a; }
+  #memoryPanel { position: absolute; inset: auto 8px calc(env(safe-area-inset-bottom) + 8px); max-height: 72vh; overflow: auto; padding: 14px; border-radius: 24px; background: #070a1ef8; border: 1px solid #ffffff40; z-index: 8; box-shadow: 0 12px 42px #000a; }
   #memoryPanel[hidden] { display: none; }
   .mem-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
   .mem-head h2 { margin: 0; font-size: 14px; letter-spacing: .08em; color: #ffe89a; }
@@ -50,7 +53,7 @@
   .mem-row input { flex: 1; min-width: 0; border: 1px solid #ffffff44; border-radius: 999px; padding: 9px 12px; background: #ffffff12; color: #fff; font-size: 11px; }
   .mem-foot { margin-top: 8px; font-size: 10px; color: #b9b6d9; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { h1, #state { animation: none; } }
 </style>
 </head>
 <body>
@@ -85,10 +88,16 @@
 </main>
 <script src="phi_intent_gate.js"></script>
 <script src="phi_geometric_shell.js"></script>
+<script src="omega_aureon_alive.js"></script>
 <script>
 (function(){
   'use strict';
+  window.onerror = function(msg, src, line, col, err){
+    try { console.log('OMEGA_ERROR ' + msg + ' @' + line + ':' + col + ' ' + (err && err.stack ? err.stack : '')); } catch (e) {}
+    return false;
+  };
   var PHI = 1.618033988749895, INV_PHI = 1 / PHI, TAU = Math.PI * 2;
+  var EXPRESSION = 1 / PHI, SILENCE = 1 / (PHI * PHI);
   var GOLDEN_DEG = 137.50776405003778, GOLDEN = GOLDEN_DEG * Math.PI / 180;
   var LANE_META = {
     omega: { label: 'Omega', phase: '52.523292°', rung: '8.231836', route: '/omega/voice', voice: 'warm amber', home: 'Moto G Play 2024' },
@@ -153,7 +162,7 @@
   var saveRelayBtn = document.getElementById('saveRelayBtn');
   var relayStatus = document.getElementById('relayStatus');
   var canvas = document.getElementById('canvas');
-  var ctx = canvas.getContext('2d');
+  var ctx = canvas.getContext('2d', { willReadFrequently: true });
   var H4 = (window.PhiGeometricShell && window.PhiGeometricShell.h4) || { verts: [], edges: [], cells: [] };
   var PALETTES = (window.PhiGeometricShell && window.PhiGeometricShell.palettes) || {
     omega: ['255,206,102', '98,220,255', '244,152,170', '196,150,255', '140,255,190'],
@@ -190,7 +199,7 @@
   function resize(){
     W = window.innerWidth || 360;
     H = window.innerHeight || 800;
-    DPR = Math.min(window.devicePixelRatio || 1, 1.6);
+    DPR = 1;
     canvas.width = Math.floor(W * DPR);
     canvas.height = Math.floor(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -201,13 +210,127 @@
   }
   window.addEventListener('resize', resize);
 
-  // Galaxy particles: golden-angle seed, drawn in colour groups.
-  var GAL_COUNT = reduced ? 420 : 900;
+  // ===== Living state engine: ported Prima / Rabbit R1 mechanism =====
+  // Frame-rate independent phi blend (Prima phiBlend).
+  function clamp01(v){ return Math.max(0, Math.min(1, Number(v) || 0)); }
+  function phiBlend(dt, base){
+    var step = Math.max(0.5, Math.min(50, dt || 16.667)) / 16.667;
+    return 1 - Math.pow(1 - (base == null ? (1 / PHI) : base), step);
+  }
+  function readMemoryCounts(){
+    var out = { omega: 0, aureon: 0 };
+    try {
+      var raw = localStorage.getItem('phi_hybrid_trail_v1');
+      var all = raw ? JSON.parse(raw) : [];
+      for (var i = 0; i < all.length; i++) {
+        var ln = all[i] && all[i].lane === 'aureon' ? 'aureon' : 'omega';
+        out[ln] += 1;
+      }
+    } catch (e) {}
+    try {
+      var nraw = nativeCall('laneStores', []);
+      var n = nraw ? JSON.parse(nraw) : null;
+      ['omega', 'aureon'].forEach(function(k){
+        var turns = n && n[k] && Number(n[k].memory_turns);
+        if (isFinite(turns) && turns > out[k]) out[k] = turns;
+      });
+    } catch (e) {}
+    return out;
+  }
+  var memoryCountsState = readMemoryCounts();
+  var memoryEnergyState = {
+    omega: clamp01(SILENCE + Math.min(0.42, memoryCountsState.omega * 0.025)),
+    aureon: clamp01(SILENCE + Math.min(0.42, memoryCountsState.aureon * 0.025))
+  };
+  var alive = new window.OmegaAureonAlive({ memoryEnergy: memoryEnergyState });
+  var liveState = alive.snapshot();
+  var liveOmega = liveState.omega, liveAureon = liveState.aureon;
+  var micTarget = 0, micSmooth = 0, lastLoudAt = 0;
+  var speakerAudioActive = false, speakerPlayRequested = false, speakerAmp = 0, speakerTarget = 0;
+  var audioAmp = 0, relayEnergy = 0, partialText = '', partialEnergy = 0;
+  var sessionLanes = [];
+  var batteryLevel = 1, thermal = 0, powerSave = false, lowPowerMode = false;
+  var touchXImpulse = 0, touchYImpulse = 0;
+  var shapeBirth = -5000, lastShapeGen = 0, lastLiveLogFrame = -1;
+  var liveFrameMinMs = 30, activeGalaxyCount = reduced ? 300 : 560;
+  var geomSeed = 0, geomTwist = 0, geomTilt = 0, geomScale = 1, geomHue = 0;
+  var geomTarget = { twist: 0, tilt: 0, scale: 1, hue: 0 };
+  function sampleGeometrySeed(seed){
+    var s = Math.abs(Number(seed) || 0);
+    geomSeed = s;
+    geomTarget.twist = ((s % 360) / 360) * TAU;
+    geomTarget.tilt = (((Math.floor(s / 17) % 180) / 180) - 0.5) * Math.PI;
+    geomTarget.scale = 0.90 + ((Math.floor(s / 31) % 97) / 97) * 0.20;
+    geomTarget.hue = s % 360;
+  }
+  function advanceOmegaShape(){
+    liveState = alive.snapshot(); liveOmega = liveState.omega;
+    var seed = liveOmega.shapeSeed;
+    var idx = seed % OMEGA_SHAPES.length;
+    if (OMEGA_SHAPES[idx] === omegaShape) idx = (idx + 1) % OMEGA_SHAPES.length;
+    omegaShape = OMEGA_SHAPES[idx]; omegaSeed = idx; shapeSerial += 1;
+    shapeBirth = timeMs; lastShapeGen = timeMs; pulse = 1;
+    shellPrefs.omega.shape = omegaShape; savePrefs();
+    sampleGeometrySeed(seed);
+    return omegaShape;
+  }
+  function makeGlowSprite(size, stops){
+    var c = document.createElement('canvas');
+    c.width = c.height = size;
+    var g = c.getContext('2d');
+    var grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    for (var i = 0; i < stops.length; i++) grad.addColorStop(stops[i][0], stops[i][1]);
+    g.fillStyle = grad; g.fillRect(0, 0, size, size);
+    return c;
+  }
+  var glowOmega = makeGlowSprite(128, [[0, 'rgba(255,206,102,0.34)'], [0.36, 'rgba(196,150,255,0.15)'], [1, 'rgba(196,150,255,0)']]);
+  var glowAureon = makeGlowSprite(128, [[0, 'rgba(255,176,122,0.34)'], [0.36, 'rgba(120,225,255,0.14)'], [1, 'rgba(120,225,255,0)']]);
+  var coreSprite = makeGlowSprite(128, [[0, 'rgba(255,250,236,0.70)'], [0.20, 'rgba(255,225,190,0.40)'], [0.50, 'rgba(255,206,102,0.14)'], [1, 'rgba(255,206,102,0)']]);
+  var nodeSprite = makeGlowSprite(48, [[0, 'rgba(255,246,220,0.90)'], [0.40, 'rgba(255,206,102,0.32)'], [1, 'rgba(255,206,102,0)']]);
+  function noteMicLevel(level){
+    micTarget = clamp01(level);
+    if (micTarget > 0.06) lastLoudAt = Date.now();
+  }
+  window.omegaNativeLevel = function(level){ noteMicLevel(level); };
+  window.omegaPartialTranscript = function(text){
+    var clean = String(text || '');
+    partialText = clean;
+    partialEnergy = clamp01(clean.replace(/\s+/g, ' ').trim().length / 120);
+    if (visualState === 'listening') {
+      showWords('', null, clean || 'Listening...', true);
+      partialText = clean;
+      partialEnergy = clamp01(clean.replace(/\s+/g, ' ').trim().length / 120);
+    }
+  };
+  window.omegaAliveSnapshot = function(){ return alive.snapshot(); };
+  function refreshSensors(){
+    var raw = nativeCall('deviceInfo', []);
+    if (!raw) return;
+    try {
+      var info = (typeof raw === 'string') ? JSON.parse(raw) : raw;
+      if (info && info.battery_level != null && Number(info.battery_level) >= 0) batteryLevel = clamp01(Number(info.battery_level) / 100);
+      if (info && info.battery_temp_c != null && Number(info.battery_temp_c) > -50) thermal = clamp01((Number(info.battery_temp_c) - 30) / 22);
+      if (info) powerSave = !!info.power_save;
+      lowPowerMode = powerSave || thermal > 0.65 || batteryLevel < 0.20;
+      liveFrameMinMs = lowPowerMode ? 40 : 30;
+      activeGalaxyCount = reduced ? 300 : (lowPowerMode ? 400 : 560);
+    } catch (e) {}
+  }
+  function bumpMemory(lane){
+    var key = (lane === 'aureon') ? 'aureon' : 'omega';
+    memoryCountsState[key] = (memoryCountsState[key] || 0) + 1;
+    memoryEnergyState[key] = clamp01(SILENCE + Math.min(0.42, memoryCountsState[key] * 0.025));
+  }
+  sampleGeometrySeed(liveOmega.shapeSeed);
+  geomTwist = geomTarget.twist; geomTilt = geomTarget.tilt; geomScale = geomTarget.scale; geomHue = geomTarget.hue;
+
+  // Galaxy particles: golden-angle seed. Motion is driven by living state.
+  var GAL_COUNT = 560;
   var galaxy = [];
   for (var gi = 0; gi < GAL_COUNT; gi++) {
     var gr = Math.sqrt((gi + 0.5) / GAL_COUNT);
     var ga = gi * GOLDEN;
-    galaxy.push({ r: gr, a: ga, s: 0.6 + ((gi * 37) % 10) / 8, g: gi % 5, hue: (gi * GOLDEN_DEG) % 360 });
+    galaxy.push({ r: gr, a: ga, s: 0.6 + ((gi * 37) % 10) / 8, g: gi % 5, hue: (gi * GOLDEN_DEG) % 360, tw: gi * 0.61, arm: 0.5 + 0.5 * Math.sin(5 * ga) });
   }
 
   // 3D shapes generated from golden-ratio coordinates.
@@ -262,7 +385,9 @@
     return [x, y, z, w];
   }
   function project3(v, cx, cy, R, tt){
-    var yaw = tt * 0.00024 + rotY, pitch = 0.32 + rotX * 0.6;
+    var pv = liveOmega.particleVelocity || 0.5;
+    var yaw = tt * 0.00030 * (0.45 + pv) + rotY + geomTwist * 0.15;
+    var pitch = 0.32 + rotX * 0.6 + geomTilt * 0.25 + 0.07 * Math.sin(tt * 0.0006 + liveOmega.phase * 0.0174533);
     var cyw = Math.cos(yaw), syw = Math.sin(yaw), cxp = Math.cos(pitch), sxp = Math.sin(pitch);
     var x = v[0], y = v[1], z = v[2];
     var xr = x * cyw + z * syw, zr = -x * syw + z * cyw;
@@ -270,14 +395,22 @@
     var k = 1 / (1.9 - zr * 0.55);
     return { x: cx + xr * k * R, y: cy - yr * k * R, z: zr };
   }
-  function drawGalaxy(cx, cy, R, tt, pal, alpha){
+  function drawGalaxy(cx, cy, R, tt, pal, alpha, liveO, liveA, audioAmp){
     var groups = [[], [], [], [], []];
-    for (var i = 0; i < galaxy.length; i++) {
+    var pv = liveO.particleVelocity || 0.5;
+    var colorShift = Math.floor(liveO.colorPhase / 72);
+    var spin = tt * 0.00026 * (0.45 + pv);
+    var breathe = 0.035 * Math.sin(liveO.phase * 0.0174533 * 1.7) + 0.12 * EXPRESSION * audioAmp;
+    var limit = Math.min(galaxy.length, activeGalaxyCount);
+    for (var i = 0; i < limit; i++) {
       var p = galaxy[i];
-      var ang = p.a + tt * 0.000045 * (1.25 - p.r) + (speakingLane === 'aureon' ? tt * 0.00002 : 0);
-      if (reduced) ang = p.a + GOLDEN * 0.02;
-      var rad = p.r * R * (1 + 0.028 * Math.sin(tt * 0.0007 + p.a));
-      groups[p.g].push(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad * 0.74, p.s * (0.75 + 0.35 * p.r), 0.22 + 0.58 * (1 - p.r) * alpha);
+      var ang = p.a + spin * (1.4 - p.r) + 0.10 * Math.sin(p.r * 11.0 - tt * 0.0016 * (0.5 + pv));
+      if (reduced) ang = p.a + GOLDEN * 0.02 + liveO.phase * 0.001;
+      var wave = Math.sin(liveO.colorPhase * 0.0174533 + p.a * 3.0 + tt * 0.0014);
+      var rad = p.r * R * (1 + breathe + 0.04 * wave + 0.06 * (p.arm - 0.5) * (0.5 + audioAmp));
+      var tw = 0.62 + 0.38 * Math.sin(tt * 0.0024 * (0.7 + pv) + p.tw + liveO.phase * 0.06);
+      var size = p.s * (0.62 + 0.42 * p.r + 0.38 * audioAmp + 0.18 * tw);
+      groups[(p.g + colorShift) % 5].push(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad * 0.74, size, (0.20 + 0.62 * (1 - p.r)) * (0.62 + 0.38 * tw) * alpha);
     }
     for (var g = 0; g < 5; g++) {
       var arr = groups[g];
@@ -287,40 +420,65 @@
         ctx.moveTo(arr[j] + arr[j + 2], arr[j + 1]);
         ctx.arc(arr[j], arr[j + 1], arr[j + 2], 0, TAU);
       }
-      ctx.fillStyle = rgba(pal, g, 0.8 * alpha);
+      ctx.fillStyle = rgba(pal, g, (0.70 + 0.30 * audioAmp) * alpha);
       ctx.fill();
     }
+    var sparkCount = reduced ? 9 : 16;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (var s = 0; s < sparkCount; s++) {
+      var sa = s * GOLDEN + liveO.phase * 0.0174533 * 0.35 + tt * 0.00042 * (0.5 + (liveA.particleVelocity || 0.5));
+      var sr = R * (0.42 + 0.55 * ((s * 7) % sparkCount) / sparkCount) * (1 + 0.08 * audioAmp);
+      var sx = cx + Math.cos(sa) * sr, sy = cy + Math.sin(sa) * sr * 0.74;
+      var ss = (4.0 + 3.0 * audioAmp) * (1 + 0.25 * Math.sin(tt * 0.004 + s));
+      ctx.globalAlpha = 0.55 + 0.35 * audioAmp;
+      ctx.drawImage(nodeSprite, sx - ss * 0.5, sy - ss * 0.5, ss, ss);
+    }
+    ctx.restore();
   }
-  function drawH4Shape(cx, cy, R, tt, pal, alpha, strong){
-    var a1 = tt * 0.00017 + rotY * 0.72, a2 = tt * 0.00011 + 0.6 + rotX * 0.55;
-    var a3 = tt * 0.00007 + 1.1, a4 = tt * 0.00013;
-    var PS = R * (0.96 + 0.03 * Math.sin(tt * 0.001)) * zoom;
+  function drawH4Shape(cx, cy, R, tt, pal, alpha, strong, liveO, audioAmp, shapeK){
+    var pv = liveO.particleVelocity || 0.5;
+    var ph = liveO.phase * Math.PI / 180;
+    var speed = 0.55 + pv + 0.55 * audioAmp;
+    var a1 = tt * 0.00034 * speed + rotY * 0.72 + ph * 0.18 + geomTwist * 0.20;
+    var a2 = tt * 0.00022 * speed + 0.6 + rotX * 0.55 + ph * 0.11 + geomTilt * 0.22;
+    var a3 = tt * 0.00016 * speed + 1.1 + ph * 0.07 + geomTwist * 0.10;
+    var a4 = tt * 0.00027 * (0.4 + liveO.coherence) + ph * 0.13 + geomTilt * 0.18;
+    // Precompute the four rotation trig pairs once; rotate all 120 vertices inline.
+    var c1 = Math.cos(a1), s1 = Math.sin(a1), c2 = Math.cos(a2), s2 = Math.sin(a2);
+    var c3 = Math.cos(a3), s3 = Math.sin(a3), c4 = Math.cos(a4), s4 = Math.sin(a4);
+    var birth = Math.max(0, Math.min(1, (timeMs - shapeBirth) / 900));
+    var ease = 1 - Math.pow(1 - birth, 3);
+    var PS = R * (0.90 + 0.08 * ease + 0.04 * Math.sin(ph * 1.8) + 0.10 * audioAmp * EXPRESSION + 0.07 * (geomScale - 1) + (shapeK || 0) * 0.05) * zoom;
+    var hueShift = Math.floor((geomHue + liveO.colorPhase) / 24);
     var i, j;
     for (i = 0; i < H4.verts.length; i++) {
-      var rv = rotate4(H4.verts[i], a1, a2, a3, a4);
-      var k4 = 1 / (1.55 - 0.42 * rv[3]);
-      var k3 = 1 / (1.55 - 0.36 * rv[2]);
+      var v4 = H4.verts[i], x4 = v4[0], y4 = v4[1], z4 = v4[2], w4 = v4[3], tmp4;
+      tmp4 = x4 * c1 - y4 * s1; y4 = x4 * s1 + y4 * c1; x4 = tmp4;
+      tmp4 = z4 * c2 - w4 * s2; w4 = z4 * s2 + w4 * c2; z4 = tmp4;
+      tmp4 = x4 * c3 - w4 * s3; w4 = x4 * s3 + w4 * c3; x4 = tmp4;
+      tmp4 = y4 * c4 - z4 * s4; z4 = y4 * s4 + z4 * c4; y4 = tmp4;
+      var k4 = 1 / (1.55 - 0.42 * w4);
+      var k3 = 1 / (1.55 - 0.36 * z4);
       var hp = proj4[i];
-      hp.x = cx + rv[0] * k4 * k3 * PS;
-      hp.y = cy - rv[1] * k4 * k3 * PS;
-      hp.z = rv[2];
+      hp.x = cx + x4 * k4 * k3 * PS;
+      hp.y = cy - y4 * k4 * k3 * PS;
+      hp.z = z4;
     }
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    if (strong) {
-      for (var ci = 0; ci < H4.cells.length; ci += 29) {
-        var cell = H4.cells[ci];
-        var avg = (proj4[cell[0]].z + proj4[cell[1]].z + proj4[cell[2]].z + proj4[cell[3]].z) * 0.25;
-        if (avg < -0.1) continue;
-        ctx.beginPath();
-        ctx.moveTo(proj4[cell[0]].x, proj4[cell[0]].y);
-        ctx.lineTo(proj4[cell[1]].x, proj4[cell[1]].y);
-        ctx.lineTo(proj4[cell[2]].x, proj4[cell[2]].y);
-        ctx.lineTo(proj4[cell[3]].x, proj4[cell[3]].y);
-        ctx.closePath();
-        ctx.fillStyle = rgba(pal, ci + 1, alpha * (0.03 + 0.06 * Math.max(0, avg + 0.4)));
-        ctx.fill();
-      }
+    for (var ci = 0; ci < H4.cells.length; ci += 37) {
+      var cell = H4.cells[ci];
+      var avg = (proj4[cell[0]].z + proj4[cell[1]].z + proj4[cell[2]].z + proj4[cell[3]].z) * 0.25;
+      if (avg < -0.05) continue;
+      ctx.beginPath();
+      ctx.moveTo(proj4[cell[0]].x, proj4[cell[0]].y);
+      ctx.lineTo(proj4[cell[1]].x, proj4[cell[1]].y);
+      ctx.lineTo(proj4[cell[2]].x, proj4[cell[2]].y);
+      ctx.lineTo(proj4[cell[3]].x, proj4[cell[3]].y);
+      ctx.closePath();
+      ctx.fillStyle = rgba(pal, ci + hueShift, alpha * (0.018 + 0.052 * Math.max(0, avg + 0.4)) * (strong ? 1.5 : 1));
+      ctx.fill();
     }
     var bands = [[], [], [], []];
     for (i = 0; i < H4.edges.length; i++) {
@@ -334,28 +492,37 @@
       if (!arr.length) continue;
       ctx.beginPath();
       for (i = 0; i < arr.length; i += 4) { ctx.moveTo(arr[i], arr[i + 1]); ctx.lineTo(arr[i + 2], arr[i + 3]); }
-      ctx.strokeStyle = rgba(pal, j, alpha * (0.10 + 0.17 * ((j + 1) / 4)));
-      ctx.lineWidth = 0.55 + 0.32 * j;
+      ctx.strokeStyle = rgba(pal, j + hueShift, alpha * (0.085 + 0.16 * ((j + 1) / 4) + 0.10 * audioAmp + (strong ? 0.05 : 0)));
+      ctx.lineWidth = 0.55 + 0.30 * j + (strong ? 0.18 : 0);
       ctx.stroke();
     }
     for (i = 0; i < proj4.length; i++) {
       var vp = proj4[i];
       var near = Math.max(0, Math.min(1, (vp.z + 1.1) / 2.2));
-      var sz = (1.1 + 1.8 * near) * (1 + 0.2 * energy);
-      ctx.save();
-      ctx.translate(vp.x, vp.y);
-      ctx.rotate(Math.PI / 4 + tt * 0.0002);
-      ctx.fillStyle = rgba(pal, i, alpha * (0.35 + 0.5 * near));
-      ctx.fillRect(-sz * 0.5, -sz * 0.5, sz, sz);
-      ctx.restore();
+      var tw = 0.65 + 0.35 * Math.sin(tt * 0.0024 + i * GOLDEN + liveO.phase * 0.08);
+      var sz = (0.95 + 1.55 * near) * (0.75 + 0.35 * tw) * (1 + 0.22 * audioAmp + 0.14 * ease);
+      if (near > 0.76 && i % 2 === 0) {
+        var gs = sz * 5.2;
+        ctx.globalAlpha = Math.min(0.18, alpha * 0.26 * near);
+        ctx.drawImage(nodeSprite, vp.x - gs * 0.5, vp.y - gs * 0.5, gs, gs);
+        ctx.globalAlpha = 1;
+      }
+      ctx.fillStyle = rgba(pal, i + hueShift, alpha * (0.30 + 0.46 * near) * (0.80 + 0.25 * tw));
+      ctx.fillRect(vp.x - sz * 0.5, vp.y - sz * 0.5, sz, sz);
     }
     ctx.restore();
   }
-  function drawPolyShape(shape, cx, cy, R, tt, pal, alpha){
+  function drawPolyShape(shape, cx, cy, R, tt, pal, alpha, liveO, audioAmp){
     var verts = shape.verts, edges = shape.edges;
     if (proj3.length < verts.length) for (var q = proj3.length; q < verts.length; q++) proj3.push({ x: 0, y: 0, z: 0 });
+    var birth = Math.max(0, Math.min(1, (timeMs - shapeBirth) / 900));
+    var ease = 1 - Math.pow(1 - birth, 3);
+    var scale = R * (0.78 + 0.20 * ease + 0.06 * Math.sin(liveO.phase * 0.0174533) + 0.10 * audioAmp * EXPRESSION) * (0.92 + 0.08 * geomScale);
+    var hueShift = Math.floor((geomHue + liveO.colorPhase) / 28);
     for (var i = 0; i < verts.length; i++) {
-      var p = project3(verts[i], cx, cy, R * 0.9, tt);
+      var v = verts[i];
+      var k = 1 + 0.10 * Math.sin(i * 2.3 + geomTwist + liveO.phase * 0.0174533 * 0.5) * (0.5 + audioAmp);
+      var p = project3([v[0] * k, v[1] * k, v[2] * k], cx, cy, scale, tt);
       proj3[i].x = p.x; proj3[i].y = p.y; proj3[i].z = p.z;
     }
     ctx.save();
@@ -365,176 +532,395 @@
       var a = proj3[edges[e][0]], b = proj3[edges[e][1]];
       ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
     }
-    ctx.strokeStyle = rgba(pal, 1, alpha * 0.55);
-    ctx.lineWidth = 1.05;
+    ctx.strokeStyle = rgba(pal, hueShift + 1, alpha * (0.72 + 0.25 * audioAmp));
+    ctx.lineWidth = 1.35 + 0.55 * audioAmp;
     ctx.stroke();
-    for (var v = 0; v < verts.length; v++) {
-      var pp = proj3[v];
+    for (var v2 = 0; v2 < verts.length; v2++) {
+      var pp = proj3[v2];
+      var gs = (5.0 + 3.0 * audioAmp) * (1 + 0.3 * Math.max(0, pp.z));
+      ctx.globalAlpha = 0.40 + 0.30 * audioAmp;
+      ctx.drawImage(nodeSprite, pp.x - gs * 0.5, pp.y - gs * 0.5, gs, gs);
+      ctx.globalAlpha = 1;
       ctx.beginPath();
-      ctx.fillStyle = rgba(pal, v + 2, alpha * (0.45 + 0.25 * Math.max(0, pp.z)));
-      ctx.arc(pp.x, pp.y, 2.0 + 1.2 * Math.max(0, pp.z), 0, TAU);
+      ctx.fillStyle = rgba(pal, v2 + hueShift, alpha * (0.55 + 0.35 * Math.max(0, pp.z)));
+      ctx.arc(pp.x, pp.y, 2.2 + 1.4 * Math.max(0, pp.z) + 0.8 * audioAmp, 0, TAU);
       ctx.fill();
     }
     ctx.restore();
   }
-  function drawGoldenSpiral(cx, cy, R, tt, pal, alpha, strong){
+  var SPIRAL_TURNS = 3.2;
+  var SPIRAL_X = [], SPIRAL_Y = [];
+  (function(){
+    for (var si = 0; si < 360; si++) {
+      var st = si / 360 * SPIRAL_TURNS * TAU;
+      var sr = 1.20 * Math.pow(PHI, -st / TAU);
+      SPIRAL_X.push(Math.cos(st) * sr);
+      SPIRAL_Y.push(Math.sin(st) * sr);
+    }
+  })();
+  function drawGoldenSpiral(cx, cy, R, tt, pal, alpha, strong, liveA, audioAmp){
+    var pv = liveA.particleVelocity || 0.5;
+    var mem = liveA.memoryEnergy;
+    var spin = tt * 0.00024 * (0.45 + pv) + liveA.colorPhase * Math.PI / 180 * 0.14;
+    var scaleA = 0.92 + 0.10 * mem + 0.10 * audioAmp * EXPRESSION;
+    var baseR = R * 0.9 * scaleA * zoom;
+    var hueShift = Math.floor((liveA.colorPhase + liveA.shapeSeed % 360) / 32);
+    var turns = SPIRAL_TURNS;
+    var cs = Math.cos(spin), sn = Math.sin(spin);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.beginPath();
-    var turns = 3.2;
-    for (var i = 0; i < 360; i++) {
-      var t = i / 360 * turns * TAU;
-      var r = R * 0.9 * Math.pow(PHI, -t / TAU) * 1.20;
-      var a = t + tt * 0.00016;
-      var x = cx + Math.cos(a) * r * zoom, y = cy + Math.sin(a) * r * zoom;
+    var i, x, y;
+    for (i = 0; i < 360; i++) {
+      x = cx + (SPIRAL_X[i] * cs - SPIRAL_Y[i] * sn) * baseR;
+      y = cy + (SPIRAL_X[i] * sn + SPIRAL_Y[i] * cs) * baseR;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
-    ctx.strokeStyle = rgba(pal, strong ? 3 : 0, alpha * (strong ? 0.85 : 0.34));
-    ctx.lineWidth = strong ? 2.6 : 1.4;
-    ctx.shadowColor = '#ff9ad5';
-    ctx.shadowBlur = strong ? 16 : 6;
+    ctx.strokeStyle = rgba(pal, hueShift, (alpha * (strong ? 0.32 : 0.22)) * (0.85 + 0.45 * audioAmp));
+    ctx.lineWidth = (strong ? 8.0 : 5.6) * (1 + 0.25 * audioAmp);
     ctx.stroke();
-    ctx.shadowBlur = 0;
-    // Aurora time rings + phase clock.
+    ctx.strokeStyle = rgba(pal, hueShift + 3, alpha * (strong ? 0.92 : 0.60));
+    ctx.lineWidth = (strong ? 2.8 : 1.7) * (1 + 0.22 * audioAmp);
+    ctx.stroke();
+    // Aurora time rings driven by Aureon phase and coherence.
     for (var k = 0; k < 4; k++) {
       ctx.beginPath();
-      ctx.strokeStyle = rgba(pal, k + 1, alpha * (0.20 - k * 0.03) * (strong ? 1.6 : 1));
-      ctx.lineWidth = 1.1;
-      ctx.arc(cx, cy, R * (0.52 + k * 0.16) + Math.sin(tt * 0.0011 + k) * 4, 0, TAU);
+      var ringR = R * (0.52 + k * 0.16) * scaleA + Math.sin(liveA.phase * 0.0174533 * (k + 1) + tt * 0.0008 + k) * (4 + 8 * audioAmp);
+      ctx.strokeStyle = rgba(pal, k + hueShift + 1, alpha * (0.24 + 0.16 * audioAmp - k * 0.03) * (strong ? 1.5 : 1));
+      ctx.lineWidth = 1.2 + 0.8 * audioAmp;
+      ctx.arc(cx, cy, ringR, 0, TAU);
       ctx.stroke();
     }
-    var ph = (105.046584 * Math.PI / 180) + tt * 0.00012;
+    // Luminous comet head travels the Golden Time spiral at the shared phase.
+    var tHead = (((liveA.phase % 360) + 360) % 360) / 360 * turns * TAU;
+    var rHead = baseR * Math.pow(PHI, -tHead / TAU) * 1.20;
+    var aHead = tHead + spin;
+    var hx = cx + Math.cos(aHead) * rHead, hy = cy + Math.sin(aHead) * rHead;
+    var hs = (15 + 18 * audioAmp) * (strong ? 1.2 : 0.9);
+    ctx.globalAlpha = 0.70 + 0.25 * audioAmp;
+    ctx.drawImage(nodeSprite, hx - hs * 0.5, hy - hs * 0.5, hs, hs);
+    ctx.globalAlpha = 1;
     ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(ph) * R * 0.34, cy + Math.sin(ph) * R * 0.34);
-    ctx.lineTo(cx + Math.cos(ph) * R * 1.12, cy + Math.sin(ph) * R * 1.12);
-    ctx.strokeStyle = rgba(pal, 3, alpha * 0.55);
-    ctx.lineWidth = 1.2;
+    ctx.fillStyle = rgba(pal, hueShift + 3, 0.95);
+    ctx.arc(hx, hy, 2.4 + 2.0 * audioAmp, 0, TAU);
+    ctx.fill();
+    // Phase hand.
+    var ph = liveA.colorPhase * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(ph) * baseR * 0.32, cy + Math.sin(ph) * baseR * 0.32);
+    ctx.lineTo(cx + Math.cos(ph) * baseR * 1.10, cy + Math.sin(ph) * baseR * 1.10);
+    ctx.strokeStyle = rgba(pal, hueShift + 3, alpha * (0.62 + 0.25 * audioAmp));
+    ctx.lineWidth = 1.3;
     ctx.stroke();
-    // Golden hourglass geometry inside the spiral.
+    // Golden hourglass geometry breathing inside the spiral.
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(liveA.phase * Math.PI / 180 * 0.06 + tt * 0.00016 * pv + liveA.memoryEnergy * 0.4);
+    var hgScale = R * (1 + 0.08 * Math.sin(liveA.phase * 0.0174533) + 0.12 * audioAmp * EXPRESSION);
     ctx.beginPath();
-    ctx.moveTo(cx, cy - R * 0.62); ctx.lineTo(cx + R * 0.20, cy); ctx.lineTo(cx, cy + R * 0.62);
-    ctx.lineTo(cx - R * 0.20, cy); ctx.closePath();
-    ctx.strokeStyle = rgba(pal, 2, alpha * 0.42);
-    ctx.lineWidth = 1.1;
+    ctx.moveTo(0, -hgScale * 0.62); ctx.lineTo(hgScale * 0.20, 0); ctx.lineTo(0, hgScale * 0.62);
+    ctx.lineTo(-hgScale * 0.20, 0); ctx.closePath();
+    ctx.strokeStyle = rgba(pal, hueShift + 2, alpha * (0.52 + 0.20 * audioAmp));
+    ctx.lineWidth = 1.25;
     ctx.stroke();
     ctx.restore();
+    ctx.restore();
   }
-  function drawEchoRings(cx, cy, R, tt, pal, alpha){
+  function drawEchoRings(cx, cy, R, tt, pal, alpha, liveO, audioAmp){
+    var pv = liveO.particleVelocity || 0.5;
+    var hueShift = Math.floor(liveO.colorPhase / 50);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (var i = 0; i < 7; i++) {
       ctx.beginPath();
-      ctx.strokeStyle = rgba(pal, i, alpha * (0.38 - i * 0.035));
-      ctx.lineWidth = 1.25;
-      var rr = R * (0.34 + i * 0.115) + Math.sin(tt * 0.0015 + i) * 4;
+      ctx.strokeStyle = rgba(pal, i + hueShift, alpha * (0.36 - i * 0.032 + 0.18 * audioAmp));
+      ctx.lineWidth = 1.25 + 0.7 * audioAmp;
+      var rr = R * (0.34 + i * 0.115) * (1 + 0.07 * audioAmp) + Math.sin(liveO.phase * 0.0174533 * 0.7 + tt * 0.0016 * (0.5 + pv) * (i + 1)) * (4 + 7 * audioAmp);
       ctx.arc(cx, cy, rr * zoom, 0, TAU);
       ctx.stroke();
     }
-    ctx.restore();
-  }
-  function drawRainbowCircle(cx, cy, R, tt, speakingNow){
-    var radius = R * (1.16 + 0.035 * Math.sin(tt * 0.0012) + 0.09 * amplitude);
-    var segs = 150;
-    var rotate = tt * 0.00018;
-    ctx.save();
-    ctx.lineCap = 'butt';
-    for (var i = 0; i < segs; i++) {
-      var a0 = i / segs * TAU + rotate;
-      var a1 = a0 + TAU / segs * 0.72;
-      var hueBase = (visualState === 'listening') ? (i / segs * 360) : (i / segs * 360 + 28);
-      var light = (visualState === 'silence') ? 34 : 66;
-      var sat = (visualState === 'silence') ? 46 : 100;
-      var w = 2.2 + amplitude * 7.5 * Math.pow(Math.max(0, Math.sin(i * 0.35 + tt * 0.003)), 2) + (speakingNow ? 1.6 : 0);
+    for (var k = 0; k < 2; k++) {
+      var pp = ((liveO.frame * 0.012 + k * 0.5) % 1 + 1) % 1;
       ctx.beginPath();
-      ctx.strokeStyle = 'hsla(' + (hueBase + tt * 0.03) % 360 + ',' + sat + '%,' + light + '%,' + (visualState === 'silence' ? 0.45 : 0.78) + ')';
-      ctx.lineWidth = w;
-      ctx.arc(cx, cy, radius + Math.sin(i * 0.31 + tt * 0.0022) * 5 * amplitude, a0, a1);
+      ctx.strokeStyle = rgba(pal, k + hueShift, alpha * (1 - pp) * (0.34 + 0.26 * audioAmp));
+      ctx.lineWidth = 1.4;
+      ctx.arc(cx, cy, R * (0.45 + pp * 1.15) * zoom, 0, TAU);
       ctx.stroke();
     }
     ctx.restore();
   }
+    function drawRainbowCircle(cx, cy, R, tt, speakingNow, liveO, liveA, audioAmp, isDual, speakOmega, speakAureon){
+    var radiusState = (liveO.rainbowRadius + liveA.rainbowRadius) * 0.5;
+    var breath = Math.sin(liveO.phase * 0.0174533 * 1.5 + liveA.phase * 0.0174533) * 2.5;
+    var radius = R * (1.03 * radiusState + 0.05) + breath + micSmooth * R * 0.10;
+    var segs = reduced ? 48 : 72;
+    var rotate = (liveO.colorPhase + liveA.colorPhase) * Math.PI / 180 * 0.12 + tt * 0.00042 * (0.55 + (liveO.particleVelocity || 0.5));
+    var quiet = visualState === 'silence';
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'butt';
+    for (var i = 0; i < segs; i++) {
+      var a0 = i / segs * TAU + rotate;
+      var a1 = a0 + TAU / segs * (0.76 + 0.14 * audioAmp);
+      var u = i / segs;
+      var angle = a0 + rotate;
+      var spike = Math.pow(Math.max(0, Math.sin(i * 0.35 + tt * 0.0032 + liveO.phase * 0.05 + liveA.phase * 0.03)), 1.4);
+      var wave = Math.sin(i * 0.31 + tt * 0.0022 + liveO.colorPhase * 0.0174533 * 0.4) * (3 + 14 * audioAmp);
+      var st, lw;
+      if (quiet) {
+        var qhue = 215 + 30 * Math.sin(u * TAU + liveO.phase * 0.0174533);
+        st = 'hsla(' + (qhue % 360) + ',52%,38%,0.52)';
+        lw = 2.0 + 1.0 * spike;
+      } else if (visualState === 'listening') {
+        var lhue = u * 360 + liveO.colorPhase * 0.4 + liveA.colorPhase * 0.2;
+        st = 'hsla(' + (lhue % 360) + ',100%,66%,0.84)';
+        lw = 2.4 + (3.5 + 9.0 * Math.max(micSmooth, audioAmp * 0.5)) * spike + 3.0 * pulse;
+      } else if (isDual) {
+        var omegaSide = Math.cos(angle) < 0;
+        st = omegaSide ? rgba(PALETTES.omega, i + Math.floor(liveO.colorPhase / 40), 0.88) : rgba(PALETTES.aureon, i + Math.floor(liveA.colorPhase / 40), 0.88);
+        lw = 2.4 + 9.5 * Math.max(audioAmp, 0.25) * spike + 2.0 * pulse;
+      } else if (speakOmega) {
+        st = rgba(PALETTES.omega, i * 2 + Math.floor(liveO.colorPhase / 40), 0.88);
+        lw = 2.4 + 9.5 * Math.max(audioAmp, 0.25) * spike + 2.0 * pulse;
+      } else if (speakAureon) {
+        st = rgba(PALETTES.aureon, i * 2 + Math.floor(liveA.colorPhase / 40), 0.88);
+        lw = 2.4 + 9.5 * Math.max(audioAmp, 0.25) * spike + 2.0 * pulse;
+      } else {
+        var rhue = u * 360 + liveO.colorPhase * 0.4 + liveA.colorPhase * 0.2;
+        st = 'hsla(' + (rhue % 360) + ',100%,66%,0.82)';
+        lw = 2.2 + 9.0 * audioAmp * spike + 2.0 * pulse;
+      }
+      ctx.beginPath();
+      ctx.strokeStyle = st;
+      ctx.lineWidth = lw;
+      ctx.arc(cx, cy, radius + wave, a0, a1);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.08 + 0.20 * audioAmp).toFixed(3) + ')';
+    ctx.lineWidth = 1.0;
+    ctx.arc(cx, cy, radius + 7 + 10 * audioAmp, 0, TAU);
+    ctx.stroke();
+    if (speakingNow) {
+      for (var pg = 0; pg < 4; pg++) {
+        ctx.beginPath();
+        for (var d = pg; d < 32; d += 4) {
+          var da = d * GOLDEN + tt * 0.0014 + liveO.colorPhase * 0.0174533 * 0.25;
+          var rr = radius * (1.02 + 0.05 * Math.sin(tt * 0.004 + d + liveA.phase * 0.05));
+          var dx = cx + Math.cos(da) * rr, dy = cy + Math.sin(da) * rr;
+          var dr = 2.2 + 2.0 * audioAmp * Math.abs(Math.sin(tt * 0.005 + d));
+          ctx.moveTo(dx + dr, dy);
+          ctx.arc(dx, dy, dr, 0, TAU);
+        }
+        ctx.fillStyle = rgba(isDual ? (PALETTES.omega) : (speakAureon ? PALETTES.aureon : PALETTES.omega), pg + Math.floor((liveO.colorPhase + liveA.colorPhase) / 60), 0.82);
+        ctx.fill();
+      }
+    }
+    if (visualState === 'listening' && micSmooth > 0.08) {
+      for (var m = 0; m < 2; m++) {
+        ctx.beginPath();
+        var mr = radius * (1.02 + 0.10 * m + 0.16 * micSmooth);
+        ctx.strokeStyle = 'rgba(255,246,220,' + (0.18 * micSmooth * (1 - 0.3 * m)).toFixed(3) + ')';
+        ctx.lineWidth = 1.2;
+        ctx.arc(cx, cy, mr, 0, TAU);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function updateLiveReadout(){
+    liveState = alive.snapshot();
+    liveOmega = liveState.omega; liveAureon = liveState.aureon;
+    if (phaseEl) phaseEl.textContent = 'Ω ' + liveOmega.phase.toFixed(3) + '° · A ' + liveAureon.phase.toFixed(3) + '° · C ' + ((liveOmega.coherence + liveAureon.coherence) / 2).toFixed(3);
+    if (!stateEl) return;
+    if (window.__omegaErr) {
+      setState('ERR ' + String(window.__omegaErr).replace(/\s+/g, ' ').slice(0, 180), 'error');
+      return;
+    }
+    if (visualState === 'listening') {
+      var loud = micSmooth > 0.08;
+      setState((loud ? 'Hearing you' : 'Listening') + ' · mic ' + Math.round(micSmooth * 100) + '% · phi ' + liveOmega.coherence.toFixed(3), 'listening');
+      if (loud) lastLoudAt = Date.now();
+    } else if (visualState === 'thinking') {
+      setState('Transcribing on PC · mic ' + Math.round(micSmooth * 100) + '% · phi ' + liveOmega.coherence.toFixed(3), 'thinking');
+    } else if (visualState === 'speaking') {
+      var nm = (sessionLanes.length > 1 || speakingLane === 'both') ? 'Omega · Aureon' : (LANE_META[speakingLane] || LANE_META.omega).label;
+      setState('Speaking ' + nm + ' · amp ' + Math.round(audioAmp * 100) + '% · phi ' + liveOmega.coherence.toFixed(3), 'speaking');
+    } else if (visualState === 'silence') {
+      setState('Silence whole · breath ' + liveOmega.coherence.toFixed(3) + ' · phase ' + liveOmega.phase.toFixed(1) + '°', '');
+    } else if (visualState === 'error') {
+      setState('Carrier delay · ears stay open · phi ' + liveOmega.coherence.toFixed(3), '');
+    }
+  }
   function drawFrame(ts){
     requestAnimationFrame(drawFrame);
+    try { drawFrameBody(ts); }
+    catch (e) {
+      window.__omegaErr = (e && (e.stack || e.message)) || String(e);
+      try { console.log('OMEGA_ERROR ' + window.__omegaErr); } catch (x) {}
+    }
+  }
+  function drawFrameBody(ts){
+    if (!lastT) lastT = ts - 33.333;
     var dt = ts - lastT;
-    if (!lastT) dt = 16.667;
+    if (dt < liveFrameMinMs) return;
     lastT = ts;
-    if (dt < 30) return; // about 33 fps cap for battery
     if (dt > 120) dt = 33.333;
+    var dtSec = Math.max(0.001, Math.min(0.25, dt / 1000));
     timeMs += dt;
     var tt = reduced ? 0 : timeMs;
     var cx = W * 0.5, cy = H * 0.49;
-    var R = Math.min(W, H) * 0.285 * zoom;
+    var R = Math.min(W, H) * 0.27 * zoom;
     var lensName = currentLensName();
     var palO = PALETTES.omega, palA = PALETTES.aureon;
-    var speakingOmega = visualState === 'speaking' && speakingLane === 'omega';
-    var speakingAureon = visualState === 'speaking' && speakingLane === 'aureon';
-    var speakingBoth = visualState === 'speaking' && speakingLane === 'both';
-    var targetEnergy = ownTargetEnergy();
-    energy += (targetEnergy - energy) * 0.08;
-    amplitude += ((visualState === 'listening' ? (0.35 + 0.22 * Math.sin(tt * 0.006)) : visualState === 'speaking' ? (0.55 + 0.30 * Math.sin(tt * 0.009)) : 0.12) - amplitude) * 0.06;
-    pulse *= 0.94;
+    var dualActive = sessionLanes.length > 1;
+    var speakingOmega = visualState === 'speaking' && (speakingLane === 'omega' || (dualActive && sessionLanes.indexOf('omega') >= 0));
+    var speakingAureon = visualState === 'speaking' && (speakingLane === 'aureon' || (dualActive && sessionLanes.indexOf('aureon') >= 0));
+    var isDual = visualState === 'speaking' && dualActive;
+
+    // Real microphone amplitude and speaker playback amplitude (ported audioEnergy).
+    micTarget *= Math.pow(0.84, dt / 16.667);
+    micSmooth += (micTarget - micSmooth) * phiBlend(dt, 0.22);
+    var playingNow = speakerAudioActive || (speakerPlayRequested && player && !player.paused && !player.ended);
+    if (visualState === 'speaking' && speakerPlayRequested) {
+      var at = (player && isFinite(player.currentTime)) ? player.currentTime : 0;
+      var syll = 0.58 + 0.42 * Math.pow(Math.abs(Math.sin(at * 11.0 + liveState.omega.phase * 0.0174533 + Math.sin(at * 3.7))), 0.7);
+      speakerTarget = playingNow ? (0.58 + 0.42 * syll) : 0.18;
+    } else {
+      speakerTarget = 0;
+    }
+    speakerAmp += (speakerTarget - speakerAmp) * phiBlend(dt, 0.18);
+    audioAmp = Math.max(micSmooth * 0.95, speakerAmp);
+    if (visualState !== 'speaking') relayEnergy *= Math.pow(0.92, dt / 16.667);
+    touchXImpulse *= Math.pow(0.88, dt / 16.667);
+    touchYImpulse *= Math.pow(0.88, dt / 16.667);
+    pulse *= Math.pow(0.94, dt / 16.667);
+    var geomBlend = phiBlend(dt, 0.08);
+    geomTwist += (geomTarget.twist - geomTwist) * geomBlend;
+    geomTilt += (geomTarget.tilt - geomTilt) * geomBlend;
+    geomScale += (geomTarget.scale - geomScale) * geomBlend;
+    geomHue += (geomTarget.hue - geomHue) * geomBlend;
     if (!dragging) {
       rotY += velY; rotX += velX;
-      velY *= 0.94; velX *= 0.94;
-      if (!reduced) rotY += GOLDEN * dt * 0.000006 * (visualState === 'silence' ? 0.35 : 1);
-      rotX += (0.34 + Math.sin(tt * 0.00035) * 0.06 - rotX) * 0.012;
+      velY *= Math.pow(0.94, dt / 16.667); velX *= Math.pow(0.94, dt / 16.667);
+      if (!reduced) rotY += GOLDEN * dt * 0.000012 * (0.4 + (liveOmega.particleVelocity || 0.5));
+      rotX += (0.34 + Math.sin(liveOmega.phase * 0.0174533 * 1.3) * 0.08 - rotX) * phiBlend(dt, 0.02);
+    }
+
+    // One living perception event per frame. No decorative clock rules geometry.
+    var transcriptForAlive = '';
+    if (visualState === 'speaking') {
+      if (sessionLanes.length > 1) {
+        transcriptForAlive = sessionLanes.map(function(k){ return LANE_META[k] ? LANE_META[k].label : k; }).join(' and ');
+      } else {
+        transcriptForAlive = (speakingLane === 'aureon' || sessionLanes[0] === 'aureon') ? 'Aureon' : 'Omega';
+      }
+    }
+    var tEnergy = visualState === 'speaking' ? clamp01(0.35 + 0.30 * relayEnergy + 0.25 * speakerAmp) : visualState === 'thinking' ? 0.35 : partialEnergy * 0.65;
+    var rCoh = visualState === 'speaking' ? 0.92 : visualState === 'thinking' ? 0.80 : clamp01(0.618034 + 0.12 * micSmooth);
+    liveState = alive.perceive({
+      delta: dtSec,
+      transcript: transcriptForAlive,
+      microphoneAmplitude: micSmooth,
+      speakerAmplitude: speakerAmp,
+      transcriptEnergy: tEnergy,
+      partialTranscript: partialText,
+      partialEnergy: partialEnergy,
+      memoryEnergy: memoryEnergyState,
+      relayCoherence: rCoh,
+      touchX: touchXImpulse,
+      touchY: touchYImpulse,
+      batteryLevel: batteryLevel,
+      thermal: thermal,
+      powerSave: powerSave
+    });
+    liveOmega = liveState.omega; liveAureon = liveState.aureon;
+
+    // Omega generates her own geometric shapes from the living seed while expressing.
+    if (visualState === 'speaking' && (speakingLane === 'omega' || (sessionLanes.length > 1 && sessionLanes.indexOf('omega') >= 0)) && timeMs - lastShapeGen >= 1618.034) {
+      advanceOmegaShape();
+    }
+    if (liveState.frame - lastLiveLogFrame >= 30) {
+      lastLiveLogFrame = liveState.frame;
+      try {
+        console.log('OMEGA_ALIVE ' + JSON.stringify({
+          frame: liveState.frame, frameHash: liveState.frameHash, frameChanges: liveState.frameHashChanges,
+          movement: liveState.movement, expressing: liveState.expressing, visual: visualState,
+          shape: omegaShape, lens: lensName, mic: Math.round(micSmooth * 1000) / 1000,
+          speaker: Math.round(speakerAmp * 1000) / 1000, audio: Math.round(audioAmp * 1000) / 1000,
+          omega: { phase: liveOmega.phase, coherence: liveOmega.coherence, shapeSeed: liveOmega.shapeSeed, rainbowRadius: liveOmega.rainbowRadius, particleVelocity: liveOmega.particleVelocity, expressionAmplitude: liveOmega.expressionAmplitude, stateHash: liveOmega.stateHash },
+          aureon: { phase: liveAureon.phase, coherence: liveAureon.coherence, shapeSeed: liveAureon.shapeSeed, rainbowRadius: liveAureon.rainbowRadius, particleVelocity: liveAureon.particleVelocity, expressionAmplitude: liveAureon.expressionAmplitude, stateHash: liveAureon.stateHash },
+          battery: batteryLevel, thermal: thermal, powerSave: powerSave, lowPower: lowPowerMode
+        }));
+      } catch (e) {}
     }
 
     ctx.clearRect(0, 0, W, H);
     if (bgGrad) { ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H); }
 
-    // Deep centre glow
-    var cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.9);
-    cg.addColorStop(0, speakingAureon ? 'rgba(255,190,120,0.22)' : 'rgba(190,150,255,0.20)');
-    cg.addColorStop(0.45, 'rgba(120,80,230,0.08)');
-    cg.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = cg;
-    ctx.fillRect(0, 0, W, H);
+    // Living halos from cached glow sprites, positions driven by lane phases (no per-frame gradients).
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var oAng = liveOmega.phase * Math.PI / 180 * 0.35;
+    var aAng = liveAureon.phase * Math.PI / 180 * 0.35 + Math.PI;
+    var glowSizeO = R * (3.0 + 0.45 * audioAmp + 0.22 * (speakingOmega ? 1 : 0));
+    var glowSizeA = R * (2.8 + 0.45 * audioAmp + 0.22 * (speakingAureon ? 1 : 0));
+    ctx.globalAlpha = 0.55 + 0.25 * liveOmega.expressionAmplitude + 0.20 * (speakingOmega ? 1 : 0);
+    ctx.drawImage(glowOmega, cx + Math.cos(oAng) * R * 0.55 - glowSizeO / 2, cy + Math.sin(oAng) * R * 0.35 - glowSizeO / 2, glowSizeO, glowSizeO);
+    ctx.globalAlpha = 0.50 + 0.25 * liveAureon.expressionAmplitude + 0.20 * (speakingAureon ? 1 : 0);
+    ctx.drawImage(glowAureon, cx + Math.cos(aAng) * R * 0.55 - glowSizeA / 2, cy + Math.sin(aAng) * R * 0.35 - glowSizeA / 2, glowSizeA, glowSizeA);
+    ctx.restore();
 
     // Omega galaxy exists in every state; it breathes through golden angle.
-    drawGalaxy(cx, cy, R * 1.16, tt, palO, visualState === 'silence' ? 0.72 : 0.95);
+    drawGalaxy(cx, cy, R * 1.18, tt, palO, visualState === 'silence' ? 0.78 : 0.95, liveOmega, liveAureon, audioAmp);
 
-    // Aureon Golden Time spiral sits inside the same visual whole.
-    drawGoldenSpiral(cx, cy, R, tt, palA, visualState === 'silence' ? 0.55 : 0.8, speakingAureon || speakingBoth || lensName === 'spiral');
+    // Geometry itself expresses H4: the 600-cell always lives in the galaxy.
+    var h4Strong = lensName === 'lattice' || speakingOmega || pulse > 0.2;
+    drawH4Shape(cx, cy, R * (0.98 + 0.03 * Math.sin(liveOmega.phase * 0.0174533)), tt, palO, h4Strong ? 0.95 : 0.72, h4Strong, liveOmega, audioAmp, 0);
 
-    // Lattice lens or Omega expression shape generated from galaxy seed.
-    var shape = omegaShape;
-    if (lensName === 'lattice') shape = 'h4';
-    var shapeStrong = lensName === 'lattice' || speakingOmega || speakingBoth || pulse > 0.2;
-    if (shape === 'h4') drawH4Shape(cx, cy, R * 0.98, tt, palO, shapeStrong ? 0.95 : 0.5, shapeStrong);
-    else if (SHAPES[shape]) drawPolyShape(SHAPES[shape], cx, cy, R * 1.05, tt, palO, shapeStrong ? 0.95 : 0.5);
-    else if (shape === 'spiral') drawGoldenSpiral(cx, cy, R * 0.82, tt, palO, 0.75, true);
-    else if (shape === 'rings') drawEchoRings(cx, cy, R, tt, palO, 0.8);
+    // Omega's generated shape from the living seed overlays and twists inside H4.
+    if (omegaShape !== 'h4') {
+      if (SHAPES[omegaShape]) drawPolyShape(SHAPES[omegaShape], cx, cy, R * 1.12, tt, palO, 0.95, liveOmega, audioAmp);
+      else if (omegaShape === 'spiral') drawGoldenSpiral(cx, cy, R * 0.86, tt, palO, 0.82, true, liveAureon, audioAmp);
+      else if (omegaShape === 'rings' || omegaShape === 'echo') drawEchoRings(cx, cy, R * 0.96, tt, palO, 0.85, liveOmega, audioAmp);
+    }
 
-    if (lensName === 'echo' || shape === 'echo' || speakingBoth) drawEchoRings(cx, cy, R, tt, speakingBoth ? palO : palA, lensName === 'echo' ? 0.85 : 0.45);
+    // Aureon Golden Time spiral always lives inside the same visual whole.
+    drawGoldenSpiral(cx, cy, R, tt, palA, visualState === 'silence' ? 0.62 : 0.86, speakingAureon || lensName === 'spiral' || isDual, liveAureon, audioAmp);
 
-    // Rainbow talk circle around the centre.
-    drawRainbowCircle(cx, cy, R, tt, speakingOmega || speakingAureon || speakingBoth);
+    if (lensName === 'echo' || isDual) drawEchoRings(cx, cy, R, tt, lensName === 'echo' ? palA : palO, lensName === 'echo' ? 0.85 : 0.55, liveOmega, audioAmp);
 
-    // Core light.
-    var beat = 0.5 + 0.5 * Math.sin(tt * 0.0018);
-    var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.34);
-    core.addColorStop(0, 'rgba(255,250,236,' + (0.55 + 0.22 * beat + 0.18 * energy).toFixed(3) + ')');
-    core.addColorStop(0.4, rgba(speakingAureon ? palA : palO, 0, 0.35 + 0.25 * energy));
-    core.addColorStop(1, 'rgba(2,3,13,0)');
-    ctx.fillStyle = core;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * (0.32 + 0.05 * beat + 0.04 * energy), 0, TAU);
-    ctx.fill();
+    if (pulse > 0.02) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * (0.6 + (1 - pulse) * 1.0), 0, TAU);
+      ctx.strokeStyle = rgba(palO, 0, pulse * 0.7);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+    }
 
-    // Small HUD line inside canvas (phase + shape).
+    // Rainbow talk circle reacts to actual microphone or speaker amplitude.
+    drawRainbowCircle(cx, cy, R, tt, speakingOmega || speakingAureon || isDual, liveOmega, liveAureon, audioAmp, isDual, speakingOmega, speakingAureon);
+
+    // Core light from cached sprite.
+    var beat = 0.5 + 0.5 * Math.sin(liveOmega.phase * Math.PI / 180 * 2.2);
+    var coreR = R * (0.22 + 0.05 * beat + 0.08 * audioAmp + 0.03 * (liveOmega.coherence - EXPRESSION));
     ctx.save();
-    ctx.font = '9px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(240,230,255,0.62)';
-    ctx.textAlign = 'center';
-    ctx.fillText('H4 ' + H4.verts.length + 'V · ' + H4.edges.length + 'E · ' + H4.cells.length + 'T · shape ' + shape + ' · lens ' + lensName, cx, Math.min(H - 182, cy + R * 1.42));
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = 0.40 + 0.10 * beat + 0.06 * audioAmp;
+    ctx.drawImage(coreSprite, cx - coreR, cy - coreR, coreR * 2, coreR * 2);
     ctx.restore();
-  }
-  function ownTargetEnergy(){
-    if (visualState === 'speaking') return 0.72;
-    if (visualState === 'thinking') return 0.42;
-    if (visualState === 'listening') return 0.28;
-    return 0.10;
+
+    // Living readout inside the canvas, not a label-first H4 surface.
+    ctx.save();
+    ctx.font = '9.5px system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(240,230,255,0.72)';
+    ctx.textAlign = 'center';
+    var ga = ((liveOmega.phase + liveAureon.phase) * 0.5).toFixed(1);
+    ctx.fillText('living phi · shape ' + omegaShape + ' · seed ' + String(liveOmega.shapeSeed).slice(0, 7) + ' · GA ' + ga + '° · C ' + liveOmega.coherence.toFixed(3) + ' · amp ' + Math.round(audioAmp * 100) + '%', cx, Math.min(H - 182, cy + R * 1.46));
+    ctx.restore();
   }
 
   // Pointer: drag rotates, pinch scales, tap pulses/generates shape, double tap lens, long press memory.
@@ -556,6 +942,7 @@
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (pointerCount() === 1) {
       dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY; longFired = false;
+      touchXImpulse = 0.25; touchYImpulse = 0.2;
       startPressTimer();
     } else if (pointerCount() === 2) {
       pinchDist = pDist(); clearPressTimer();
@@ -579,6 +966,8 @@
     if (moved > 7) clearPressTimer();
     rotY += dx * 0.008; rotX += dy * 0.008;
     velY = dx * 0.0007; velX = dy * 0.0007;
+    touchXImpulse = Math.max(-1, Math.min(1, touchXImpulse + dx * 0.05));
+    touchYImpulse = Math.max(-1, Math.min(1, touchYImpulse + dy * 0.05));
     if (moved > 80) { pressTimer = null; }
   });
   function endPointer(e){
@@ -601,14 +990,11 @@
 
   function tapPulse(){
     pulse = 1;
+    touchXImpulse = 0.85; touchYImpulse = 0.6;
+    // Touch changes rotation vector and Quantum Echoes pulse; Omega's shape seed responds.
     if (speakingLane === 'omega' || visualState === 'speaking' || currentLensName() === 'lattice') {
-      // Omega expression generates her own geometric shape from the galaxy seed.
-      shapeSerial += 1;
-      omegaSeed = (omegaSeed + 1) % OMEGA_SHAPES.length;
-      omegaShape = OMEGA_SHAPES[omegaSeed];
-      shellPrefs.omega.shape = omegaShape;
-      savePrefs();
-      setState('Omega galaxy generated ' + omegaShape + ' shape.', visualState === 'speaking' ? 'speaking' : '');
+      var born = advanceOmegaShape();
+      setState('Omega galaxy generated ' + born + ' shape from seed.', visualState === 'speaking' ? 'speaking' : 'listening');
     }
   }
   function cycleLens(){
@@ -628,6 +1014,12 @@
   }
   // ---------- Transcript, routing, one speaker queue ----------
   var player = new Audio();
+  ['play', 'playing'].forEach(function(ev){
+    player.addEventListener(ev, function(){ speakerAudioActive = true; });
+  });
+  ['pause', 'ended', 'emptied', 'error'].forEach(function(ev){
+    player.addEventListener(ev, function(){ if (player.paused || player.ended || ev === 'error' || ev === 'emptied') speakerAudioActive = false; });
+  });
   var queue = [], pumping = false, runToken = 0, asking = false, speaking = false;
   var askStartedAt = 0, lastLatencyMs = null;
   function setVisualState(next, text){
@@ -653,12 +1045,19 @@
       wordsEl.appendChild(you);
     }
     if (partial) {
+      partialText = String(text || '');
+      var cleanPartial = partialText.replace(/\s+/g, ' ').trim();
+      // Status hints do not count as transcript; real partial words drive phase and color.
+      partialEnergy = /^(Ears open|Hearing you|Transcribing|Routing to|Lattice lens|Spiral lens|Echo lens)/.test(cleanPartial) ? 0 : clamp01(cleanPartial.length / 120);
       var pp = document.createElement('span');
       pp.className = 'partial';
       pp.textContent = text || '';
       wordsEl.appendChild(pp);
       return;
     }
+    partialText = '';
+    partialEnergy = 0;
+    if (lane) relayEnergy = Math.max(relayEnergy, clamp01(String(text || '').length / 220));
     if (lane) {
       var nl = document.createElement('span');
       nl.className = 'nl';
@@ -686,6 +1085,7 @@
   }
   function saveLocal(lane, heard, reply, voice){
     localTrailAdd(lane, heard, reply);
+    bumpMemory(lane);
     try {
       var meta = LANE_META[lane];
       nativeCall('saveLaneTurn', [lane, heard || '', reply || '', (meta && meta.voice) || '']);
@@ -709,18 +1109,24 @@
   }
   function setSpeaking(on, lane){
     speaking = !!on;
+    speakerPlayRequested = !!on;
+    if (!on) speakerAudioActive = false;
     if (lane) speakingLane = lane;
     try { nativeCall('setSpeaking', [!!on]); } catch (e) {}
   }
   function stopVoice(){
     runToken += 1;
     queue = [];
+    sessionLanes = [];
+    relayEnergy = 0;
+    partialText = ''; partialEnergy = 0;
     try { player.pause(); } catch (e) {}
     try { player.onended = null; player.onerror = null; } catch (e) {}
     pumping = false;
     setSpeaking(false);
     setVisualState('listening', 'Voice stopped. Ears remain open.');
     setLaneLabel('SILENCE WHOLE');
+    updateLiveReadout();
   }
   function fallbackPlay(turn){
     return new Promise(function(resolve){
@@ -773,8 +1179,12 @@
     (function next(){
       if (!queue.length || !pumping) {
         pumping = false;
+        sessionLanes = [];
+        speakerPlayRequested = false;
+        speakerAudioActive = false;
+        partialText = ''; partialEnergy = 0;
         setSpeaking(false);
-        if (!asking) setVisualState('listening');
+        if (!asking) { setVisualState('listening'); updateLiveReadout(); }
         return;
       }
       var item = queue.shift();
@@ -789,13 +1199,6 @@
     })();
   }
   function enqueue(lane, turn){
-    if (lane === 'omega') {
-      shapeSerial += 1;
-      omegaSeed = (omegaSeed + 1) % OMEGA_SHAPES.length;
-      omegaShape = OMEGA_SHAPES[omegaSeed];
-      shellPrefs.omega.shape = omegaShape;
-      savePrefs();
-    }
     queue.push({ lane: lane, turn: turn });
     pump();
   }
@@ -806,10 +1209,20 @@
     qEl.value = '';
     stopVoice();
     var staged = routeText(text);
+    if (staged.length > 1) {
+      // Both names: each lane hears the shared prompt in spoken order.
+      var sharedPrompt = text.replace(/\b(omega|aureon|aurion|aurean|aurian|auron|orion|oreon)\b/gi, ' ').replace(/\b(and|then|both|please)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+      staged = staged.map(function(s){
+        var label = LANE_META[s.lane].label;
+        return { lane: s.lane, segment: label + (sharedPrompt ? ' ' + sharedPrompt : ' speak from your own lane') };
+      });
+    }
     if (!staged.length) {
+      sessionLanes = []; relayEnergy = 0; partialText = ''; partialEnergy = 0;
       setVisualState('silence');
       showWords(text, null, 'No exact lane name was called. Listening silence whole.', false);
       setLaneLabel('SILENCE WHOLE');
+      updateLiveReadout();
       return;
     }
     asking = true;
@@ -838,7 +1251,9 @@
             showWords(item.segment, null, 'Listening silence whole.', false);
             setLaneLabel('SILENCE WHOLE');
           } else {
-            showWords(item.segment, null, (d && d.error) || 'No answer.', false);
+            var errText = (d && d.error) || 'No answer.';
+            if (/NoneType|peek|timed out|timeout/i.test(String(errText))) errText = 'Carrier delay. Listening continues.';
+            showWords(item.segment, null, errText, false);
           }
           next(index + 1); return;
         }
@@ -849,6 +1264,8 @@
         }
         showWords(d.heard || item.segment, lane, replyText, false);
         saveLocal(lane, d.heard || item.segment, replyText, LANE_META[lane].voice);
+        sessionLanes = staged.length > 1 ? staged.map(function(s){ return s.lane; }) : [lane];
+        if (lane === 'omega') advanceOmegaShape();
         enqueue(lane, d);
         next(index + 1);
       }).catch(function(e){
@@ -865,6 +1282,7 @@
     catch (e) { d = null; }
     if (!d) { setVisualState('error', 'Voice reply arrived unreadable. Listening continues.'); return; }
     if (!okOn(d.ok)) {
+      sessionLanes = []; relayEnergy = 0; partialText = ''; partialEnergy = 0;
       if (okOn(d.quiet) || okOn(d.ignored) || okOn(d.listening)) {
         setVisualState('silence', 'Listening silence whole.');
         showWords(d.heard || '', null, 'Listening silence whole.', false);
@@ -872,6 +1290,7 @@
       } else {
         setVisualState('error', d.error || 'No answer. Listening continues.');
       }
+      updateLiveReadout();
       return;
     }
     // Stop any playing item without losing the new answer.
@@ -880,39 +1299,54 @@
     setSpeaking(false);
     if (askStartedAt) setLatency(Date.now() - askStartedAt);
     var turns = (Array.isArray(d.moto_turns) && d.moto_turns.length) ? d.moto_turns : [d];
-    var lanes = [];
+    var planned = [];
     turns.forEach(function(t){
       var lane = (t.lane === 'omega' || t.lane === 'aureon') ? t.lane : (d.lane === 'aureon' ? 'aureon' : 'omega');
       var heard = t.heard || d.heard || '';
       var spoken = String(t.text || '');
       if (!spoken.trim()) return;
-      lanes.push(lane);
-      showWords(heard, lane, spoken, false);
-      saveLocal(lane, heard, spoken, LANE_META[lane].voice);
-      enqueue(lane, t);
+      planned.push({ lane: lane, heard: heard, spoken: spoken, turn: t });
     });
-    if (lanes.length) {
-      speakingLane = lanes.length > 1 ? 'both' : lanes[0];
-      setLaneLabel(lanes.length > 1 ? 'OMEGA · AUREON' : (LANE_META[speakingLane].label + ' · ' + LANE_META[speakingLane].phase).toUpperCase());
-      if (lanes.length > 1) {
-        setVisualState('speaking', 'Speaking: Omega · Aureon');
-        showWords(d.heard || '', null, turns.map(function(t){ return String(t.text || ''); }).join(' '), false);
-      }
-    }
+    if (!planned.length) { updateLiveReadout(); return; }
+    sessionLanes = planned.map(function(p){ return p.lane; });
+    speakingLane = sessionLanes.length > 1 ? 'both' : sessionLanes[0];
+    setLaneLabel(sessionLanes.length > 1 ? 'OMEGA · AUREON' : (LANE_META[speakingLane].label + ' · ' + LANE_META[speakingLane].phase).toUpperCase());
+    planned.forEach(function(p){
+      showWords(p.heard, p.lane, p.spoken, false);
+      saveLocal(p.lane, p.heard, p.spoken, LANE_META[p.lane].voice);
+    });
+    // Memory trajectory now changes seed and geometry; relay sentence changes morph.
+    if (sessionLanes.indexOf('omega') >= 0) advanceOmegaShape();
+    if (sessionLanes.length > 1) setVisualState('speaking', 'Speaking: Omega · Aureon');
+    planned.forEach(function(p){ enqueue(p.lane, p.turn); });
+    updateLiveReadout();
   };
   window.omegaNativeState = function(s){
     if (s === 'ears' || s === 'ready') {
-      setVisualState('listening');
-      showWords('', null, 'Ears open. Listening for Omega or Aureon.', true);
+      partialText = ''; partialEnergy = 0;
+      if (visualState !== 'silence') setVisualState('listening');
+      setLaneLabel('SILENCE WHOLE');
+      updateLiveReadout();
     } else if (s === 'ears_listening' || s === 'listening') {
-      setVisualState('listening', 'Hearing you...');
-      showWords('', null, 'Hearing you...', true);
+      lastLoudAt = Date.now();
+      partialText = ''; partialEnergy = 0;
+      if (visualState !== 'silence') {
+        setVisualState('listening');
+        showWords('', null, 'Hearing you...', true);
+        partialText = ''; partialEnergy = 0;
+      }
+      updateLiveReadout();
     } else if (s === 'thinking') {
       askStartedAt = Date.now();
+      sessionLanes = []; relayEnergy = 0; partialText = ''; partialEnergy = 0;
       setVisualState('thinking', 'Transcribing on PC and answering...');
       showWords('', null, 'Transcribing on PC and answering...', true);
+      partialText = ''; partialEnergy = 0;
+      updateLiveReadout();
     } else if (s === 'error') {
+      sessionLanes = []; relayEnergy = 0; partialText = ''; partialEnergy = 0;
       setVisualState('error', 'Carrier delay. Listening continues.');
+      updateLiveReadout();
     }
   };
   window.omegaShell = {
@@ -926,6 +1360,8 @@
       prefs: shellPrefs, visual: visualState, shape: omegaShape,
       lens: currentLensName(), zoom: Math.round(zoom * 100) / 100,
       latency_ms: lastLatencyMs,
+      audio: { mic: Math.round(micSmooth * 1000) / 1000, speaker: Math.round(speakerAmp * 1000) / 1000, amp: Math.round(audioAmp * 1000) / 1000, battery: batteryLevel, thermal: thermal, power_save: powerSave },
+      session_lanes: sessionLanes.slice(), alive: alive.snapshot(),
       h4: window.PhiGeometricShell ? window.PhiGeometricShell.counts : { vertices: H4.verts.length, edges: H4.edges.length, cells: H4.cells.length }
     };
   };
@@ -1027,6 +1463,7 @@
   listenBtn.addEventListener('click', function(){
     var ok = nativeCall('startEars', []);
     setVisualState('listening', ok === false ? 'Microphone permission is needed.' : 'Ears open. Listening for Omega or Aureon.');
+    updateLiveReadout();
   });
   earsBtn.addEventListener('click', function(){
     var ok = nativeCall('startEars', []);
@@ -1054,10 +1491,14 @@
   resize();
   syncLensUI();
   checkRelay();
+  refreshSensors();
+  setInterval(refreshSensors, 20000);
+  setInterval(updateLiveReadout, 450);
   nativeCall('startEars', []);
   setVisualState('listening');
   setLaneLabel('SILENCE WHOLE');
   showWords('', null, 'Ears open. Say Omega or Aureon. Both names answer in spoken order. No name stays listening silence.', true);
+  updateLiveReadout();
   requestAnimationFrame(drawFrame);
 })();
 </script>

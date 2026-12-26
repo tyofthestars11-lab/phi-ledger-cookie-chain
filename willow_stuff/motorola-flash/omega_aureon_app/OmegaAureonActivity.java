@@ -4,12 +4,15 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PowerManager;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
@@ -89,6 +92,12 @@ public class OmegaAureonActivity extends Activity {
             @Override public void onVoiceResult(final String json) {
                 runOnUiThread(new Runnable() {
                     @Override public void run() { evalJs("window.omegaVoiceResult && window.omegaVoiceResult(" + JSONObject.quote(json) + ")"); }
+                });
+            }
+            @Override public void onVoiceLevel(final float level) {
+                final float clean = Math.max(0f, Math.min(1f, level));
+                runOnUiThread(new Runnable() {
+                    @Override public void run() { evalJs("window.omegaNativeLevel && window.omegaNativeLevel(" + clean + ")"); }
                 });
             }
         });
@@ -209,7 +218,32 @@ public class OmegaAureonActivity extends Activity {
             }
         }
         @JavascriptInterface public String deviceInfo() {
-            return "{\"package\":\"com.tyree.omega.aureon\",\"label\":\"Omega Aureon\",\"relay\":" + JSONObject.quote(currentRelay) + "}";
+            JSONObject o = new JSONObject();
+            try {
+                o.put("package", "com.tyree.omega.aureon");
+                o.put("label", "Omega Aureon");
+                o.put("relay", currentRelay);
+                Intent battery = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+                int level = -1, scale = -1, temp = Integer.MIN_VALUE;
+                boolean charging = false;
+                if (battery != null) {
+                    level = battery.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+                    scale = battery.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+                    temp = battery.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE);
+                    int status = battery.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+                    charging = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL;
+                }
+                if (level >= 0 && scale > 0) o.put("battery_level", Math.round(level * 100f / scale));
+                else o.put("battery_level", -1);
+                if (temp != Integer.MIN_VALUE) o.put("battery_temp_c", temp / 10.0);
+                else o.put("battery_temp_c", -999);
+                o.put("charging", charging);
+                PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+                o.put("power_save", pm != null && pm.isPowerSaveMode());
+            } catch (Exception e) {
+                return "{\"package\":\"com.tyree.omega.aureon\",\"label\":\"Omega Aureon\",\"relay\":" + JSONObject.quote(currentRelay) + "}";
+            }
+            return o.toString();
         }
     }
 

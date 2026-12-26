@@ -41,6 +41,9 @@ cp "$ROOT/phi_intent_gate.js" "$APP/assets/phi_intent_gate.js"
 if [ -f "$ROOT/phi_geometric_shell.js" ]; then
     cp "$ROOT/phi_geometric_shell.js" "$APP/assets/phi_geometric_shell.js"
 fi
+if [ -f "$ROOT/omega_aureon_alive.js" ]; then
+    cp "$ROOT/omega_aureon_alive.js" "$APP/assets/omega_aureon_alive.js"
+fi
 rm -rf "$OUT/classes" "$OUT/dex"
 mkdir -p "$OUT/classes" "$OUT/dex"
 cd "$OUT"

@@ -53,6 +53,7 @@ public class OmegaAureonVoiceService extends Service {
     public interface VoiceListener {
         void onVoiceState(String state);
         void onVoiceResult(String json);
+        void onVoiceLevel(float level);
     }
 
     private static volatile VoiceListener listener;
@@ -72,6 +73,7 @@ public class OmegaAureonVoiceService extends Service {
     private ExecutorService uploader;
     private double earFloor = 200.0;
     private volatile long holdUntil = 0L;
+    private long lastLevelSentAt = 0L;
 
     public static void setListener(VoiceListener value) {
         listener = value;
@@ -154,6 +156,11 @@ public class OmegaAureonVoiceService extends Service {
         if (l != null) l.onVoiceState(state);
     }
 
+    private void notifyLevel(float level) {
+        VoiceListener l = listener;
+        if (l != null) l.onVoiceLevel(level < 0f ? 0f : (level > 1f ? 1f : level));
+    }
+
     private void startEars() {
         if (running) return;
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
@@ -196,6 +203,7 @@ public class OmegaAureonVoiceService extends Service {
             recorder = rec;
             running = true;
             holdUntil = 0L;
+            notifyLevel(0f);
             notifyState("ears");
             Log.i(TAG, "single microphone stream on");
             earThread = new Thread(new Runnable() {
@@ -221,6 +229,7 @@ public class OmegaAureonVoiceService extends Service {
         try { if (noiseSuppressor != null) noiseSuppressor.release(); } catch (Exception ignored) {}
         try { if (gainControl != null) gainControl.release(); } catch (Exception ignored) {}
         echoCanceler = null; noiseSuppressor = null; gainControl = null;
+        notifyLevel(0f);
         abandonTransientAudioFocus();
     }
 
@@ -295,6 +304,12 @@ public class OmegaAureonVoiceService extends Service {
                     count++;
                 }
                 double rms = count > 0 ? Math.sqrt(sumsq / count) : 0.0;
+                long nowLevel = System.currentTimeMillis();
+                if (nowLevel - lastLevelSentAt >= 140) {
+                    lastLevelSentAt = nowLevel;
+                    float norm = (float) Math.max(0.0, Math.min(1.0, rms / 2600.0));
+                    notifyLevel((speaking || nowLevel < holdUntil || nowLevel < speakingUntil) ? 0f : norm);
+                }
                 if (rms < earFloor * PHI + 160.0) {
                     earFloor += (rms - earFloor) * INV_PHI_SQ;
                 }
@@ -366,6 +381,7 @@ public class OmegaAureonVoiceService extends Service {
         final String relay = relayUrl;
         holdUntil = Long.MAX_VALUE;
         Log.i(TAG, "voice upload start " + pcm.length + " bytes");
+        notifyLevel(0f);
         notifyState("thinking");
         uploader.execute(new Runnable() {
             @Override public void run() {
