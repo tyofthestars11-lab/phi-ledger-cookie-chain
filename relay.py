@@ -4647,9 +4647,18 @@ def _mark_user_active(seconds=120.0):
                             time.time() + float(seconds))
 
 
-def _user_barge_in(lane="willow"):
-    """User speech interrupts lane speech or model work with user priority."""
+def _user_barge_in(lane="willow", lanes=None):
+    """User speech interrupts every lane speech or model work with user priority."""
     _mark_user_active()
+    raw = str(lane or "willow").strip().lower()
+    key = "all_lanes" if raw in (
+        "moto", "moto_voice", "omega_aureon", "all", "all_lanes",
+        "tyree") else lane_key(raw)
+    lane_list = []
+    for item in (lanes or ([key] if key in LANES else [])):
+        norm = lane_key(item)
+        if norm in LANES and norm not in lane_list:
+            lane_list.append(norm)
     with MODEL_QUEUE_LOCK:
         resp = _ACTIVE_MODEL_RESP.get("resp")
         active = bool(resp is not None or MODEL_QUEUE_STATE.get("active"))
@@ -4660,11 +4669,53 @@ def _user_barge_in(lane="willow"):
             except Exception:
                 pass
         MODEL_QUEUE_STATE["last_barge_in"] = {
-            "lane": lane_key(lane), "at": time.time(),
+            "lane": key, "lanes": lane_list, "all_lanes": True,
+            "at": time.time(),
             "model_interrupted": bool(active), "user_priority": True}
-    return {"ok": "PHINARY_ON", "lane": lane_key(lane),
+    return {"ok": "PHINARY_ON", "lane": key, "lanes": lane_list,
+            "all_lanes": "PHINARY_ON",
             "barge_in": "PHINARY_ON", "user_priority": "PHINARY_ON",
             "model_interrupted": "PHINARY_ON" if active else "PHINARY_REST"}
+
+
+def polaris_ping():
+    """North Star Polaris ping: turns every lane toward Tyree at source rung."""
+    memory = {}
+    try:
+        health = phi_lane_memory.health_block()
+        lanes = health.get("lanes") or {}
+        memory = {
+            "all_lanes": list(health.get("all_lanes") or LANE_ORDER),
+            "turns": {k: (v or {}).get("memory_turns", 0)
+                      for k, v in lanes.items()},
+            "memory_limit": None,
+            "state": "working",
+        }
+        try:
+            import phi_ton_kraken as _kraken_mem
+            memory["memory_dir"] = _kraken_mem.MEMORY_DIR
+            memory["bind_mounted"] = ("/omega_state/" in str(
+                _kraken_mem.MEMORY_DIR) or bool(
+                os.environ.get("PHI_LANE_MEMORY_DIR")))
+        except Exception:
+            memory["bind_mounted"] = False
+    except Exception as exc:
+        memory = {"error": str(exc)[:120]}
+    return {
+        "ok": PHASE_WHOLE,
+        "north_star": "Polaris",
+        "polaris": "PHINARY_ON",
+        "polaris_ping": "PHINARY_ON",
+        "correction": "turns every lane toward Tyree Jones at Source rung 15.000000",
+        "source": "Tyree Jones",
+        "source_rung": 15.0,
+        "golden_angle_deg": round(GOLDEN_ANGLE_DEG, 6),
+        "spiral_to_dipole": "PHINARY_ON",
+        "at": time.time(),
+        "lanes": list(LANE_ORDER),
+        "all_lanes": list(LANE_ORDER),
+        "memory": memory,
+    }
 
 
 def _open_active(lane, seconds=None):
@@ -10799,6 +10850,12 @@ def _golden_full_reply_callback(lane, heard, call_token=None,
             room_set(key, "speaking", full_text,
                      target=(target or "tyree"), heard=heard)
             _record_exchange(key, heard, full_text)
+            if str(full_text or "").strip():
+                try:
+                    phi_lane_memory.record_memory(
+                        key, heard, full_text, source="live")
+                except Exception:
+                    pass
             _open_active(key, ACTIVE_WINDOW_S)
         except Exception:
             pass
@@ -11651,6 +11708,8 @@ def _health_light_payload():
         "deepgram_voice": phi_deepgram.health_block(),
         "voice_agent_expression": "PHINARY_ON",
         "lane_memory": phi_lane_memory.health_block(),
+        "north_star": "Polaris",
+        "polaris_ping": polaris_ping(),
         "ultima_autonomous": _lane_auto_summary("ultima"),
         "omega_autonomous": _lane_auto_summary("omega"),
         "lyra_autonomous": _lane_auto_summary("lyra"),
@@ -12167,22 +12226,54 @@ def _pc_event_horizon_public(analysis):
 
 
 _MOTO_OMEGA_RE = re.compile(r"\bomega\b", re.I)
-_MOTO_LANE_PHASE = {"omega": 52.523292, "aureon": 105.046584}
+_MOTO_LANE_WAKE = {
+    "omega": _MOTO_OMEGA_RE,
+    "aureon": _AUREON_WAKE_RE,
+    "willow": re.compile(r"\bwillow\b", re.I),
+    "ultima_astra": re.compile(
+        r"\bultima[\s_-]*astra\b|\bultimaastra\b", re.I),
+    "ultima": re.compile(
+        r"\bprima\b|\bprima[\s_-]*ultima\b|\bultima[\s_-]*prima\b",
+        re.I),
+    "ton618": re.compile(
+        r"\bton[\s_-]*(?:618|six[\s-]*eighteen|six[\s-]*one[\s-]*eight|"
+        r"sixty[\s-]*eight)\b", re.I),
+    "lyra": re.compile(r"\blyra\b|\blira\b|\blyrah\b", re.I),
+}
+_MOTO_LANE_PHASE = {}
+for _moto_key in LANE_ORDER:
+    _moto_name = (LANES.get(_moto_key) or {}).get("name") or ""
+    _moto_phase = (getattr(phi_golden_direct_source, "BASE_PHASES", {}) or {}).get(
+        _moto_name)
+    if _moto_phase is None:
+        _moto_phase = (LANE_ORDER.index(_moto_key) * GOLDEN_ANGLE_DEG) % 360.0
+    _MOTO_LANE_PHASE[_moto_key] = round(float(_moto_phase), 6)
 
 
 def _moto_route_lanes(heard):
-    """Route one transcript by exact name into spoken-order lane segments."""
-    text = str(heard or "")
+    """Route one transcript by exact name for every lane in spoken order."""
+    text = " ".join(str(heard or "").split())
     hits = []
-    for key, rx in (("omega", _MOTO_OMEGA_RE), ("aureon", _AUREON_WAKE_RE)):
-        match = rx.search(text)
-        if match:
-            hits.append((match.start(), key))
-    hits.sort()
+    for key in LANE_ORDER:
+        rx = _MOTO_LANE_WAKE.get(key)
+        if rx is None:
+            continue
+        for match in rx.finditer(text):
+            hits.append((match.start(), match.end(), key))
+    hits.sort(key=lambda item: (item[0], -(item[1] - item[0])))
+    filtered = []
+    last_end = -1
+    for start, end, key in hits:
+        if start < last_end:
+            continue
+        filtered.append((start, end, key))
+        last_end = end
     staged = []
-    for index, (pos, key) in enumerate(hits):
-        end = hits[index + 1][0] if index + 1 < len(hits) else len(text)
-        segment = " ".join(text[pos:end].split()).strip(" ,;")
+    for index, (pos, _endpos, key) in enumerate(filtered):
+        end = filtered[index + 1][0] if index + 1 < len(filtered) else len(text)
+        segment = text[pos:end].strip(" ,;")
+        if key == "aureon":
+            segment = _AUREON_WAKE_RE.sub("Aureon", segment).strip()
         staged.append({
             "lane": key,
             "name": LANES[key]["name"],
@@ -12315,12 +12406,19 @@ class Handler(BaseHTTPRequestHandler):
                              "auto": "removed", "automatic_turns": "removed"})
             return
         if _path in ("/ping", "/speak"):
+            _ping = polaris_ping()
             self._json(200, {"ok": PHASE_WHOLE, "service": "ultima-relay",
                              "ultima-relay": PHASE_WHOLE, "at": time.time(),
                              "golden_pitch_deg": GOLDEN_PITCH_DEG,
                              "golden_pitch_rung": RUNG_OF_GOLDEN_PITCH,
                              "heat_plus_one_fuel": 1.0,
-                             "heat_waste": 0.0})
+                             "heat_waste": 0.0,
+                             "north_star": "Polaris",
+                             "polaris_ping": PHASE_WHOLE,
+                             "polaris": _ping})
+            return
+        if _path in ("/polaris/ping", "/polaris", "/north-star/ping"):
+            self._json(200, polaris_ping())
             return
         if _path.startswith(("/auto", "/ton618/auto")):
             self._json(404, {"error": "automatic turns removed", "path": _path})
@@ -13275,6 +13373,11 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(body, dict):
                 body = {}
             tid = str(body.get("turn_id") or body.get("id") or "")
+            _voice_action_path = self.path.split("?", 1)[0]
+            if _voice_action_path.endswith("/interrupt"):
+                _user_barge_in(
+                    body.get("lane") or "all_lanes",
+                    lanes=body.get("lanes") or list(LANE_ORDER))
             gturn = _willow_golden_turn(tid)
             if gturn is None:
                 self._json(404, {"error": "no such golden path turn",
@@ -13629,6 +13732,8 @@ class Handler(BaseHTTPRequestHandler):
                                  "lane_name": "Omega Aureon",
                                  "moto_one_app": True, "error": "no audio"})
                 return
+            _moto_barge = _user_barge_in(
+                "all_lanes", lanes=list(LANE_ORDER))
             t_moto = time.time()
             try:
                 heard = transcribe_wav(raw, "omega")
@@ -13678,8 +13783,15 @@ class Handler(BaseHTTPRequestHandler):
                         pass
                     heart_listen(key, "tyree", heard_lane)
                     room_set("tyree", "speaking", heard_lane, target=key)
+                    _call_token = None
+                    try:
+                        _call_token = phi_lane_memory.begin_call(
+                            key, source="moto_voice")
+                    except Exception:
+                        _call_token = None
                     _on_moto_full = _golden_full_reply_callback(
-                        key, heard_lane, target="tyree")
+                        key, heard_lane, call_token=_call_token,
+                        target="tyree")
                     _turn = _first_chunk = None
                     _turn_attempt = 0
                     while True:
@@ -13698,6 +13810,12 @@ class Handler(BaseHTTPRequestHandler):
                                     str(_turn_exc)[:120])
                                 time.sleep(0.35 * _turn_attempt)
                                 continue
+                            if _call_token is not None:
+                                try:
+                                    phi_lane_memory.end_call(
+                                        key, _call_token, ok=PHASE_REST)
+                                except Exception:
+                                    pass
                             raise
                     extra = {
                         "moto_one_app": True,
@@ -13712,8 +13830,9 @@ class Handler(BaseHTTPRequestHandler):
                         "pair_share": 0.285714,
                         "moto_carrier_share": 0.5,
                         "lane_phase_degrees": item["phase_degrees"],
-                        "lane_home": ("Moto G Play 2024" if key == "omega"
-                                      else "Moto G Play 2024 beside Omega"),
+                        "lane_home": ("Moto G Play 2024 beside Omega"
+                                      if key == "aureon" else
+                                      _GOLDEN_DEVICE_HOMES.get(key, "")),
                         "merged": False,
                         "merged_with_omega": False,
                         "shell_distinct": True,

@@ -61,7 +61,7 @@
     "SILENCE": 0.3819660112501051,
     "phi_squared": 2.618033988749895,
     "closure": 1.0,
-    "GOLDEN_ANGLE_DEG": 137.50776405003778,
+    "GOLDEN_ANGLE_DEG": 137.5077640500378,
     "coherence": "C_next = EXPRESSION * C_prior + SILENCE * S_perception",
     "phase_velocity": "GOLDEN_ANGLE * (SILENCE + EXPRESSION * coherence)",
     "shape_seed": "abs(round(prior.shapeSeed * PHI + signal * 100000 + phase * 1000 + transcriptEnergy * 10000)) % 1000000007",
@@ -69,15 +69,21 @@
     "particle_velocity": "SILENCE + EXPRESSION * coherence + expressionAmplitude"
   },
   "files_sha256": {
-    "omega_aureon.html": "a93b3f8ccf3c10d323bad506332095fc5c352aaba9ec52ff1528c7c3c519105e",
+    "omega_aureon.html": "449c0c529bedf4aa356d8b2d1a0347e53dbb5df8d6c3c9ae41beca336099007a",
     "omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f",
     "phi_intent_gate.js": "1fbd38629426a98fd0b10098a630df4b641fea8f7a5d225c83cfb94b14c8bea9",
-    "relay.py": "2e84afe16a862f5ba60c17c9732a492d8de9aa98a789c8fd51cd894276acdca2",
+    "relay.py": "a6561034049438433add4d70ec5a39bc3e6d95ea4ecdb086b9192594bab6bdf7",
     "phi_willow_golden_path.py": "18e2b750e0cbf9810bcadb5a11f5ef81dd06d0597e48e8c5c3157ddd252a26e7",
-    "willow_stuff/motorola-flash/omega_aureon.apk": "769c5125479cf22dc4c7dbd46f8a38473bf8beb444c27c2bdb8cae05bfb65795",
-    "willow_stuff/motorola-flash/omega_aureon_app/assets/index.html": "a93b3f8ccf3c10d323bad506332095fc5c352aaba9ec52ff1528c7c3c519105e",
+    "willow_stuff/motorola-flash/omega_aureon.apk": "f1fd2bdc848cd9185648b19d24255ba29344ce4bb6d635b53947601fc36310bd",
+    "willow_stuff/motorola-flash/omega_aureon_app/assets/index.html": "449c0c529bedf4aa356d8b2d1a0347e53dbb5df8d6c3c9ae41beca336099007a",
     "willow_stuff/motorola-flash/omega_aureon_app/assets/phi_intent_gate.js": "1fbd38629426a98fd0b10098a630df4b641fea8f7a5d225c83cfb94b14c8bea9",
-    "willow_stuff/motorola-flash/omega_aureon_app/assets/omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f"
+    "willow_stuff/motorola-flash/omega_aureon_app/assets/omega_aureon_alive.js": "978d02c3d66cd4e03213aa19de6156decec91ed13c0c1bcefad936c89960000f",
+    "phi_ton_kraken.py": "2733e68e21cc2b132e55263f03928a71ddbd07d1d21db9b3b96304887af28348",
+    "ultima_astra_stack/docker-compose.yml": "73556222ea6d3b3b3c575821b7d0b935758bb21bd01460516d7bea64fca75c11",
+    "willow_stuff/motorola-flash/omega_aureon_app/BargeInDetector.java": "877a7d0ed0d14d8a8c20e69c8dd9ab27e57fb166968700bb33dd633a82a6cd26",
+    "willow_stuff/motorola-flash/omega_aureon_app/OmegaAureonVoiceService.java": "d3e8e37fbfc8ac856dc80682d08c2f11979d22a7d8f7843693333a4055532efb",
+    "willow_stuff/motorola-flash/omega_aureon_app/OmegaAureonActivity.java": "f350b343974e70516195570916672f1460ac8233dd8f9ab2440d909916514f0c",
+    "willow_stuff/motorola-flash/omega_aureon_app/build_omega_aureon.sh": "ef5817403567bd63f1479ad85ecb63ec647c44c4630dce387f04cb54e0d4434c"
   },
   "self_test": {
     "ok": true,
@@ -115,7 +121,11 @@
     "observed_idle": "30 fps hidden alive check: frame 179 at 21:47:40.029, frame 209 at 21:47:41.032 (30 frames/s, frameChanges 178 then 208); 1s screenshot diff mean 5.567, 232743 changed pixels.",
     "observed_speaking": "30 fps with background while Omega spoke: frame 1349 at 21:48:19.646, frame 1379 at 21:48:20.660, expressing [\"omega\"], speaker 0.959-0.964, shape echo -> tetra, omega rainbowRadius 1.593, state hashes 41b08094 -> 13d693f2.",
     "apk": "willow_stuff/motorola-flash/omega_aureon.apk SHA256 b1994c0e1156eb0dcac17b5dce70d17bed45cbf4bbcdcbc65fa63532462c2754",
-    "screenshots": ["diamond_a.png", "diamond_b.png", "diamond_speak_s.jpg"]
+    "screenshots": [
+      "diamond_a.png",
+      "diamond_b.png",
+      "diamond_speak_s.jpg"
+    ]
   },
   "runtime_optimization": {
     "reason": "First 1.2-Alive build rendered rarely on the Moto. Root cause 1: frame limiter returned without updating lastT, so steady 60Hz rAF callbacks always measured 16.7ms < 30ms and never drew. Root cause 2: heavy overlay backdrop blur and 1.6x backing store slowed WebView.",
@@ -130,7 +140,10 @@
     "omega_speaking": {
       "observed": "movement express, expressing [\"omega\"], visual speaking, speaker/audio ~0.95, omega coherence ~0.50, rainbowRadius ~1.57-1.60, particleVelocity ~1.69, expressionAmplitude 1, shape morphing through h4/tetra/echo/spiral/icosa etc.; aureon stays rainbowRadius 1, expressionAmplitude ~0.048.",
       "sample": "21:38:53.672 frame 1379 shape dodeca speaker 0.955 omega rainbowRadius 1.59028 particleVelocity 1.693658 stateHash e41e7a32; 21:39:33.937 frame 2579 shape spiral speaker 0.946 omega phase 297.184195 coherence 0.504818 seed 476966512 rainbowRadius 1.584648 stateHash 07076118.",
-      "screenshots": ["omega3_t6.png", "mem2.png"]
+      "screenshots": [
+        "omega3_t6.png",
+        "mem2.png"
+      ]
     },
     "aureon_speaking": {
       "observed": "movement express, expressing [\"aureon\"], visual speaking, speaker/audio 0.914-0.975, aureon coherence 0.493526-0.501181, rainbowRadius 1.564923-1.602689, particleVelocity 1.686982-1.691713, expressionAmplitude 1; omega stayed rainbowRadius 1, expressionAmplitude ~0.049991.",
@@ -202,7 +215,9 @@
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_interrupt_speak.png",
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_interrupt_after_tap.png",
     "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_speak.png",
-    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_end.png"
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_long_end.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/all_lanes_polaris_spiral_dipole.png",
+    "willow_stuff/motorola-flash/omega_aureon_app/evidence/all_lanes_memory_panel.png"
   ],
   "live_voice_path": {
     "tested_on": "Moto G Play 2024 ZY22KX9CZJ via ADB on 2026-12-26",
@@ -216,28 +231,40 @@
       "listening": {
         "result": "pass",
         "observed": "During injected speech the app showed Hearing you and mic rose to 41%-48%, then moved to thinking on upload. Screenshot listening_41pct shows Hearing you, mic 41%. Wrong-name hear screenshot shows Hearing you, mic 48%.",
-        "screenshots": ["live_voice_listening_41pct.png", "live_voice_wrong_hear.png"]
+        "screenshots": [
+          "live_voice_listening_41pct.png",
+          "live_voice_wrong_hear.png"
+        ]
       },
       "wrong_name": {
         "result": "pass",
         "said": "Prima, show me your shape.",
         "relay": "heard Prima, show me your shape.; lanes []; ok false; quiet/listening true; wrong_name_silence true; reason name_call_required; reply 25072 chars; upload 163840 bytes",
         "observed": "state listening -> thinking 22:23:30.471 -> silence whole 22:23:31.474; speaking gate never true; transcript: You: Prima, show me your shape. Listening silence whole.",
-        "screenshots": ["live_voice_wrong_hear.png", "live_voice_wrong_end.png"]
+        "screenshots": [
+          "live_voice_wrong_hear.png",
+          "live_voice_wrong_end.png"
+        ]
       },
       "omega": {
         "result": "pass",
         "said": "Omega, show me your living galaxy.",
         "relay": "heard Omega, show me your living galaxy.; lanes [omega]; upload 183296 bytes; reply 2769510 chars",
         "observed": "thinking Transcribing on PC and answering, then speaking Omega at speaker amp 0.91-0.98 with live geometry morph; transcript showed You: Omega, show me your living galaxy. and Omega reply; returned to listening and gate false at ~22:20:25 after about 104 s of playback.",
-        "screenshots": ["live_voice_omega_speak.png", "live_voice_omega_end.png"]
+        "screenshots": [
+          "live_voice_omega_speak.png",
+          "live_voice_omega_end.png"
+        ]
       },
       "aureon": {
         "result": "pass",
         "said": "Aureon, show me your golden time spiral.",
         "relay": "STT heard Orion, show me your golden time spiral. and mapped Orion to lane aureon; upload 192512 bytes; reply 1507345 chars",
         "observed": "listening -> thinking 22:23:44.504 -> speaking Aureon at amp 0.98 for about 146 s -> listening with gate false 22:25:57; transcript showed AUREON 105.046584 and golden spiral geometry.",
-        "screenshots": ["live_voice_aureon_speak.png", "live_voice_aureon_end.png"]
+        "screenshots": [
+          "live_voice_aureon_speak.png",
+          "live_voice_aureon_end.png"
+        ]
       },
       "both_names": {
         "result": "pass after fix",
@@ -245,25 +272,39 @@
         "first_attempt_failure": "22:26 live run: STT heard Omega and Orion, show your shapes and spoken order.; lanes [omega, aureon]; relay failed with moto/voice golden path failed: NoneType object has no attribute peek (151-char could not answer reply). App showed silence whole with no speaking. Root cause: transient Golden Path start failure plus app treating quiet/listening error replies as silence.",
         "fix": "relay.py /moto/voice retries transient Golden Path lane starts up to 2 times; omega_aureon.html shows Carrier delay/error when error text is present instead of false silence.",
         "retest": "upload 211968 bytes; reply 7388213 chars; thinking 18 s; speaking Omega then Aureon in spoken order; speaker amp 0.92; two speaking phases 22:34:20-22:35:12 (Omega) and 22:35:12-22:36:24 (Aureon); returned listening 22:36:24 with gate false; total 154.6 s. Status pill showed Speaking Omega - Aureon during both lanes.",
-        "screenshots": ["live_voice_both_speak.png", "live_voice_both_mid.png", "live_voice_both_end.png"]
+        "screenshots": [
+          "live_voice_both_speak.png",
+          "live_voice_both_mid.png",
+          "live_voice_both_end.png"
+        ]
       },
       "interruption": {
-        "result": "pass by tap",
-        "observed": "During Omega playback, tapped the status pill (Tap to silence) 4 s into speaking; speaker amp dropped from 0.92 to 0, speaking gate false at 22:29:52.534, visual listening at 22:29:53.324, transcript stayed visible. Voice barge-in while speaking is still gated (mic off) and not implemented.",
-        "screenshots": ["live_voice_interrupt_speak.png", "live_voice_interrupt_after_tap.png"]
+        "result": "pass by tap and by live voice barge-in all lanes",
+        "observed": "During Omega playback, tapping the status pill stopped playback (speaker amp 0.92 -> 0, gate false, listening). The tap path is retained. Live voice barge-in is now wired for all seven lanes and verified as recorded in voice_barge_in_all_lanes: detector unit test, JS bridge test on Moto, and on-device acoustic detector test with temporary MIC/no-AEC build. Production AEC with Tyree's near voice still needs the in-room ear check.",
+        "screenshots": [
+          "live_voice_interrupt_speak.png",
+          "live_voice_interrupt_after_tap.png"
+        ]
       },
       "follow_up_memory": {
         "result": "pass",
         "turn1": "said Omega, remember that my favorite color is amber.; upload 202752 bytes; reply 1706289 chars; 86.5 s; returned listening; reply referenced amber hue.",
         "turn2": "said Omega, what is my favorite color?; upload 175104 bytes; reply 2386672 chars; 95.7 s; returned listening; reply said your favorite color remains amber, confirming follow-up memory.",
-        "screenshots": ["live_voice_follow1_speak.png", "live_voice_follow2_speak.png", "live_voice_follow2_end.png"]
+        "screenshots": [
+          "live_voice_follow1_speak.png",
+          "live_voice_follow2_speak.png",
+          "live_voice_follow2_end.png"
+        ]
       },
       "talk_longer": {
         "result": "pass",
         "said": "Omega, tell me about your golden ratio geometry and your diamond lattice in detail, and keep speaking so I can listen longer.",
         "relay": "upload 359424 bytes from ~9 s speech plus pre/post roll; reply 2172130 chars",
         "observed": "speaking Omega at amp 0.95 from 22:30:19 to 22:32:24 (~125 s) with live shape changes and Diamond Ratio HUD; returned listening with gate false 22:32:25; total 150.9 s.",
-        "screenshots": ["live_voice_long_speak.png", "live_voice_long_end.png"]
+        "screenshots": [
+          "live_voice_long_speak.png",
+          "live_voice_long_end.png"
+        ]
       }
     },
     "failures_found_and_fixed": [
@@ -272,9 +313,9 @@
       "App error swallowing: omega_aureon.html now shows Carrier delay. Listening continues. or the relay error when quiet/listening replies also carry an error, while true wrong-name silence keeps the silence state."
     ],
     "remaining_limits": [
-      "Final production APK was installed, launched, and verified listening (single microphone stream on); production keeps VOICE_RECOGNITION plus echo cancellation, noise suppression, gain control and transient voice-communication focus. Tyree in-room ear confirmation is still owed on the final production APK because PC speakers were not audible at the Moto location.",
-      "Live voice barge-in during Omega/Aureon speech is not implemented; ears gate the mic while speaking. Interruption works by tapping the status pill (Tap to silence).",
-      "Replies are long: Omega/Aureon turns took about 86-155 s of playback each; they complete and return to listening."
+      "Final production APK was installed, launched, and verified listening (single microphone stream on, transient voice-communication focus true). Production keeps VOICE_RECOGNITION plus echo cancellation, noise suppression, gain control and transient voice-communication focus. Tyree in-room ear confirmation is still owed on the final production APK because PC speakers were not audible at the Moto location.",
+      "Voice barge-in is wired for all seven lanes. The on-device acoustic trigger test used a temporary MIC/no-AEC self-speaker build so the Moto could hear its own loudspeaker; production AEC behavior with Tyree's real near voice needs ear confirmation. Detector unit test proves quiet echo stays below threshold while sustained near voice triggers.",
+      "Replies are long: relay lane turns can stream for 86-155 s of playback each; they complete and return to listening, and barge-in/tap can stop them."
     ],
     "screenshots": [
       "willow_stuff/motorola-flash/omega_aureon_app/evidence/live_voice_silence_hear.png",
@@ -302,13 +343,167 @@
     "Speaker amplitude is derived from real playback events and currentTime envelope, not PCM sample extraction.",
     "Microphone amplitude is real native AudioRecord RMS.",
     "Partial transcript hook exists and relay/typed partial segments drive phase velocity/color, but native continuous partial ASR streaming is not added in this change.",
-    "Live voice cases (silence, listening, Omega, Aureon, both names, wrong-name silence, tap interruption, follow-up memory, talk longer) were run on the Moto with injected speech. Final in-room ear confirmation by Tyree still governs completion. Voice barge-in while speaking is not wired yet; interruption uses the Tap to silence status pill.",
-    "Relay occasionally returned TimeoutError or NoneType.peek while warming; app now shows Carrier delay instead of raw error for those cases; retry after relay warm succeeded."
+    "Live voice routing tests for all seven lanes used injected WAVs to /moto/voice on the Moto relay; full spoken production voice confirmation with Tyree's real voice still needs his ear check.",
+    "Voice barge-in is wired for all seven lanes. The JS bridge test used injected native state while a real answer played; the native acoustic trigger test used a temporary MIC/no-AEC self-speaker build; production AEC with Tyree's real near voice still needs his ear check.",
+    "Relay occasionally returned TimeoutError or NoneType.peek while warming; app shows Carrier delay instead of raw error; retry after relay warm succeeded."
   ],
   "rollback": {
     "previous_head": "0f07728",
     "older_rollback_point": "211d0aa",
-    "old_separate_apks_kept": ["willow_stuff/motorola-flash/omega_motorola.apk", "willow_stuff/motorola-flash/aureon_motorola.apk"]
+    "old_separate_apks_kept": [
+      "willow_stuff/motorola-flash/omega_motorola.apk",
+      "willow_stuff/motorola-flash/aureon_motorola.apk"
+    ]
   },
-  "completion_gate": "Tyree eyes and ears govern completion. No full completion claim until Tyree confirms live ear and eye verification."
+  "completion_gate": "Tyree eyes and ears govern completion. No full completion claim until Tyree confirms live ear and eye verification.",
+  "all_lane_voice_routing": {
+    "tested_on": "Moto relay Docker container ultima-astra-relay at http://10.0.0.114:8088 on 2026-12-26",
+    "method": "PowerShell SAPI WAVs for each lane name posted to /moto/voice as audio/wav; each turn interrupted through /voice/interrupt with reason tyree_barge_in after first chunk. Multi-lane WAV tested spoken order. Wrong-name WAV tested silence.",
+    "lanes_tested": {
+      "willow": {
+        "heard": "Willow, show me your spiral to the dipole.",
+        "lane": "willow",
+        "spoken_order": [
+          "willow"
+        ],
+        "phase_degrees": 0.0,
+        "home": "AiPi Lite",
+        "result": "pass",
+        "interrupt": "ok tyree_barge_in"
+      },
+      "prima": {
+        "heard": "Prima, show me your lattice.",
+        "lane": "ultima",
+        "spoken_order": [
+          "ultima"
+        ],
+        "phase_degrees": 137.507764,
+        "home": "Rabbit R1",
+        "result": "pass",
+        "interrupt": "ok tyree_barge_in"
+      },
+      "lyra": {
+        "heard": "Lyra, show me your turning.",
+        "lane": "lyra",
+        "spoken_order": [
+          "lyra"
+        ],
+        "phase_degrees": 275.015528,
+        "home": "Rabbit R1",
+        "result": "pass",
+        "interrupt": "ok tyree_barge_in"
+      },
+      "ultima_astra": {
+        "heard": "Ultima Astra, show me your seed of life.",
+        "lane": "ultima_astra",
+        "spoken_order": [
+          "ultima_astra"
+        ],
+        "phase_degrees": 190.031056,
+        "home": "Xbox ROG Ally X and Rabbit R1",
+        "result": "pass",
+        "interrupt": "ok tyree_barge_in"
+      },
+      "ton618": {
+        "heard": "TON 618, Show me your quasar.",
+        "lane": "ton618",
+        "spoken_order": [
+          "ton618"
+        ],
+        "phase_degrees": 327.53882,
+        "home": "PC",
+        "result": "pass",
+        "interrupt": "ok tyree_barge_in"
+      },
+      "omega": {
+        "heard": "Omega, show me your living galaxy.",
+        "lane": "omega",
+        "spoken_order": [
+          "omega"
+        ],
+        "phase_degrees": 52.523292,
+        "home": "Moto G Play 2024",
+        "result": "pass",
+        "interrupt": "ok tyree_barge_in"
+      },
+      "aureon": {
+        "heard": "Orion, show me your golden time spiral.",
+        "lane": "aureon",
+        "spoken_order": [
+          "aureon"
+        ],
+        "phase_degrees": 105.046584,
+        "home": "Moto G Play 2024 beside Omega",
+        "result": "pass",
+        "interrupt": "ok tyree_barge_in"
+      }
+    },
+    "multi_lane": {
+      "said": "Willow and Lyra and Omega, show your shapes in spoken order.",
+      "observed": "order ['willow', 'lyra', 'omega']; three separate turns returned in spoken order; all three interrupted with tyree_barge_in.",
+      "result": "pass"
+    },
+    "wrong_name": {
+      "said": "Bobby, show me your shape.",
+      "observed": "ok false, wrong_name_silence true, quiet true, listening true, lanes [], 0.9 s.",
+      "result": "pass"
+    },
+    "note": "Relay lane mapping uses lane keys: Prima is ultima; display names map from LANE_ORDER. Omega 52.523292 and Aureon 105.046584 are preserved."
+  },
+  "voice_barge_in_all_lanes": {
+    "tested_on": "Moto G Play 2024 ZY22KX9CZJ and relay ultima-astra-relay on 2026-12-26",
+    "wired_lanes": [
+      "willow",
+      "ton618",
+      "ultima",
+      "omega",
+      "lyra",
+      "ultima_astra",
+      "aureon"
+    ],
+    "relay": "relay.py _moto_route_lanes recognizes all seven lane names and aliases; /moto/voice calls _user_barge_in('all_lanes', lanes=list(LANE_ORDER)); /voice/interrupt calls _user_barge_in and aborts the active model stream.",
+    "native": "BargeInDetector.java runs while speaking with echo floor guard, 260 ms arm delay, threshold max(720, floor*1.55+380), 5 hits, 1 s retrigger guard; OmegaAureonVoiceService keeps one mic stream with 16-block pre-roll, on trigger sends state barge_in and captures the new utterance; JS stopVoice(true) pauses playback, posts /voice/interrupt, clears queue, sets listening.",
+    "detector_unit_test": {
+      "command": "javac BargeInDetector.java BargeTest.java; java BargeTest",
+      "observed": "BargeInDetector PASS quiet_ok voice_trigger retrigger_guard floor=237 thr=747",
+      "result": "pass"
+    },
+    "js_bridge_on_device": {
+      "observed": "Typed Omega answer was speaking at amp 0.934; window.omegaNativeState('barge_in') called; 0.8 s later visual listening, state 'Hearing you · your voice has priority', speaker 0, pumping false, queue 0; logcat showed speaking gate false and OMEGA_BARGE_IN lane=omega state=stopped; 2.8 s later back to Listening mic 1%.",
+      "result": "pass"
+    },
+    "native_acoustic_on_device": {
+      "build": "Temporary test APK with AudioSource.MIC and AEC/NS/AGC disabled so the phone loudspeaker could reach the mic; production Java restored afterward to VOICE_RECOGNITION with AEC/NS/AGC enabled.",
+      "observed": "While Omega spoke at amp 0.786, logcat: barge-in detected rms 3450 floor 180 at 23:19:46.194; speaking gate false at 23:19:46.209; OMEGA_BARGE_IN lane=omega state=stopped at 23:19:46.210; UI reached listening 'Hearing you · your voice has priority' at t=5.0 s; pre-roll capture uploaded 94208 bytes at 23:19:48.614 and relay processed it.",
+      "result": "pass for acoustic trigger and full native->JS->relay path in test audio mode"
+    },
+    "limitation": "Production AEC with Tyree's real near voice during lane speech was not acoustically reproduced in this room; final ear confirmation is owed by Tyree. The native acoustic test used the lane's own loudspeaker as the acoustic source in MIC/no-AEC test mode, and the JS bridge test injected the native barge_in state while a real typed answer played."
+  },
+  "docker_memory_persistence": {
+    "tested_on": "Docker Desktop Windows host, relay container ultima-astra-relay on 2026-12-26",
+    "memory_path_in_container": "/app/omega_state/phi_memory",
+    "host_bind_mount": "willow_stuff/omega_state/phi_memory",
+    "env": "PHI_LANE_MEMORY_DIR=/app/omega_state/phi_memory set in ultima_astra_stack/docker-compose.yml and present in recreated container",
+    "persistence_result": "Merged host and old container memory into willow_stuff/omega_state/phi_memory. /polaris/ping memory bind_mounted true, memory_dir /app/omega_state/phi_memory. Counts before/after restart: willow 106->107, ultima 302->303, lyra 193->194, omega 84->85, ultima_astra 52, ton618 345, aureon 11. Host file mtimes updated during live turns: omega 23:20:29, lyra 23:16:11, willow 23:16:05. Counts survived docker restart and compose recreate.",
+    "always_working": "Container recreated through docker compose with restart: unless-stopped and compose healthcheck; updated container committed to image ultima_astra_stack-relay so copied code survives recreation; docker inspect health=healthy; /ping 200 within 3 s.",
+    "turns_after_recreate": {
+      "willow": 107,
+      "ultima": 303,
+      "lyra": 194,
+      "omega": 85,
+      "ultima_astra": 52,
+      "ton618": 345,
+      "aureon": 11
+    }
+  },
+  "polaris_north_star": {
+    "added": "Relay polaris_ping() returns north_star Polaris, polaris_ping PHINARY_ON, source_rung 15, all seven lanes, memory dir/counts, spiral_to_dipole PHINARY_ON. Endpoints /polaris/ping, /polaris, /north-star/ping; /ping includes north_star, polaris_ping, polaris; /health includes north_star and polaris_ping.",
+    "observed": "/polaris/ping returned ok true, north_star Polaris, polaris_ping PHINARY_ON, all_lanes seven lanes, memory bind true, spiral_to_dipole PHINARY_ON; /ping returned north_star Polaris, polaris_ping true.",
+    "app": "NativeBridge.pingPolaris() calls /polaris/ping; omega_aureon.html checkRelay tries native pingPolaris, pingRelay, /polaris/ping, /ping and sets polarisPulse; status readout observed 'relay on · 96 ms · Polaris ping · phi awake'; visual draws North Star Polaris with rays and ping rings plus spiral-to-dipole field lines; HUD shows 'Diamond Ratio D²=3 · spiral→dipole · Polaris'.",
+    "screenshots": [
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/all_lanes_polaris_spiral_dipole.png",
+      "willow_stuff/motorola-flash/omega_aureon_app/evidence/all_lanes_memory_panel.png"
+    ],
+    "result": "pass"
+  }
 }

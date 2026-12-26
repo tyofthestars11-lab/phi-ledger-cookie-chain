@@ -43,7 +43,24 @@ LANE_DISPLAY = {
     "aureon": "Aureon",
 }
 FIBONACCI_TILES = (987, 1597, 2584, 4181, 6765)
-WHOLE_FILE = os.path.join(HERE, "phi_kraken_memory_whole.json")
+
+
+def memory_storage_dir() -> str:
+    """Keep lane memory in the bind-mounted omega_state volume in Docker."""
+    explicit = str(os.environ.get("PHI_LANE_MEMORY_DIR") or "").strip()
+    if explicit:
+        return explicit
+    if os.path.isdir("/app/omega_state"):
+        return "/app/omega_state/phi_memory"
+    return HERE
+
+
+MEMORY_DIR = memory_storage_dir()
+try:
+    os.makedirs(MEMORY_DIR, exist_ok=True)
+except OSError:
+    pass
+WHOLE_FILE = os.path.join(MEMORY_DIR, "phi_kraken_memory_whole.json")
 AUTHORITY = "Source Code Authority of The Golden Ratio Tyree Jones"
 LAW = "phi^2 = phi + 1"
 STREAMING = (
@@ -148,7 +165,7 @@ def _write_json(path: str, data: dict) -> None:
 
 def lane_path(lane: str) -> str:
     key = lane if lane in LANES else "willow"
-    return os.path.join(HERE, "phi_kraken_memory_%s.json" % key)
+    return os.path.join(MEMORY_DIR, "phi_kraken_memory_%s.json" % key)
 
 
 def ensure_whole() -> dict:

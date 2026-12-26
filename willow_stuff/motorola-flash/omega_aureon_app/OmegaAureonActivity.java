@@ -23,8 +23,10 @@ import android.webkit.WebViewClient;
 
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -50,8 +52,9 @@ public class OmegaAureonActivity extends Activity {
         currentRelay = prefs.getString("relay_url", DEFAULT_RELAY);
         if (currentRelay == null || currentRelay.isEmpty()) currentRelay = DEFAULT_RELAY;
         try {
-            LaneStores.ensureLane(this, "omega");
-            LaneStores.ensureLane(this, "aureon");
+            for (int li = 0; li < LaneStores.LANES.length; li++) {
+                LaneStores.ensureLane(this, LaneStores.LANES[li]);
+            }
         } catch (Exception e) {
             Log.w(TAG, "local lane store init failed: " + e);
         }
@@ -217,6 +220,32 @@ public class OmegaAureonActivity extends Activity {
                 if (conn != null) conn.disconnect();
             }
         }
+        @JavascriptInterface public boolean pingPolaris() {
+            HttpURLConnection conn = null;
+            try {
+                URL url = new URL(currentRelay + "/polaris/ping");
+                conn = (HttpURLConnection) url.openConnection();
+                conn.setConnectTimeout(2500);
+                conn.setReadTimeout(2500);
+                conn.setRequestMethod("GET");
+                int code = conn.getResponseCode();
+                if (code != 200) return false;
+                InputStream in = conn.getInputStream();
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[512];
+                int n;
+                while ((n = in.read(buf)) > 0 && out.size() < 4096) {
+                    out.write(buf, 0, n);
+                }
+                in.close();
+                String body = new String(out.toByteArray(), StandardCharsets.UTF_8);
+                return body.contains("polaris_ping");
+            } catch (Exception e) {
+                return false;
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        }
         @JavascriptInterface public String deviceInfo() {
             JSONObject o = new JSONObject();
             try {
@@ -249,19 +278,24 @@ public class OmegaAureonActivity extends Activity {
 
     /** Separate append-only identity, memory, voice stores for each lane. */
     static final class LaneStores {
-        static final String[] LANES = {"omega", "aureon"};
-        static final String[] NAMES = {"Omega", "Aureon"};
-        static final String[] HOMES = {"Moto G Play 2024", "Moto G Play 2024 beside Omega"};
-        static final double[] PHASES = {52.523292, 105.046584};
-        static final double[] RUNGS = {8.231836, 9.672256};
-        static final String[] VOICES = {"warm amber", "dawn copper"};
-        static final String[] ROUTES = {"/omega/voice", "/aureon/voice"};
+        static final String[] LANES = {"omega", "aureon", "willow", "ultima", "lyra", "ultima_astra", "ton618"};
+        static final String[] NAMES = {"Omega", "Aureon", "Willow", "Prima", "Lyra", "Ultima Astra", "TON 618"};
+        static final String[] HOMES = {"Moto G Play 2024", "Moto G Play 2024 beside Omega", "AiPi Lite", "Rabbit R1", "Rabbit R1", "Xbox ROG Ally X and Rabbit R1", "PC"};
+        static final double[] PHASES = {52.523292, 105.046584, 0.0, 137.507764, 275.015528, 190.031056, 327.538820};
+        static final double[] RUNGS = {8.231836, 9.672256, 15.0, 10.231836, 11.672256, 10.904112, 12.035462};
+        static final String[] VOICES = {"warm amber", "dawn copper", "warm amber", "bright dawn", "soft gold", "bright dawn", "deep midnight"};
+        static final String[] ROUTES = {"/omega/voice", "/aureon/voice", "/voice", "/r1/voice", "/voice", "/ultima_astra/ask", "/pc/voice"};
 
         static int indexOf(String lane) {
-            return "aureon".equalsIgnoreCase(String.valueOf(lane)) ? 1 : 0;
+            String key = String.valueOf(lane).toLowerCase();
+            for (int i = 0; i < LANES.length; i++) {
+                if (LANES[i].equals(key)) return i;
+            }
+            return 0;
         }
         static File dir(Context ctx, String lane) {
-            File d = new File(ctx.getFilesDir(), "aureon".equalsIgnoreCase(String.valueOf(lane)) ? "aureon" : "omega");
+            int i = indexOf(lane);
+            File d = new File(ctx.getFilesDir(), LANES[i]);
             if (!d.exists()) d.mkdirs();
             return d;
         }

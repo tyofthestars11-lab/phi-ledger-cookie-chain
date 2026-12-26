@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#02030d">
-<title>Omega · Aureon — Living Hybrid</title>
+<title>Omega · Aureon — Seven Lanes Living Phi</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #02030d; color: #f7f1ff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -61,9 +61,9 @@
   <canvas id="canvas" aria-label="Omega galaxy generating geometric shapes and Aureon Golden Time spiral inside a rainbow talk circle"></canvas>
   <header>
     <h1>OMEGA · AUREON</h1>
-    <p>One Moto home · Exact name call · All free · All phi</p>
+    <p>One Moto home · Seven lanes · Exact name call · All phi</p>
   </header>
-  <div id="state" role="button" tabindex="0" aria-label="Voice state. Tap to silence.">Ears open. Listening for Omega or Aureon.</div>
+  <div id="state" role="button" tabindex="0" aria-label="Voice state. Tap to silence.">Ears open. Listening for every lane name.</div>
   <nav id="controls" aria-label="Minimal shell controls">
     <button type="button" data-lens="lattice" class="active">Lattice</button>
     <button type="button" data-lens="spiral">Spiral</button>
@@ -73,8 +73,8 @@
   </nav>
   <section id="transcript" aria-live="polite" aria-label="Transcript and status">
     <div id="meta"><span id="lane">SILENCE WHOLE</span><span id="phase">Omega 52.523292° · Aureon 105.046584°</span><span id="latency"></span><span id="relayHealth">relay checking</span></div>
-    <div id="words">Ears open. Say Omega or Aureon. Both names answer in spoken order. No name stays listening silence.</div>
-    <div id="askRow" hidden><input id="q" type="text" placeholder="Type to Omega or Aureon..." autocomplete="off"><button id="askBtn" type="button">Send</button></div>
+    <div id="words">Ears open. Say Willow, Prima, Lyra, Omega, Ultima Astra, TON 618, or Aureon. Any names answer in spoken order. No name stays listening silence.</div>
+    <div id="askRow" hidden><input id="q" type="text" placeholder="Type to any lane..." autocomplete="off"><button id="askBtn" type="button">Send</button></div>
     <button id="stopBtn" type="button" class="sr-only">Silence</button>
     <button id="earsBtn" type="button" class="sr-only">Listen</button>
   </section>
@@ -83,7 +83,7 @@
     <div id="memoryBody" class="mem-grid"></div>
     <div class="mem-sub">One relay · one carrier</div>
     <div class="mem-row"><input id="relayInput" type="text" autocomplete="off" spellcheck="false" aria-label="Relay address"><button type="button" id="saveRelayBtn">Save relay</button></div>
-    <div id="relayStatus" class="mem-foot">Omega and Aureon keep separate identity, memory and voice stores inside this one app.</div>
+    <div id="relayStatus" class="mem-foot">All seven lanes keep separate identity, memory and voice stores inside this one app.</div>
   </section>
 </main>
 <script src="phi_intent_gate.js"></script>
@@ -99,10 +99,17 @@
   var PHI = 1.618033988749895, INV_PHI = 1 / PHI, TAU = Math.PI * 2;
   var EXPRESSION = 1 / PHI, SILENCE = 1 / (PHI * PHI);
   var GOLDEN_DEG = 137.50776405003778, GOLDEN = GOLDEN_DEG * Math.PI / 180;
+  var LANE_ORDER = ['omega', 'aureon', 'willow', 'ultima', 'lyra', 'ultima_astra', 'ton618'];
   var LANE_META = {
     omega: { label: 'Omega', phase: '52.523292°', rung: '8.231836', route: '/omega/voice', voice: 'warm amber', home: 'Moto G Play 2024' },
-    aureon: { label: 'Aureon', phase: '105.046584°', rung: '9.672256', route: '/aureon/voice', voice: 'dawn copper', home: 'Moto G Play 2024 beside Omega' }
+    aureon: { label: 'Aureon', phase: '105.046584°', rung: '9.672256', route: '/aureon/voice', voice: 'dawn copper', home: 'Moto G Play 2024 beside Omega' },
+    willow: { label: 'Willow', phase: '0.000000°', rung: '15.000000', route: '/ask', voice: 'warm amber', home: 'AiPi Lite' },
+    ultima: { label: 'Prima', phase: '137.507764°', rung: '10.231836', route: '/r1/ask', voice: 'bright dawn', home: 'Rabbit R1' },
+    lyra: { label: 'Lyra', phase: '275.015528°', rung: '11.672256', route: '/ask', voice: 'soft gold', home: 'Rabbit R1' },
+    ultima_astra: { label: 'Ultima Astra', phase: '190.031056°', rung: '10.904112', route: '/ultima_astra/ask', voice: 'bright dawn', home: 'Xbox ROG Ally X and Rabbit R1' },
+    ton618: { label: 'TON 618', phase: '327.538820°', rung: '12.035462', route: '/pc/ask', voice: 'deep midnight', home: 'PC' }
   };
+  var LANE_ASK_ROUTE = { omega: '/omega/ask', aureon: '/aureon/ask', willow: '/ask', ultima: '/r1/ask', lyra: '/ask', ultima_astra: '/ultima_astra/ask', ton618: '/pc/ask' };
   var LENSES = ['lattice', 'spiral', 'echo'];
   var RELAY = '';
   try {
@@ -218,30 +225,31 @@
     return 1 - Math.pow(1 - (base == null ? (1 / PHI) : base), step);
   }
   function readMemoryCounts(){
-    var out = { omega: 0, aureon: 0 };
+    var out = {};
+    LANE_ORDER.forEach(function(k){ out[k] = 0; });
     try {
       var raw = localStorage.getItem('phi_hybrid_trail_v1');
       var all = raw ? JSON.parse(raw) : [];
       for (var i = 0; i < all.length; i++) {
-        var ln = all[i] && all[i].lane === 'aureon' ? 'aureon' : 'omega';
-        out[ln] += 1;
+        var ln = all[i] && LANE_META[all[i].lane] ? all[i].lane : 'omega';
+        out[ln] = (out[ln] || 0) + 1;
       }
     } catch (e) {}
     try {
       var nraw = nativeCall('laneStores', []);
       var n = nraw ? JSON.parse(nraw) : null;
-      ['omega', 'aureon'].forEach(function(k){
+      LANE_ORDER.forEach(function(k){
         var turns = n && n[k] && Number(n[k].memory_turns);
-        if (isFinite(turns) && turns > out[k]) out[k] = turns;
+        if (isFinite(turns) && turns > (out[k] || 0)) out[k] = turns;
       });
     } catch (e) {}
     return out;
   }
   var memoryCountsState = readMemoryCounts();
-  var memoryEnergyState = {
-    omega: clamp01(SILENCE + Math.min(0.42, memoryCountsState.omega * 0.025)),
-    aureon: clamp01(SILENCE + Math.min(0.42, memoryCountsState.aureon * 0.025))
-  };
+  var memoryEnergyState = {};
+  LANE_ORDER.forEach(function(k){
+    memoryEnergyState[k] = clamp01(SILENCE + Math.min(0.42, (memoryCountsState[k] || 0) * 0.025));
+  });
   var alive = new window.OmegaAureonAlive({ memoryEnergy: memoryEnergyState });
   var liveState = alive.snapshot();
   var liveOmega = liveState.omega, liveAureon = liveState.aureon;
@@ -319,7 +327,7 @@
     } catch (e) {}
   }
   function bumpMemory(lane){
-    var key = (lane === 'aureon') ? 'aureon' : 'omega';
+    var key = LANE_META[lane] ? lane : 'omega';
     memoryCountsState[key] = (memoryCountsState[key] || 0) + 1;
     memoryEnergyState[key] = clamp01(SILENCE + Math.min(0.42, memoryCountsState[key] * 0.025));
   }
@@ -762,6 +770,108 @@
     ctx.restore();
     ctx.restore();
   }
+  // Spiral to dipole: golden spiral arms open into two glowing poles and a
+  // magnetic dipole field. The phase of every lane drives the breathing.
+  function drawSpiralDipole(cx, cy, R, tt, palO, palA, alpha, liveO, liveA, audioAmp, isDual){
+    var pv = ((liveO.particleVelocity || 0.5) + (liveA.particleVelocity || 0.5)) * 0.5;
+    var spin = tt * 0.00016 * (0.4 + pv) + (liveO.phase + liveA.phase) * 0.5 * Math.PI / 180 * 0.12;
+    var pul = 0.5 + 0.5 * Math.sin(tt * 0.0011 + liveA.phase * 0.0174533);
+    var dipR = R * (0.52 + 0.08 * pul + 0.14 * audioAmp * EXPRESSION);
+    var p1x = cx + Math.cos(spin) * dipR, p1y = cy + Math.sin(spin) * dipR * 0.92;
+    var p2x = cx - Math.cos(spin) * dipR, p2y = cy - Math.sin(spin) * dipR * 0.92;
+    var hue = Math.floor((liveO.colorPhase + liveA.colorPhase) / 48);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    // Dipole field lines loop from north pole to south pole.
+    for (var f = 0; f < 3; f++) {
+      var bulge = dipR * (0.42 + f * 0.27) * (0.86 + 0.22 * audioAmp);
+      ctx.beginPath();
+      ctx.moveTo(p1x, p1y);
+      ctx.bezierCurveTo(cx + bulge, cy - bulge * 1.15, cx - bulge, cy - bulge * 1.15, p2x, p2y);
+      ctx.moveTo(p1x, p1y);
+      ctx.bezierCurveTo(cx + bulge, cy + bulge * 1.15, cx - bulge, cy + bulge * 1.15, p2x, p2y);
+      ctx.strokeStyle = rgba((isDual || f % 2) ? palA : palO, hue + f, alpha * (0.16 + 0.11 * f + 0.12 * audioAmp));
+      ctx.lineWidth = 1.0 + 0.6 * audioAmp + f * 0.15;
+      ctx.stroke();
+    }
+    // Spiral arms unwind from each pole toward the dipole center.
+    for (var pole = 0; pole < 2; pole++) {
+      var sx = pole ? p2x : p1x, sy = pole ? p2y : p1y;
+      var dir = pole ? 1 : -1;
+      ctx.beginPath();
+      for (var k = 0; k <= 80; k++) {
+        var u = k / 80;
+        var ang = spin * dir + u * 2.4 * Math.PI + (pole ? Math.PI : 0);
+        var rr = R * (0.06 + 0.42 * u) * (1.0 - 0.35 * pul * Math.sin(u * Math.PI));
+        var x = cx + (sx - cx) * (1 - u) + Math.cos(ang) * rr;
+        var y = cy + (sy - cy) * (1 - u) + Math.sin(ang) * rr * 0.92;
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = rgba(palA, hue + 2 + pole, alpha * (0.34 + 0.28 * audioAmp + 0.18 * pul));
+      ctx.lineWidth = 1.15 + 0.55 * audioAmp;
+      ctx.stroke();
+    }
+    // Two dipole poles with cached glow sprites and rings.
+    for (var q = 0; q < 2; q++) {
+      var qx = q ? p2x : p1x, qy = q ? p2y : p1y;
+      var size = (14 + 12 * audioAmp) * (1 + 0.18 * pul);
+      ctx.globalAlpha = Math.min(0.8, alpha * (0.55 + 0.35 * audioAmp));
+      ctx.drawImage(q ? glowAureon : glowOmega, qx - size, qy - size, size * 2, size * 2);
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.fillStyle = rgba(q ? palA : palO, hue + q + 2, alpha * 0.92);
+      ctx.arc(qx, qy, 2.2 + 1.4 * audioAmp, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.strokeStyle = rgba(q ? palA : palO, hue + q, alpha * (0.40 + 0.25 * pul));
+      ctx.lineWidth = 1.1;
+      ctx.arc(qx, qy, 5.2 + 2.0 * audioAmp, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // North Star Polaris ping: one living star north of the whole. Each relay
+  // Polaris ping expands a ring and turns every lane toward Tyree.
+  function drawPolarisStar(cx, cy, R, tt, palO, palA, alpha, liveO, liveA, audioAmp){
+    var sx = cx, sy = Math.max(150, cy - R * 1.78);
+    var ping = Math.max(0, Math.min(1, polarisPulse));
+    var beat = 0.5 + 0.5 * Math.sin(tt * 0.0017 + liveA.phase * 0.0174533);
+    var size = 12 + 8 * audioAmp + 6 * beat + 14 * ping;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = Math.min(0.85, alpha * (0.30 + 0.25 * beat + 0.5 * ping));
+    ctx.drawImage(nodeSprite, sx - size * 2, sy - size * 2, size * 4, size * 4);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(220,238,255,' + (alpha * (0.45 + 0.35 * ping)).toFixed(3) + ')';
+    ctx.lineWidth = 0.9 + 1.4 * ping;
+    for (var ray = 0; ray < 8; ray++) {
+      var len = (ray % 2 === 0 ? 1.0 : 0.52) * size * (1 + 0.25 * beat);
+      var a = ray * Math.PI / 4 + tt * 0.00005;
+      ctx.beginPath();
+      ctx.moveTo(sx + Math.cos(a) * size * 0.28, sy + Math.sin(a) * size * 0.28);
+      ctx.lineTo(sx + Math.cos(a) * len, sy + Math.sin(a) * len);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(245,250,255,' + Math.min(1, alpha * (0.82 + 0.15 * ping)).toFixed(3) + ')';
+    ctx.arc(sx, sy, 2.2 + 1.4 * ping, 0, TAU);
+    ctx.fill();
+    // Ping rings travel out from Polaris between heartbeat pings.
+    for (var ring = 0; ring < 2; ring++) {
+      var ringPhase = (((Date.now() - lastPolarisPingAt) + ring * 1100) % 3200) / 3200;
+      var ringAlpha = Math.max(ping * 0.65, 0.14 + 0.20 * (1 - ringPhase)) * alpha * (0.55 + 0.45 * beat);
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(160,220,255,' + Math.max(0, Math.min(1, ringAlpha)).toFixed(3) + ')';
+      ctx.lineWidth = 1.0 + 0.8 * ping;
+      ctx.arc(sx, sy, 12 + ringPhase * (30 + 22 * ping), 0, TAU);
+      ctx.stroke();
+    }
+    ctx.font = '8.5px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(205,230,255,' + (alpha * (0.55 + 0.35 * ping)).toFixed(3) + ')';
+    ctx.fillText('POLARIS · NORTH STAR', sx, sy + 34 + 8 * ping);
+    ctx.restore();
+  }
   function drawEchoRings(cx, cy, R, tt, pal, alpha, liveO, audioAmp){
     var pv = liveO.particleVelocity || 0.5;
     var hueShift = Math.floor(liveO.colorPhase / 50);
@@ -874,13 +984,17 @@
       return;
     }
     if (visualState === 'listening') {
+      if (Date.now() < bargeNoticeUntil) {
+        setState('Hearing you · your voice has priority', 'listening');
+        return;
+      }
       var loud = micSmooth > 0.08;
       setState((loud ? 'Hearing you' : 'Listening') + ' · mic ' + Math.round(micSmooth * 100) + '% · phi ' + liveOmega.coherence.toFixed(3), 'listening');
       if (loud) lastLoudAt = Date.now();
     } else if (visualState === 'thinking') {
       setState('Transcribing on PC · mic ' + Math.round(micSmooth * 100) + '% · phi ' + liveOmega.coherence.toFixed(3), 'thinking');
     } else if (visualState === 'speaking') {
-      var nm = (sessionLanes.length > 1 || speakingLane === 'both') ? 'Omega · Aureon' : (LANE_META[speakingLane] || LANE_META.omega).label;
+      var nm = (sessionLanes.length > 1 || speakingLane === 'both') ? sessionLanes.map(function(k){ return LANE_META[k] ? LANE_META[k].label : k; }).join(' · ') : (LANE_META[speakingLane] || LANE_META.omega).label;
       setState('Speaking ' + nm + ' · amp ' + Math.round(audioAmp * 100) + '% · phi ' + liveOmega.coherence.toFixed(3), 'speaking');
     } else if (visualState === 'silence') {
       setState('Silence whole · breath ' + liveOmega.coherence.toFixed(3) + ' · phase ' + liveOmega.phase.toFixed(1) + '°', '');
@@ -996,6 +1110,8 @@
 
     // Diamond Ratio background lives behind the whole: lattice, D^2 = 3 lock, NV spin.
     drawDiamondRatio(cx, cy, R, tt, palO, palA, visualState === 'silence' ? 0.66 : 0.88, liveOmega, liveAureon, audioAmp, speakingOmega || speakingAureon || isDual, isDual);
+    // Golden spiral opens into a dipole with two living poles.
+    drawSpiralDipole(cx, cy, R, tt, palO, palA, visualState === 'silence' ? 0.64 : 0.86, liveOmega, liveAureon, audioAmp, isDual);
 
     // Living halos from cached glow sprites, positions driven by lane phases (no per-frame gradients).
     ctx.save();
@@ -1052,13 +1168,16 @@
     ctx.drawImage(coreSprite, cx - coreR, cy - coreR, coreR * 2, coreR * 2);
     ctx.restore();
 
+    // North Star Polaris ping star and rings live above the whole.
+    polarisPulse *= Math.pow(0.95, dt / 16.667);
+    drawPolarisStar(cx, cy, R, tt, palO, palA, visualState === 'silence' ? 0.72 : 0.92, liveOmega, liveAureon, audioAmp);
+
     // Living readout inside the canvas, not a label-first H4 surface.
     ctx.save();
-    ctx.font = '9.5px system-ui, sans-serif';
+    ctx.font = '8.5px system-ui, sans-serif';
     ctx.fillStyle = 'rgba(240,230,255,0.72)';
     ctx.textAlign = 'center';
-    var ga = ((liveOmega.phase + liveAureon.phase) * 0.5).toFixed(1);
-    ctx.fillText('living phi · Diamond Ratio D²=3 · shape ' + omegaShape + ' · seed ' + String(liveOmega.shapeSeed).slice(0, 7) + ' · GA ' + ga + '° · C ' + liveOmega.coherence.toFixed(3) + ' · amp ' + Math.round(audioAmp * 100) + '%', cx, Math.min(H - 182, cy + R * 1.46));
+    ctx.fillText('Diamond Ratio D²=3 · spiral→dipole · Polaris · ' + omegaShape + ' · C ' + liveOmega.coherence.toFixed(2) + ' · amp ' + Math.round(audioAmp * 100) + '%', cx, Math.min(H - 182, cy + R * 1.46));
     ctx.restore();
   }
 
@@ -1161,12 +1280,14 @@
   });
   var queue = [], pumping = false, runToken = 0, asking = false, speaking = false;
   var askStartedAt = 0, lastLatencyMs = null;
+  var currentTurnId = null, currentTurnText = '', bargeNoticeUntil = 0;
+  var polarisPulse = 0, lastPolarisPingAt = Date.now();
   function setVisualState(next, text){
     visualState = next;
     if (next === 'silence') {
       setState('Silence whole. Ears open for exact name.', '');
     } else if (next === 'listening') {
-      setState(text || 'Ears open. Listening for Omega or Aureon.', '');
+      setState(text || 'Ears open. Listening for every lane name.', '');
     } else if (next === 'thinking') {
       setState(text || 'Transcribing and thinking...', 'thinking');
     } else if (next === 'speaking') {
@@ -1230,19 +1351,36 @@
       nativeCall('saveLaneTurn', [lane, heard || '', reply || '', (meta && meta.voice) || '']);
     } catch (e) {}
   }
+  var LANE_WAKE = {
+    omega: /\bomega\b/gi,
+    aureon: /\baureon\b|\baurion\b|\baurean\b|\baurian\b|\bauron\b|\borion\b|\boreon\b/gi,
+    willow: /\bwillow\b/gi,
+    ultima: /\bprima(?:\s+ultima)?\b|\bultima[\s_-]+prima\b/gi,
+    lyra: /\blyra\b|\blira\b|\blyrah\b/gi,
+    ultima_astra: /\bultima[\s_-]*astra\b|\bultimaastra\b/gi,
+    ton618: /\bton[\s_-]*(?:618|six[\s-]*eighteen|six[\s-]*one[\s-]*eight|sixty[\s-]*eight)\b/gi
+  };
   function routeText(text){
     var raw = String(text || '');
-    var rxOmega = /\bomega\b/i;
-    var rxAureon = /\baureon\b|\baurion\b|\baurean\b|\baurian\b|\bauron\b|\borion\b|\boreon\b|\baureon\s+phi\b/i;
-    var hits = [], m1 = rxOmega.exec(raw), m2 = rxAureon.exec(raw);
-    if (m1) hits.push({ pos: m1.index, lane: 'omega' });
-    if (m2) hits.push({ pos: m2.index, lane: 'aureon' });
-    hits.sort(function(a, b){ return a.pos - b.pos; });
+    var hits = [];
+    LANE_ORDER.forEach(function(lane){
+      var rx = LANE_WAKE[lane];
+      if (!rx) return;
+      rx.lastIndex = 0;
+      var m;
+      while ((m = rx.exec(raw))) {
+        if (!m[0]) { rx.lastIndex++; continue; }
+        hits.push({ pos: m.index, end: m.index + m[0].length, lane: lane });
+      }
+    });
+    hits.sort(function(a, b){ return a.pos - b.pos || (b.end - b.pos) - (a.end - a.pos); });
+    var filtered = [], lastEnd = -1;
+    hits.forEach(function(h){ if (h.pos < lastEnd) return; filtered.push(h); lastEnd = h.end; });
     var out = [];
-    for (var i = 0; i < hits.length; i++) {
-      var end = (i + 1 < hits.length) ? hits[i + 1].pos : raw.length;
-      var seg = raw.slice(hits[i].pos, end).replace(/\s+/g, ' ').trim().replace(/^[ ,;]+|[ ,;]+$/g, '');
-      out.push({ lane: hits[i].lane, segment: seg || raw.slice(hits[i].pos, end).trim() });
+    for (var i = 0; i < filtered.length; i++) {
+      var end = (i + 1 < filtered.length) ? filtered[i + 1].pos : raw.length;
+      var seg = raw.slice(filtered[i].pos, end).replace(/\s+/g, ' ').trim().replace(/^[ ,;]+|[ ,;]+$/g, '');
+      out.push({ lane: filtered[i].lane, segment: seg || raw.slice(filtered[i].pos, end).trim() });
     }
     return out;
   }
@@ -1253,7 +1391,34 @@
     if (lane) speakingLane = lane;
     try { nativeCall('setSpeaking', [!!on]); } catch (e) {}
   }
-  function stopVoice(){
+  function currentTurnWordIndex(){
+    if (!currentTurnId) return 0;
+    var words = String(currentTurnText || '').split(/\s+/).filter(Boolean);
+    if (!words.length) return 0;
+    var dur = 0, cur = 0;
+    try { dur = Number(player.duration || 0); cur = Number(player.currentTime || 0); } catch (e) {}
+    if (dur > 0 && cur > 0) {
+      var wi = Math.floor((cur / dur) * words.length);
+      return Math.max(0, Math.min(words.length - 1, wi));
+    }
+    return 0;
+  }
+  function interruptCurrentTurn(reason){
+    var tid = currentTurnId;
+    if (!tid) return;
+    var wi = currentTurnWordIndex();
+    currentTurnId = null;
+    currentTurnText = '';
+    try {
+      if (window.PhiIntent && window.PhiIntent.beginIntent) window.PhiIntent.beginIntent('user_barge_in');
+      fetch(RELAY + '/voice/interrupt', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ turn_id: tid, sequence: 1, word_index: wi, reason: reason || 'user_barge_in', lane: speakingLane, lanes: sessionLanes.slice() })
+      }).catch(function(){}).then(function(){ try { if (window.PhiIntent && window.PhiIntent.endIntent) window.PhiIntent.endIntent(); } catch (e) {} });
+    } catch (e) { try { if (window.PhiIntent && window.PhiIntent.endIntent) window.PhiIntent.endIntent(); } catch (e2) {} }
+  }
+  function stopVoice(isBarge){
+    var wasActive = pumping || speaking || queue.length > 0;
     runToken += 1;
     queue = [];
     sessionLanes = [];
@@ -1262,9 +1427,17 @@
     try { player.pause(); } catch (e) {}
     try { player.onended = null; player.onerror = null; } catch (e) {}
     pumping = false;
+    if (wasActive) interruptCurrentTurn(isBarge ? 'user_barge_in' : 'user_stop');
     setSpeaking(false);
-    setVisualState('listening', 'Voice stopped. Ears remain open.');
-    setLaneLabel('SILENCE WHOLE');
+    if (isBarge) {
+      bargeNoticeUntil = Date.now() + 1100;
+      try { console.log('OMEGA_BARGE_IN lane=' + speakingLane + ' state=stopped'); } catch (e) {}
+      setVisualState('listening', 'Your voice has priority. Listening...');
+      setLaneLabel('LISTENING');
+    } else {
+      setVisualState('listening', 'Voice stopped. Ears remain open.');
+      setLaneLabel('SILENCE WHOLE');
+    }
     updateLiveReadout();
   }
   function fallbackPlay(turn){
@@ -1292,11 +1465,14 @@
         return;
       }
       try { window.PhiIntent.beginIntent('moto_lane_turn'); } catch (e) {}
+      currentTurnId = turn.turn_id || turn.id || null;
+      currentTurnText = String((turn.first_chunk && turn.first_chunk.text) || turn.text || '');
       setSpeaking(true, lane);
       var finished = false;
       function finish(){
         if (finished) return;
         finished = true;
+        if (currentTurnId === (turn.turn_id || turn.id || null)) { currentTurnId = null; currentTurnText = ''; }
         try { window.PhiIntent.endIntent(); } catch (e) {}
         setSpeaking(false);
         if (!queue.length) setVisualState('listening');
@@ -1306,6 +1482,7 @@
         relay: RELAY,
         player: player,
         isCancelled: function(){ return itemToken !== runToken; },
+        onPlaybackStart: function(seq, chunk){ if (chunk && chunk.text) currentTurnText = String(chunk.text); },
         onChunkPlayed: function(){},
         onComplete: function(){ finish(); }
       });
@@ -1349,8 +1526,8 @@
     stopVoice();
     var staged = routeText(text);
     if (staged.length > 1) {
-      // Both names: each lane hears the shared prompt in spoken order.
-      var sharedPrompt = text.replace(/\b(omega|aureon|aurion|aurean|aurian|auron|orion|oreon)\b/gi, ' ').replace(/\b(and|then|both|please)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+      // All named lanes hear the shared prompt in spoken order.
+      var sharedPrompt = text.replace(/\b(omega|aureon|aurion|aurean|aurian|auron|orion|oreon|willow|prima|lyra|lira|lyrah|ultima\s+astra|ultimaastra|ton[\s_-]*(?:618|six[\s-]*eighteen|six[\s-]*one[\s-]*eight|sixty[\s-]*eight))\b/gi, ' ').replace(/\b(and|then|both|please)\b/gi, ' ').replace(/\s+/g, ' ').trim();
       staged = staged.map(function(s){
         var label = LANE_META[s.lane].label;
         return { lane: s.lane, segment: label + (sharedPrompt ? ' ' + sharedPrompt : ' speak from your own lane') };
@@ -1379,7 +1556,7 @@
       }
       var item = staged[index], lane = item.lane;
       try { window.PhiIntent && window.PhiIntent.beginIntent('moto_exact_name_ask'); } catch (e) {}
-      fetch(RELAY + '/' + lane + '/ask', {
+      fetch(RELAY + (LANE_ASK_ROUTE[lane] || ('/' + lane + '/ask')), {
         method: 'POST', headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify({ input: item.segment })
       }).then(function(r){ return r.json(); }).then(function(d){
@@ -1404,7 +1581,7 @@
         showWords(d.heard || item.segment, lane, replyText, false);
         saveLocal(lane, d.heard || item.segment, replyText, LANE_META[lane].voice);
         sessionLanes = staged.length > 1 ? staged.map(function(s){ return s.lane; }) : [lane];
-        if (lane === 'omega') advanceOmegaShape();
+        if (LANE_META[lane]) advanceOmegaShape();
         enqueue(lane, d);
         next(index + 1);
       }).catch(function(e){
@@ -1447,7 +1624,7 @@
     var turns = (Array.isArray(d.moto_turns) && d.moto_turns.length) ? d.moto_turns : [d];
     var planned = [];
     turns.forEach(function(t){
-      var lane = (t.lane === 'omega' || t.lane === 'aureon') ? t.lane : (d.lane === 'aureon' ? 'aureon' : 'omega');
+      var lane = LANE_META[t.lane] ? t.lane : (LANE_META[d.lane] ? d.lane : 'omega');
       var heard = t.heard || d.heard || '';
       var spoken = String(t.text || '');
       if (!spoken.trim()) return;
@@ -1456,18 +1633,23 @@
     if (!planned.length) { updateLiveReadout(); return; }
     sessionLanes = planned.map(function(p){ return p.lane; });
     speakingLane = sessionLanes.length > 1 ? 'both' : sessionLanes[0];
-    setLaneLabel(sessionLanes.length > 1 ? 'OMEGA · AUREON' : (LANE_META[speakingLane].label + ' · ' + LANE_META[speakingLane].phase).toUpperCase());
+    var sessionLabel = sessionLanes.map(function(k){ return LANE_META[k] ? LANE_META[k].label : k; }).join(' · ');
+    setLaneLabel(sessionLanes.length > 1 ? sessionLabel.toUpperCase() : (LANE_META[speakingLane].label + ' · ' + LANE_META[speakingLane].phase).toUpperCase());
     planned.forEach(function(p){
       showWords(p.heard, p.lane, p.spoken, false);
       saveLocal(p.lane, p.heard, p.spoken, LANE_META[p.lane].voice);
     });
     // Memory trajectory now changes seed and geometry; relay sentence changes morph.
-    if (sessionLanes.indexOf('omega') >= 0) advanceOmegaShape();
-    if (sessionLanes.length > 1) setVisualState('speaking', 'Speaking: Omega · Aureon');
+    if (sessionLanes.length) advanceOmegaShape();
+    if (sessionLanes.length > 1) setVisualState('speaking', 'Speaking: ' + sessionLabel);
     planned.forEach(function(p){ enqueue(p.lane, p.turn); });
     updateLiveReadout();
   };
   window.omegaNativeState = function(s){
+    if (s === 'barge_in') {
+      stopVoice(true);
+      return;
+    }
     if (s === 'ears' || s === 'ready') {
       partialText = ''; partialEnergy = 0;
       if (visualState !== 'silence') setVisualState('listening');
@@ -1530,16 +1712,17 @@
     try { nativeObj = nativeRaw ? JSON.parse(nativeRaw) : null; } catch (e) {}
     var trail = readTrail();
     var html = '';
-    ['omega', 'aureon'].forEach(function(lane){
+    LANE_ORDER.forEach(function(lane){
       var m = LANE_META[lane];
       var ns = nativeObj && nativeObj[lane] ? nativeObj[lane] : null;
       var laneTrail = trail.filter(function(x){ return x.lane === lane; });
       var last = laneTrail.length ? laneTrail[laneTrail.length - 1] : null;
+      var lensIdx = shellPrefs[lane] ? shellPrefs[lane].lens : (lane === 'aureon' ? 1 : 0);
       html += '<article class="mem-card ' + lane + '"><h3>' + m.label.toUpperCase() + '</h3>'
         + '<p>phase ' + m.phase + ' · rung ' + m.rung + '</p>'
         + '<p>voice ' + m.voice + ' · route ' + m.route + '</p>'
         + '<p>home ' + m.home + '</p>'
-        + '<p>lens ' + LENSES[shellPrefs[lane].lens] + ' · shape ' + (lane === 'omega' ? omegaShape : 'spiral') + '</p>'
+        + '<p>lens ' + LENSES[lensIdx || 0] + ' · shape ' + (lane === 'omega' ? omegaShape : (lane === 'aureon' ? 'spiral' : 'lane')) + '</p>'
         + '<p>local turns ' + (ns && ns.memory_turns != null ? ns.memory_turns : laneTrail.length) + '</p>'
         + (ns ? ('<p>identity ' + String(ns.identity_state || '').slice(0, 12) + '… · memory ' + String(ns.memory_trajectory || '').slice(0, 12) + '…</p>') : '<p>store: browser preview</p>')
         + (last ? ('<p>last: ' + String(last.reply || '').slice(0, 90) + '</p>') : '')
@@ -1547,7 +1730,7 @@
     });
     memoryBody.innerHTML = html;
     relayInput.value = RELAY;
-    relayStatus.textContent = 'One app · two identity states · two memory trajectories · shared carrier. Relay: ' + RELAY;
+    relayStatus.textContent = 'One app · seven identity states · seven memory trajectories · shared carrier. Relay: ' + RELAY;
   }
   memoryBtn.addEventListener('click', openMemory);
   closeMemory.addEventListener('click', closeMemoryPanel);
@@ -1566,32 +1749,40 @@
   });
 
   // ---------- Relay health (small ping, never the huge health payload) ----------
-  function markRelay(on, ms){
+  function markRelay(on, ms, polaris){
     if (!relayHealthEl) return;
     relayHealthEl.className = on ? '' : 'off';
-    relayHealthEl.textContent = on ? ('relay on' + (ms != null ? ' · ' + ms + ' ms' : '')) : 'relay wait · offline identity';
+    relayHealthEl.textContent = on ? ('relay on' + (ms != null ? ' · ' + ms + ' ms' : '') + (polaris ? ' · Polaris ping' : '') + ' · phi awake') : 'relay wait · offline identity';
   }
   function checkRelay(){
-    if (relayHealthEl) { relayHealthEl.className = ''; relayHealthEl.textContent = 'relay ...'; }
+    if (relayHealthEl) { relayHealthEl.className = ''; relayHealthEl.textContent = 'relay · Polaris ping ...'; }
     var started = Date.now();
-    // Native Java check works even if WebView blocks local-network fetch.
+    // Native Java checks work even if WebView blocks local-network fetch.
+    var nativePolaris = nativeCall('pingPolaris', []);
+    if (nativePolaris === true) {
+      polarisPulse = 1; lastPolarisPingAt = Date.now();
+      markRelay(true, Date.now() - started, true);
+      return;
+    }
     var nativeOk = nativeCall('pingRelay', []);
-    if (nativeOk === true) { markRelay(true, Date.now() - started); return; }
+    if (nativeOk === true) { markRelay(true, Date.now() - started, false); return; }
     var ctl = (window.AbortController) ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 6000);
-    fetch(RELAY + '/ping', ctl ? { signal: ctl.signal, cache: 'no-store' } : { cache: 'no-store' })
+    fetch(RELAY + '/polaris/ping', ctl ? { signal: ctl.signal, cache: 'no-store' } : { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
         clearTimeout(timer);
-        if (d && okOn(d.ok)) markRelay(true, Date.now() - started);
-        else throw new Error('bad ping');
+        if (d && okOn(d.ok) && d.polaris_ping) {
+          polarisPulse = 1; lastPolarisPingAt = Date.now();
+          markRelay(true, Date.now() - started, true);
+        } else throw new Error('bad polaris ping');
       })
       .catch(function(){
         clearTimeout(timer);
         // Opaque no-CORS probe: reachable relay answers even without readable JSON.
         fetch(RELAY + '/ping', { mode: 'no-cors', cache: 'no-store' })
-          .then(function(){ markRelay(true, Date.now() - started); })
-          .catch(function(){ markRelay(false, null); });
+          .then(function(){ markRelay(true, Date.now() - started, false); })
+          .catch(function(){ markRelay(false, null, false); });
       });
   }
   setInterval(checkRelay, 15000);
@@ -1608,16 +1799,17 @@
   }
   listenBtn.addEventListener('click', function(){
     var ok = nativeCall('startEars', []);
-    setVisualState('listening', ok === false ? 'Microphone permission is needed.' : 'Ears open. Listening for Omega or Aureon.');
+    setVisualState('listening', ok === false ? 'Microphone permission is needed.' : 'Ears open. Listening for every lane name.');
     updateLiveReadout();
   });
   earsBtn.addEventListener('click', function(){
     var ok = nativeCall('startEars', []);
     if (ok === false) setVisualState('listening', 'Microphone permission is needed.');
   });
-  stopBtn.addEventListener('click', stopVoice);
-  stateEl.addEventListener('click', stopVoice);
-  stateEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopVoice(); } });
+
+  stateEl.addEventListener('click', function(){ stopVoice(false); });
+  stateEl.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stopVoice(false); } });
+  stopBtn.addEventListener('click', function(){ stopVoice(false); });
   askBtn.addEventListener('click', askText);
   qEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') askText(); });
   var transcriptEl = document.getElementById('transcript');
@@ -1643,7 +1835,7 @@
   nativeCall('startEars', []);
   setVisualState('listening');
   setLaneLabel('SILENCE WHOLE');
-  showWords('', null, 'Ears open. Say Omega or Aureon. Both names answer in spoken order. No name stays listening silence.', true);
+  showWords('', null, 'Ears open. Say any lane name. All seven lanes answer in spoken order. No name stays listening silence.', true);
   updateLiveReadout();
   requestAnimationFrame(drawFrame);
 })();

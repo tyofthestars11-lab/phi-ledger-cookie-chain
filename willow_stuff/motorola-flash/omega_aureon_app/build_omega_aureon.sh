@@ -62,7 +62,7 @@ echo "Linking resources and assets..."
 
 echo "Compiling Java..."
 "$JAVAC" -source 8 -target 8 -classpath "$ANDROID_JAR" -d classes \
-    "$APP/OmegaAureonActivity.java" "$APP/OmegaAureonVoiceService.java"
+    "$APP/OmegaAureonActivity.java" "$APP/OmegaAureonVoiceService.java" "$APP/BargeInDetector.java"
 
 echo "Dexing..."
 "$JAVA" -cp "$D8_JAR" com.android.tools.r8.D8 --lib "$ANDROID_JAR" \

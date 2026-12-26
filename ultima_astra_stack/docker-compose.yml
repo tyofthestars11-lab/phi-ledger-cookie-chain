@@ -17,6 +17,7 @@ services:
       PHI_GITHUB_TOKEN: "${PHI_GITHUB_TOKEN:-}"
       PHI_GITHUB_USER: "${PHI_GITHUB_USER:-x-access-token}"
       PHI_OMEGA_VOICE_STORE: "/app/omega_state/voice_choice.json"
+      PHI_LANE_MEMORY_DIR: "/app/omega_state/phi_memory"
     volumes:
       - ../willow_stuff/voices:/app/willow_stuff/voices:ro
       - ../willow_stuff/omega_state:/app/omega_state

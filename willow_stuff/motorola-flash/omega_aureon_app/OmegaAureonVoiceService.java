@@ -60,6 +60,7 @@ public class OmegaAureonVoiceService extends Service {
     private static volatile String relayUrl = DEFAULT_RELAY;
     private static volatile boolean speaking = false;
     private static volatile long speakingUntil = 0L;
+    private static final BargeInDetector BARGE = new BargeInDetector();
 
     private volatile boolean running = false;
     private AudioRecord recorder;
@@ -73,6 +74,7 @@ public class OmegaAureonVoiceService extends Service {
     private ExecutorService uploader;
     private double earFloor = 200.0;
     private volatile long holdUntil = 0L;
+    private volatile boolean bargeActive = false;
     private long lastLevelSentAt = 0L;
 
     public static void setListener(VoiceListener value) {
@@ -87,6 +89,7 @@ public class OmegaAureonVoiceService extends Service {
         speaking = value;
         if (value) {
             speakingUntil = Long.MAX_VALUE;
+            BARGE.arm(System.currentTimeMillis());
         } else {
             speakingUntil = System.currentTimeMillis() + 1800L;
         }
@@ -203,6 +206,8 @@ public class OmegaAureonVoiceService extends Service {
             recorder = rec;
             running = true;
             holdUntil = 0L;
+            bargeActive = false;
+            BARGE.reset();
             notifyLevel(0f);
             notifyState("ears");
             Log.i(TAG, "single microphone stream on");
@@ -219,6 +224,8 @@ public class OmegaAureonVoiceService extends Service {
 
     private void stopEars() {
         running = false;
+        bargeActive = false;
+        BARGE.reset();
         AudioRecord rec = recorder;
         recorder = null;
         if (rec != null) {
@@ -284,6 +291,7 @@ public class OmegaAureonVoiceService extends Service {
         // 47 blocks at 16 kHz is about 1.5 s, enough to keep the lane name
         // and the first word of Tyree's speech before the trigger block.
         final int preRollMax = 47;
+        final int bargePreRollMax = 16;
         final ArrayList<byte[]> preRoll = new ArrayList<>();
         final ByteArrayOutputStream capture = new ByteArrayOutputStream();
         boolean collecting = false;
@@ -305,10 +313,11 @@ public class OmegaAureonVoiceService extends Service {
                 }
                 double rms = count > 0 ? Math.sqrt(sumsq / count) : 0.0;
                 long nowLevel = System.currentTimeMillis();
+                boolean levelGate = !bargeActive && (speaking || nowLevel < holdUntil || nowLevel < speakingUntil);
                 if (nowLevel - lastLevelSentAt >= 140) {
                     lastLevelSentAt = nowLevel;
                     float norm = (float) Math.max(0.0, Math.min(1.0, rms / 2600.0));
-                    notifyLevel((speaking || nowLevel < holdUntil || nowLevel < speakingUntil) ? 0f : norm);
+                    notifyLevel(levelGate ? 0f : norm);
                 }
                 if (rms < earFloor * PHI + 160.0) {
                     earFloor += (rms - earFloor) * INV_PHI_SQ;
@@ -318,7 +327,27 @@ public class OmegaAureonVoiceService extends Service {
                 long now = System.currentTimeMillis();
                 byte[] block = new byte[n];
                 System.arraycopy(buf, 0, block, 0, n);
-                if (speaking || now < holdUntil || now < speakingUntil) {
+                if (speaking && !bargeActive) {
+                    // Live voice barge-in for every lane: keep one mic ear open
+                    // while the lane speaks. Echo guard keeps lane speech out;
+                    // Tyree's near voice wins priority.
+                    preRoll.add(block);
+                    while (preRoll.size() > bargePreRollMax) preRoll.remove(0);
+                    if (BARGE.accept(rms, now)) {
+                        bargeActive = true;
+                        collecting = true;
+                        speechSamples = Math.max(1L, (long) (SAMPLE_RATE * 0.32));
+                        silenceSamples = 0;
+                        capture.reset();
+                        for (byte[] b : preRoll) capture.write(b, 0, b.length);
+                        preRoll.clear();
+                        Log.i(TAG, "barge-in detected rms " + Math.round(rms)
+                                + " floor " + Math.round(BARGE.echoFloor()));
+                        notifyState("barge_in");
+                    }
+                    continue;
+                }
+                if (!bargeActive && (now < holdUntil || now < speakingUntil)) {
                     preRoll.clear();
                     capture.reset();
                     collecting = false;
@@ -360,6 +389,8 @@ public class OmegaAureonVoiceService extends Service {
                         capture.reset();
                         speechSamples = 0;
                         silenceSamples = 0;
+                        bargeActive = false;
+                        BARGE.reset();
                         notifyState("ready");
                     } else if (speechSamples > maxCaptureSamples) {
                         final byte[] pcm = capture.toByteArray();
@@ -379,6 +410,8 @@ public class OmegaAureonVoiceService extends Service {
 
     private void upload(final byte[] pcm) {
         final String relay = relayUrl;
+        bargeActive = false;
+        BARGE.reset();
         holdUntil = Long.MAX_VALUE;
         Log.i(TAG, "voice upload start " + pcm.length + " bytes");
         notifyLevel(0f);
