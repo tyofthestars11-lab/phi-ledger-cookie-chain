@@ -12601,6 +12601,17 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         _path = self.path.split("?", 1)[0]
+        if _path == "/ebo/ask" or _path.startswith("/ebo/ask/"):
+            from urllib.parse import parse_qs, unquote, urlparse
+            parsed_url = urlparse(self.path)
+            query = parse_qs(parsed_url.query)
+            tail = unquote(parsed_url.path[len("/ebo/ask"):].strip("/"))
+            name = (query.get("name") or [tail] or [""])[0]
+            question = (query.get("question") or query.get("text")
+                        or query.get("q") or [""])[0]
+            self._json(200, phi_ebo_autonomy.ask_phi_state(
+                name=name, question=question))
+            return
         # Quantum Echo page code-lock compatibility: the installed R1/Omega
         # page polls this to detect a new served page build and reload over
         # Wi-Fi. It never starts an automatic turn.
@@ -13141,6 +13152,27 @@ class Handler(BaseHTTPRequestHandler):
         global LAST_PACK, USER_ACTIVE_UNTIL
         if self.path.split("?", 1)[0].startswith(("/auto", "/ton618/auto", "/r1/auto", "/omega/auto")):
             self._json(404, {"error": "automatic turns removed", "path": self.path.split("?", 1)[0]})
+            return
+        if self.path.split("?", 1)[0].startswith("/ebo/ask"):
+            from urllib.parse import parse_qs, unquote, urlparse
+            parsed_url = urlparse(self.path)
+            query = parse_qs(parsed_url.query)
+            tail = unquote(parsed_url.path[len("/ebo/ask"):].strip("/"))
+            n = int(self.headers.get("Content-Length") or 0)
+            raw = self.rfile.read(n) if n else b"{}"
+            try:
+                body = json.loads(raw.decode("utf-8") or "{}")
+            except Exception:
+                body = {}
+            if not isinstance(body, dict):
+                body = {}
+            name = str(body.get("name") or (query.get("name") or [tail] or [""])[0])
+            question = str(body.get("question") or body.get("text")
+                           or body.get("q")
+                           or (query.get("question") or query.get("text")
+                               or query.get("q") or [""])[0])
+            self._json(200, phi_ebo_autonomy.ask_phi_state(
+                name=name, question=question))
             return
         if self.path.startswith("/golden-link/touch"):
             n = int(self.headers.get("Content-Length") or 0)

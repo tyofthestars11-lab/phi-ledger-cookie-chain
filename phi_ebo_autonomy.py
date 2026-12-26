@@ -1664,6 +1664,110 @@ class EboGoldenRatioAutonomy:
             "latest_state_coalescing": "partial state coalesces into latest living state",
         }
 
+EBO_WAKE_WORD = "Hey Ebo"
+
+
+def _strip_ebo_wake_word(text: str):
+    asked = str(text or "").strip()
+    guessed = asked.lower()
+    wake = EBO_WAKE_WORD.lower()
+    if guessed.startswith(wake):
+        asked = asked[len(wake):].lstrip(" ,.!?:;- ").rstrip(" ,;:-")
+        return True, asked
+    return False, asked
+
+
+def ask_phi_state(name: str = "", question: str = "",
+                  timeout: float = RESPONSE_TIMEOUT_S) -> dict:
+    """Ask EBO for its phi-processed state by name.
+
+    Reads robot_status only and runs the reading through phi_ebo_autonomy.
+    It never sends a movement command and never prints or stores the token.
+    """
+    requested_name = str(name or "").strip() or DEVICE_ROUTE_DEFAULT
+    wake_heard, asked = _strip_ebo_wake_word(question)
+    measured_at = datetime.now(timezone.utc).isoformat()
+    base = {
+        "ok": PHINARY_REST,
+        "route": "/ebo/ask",
+        "name": requested_name,
+        "ask": asked,
+        "wake_word": EBO_WAKE_WORD,
+        "wake_word_heard": wake_heard,
+        "hardware_route_locked": True,
+        "physical_verification": "OWED: Tyree eyes and ears govern",
+        "measured_at_utc": measured_at,
+    }
+    if not os.environ.get("EBO_MCP_TOKEN", "").strip():
+        base["blocker"] = "EBO_MCP_TOKEN is not set"
+        base["robot_status"] = None
+        base["phi_state"] = None
+        base["phi_processed_state"] = None
+        return base
+
+    status_rpc = _mcp_rpc(
+        "tools/call", {"name": "robot_status", "arguments": {}},
+        timeout=timeout,
+    )
+    if not status_rpc.get("ok"):
+        base["blocker"] = status_rpc.get("error") or "robot_status failed"
+        base["robot_status"] = None
+        base["phi_state"] = None
+        base["phi_processed_state"] = None
+        return base
+
+    status_text = _mcp_text(status_rpc.get("result"))
+    parsed = _parse_status_text(status_text)
+    parsed["raw_text"] = status_text
+    battery_percent = parsed.get("battery_percent")
+    if isinstance(battery_percent, (int, float)):
+        battery_share = clamp(float(battery_percent) / 100.0)
+    else:
+        battery_share = 0.618034
+
+    autonomy = EboGoldenRatioAutonomy()
+    frame = autonomy.perceive(
+        ("ebo-ask|%s|%s|%s" % (requested_name, asked, status_text)).encode("utf-8"),
+        None,
+        battery_share,
+        0.618034,
+        place="home",
+    )
+    obstacle = frame.get("obstacle_harmony") or {}
+    phi_state = {
+        "ok": frame.get("ok"),
+        "state": frame.get("state"),
+        "frame_hash": frame.get("frame_hash"),
+        "state_hash": frame.get("state_hash"),
+        "phase_deg": frame.get("phase"),
+        "phase_rung": frame.get("phase_rung"),
+        "golden_angle_rung": frame.get("golden_angle_rung"),
+        "coherence": frame.get("coherence"),
+        "battery_share": frame.get("battery_share"),
+        "battery_percent": battery_percent,
+        "memory_weight": frame.get("memory_weight"),
+        "born_closure": frame.get("born_closure"),
+        "identity_phase_lock": frame.get("identity_phase_lock"),
+        "reflex_state": frame.get("reflex_state"),
+        "obstacle_state": obstacle.get("state"),
+        "obstacle_m": obstacle.get("obstacle_distance_m"),
+        "obstacle_safe": obstacle.get("safe"),
+        "loop": (frame.get("feedback") or {}).get("loop"),
+    }
+    base.update({
+        "ok": PHINARY_ON,
+        "blocker": None,
+        "robot_status": parsed,
+        "status_latency_ms": status_rpc.get("latency_ms"),
+        "state": phi_state["state"],
+        "phase_deg": phi_state["phase_deg"],
+        "coherence": phi_state["coherence"],
+        "identity_phase_lock": phi_state["identity_phase_lock"],
+        "phi_state": phi_state,
+        "phi_processed_state": phi_state,
+    })
+    return base
+
 
 def _bootstrap_home_places(ebo: EboGoldenRatioAutonomy) -> dict:
     ebo.remember_place("home", 0.0, 0.0, 0.938034,
@@ -2083,6 +2187,7 @@ def health_block(compact: bool = False) -> dict:
                 "device_health": inventory["device_health"],
             },
             "stage_2_wiring": {
+                "ask_route": "/ebo/ask",
                 "perception_ring": "PHINARY_ON",
                 "latest_state_coalescing": "PHINARY_ON",
                 "navigation_vector": "PHINARY_ON",
@@ -2141,6 +2246,7 @@ def health_block(compact: bool = False) -> dict:
         },
         "stage_1_inventory": inventory,
         "stage_2_wiring": {
+            "ask_route": {"route": "/ebo/ask", "wake_word": EBO_WAKE_WORD, "reads": "robot_status", "state": PHINARY_ON},
             "perception_ring": {"capacity": 144, "copied_bytes": "frame_bytes x frames", "state": PHINARY_ON},
             "latest_state_coalescing": {"state": PHINARY_ON},
             "navigation_vector": {

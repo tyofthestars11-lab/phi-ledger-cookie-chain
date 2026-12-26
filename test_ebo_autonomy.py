@@ -15,6 +15,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -91,6 +92,65 @@ class EboAutonomyTests(unittest.TestCase):
         self.assertTrue(opened["sent"])
         self.assertEqual(called["count"], 1)
         self.assertEqual(opened["gate"]["state"], "EXACT_YES_ACCEPTED_ONE_MOVEMENT")
+
+    def test_ask_phi_state_reads_robot_status_and_processes_phi(self):
+        fake_status = (
+            "Battery: 88% (charging via USB-C)\n"
+            "Device task: idle\n"
+            "IP address: 10.0.0.221\n"
+            "RSSI): -40 dBm\n"
+            "People currently detected: 1\n"
+            "Pets currently detected: 0\n"
+            "Screen brightness: 80\n"
+            "Current volume: 80"
+        )
+        fake_rpc = {
+            "ok": True,
+            "latency_ms": 12.5,
+            "result": {"content": [{"type": "text", "text": fake_status}]},
+        }
+        with mock.patch.dict(os.environ, {"EBO_MCP_TOKEN": "test-token"}, clear=False):
+            with mock.patch.object(ebo, "_mcp_rpc", return_value=fake_rpc) as rpc:
+                out = ebo.ask_phi_state(
+                    name="EBO-Air-2-Plus",
+                    question="Hey Ebo, what is your phi-processed state?",
+                )
+        rpc.assert_called_once()
+        self.assertEqual(rpc.call_args[0][0], "tools/call")
+        self.assertEqual(rpc.call_args[0][1]["name"], "robot_status")
+        self.assertEqual(out["ok"], "PHINARY_ON")
+        self.assertEqual(out["name"], "EBO-Air-2-Plus")
+        self.assertTrue(out["wake_word_heard"])
+        self.assertEqual(out["ask"], "what is your phi-processed state?")
+        self.assertEqual(out["robot_status"]["battery_percent"], 88)
+        self.assertEqual(out["robot_status"]["ip_address"], "10.0.0.221")
+        self.assertEqual(out["phi_state"]["ok"], "PHINARY_ON")
+        self.assertEqual(out["phi_state"]["identity_phase_lock"], "PHINARY_ON")
+        self.assertEqual(out["phi_state"]["obstacle_state"], "OBSTACLE_NOT_MEASURED")
+        self.assertEqual(out["phi_state"]["battery_share"], 0.88)
+        self.assertEqual(out["phi_processed_state"], out["phi_state"])
+        self.assertEqual(out["route"], "/ebo/ask")
+        self.assertNotIn("test-token", json.dumps(out))
+
+    def test_ask_phi_state_without_token_is_held(self):
+        with mock.patch.dict(os.environ, {"EBO_MCP_TOKEN": ""}, clear=False):
+            out = ebo.ask_phi_state(name="EBO-Air-2-Plus")
+        self.assertEqual(out["ok"], "PHINARY_REST")
+        self.assertEqual(out["blocker"], "EBO_MCP_TOKEN is not set")
+        self.assertIsNone(out["phi_state"])
+        self.assertEqual(out["route"], "/ebo/ask")
+
+    def test_ask_route_and_wake_word_are_wired(self):
+        relay = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertIn('_path == "/ebo/ask"', relay)
+        self.assertIn("phi_ebo_autonomy.ask_phi_state", relay)
+        health = ebo.health_block(compact=True)
+        self.assertEqual(health["stage_2_wiring"]["ask_route"], "/ebo/ask")
+        self.assertEqual(ebo.ask_phi_state.__doc__.split("\n")[0],
+                         "Ask EBO for its phi-processed state by name.")
+        for name in ("hey-ebo-phithon.py", "hey-ebo.py"):
+            text = (HERE / "workspace" / name).read_text(encoding="utf-8")
+            self.assertRegex(text.lower(), r"hey\s+ebo")
 
     def test_movement_loop_is_wired_to_autonomy_gate(self):
         loop = (HERE / "workspace" / "ebo-phi-roam.py").read_text(encoding="utf-8")
