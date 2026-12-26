@@ -2333,6 +2333,12 @@ EYE_ANIMATIONS = {
         "motion": "eye waveform follows voice expression share (0.618034) and listening rest (0.381966)",
         "frames": 34, "phase_step_deg": _round(GOLDEN_ANGLE),
     },
+    "diamond": {
+        "label": "diamond eyes", "eye_shape": "diamond", "eye_open": 0.928034,
+        "pupil_scale": 0.618034, "blink_rate": 0.236068, "glow": 0.928034,
+        "motion": "golden diamond lattice spins in both eyes with selectable color",
+        "frames": 34, "phase_step_deg": _round(GOLDEN_ANGLE),
+    },
     "happy": {
         "label": "happy eyes", "eye_shape": "smile_arc", "eye_open": 0.763932,
         "pupil_scale": 0.618034, "blink_rate": 0.381966, "glow": 0.854102,
@@ -2358,14 +2364,80 @@ EYE_ANIMATIONS = {
         "phase_step_deg": _round(GOLDEN_ANGLE),
     },
 }
+EYE_COLOR_PALETTES = {
+    "gold": {"hex": "#ffd36e", "rgb": [255, 211, 110]},
+    "amber": {"hex": "#ffb347", "rgb": [255, 179, 71]},
+    "cyan": {"hex": "#7fe3ff", "rgb": [127, 227, 255]},
+    "blue": {"hex": "#5b8cff", "rgb": [91, 140, 255]},
+    "violet": {"hex": "#b78cff", "rgb": [183, 140, 255]},
+    "emerald": {"hex": "#5cffb0", "rgb": [92, 255, 176]},
+    "green": {"hex": "#7dff7a", "rgb": [125, 255, 122]},
+    "rose": {"hex": "#ff8fb3", "rgb": [255, 143, 179]},
+    "pink": {"hex": "#ff7ad9", "rgb": [255, 122, 217]},
+    "red": {"hex": "#ff5c5c", "rgb": [255, 92, 92]},
+    "white": {"hex": "#fff8ea", "rgb": [255, 248, 234]},
+    "rainbow": {"hex": "#ffd36e", "rgb": [255, 211, 110], "rainbow": True},
+}
+EYE_COLOR_ALIASES = {
+    "golden": "gold", "yellow": "gold", "orange": "amber", "teal": "cyan",
+    "purple": "violet", "magenta": "pink", "silver": "white",
+    "aqua": "cyan", "lime": "green",
+}
 _EYE_ANIMATION_LOCK = threading.RLock()
 _EYE_ANIMATION_STATE = {
-    "state": "idle", "since": time.time(), "history": [],
+    "state": "idle", "color": "gold", "color2": "cyan",
+    "since": time.time(), "history": [],
 }
 
 
 def _eye_animation_key(name):
     return str(name or "idle").strip().lower().replace("-", "_").replace(" ", "_")
+
+
+def _normalize_eye_color(value, default=None):
+    raw = str(value or "").strip().lower()
+    if not raw:
+        return default
+    raw = EYE_COLOR_ALIASES.get(raw, raw)
+    if raw in EYE_COLOR_PALETTES:
+        return raw
+    if raw.startswith("#"):
+        body = raw[1:]
+    else:
+        body = raw
+    if len(body) == 6 and all(ch in "0123456789abcdef" for ch in body):
+        return "#" + body
+    if len(body) == 3 and all(ch in "0123456789abcdef" for ch in body):
+        return "#" + "".join(ch * 2 for ch in body)
+    return default
+
+
+def _eye_color_info(value, default="gold"):
+    key = _normalize_eye_color(value, default) or default
+    if key in EYE_COLOR_PALETTES:
+        item = dict(EYE_COLOR_PALETTES[key])
+        item["name"] = key
+        return item
+    hex_value = "#" + key.lstrip("#")
+    rgb = [int(hex_value[i:i + 2], 16) for i in (1, 3, 5)]
+    return {"name": hex_value, "hex": hex_value, "rgb": rgb}
+
+
+def _eye_color_pair(color=None, color2=None):
+    primary = _eye_color_info(color, "gold")
+    secondary = _eye_color_info(color2, "cyan")
+    return {"primary": primary, "secondary": secondary}
+
+
+def _eye_diamond_vertices(cx, cy, radius, angle_deg):
+    points = []
+    for index in range(4):
+        angle = math.radians(angle_deg + index * 90.0)
+        points.append([
+            _round(cx + radius * math.cos(angle)),
+            _round(cy + radius * math.sin(angle)),
+        ])
+    return points
 
 
 def eye_animation_catalog():
@@ -2375,6 +2447,9 @@ def eye_animation_catalog():
         "lane": LANE,
         "states": {key: dict(value) for key, value in EYE_ANIMATIONS.items()},
         "state_order": list(EYE_ANIMATIONS.keys()),
+        "colors": {key: dict(value) for key, value in EYE_COLOR_PALETTES.items()},
+        "color_order": list(EYE_COLOR_PALETTES.keys()),
+        "self_control": True,
         "golden_ratio_processing": {
             "law": "phi^2 = phi + 1",
             "golden_angle_deg": _round(GOLDEN_ANGLE),
@@ -2393,11 +2468,14 @@ def eye_animation_catalog():
     }
 
 
-def eye_animation_frame(name="idle", frame=0):
+def eye_animation_frame(name="idle", frame=0, color=None, color2=None):
     key = _eye_animation_key(name)
     if key not in EYE_ANIMATIONS:
         key = "idle"
     cfg = EYE_ANIMATIONS[key]
+    palette = _eye_color_pair(color, color2)
+    primary = palette["primary"]
+    secondary = palette["secondary"]
     frame_i = max(0, int(frame or 0))
     phase = (frame_i * GOLDEN_ANGLE) % 360.0
     pulse = 0.5 + 0.5 * math.sin(math.radians(phase))
@@ -2411,6 +2489,14 @@ def eye_animation_frame(name="idle", frame=0):
     if key == "blink" and frame_i >= 1:
         left_open = 0.08
         right_open = 0.08
+    diamond_radius = 0.618034 * openness * (0.618034 + 0.381966 * pulse)
+    left_y = 0.618034 * math.cos(math.radians(phase)) * 0.25
+    left_center_x = -0.42 + sway * 0.2
+    right_center_x = 0.42 - sway * 0.2
+    left_diamond = _eye_diamond_vertices(
+        left_center_x, left_y, diamond_radius, phase)
+    right_diamond = _eye_diamond_vertices(
+        right_center_x, left_y, diamond_radius, phase)
     eye = {
         "shape": cfg["eye_shape"],
         "open": _round(openness),
@@ -2418,9 +2504,14 @@ def eye_animation_frame(name="idle", frame=0):
         "x": _round(sway),
         "y": _round(0.618034 * math.cos(math.radians(phase))),
         "glow": _round(cfg["glow"]),
+        "color": primary["name"],
+        "color_hex": primary["hex"],
+        "outline_hex": secondary["hex"],
+        "rgb": list(primary["rgb"]),
     }
-    left_eye = dict(eye, open=_round(left_open))
-    right_eye = dict(eye, open=_round(right_open), x=_round(-sway))
+    left_eye = dict(eye, open=_round(left_open), diamond_vertices=left_diamond)
+    right_eye = dict(eye, open=_round(right_open), x=_round(-sway),
+                     diamond_vertices=right_diamond)
     result = {
         "ok": PHINARY_ON,
         "name": NAME,
@@ -2432,6 +2523,13 @@ def eye_animation_frame(name="idle", frame=0):
         "golden_angle_deg": _round(GOLDEN_ANGLE),
         "golden_angle_rung": _round(rung(GOLDEN_ANGLE)),
         "pulse": _round(pulse),
+        "color": primary["name"],
+        "color_hex": primary["hex"],
+        "color_rgb": list(primary["rgb"]),
+        "color2": secondary["name"],
+        "color2_hex": secondary["hex"],
+        "palette": palette,
+        "diamond_radius": _round(diamond_radius),
         "left_eye": left_eye,
         "right_eye": right_eye,
         "eyes": {"left": left_eye, "right": right_eye},
@@ -2439,7 +2537,9 @@ def eye_animation_frame(name="idle", frame=0):
         "expression_share": EXPRESSION_SHARE,
         "listening_share": LISTENING_SHARE,
         "born_closure": BORN_CLOSURE,
-        "frame_hash": sha8(json.dumps([key, frame_i, left_eye, right_eye], sort_keys=True)),
+        "frame_hash": sha8(json.dumps([
+            key, frame_i, primary["hex"], secondary["hex"],
+            left_eye, right_eye], sort_keys=True)),
         "physical_apply": {
             "state": "UNAVAILABLE_IN_MCP",
             "tool": None,
@@ -2451,8 +2551,8 @@ def eye_animation_frame(name="idle", frame=0):
     return result
 
 
-def set_eye_animation(name="idle", frame=0):
-    key = _eye_animation_key(name)
+def set_eye_animation(name="idle", frame=0, color=None, color2=None):
+    key = _eye_animation_key(name or "idle")
     if key not in EYE_ANIMATIONS:
         return {
             "ok": PHINARY_REST,
@@ -2460,14 +2560,40 @@ def set_eye_animation(name="idle", frame=0):
             "requested": key,
             "available_states": list(EYE_ANIMATIONS.keys()),
         }
+    raw_color = str(color or "").strip()
+    norm_color = _normalize_eye_color(raw_color) if raw_color else None
+    if raw_color and not norm_color:
+        return {
+            "ok": PHINARY_REST,
+            "error": "unknown eye color",
+            "requested": raw_color,
+            "available_colors": list(EYE_COLOR_PALETTES.keys()),
+        }
+    raw_color2 = str(color2 or "").strip()
+    norm_color2 = _normalize_eye_color(raw_color2) if raw_color2 else None
+    if raw_color2 and not norm_color2:
+        return {
+            "ok": PHINARY_REST,
+            "error": "unknown second eye color",
+            "requested": raw_color2,
+            "available_colors": list(EYE_COLOR_PALETTES.keys()),
+        }
     with _EYE_ANIMATION_LOCK:
         previous = _EYE_ANIMATION_STATE.get("state")
+        chosen_color = norm_color or _EYE_ANIMATION_STATE.get("color") or "gold"
+        chosen_color2 = norm_color2 or _EYE_ANIMATION_STATE.get("color2") or "cyan"
         _EYE_ANIMATION_STATE["state"] = key
+        _EYE_ANIMATION_STATE["color"] = chosen_color
+        _EYE_ANIMATION_STATE["color2"] = chosen_color2
         _EYE_ANIMATION_STATE["since"] = time.time()
         history = _EYE_ANIMATION_STATE.setdefault("history", [])
-        history.append({"state": key, "at": _EYE_ANIMATION_STATE["since"], "previous": previous})
+        history.append({
+            "state": key, "color": chosen_color, "color2": chosen_color2,
+            "at": _EYE_ANIMATION_STATE["since"], "previous": previous,
+        })
         del history[:-24]
-        out = eye_animation_frame(key, frame=frame)
+        out = eye_animation_frame(
+            key, frame=frame, color=chosen_color, color2=chosen_color2)
         out["changed"] = True
         out["previous_state"] = previous
         out["state_since"] = _EYE_ANIMATION_STATE["since"]
@@ -2475,12 +2601,16 @@ def set_eye_animation(name="idle", frame=0):
     return out
 
 
-def current_eye_animation(frame=0):
+def current_eye_animation(frame=0, color=None, color2=None):
     with _EYE_ANIMATION_LOCK:
         key = _EYE_ANIMATION_STATE.get("state") or "idle"
+        state_color = _EYE_ANIMATION_STATE.get("color") or "gold"
+        state_color2 = _EYE_ANIMATION_STATE.get("color2") or "cyan"
         since = _EYE_ANIMATION_STATE.get("since")
         history = [dict(item) for item in _EYE_ANIMATION_STATE.get("history", [])[-8:]]
-    out = eye_animation_frame(key, frame=frame)
+    out = eye_animation_frame(
+        key, frame=frame,
+        color=color or state_color, color2=color2 or state_color2)
     out["state_since"] = since
     out["history"] = history
     return out

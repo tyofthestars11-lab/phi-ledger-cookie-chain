@@ -11272,6 +11272,7 @@ def _ebo_fallback_spoken(ask_result):
 def _ebo_clean_spoken(text):
     text = re.sub(r"```.*?```", " ", str(text or ""), flags=re.S)
     text = re.sub(r"[*_#`>]+", "", text)
+    text = re.sub(r"[^\x00-\x7F]+", " ", text)
     text = " ".join(text.split())
     parts = [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
     text = " ".join(parts[:2]).strip()
@@ -11327,6 +11328,69 @@ _EBO_FREE_TALK_LOCK = threading.Lock()
 _EBO_FREE_TALK_HISTORY = []
 
 
+def _ebo_parse_eye_choice(text, question=""):
+    source = str(text or "")
+    states = list(phi_ebo_autonomy.EYE_ANIMATIONS.keys())
+    colors = list(phi_ebo_autonomy.EYE_COLOR_PALETTES.keys())
+    state = ""
+    color = ""
+    color2 = ""
+    eye_tag_pattern = r"[\[\(][^\]\)]*\beyes?\b[^\]\)]*[\]\)]"
+    simple_tag_pattern = r"\[\s*([a-zA-Z_]+)\s*[:,]?\s*(#[0-9a-fA-F]{6}|[a-zA-Z]+)?\s*\]"
+    match = re.search(eye_tag_pattern, source, re.I)
+    if match:
+        tag = match.group(0)
+        state_match = re.search(r"eyes?\s*[:=]\s*([a-zA-Z_][a-zA-Z0-9_-]*)", tag, re.I)
+        if state_match:
+            state = state_match.group(1).strip().lower().replace("-", "_")
+        color_match = re.search(r"colou?r\s*[:=]\s*(#[0-9a-fA-F]{6}|[a-zA-Z]+)", tag, re.I)
+        if color_match:
+            color = color_match.group(1).strip()
+        color2_match = re.search(r"colou?r2\s*[:=]\s*(#[0-9a-fA-F]{6}|[a-zA-Z]+)", tag, re.I)
+        if color2_match:
+            color2 = color2_match.group(1).strip()
+    simple = re.search(simple_tag_pattern, source, re.I)
+    if simple:
+        first = simple.group(1).strip().lower().replace("-", "_")
+        second = (simple.group(2) or "").strip()
+        if not state and first in states:
+            state = first
+        if not state and first in phi_ebo_autonomy.EYE_COLOR_PALETTES:
+            color = first
+        if not color and second:
+            if phi_ebo_autonomy._normalize_eye_color(second):
+                color = second
+    low = (str(question or "") + " " + source).lower()
+    if not state:
+        for candidate in states:
+            if re.search(r"\b" + re.escape(candidate) + r"\b", low):
+                state = candidate
+                break
+    if not state:
+        state = "diamond" if "diamond" in low else ("thinking" if "?" in str(question or "") else "speaking")
+    if state not in states:
+        state = "diamond" if "diamond" in low else "speaking"
+    if not color:
+        for candidate in colors:
+            if re.search(r"\b" + re.escape(candidate) + r"\b", low):
+                color = candidate
+                break
+    if not color and "golden" in low:
+        color = "gold"
+    if not color:
+        color = "gold"
+    norm_color = phi_ebo_autonomy._normalize_eye_color(color) or "gold"
+    norm_color2 = phi_ebo_autonomy._normalize_eye_color(color2) if color2 else None
+    if not norm_color2:
+        norm_color2 = "cyan" if norm_color != "cyan" else "amber"
+    cleaned = re.sub(eye_tag_pattern, "", source, flags=re.I)
+    cleaned = re.sub(simple_tag_pattern, "", cleaned, flags=re.I)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned, {
+        "state": state, "color": norm_color, "color2": norm_color2,
+    }
+
+
 def ebo_free_talk(question="", name="", timeout=55.0):
     """Free talk through the local Relay model and Golden Ratio processing."""
     question = " ".join(str(question or "").split())
@@ -11348,9 +11412,12 @@ def ebo_free_talk(question="", name="", timeout=55.0):
         "%s: %s" % (item.get("role", "?"), item.get("text", ""))
         for item in history if item.get("text"))
     reply = ""
+    raw_reply = ""
     model_error = None
     if _ebo_ask_ok(ask_result):
         try:
+            eye_states = ", ".join(phi_ebo_autonomy.EYE_ANIMATIONS.keys())
+            eye_colors = ", ".join(phi_ebo_autonomy.EYE_COLOR_PALETTES.keys())
             prompt = (
                 "Tyree's free talk message to Ebo: %s\n"
                 "Answer Tyree's message directly. Talk like Ebo Air 2 Plus, "
@@ -11363,6 +11430,10 @@ def ebo_free_talk(question="", name="", timeout=55.0):
                 "charging %s, obstacle %s, identity phase lock %s. "
                 "Do not repeat these numbers otherwise. Do not claim a movement "
                 "or action happened unless the robot status shows it. "
+                "You may choose your own eye animation and colors for this moment. "
+                "Allowed eye states: %s. Allowed eye colors: %s. "
+                "At the very end add one tag like [eyes:diamond color:gold] or "
+                "[eyes:thinking color:cyan]. "
                 "Never mention ChatGPT, OpenAI, or cloud services.\n%s"
             ) % (
                 question,
@@ -11371,6 +11442,7 @@ def ebo_free_talk(question="", name="", timeout=55.0):
                 str(phi.get("obstacle_state") or "obstacle not measured")
                     .replace("_", " ").lower(),
                 phi.get("identity_phase_lock"),
+                eye_states, eye_colors,
                 ("Recent free talk:\n" + history_lines + "\n") if history_lines else "")
             body = {
                 "model": FREE_TALK_MODEL,
@@ -11396,13 +11468,31 @@ def ebo_free_talk(question="", name="", timeout=55.0):
                 payload = json.loads(resp.read().decode("utf-8", "replace") or "{}")
             if payload.get("error"):
                 raise RuntimeError(str(payload.get("error")))
-            reply = _ebo_clean_spoken(payload.get("response") or "")
+            raw_reply = str(payload.get("response") or "")
         except Exception as exc:
             model_error = "%s: %s" % (type(exc).__name__, str(exc)[:160])
     used_fallback = False
-    if not reply:
+    if raw_reply:
+        cleaned_reply, eye_choice = _ebo_parse_eye_choice(raw_reply, question)
+        reply = _ebo_clean_spoken(cleaned_reply or raw_reply)
+    else:
+        cleaned_reply, eye_choice = _ebo_parse_eye_choice(fallback, question)
         reply = fallback
         used_fallback = True
+    self_eye = phi_ebo_autonomy.set_eye_animation(
+        eye_choice["state"], 0,
+        color=eye_choice["color"], color2=eye_choice["color2"])
+    self_animation = {
+        "state": self_eye.get("state"),
+        "color": self_eye.get("color"),
+        "color_hex": self_eye.get("color_hex"),
+        "color2": self_eye.get("color2"),
+        "color2_hex": self_eye.get("color2_hex"),
+        "frame": self_eye.get("frame"),
+        "controlled_by": "ebo_free_talk_model",
+        "selected_by_self": True,
+        "physical_apply": self_eye.get("physical_apply"),
+    }
     with _EBO_FREE_TALK_LOCK:
         _EBO_FREE_TALK_HISTORY.append({"role": "user", "text": question,
                                        "at": time.time()})
@@ -11439,6 +11529,8 @@ def ebo_free_talk(question="", name="", timeout=55.0):
         },
         "phi_state": phi,
         "robot_status": status,
+        "self_animation": self_animation,
+        "eye_animation": self_eye,
         "animations": animation_sequence,
         "animation_sequence": [
             phi_ebo_autonomy.eye_animation_frame(anim, 0)
@@ -11450,13 +11542,20 @@ def ebo_free_talk(question="", name="", timeout=55.0):
     }
 
 
-def ebo_eye_route_response(state="", frame=0):
+def ebo_eye_route_response(state="", frame=0, color="", color2=""):
     try:
         frame_i = max(0, int(frame or 0))
     except (TypeError, ValueError):
         frame_i = 0
     if str(state or "").strip():
-        return phi_ebo_autonomy.set_eye_animation(state, frame=frame_i)
+        return phi_ebo_autonomy.set_eye_animation(
+            state, frame=frame_i, color=color or None, color2=color2 or None)
+    if color or color2:
+        current = phi_ebo_autonomy.current_eye_animation(frame=frame_i)
+        return phi_ebo_autonomy.set_eye_animation(
+            current.get("state") or "idle", frame=frame_i,
+            color=color or current.get("color"),
+            color2=color2 or current.get("color2"))
     return phi_ebo_autonomy.current_eye_animation(frame=frame_i)
 
 
@@ -12827,7 +12926,7 @@ class Handler(BaseHTTPRequestHandler):
             question = (query.get("question") or query.get("text")
                         or query.get("q") or [tail] or [""])[0]
             out = ebo_free_talk(question=question, name=name)
-            out["eye_animation"] = phi_ebo_autonomy.current_eye_animation()
+            out.setdefault("eye_animation", phi_ebo_autonomy.current_eye_animation())
             self._json(200, out)
             return
         if _path == "/ebo/eyes" or _path.startswith("/ebo/eyes/"):
@@ -12838,7 +12937,9 @@ class Handler(BaseHTTPRequestHandler):
             state = (query.get("state") or query.get("animation")
                      or [tail] or [""])[0]
             frame = (query.get("frame") or ["0"])[0]
-            self._json(200, ebo_eye_route_response(state, frame))
+            color = (query.get("color") or query.get("colour") or [""])[0]
+            color2 = (query.get("color2") or query.get("colour2") or [""])[0]
+            self._json(200, ebo_eye_route_response(state, frame, color, color2))
             return
         if (_path == "/ebo/ask" or _path.startswith("/ebo/ask/")
                 or _path == "/ebo/voice" or _path.startswith("/ebo/voice/")):
@@ -13414,7 +13515,7 @@ class Handler(BaseHTTPRequestHandler):
                                or query.get("q") or [""])[0])
             name = str(body.get("name") or (query.get("name") or [""])[0])
             out = ebo_free_talk(question=question, name=name)
-            out["eye_animation"] = phi_ebo_autonomy.current_eye_animation()
+            out.setdefault("eye_animation", phi_ebo_autonomy.current_eye_animation())
             self._json(200, out)
             return
         if _post_path.startswith("/ebo/eyes"):
@@ -13432,7 +13533,11 @@ class Handler(BaseHTTPRequestHandler):
                         or (query.get("state") or query.get("animation")
                             or [""])[0])
             frame = body.get("frame", (query.get("frame") or ["0"])[0])
-            self._json(200, ebo_eye_route_response(state, frame))
+            color = str(body.get("color") or body.get("colour")
+                        or (query.get("color") or query.get("colour") or [""])[0])
+            color2 = str(body.get("color2") or body.get("colour2")
+                         or (query.get("color2") or query.get("colour2") or [""])[0])
+            self._json(200, ebo_eye_route_response(state, frame, color, color2))
             return
         if (_post_path.startswith("/ebo/ask") or _post_path.startswith("/ebo/voice")):
             from urllib.parse import parse_qs, unquote, urlparse

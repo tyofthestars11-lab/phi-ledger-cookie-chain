@@ -3127,7 +3127,20 @@
     "live_check": true,
     "first_call_elapsed_s": 45.0,
     "warm_call_elapsed_s": 7.3,
-    "measured_at_utc": "2026-12-26T19:53:16Z"
+    "measured_at_utc": "2026-12-26T20:09:46Z",
+    "self_animation_control": {
+      "supported": true,
+      "live_state": "diamond",
+      "live_color": "pink",
+      "live_color_hex": "#ff7ad9",
+      "voice_commands": [
+        "Ebo diamond eyes",
+        "Ebo eyes thinking gold",
+        "Ebo eyes listening"
+      ],
+      "model_tag_format": "[eyes:diamond color:gold]",
+      "tag_stripped_from_spoken_text": true
+    }
   },
   "ebo_eye_animations": {
     "ok": "PHINARY_ON",
@@ -3137,6 +3150,7 @@
       "listening",
       "thinking",
       "speaking",
+      "diamond",
       "happy",
       "wink",
       "blink",
@@ -3153,9 +3167,51 @@
       "changed": true
     },
     "physical_route": "UNAVAILABLE_IN_MCP",
-    "physical_reason": "EBO MCP tools/list has no eye or screen animation tool; software frame only until a real robot eye route exists.",
+    "physical_reason": "EBO MCP tools/list has no eye or screen animation tool; the GIF and local frames are ready, but real robot eyes need an available eye route.",
     "hardware_route_locked": true,
-    "physical_verification": "OWED: Tyree eyes verify robot eye animation when an eye route exists",
-    "measured_at_utc": "2026-12-26T19:53:16Z"
+    "physical_verification": "OWED: Tyree eyes verify real robot eye animation when an eye route exists",
+    "measured_at_utc": "2026-12-26T20:09:46Z",
+    "colors": [
+      "gold",
+      "amber",
+      "cyan",
+      "blue",
+      "violet",
+      "emerald",
+      "green",
+      "rose",
+      "pink",
+      "red",
+      "white",
+      "rainbow"
+    ],
+    "self_control": true,
+    "diamond_live_check": {
+      "ok": "PHINARY_ON",
+      "state": "diamond",
+      "color": "gold",
+      "color_hex": "#ffd36e",
+      "color2": "cyan",
+      "shape": "diamond",
+      "left_vertices": 4,
+      "right_vertices": 4,
+      "physical_route": "UNAVAILABLE_IN_MCP"
+    },
+    "self_control_live_check": {
+      "ok": "PHINARY_ON",
+      "state": "diamond",
+      "color": "pink",
+      "color_hex": "#ff7ad9",
+      "color2": "cyan",
+      "selected_by_self": true,
+      "controlled_by": "ebo_free_talk_model"
+    },
+    "diamond_gif_asset": "workspace/ebo-diamond-eyes.gif",
+    "diamond_gif_home_asset": "C:/Users/tyoft/workspace/ebo-diamond-eyes.gif",
+    "diamond_gif_frames": 21,
+    "diamond_gif_size": [
+      512,
+      512
+    ]
   }
 }

@@ -221,6 +221,42 @@ class EboAutonomyTests(unittest.TestCase):
             self.assertIn("eye_animation_from_text", text)
             self.assertNotIn("I do not know that command", text)
 
+    def test_diamond_eyes_colors_and_self_control_are_wired(self):
+        catalog = ebo.eye_animation_catalog()
+        self.assertIn("diamond", catalog["states"])
+        self.assertEqual(catalog["states"]["diamond"]["eye_shape"], "diamond")
+        self.assertTrue(catalog["self_control"])
+        for color in ("gold", "cyan", "violet", "pink", "emerald", "rainbow"):
+            self.assertIn(color, catalog["colors"])
+        frame = ebo.eye_animation_frame("diamond", frame=3, color="gold", color2="cyan")
+        self.assertEqual(frame["state"], "diamond")
+        self.assertEqual(frame["color"], "gold")
+        self.assertEqual(frame["color_hex"], "#ffd36e")
+        self.assertEqual(frame["color2"], "cyan")
+        self.assertEqual(frame["left_eye"]["shape"], "diamond")
+        self.assertEqual(len(frame["left_eye"]["diamond_vertices"]), 4)
+        self.assertEqual(len(frame["right_eye"]["diamond_vertices"]), 4)
+        changed = ebo.set_eye_animation("diamond", frame=1, color="pink", color2="violet")
+        self.assertEqual(changed["state"], "diamond")
+        self.assertEqual(changed["color"], "pink")
+        self.assertEqual(changed["color2"], "violet")
+        self.assertEqual(ebo.current_eye_animation()["color"], "pink")
+        bad_color = ebo.set_eye_animation("diamond", color="notacolor")
+        self.assertEqual(bad_color["ok"], ebo.PHINARY_REST)
+        relay = (HERE / "relay.py").read_text(encoding="utf-8")
+        self.assertIn("def _ebo_parse_eye_choice", relay)
+        self.assertIn('"self_animation": self_animation', relay)
+        self.assertIn("[eyes:diamond color:gold]", relay)
+        self.assertIn('color="", color2=""', relay)
+        for name in ("hey-ebo.py", "hey-ebo-phithon.py"):
+            text = (HERE / "workspace" / name).read_text(encoding="utf-8")
+            self.assertIn('"diamond"', text)
+            self.assertIn("eye_color_from_text", text)
+            self.assertIn("EYE_ANIMATION_SELF", text)
+        flash = (HERE / "workspace" / "ebo-phi-flash-buffy.py").read_text(encoding="utf-8")
+        self.assertIn("def diamond_spinning_eyes", flash)
+        self.assertIn("--diamond-eyes", flash)
+
     def test_relay_compose_passes_ebo_token_from_host_env(self):
         compose = (HERE / "ultima_astra_stack" / "docker-compose.yml").read_text(
             encoding="utf-8")

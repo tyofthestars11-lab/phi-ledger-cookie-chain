@@ -80,7 +80,7 @@ GRAMMAR = (
     "phi omni", "phi voice", "phi speak", "phi status", "golden angle",
     "golden ratio", "take a photo", "photo", "picture", "look", "see",
     "camera", "status", "battery", "charge", "charge yourself", "how are you",
-    "spin", "galaxy", "eyes", "dance", "home", "dock", "recharge", "follow",
+    "spin", "galaxy", "eyes", "diamond", "gold", "cyan", "pink", "dance", "home", "dock", "recharge", "follow",
     "come here", "come to me", "stop", "rest", "stay", "quiet", "[unk]",
 )
 AWAKE_SECONDS = 15.0
@@ -168,8 +168,17 @@ def ask_ebo_phi_state(question):
 
 
 EYE_ANIMATION_STATES = (
-    "idle", "listening", "thinking", "speaking", "happy", "wink", "blink", "surprised",
+    "idle", "listening", "thinking", "speaking", "diamond",
+    "happy", "wink", "blink", "surprised",
 )
+EYE_COLOR_WORDS = {
+    "gold": "gold", "golden": "gold", "yellow": "gold", "amber": "amber",
+    "orange": "amber", "cyan": "cyan", "teal": "cyan", "aqua": "cyan",
+    "blue": "blue", "violet": "violet", "purple": "violet",
+    "emerald": "emerald", "green": "emerald", "lime": "green",
+    "rose": "rose", "pink": "pink", "magenta": "pink", "red": "red",
+    "white": "white", "silver": "white", "rainbow": "rainbow",
+}
 
 
 def _relay_get(path, params, timeout=60):
@@ -178,24 +187,41 @@ def _relay_get(path, params, timeout=60):
         return json.loads(response.read().decode("utf-8", "replace"))
 
 
-def set_eye_animation(state):
+def set_eye_animation(state, color=None):
+    params = {"name": EBO_ASK_NAME, "state": state}
+    if color:
+        params["color"] = color
     try:
-        out = _relay_get("/ebo/eyes", {"name": EBO_ASK_NAME, "state": state})
+        out = _relay_get("/ebo/eyes", params)
         physical = (out.get("physical_apply") or {}).get("state")
-        print("EYE_ANIMATION", state, out.get("ok"), "physical", physical, flush=True)
+        print("EYE_ANIMATION", state, "color", out.get("color"),
+              out.get("ok"), "physical", physical, flush=True)
         return out
     except Exception as error:
         print("EYE_ANIMATION_ERROR", state, str(error)[:120], flush=True)
         return {}
 
 
+def eye_color_from_text(text):
+    low = " " + str(text or "").lower().strip() + " "
+    for word in re.findall(r"[a-z]+", low):
+        if word in EYE_COLOR_WORDS:
+            return EYE_COLOR_WORDS[word]
+    return ""
+
+
 def eye_animation_from_text(text):
     low = " " + str(text or "").lower().strip() + " "
-    if not re.search(r"\b(eye|eyes|look|animation)\b", low):
+    has_eye_phrase = bool(re.search(r"\b(eye|eyes|look|animation)\b", low)) or "diamond" in low
+    if not has_eye_phrase:
         return ""
     for state in EYE_ANIMATION_STATES:
         if re.search(r"\b" + state + r"\b", low):
             return state
+    if "diamond" in low:
+        return "diamond"
+    if eye_color_from_text(low):
+        return "diamond"
     if re.search(r"\b(rest|calm|sleep)\b", low):
         return "idle"
     return ""
@@ -217,10 +243,18 @@ def speak_free_talk(question):
     print("FREE_TALK", out.get("ok"), out.get("name"), out.get("blocker"), flush=True)
     spoken = (out.get("spoken") or out.get("reply") or "").strip()
     if out.get("ok") in (phi_ebo_autonomy.PHINARY_ON, True) and spoken:
-        set_eye_animation("speaking")
+        self_anim = out.get("self_animation") or {}
+        self_state = str(self_anim.get("state") or "").strip()
+        self_color = str(self_anim.get("color") or "").strip()
+        if self_state:
+            set_eye_animation(self_state, self_color or None)
+            print("EYE_ANIMATION_SELF", self_state, self_color, flush=True)
+        else:
+            set_eye_animation("speaking")
         print("SPEAK_FREE_TALK", spoken, "target robot", flush=True)
         speak(spoken)
-        set_eye_animation("listening")
+        if not self_state:
+            set_eye_animation("listening")
         return True
     print("SPEAK_FREE_TALK_BLOCKED", out.get("blocker"), flush=True)
     speak("Ebo free talk is blocked. "
@@ -326,9 +360,11 @@ def command_lane(text):
     words = text.lower().strip()
     print(f"COMMAND {words}", flush=True)
     eye_state = eye_animation_from_text(words)
+    eye_color = eye_color_from_text(words)
     if eye_state:
-        set_eye_animation(eye_state)
-        speak("Ebo eye animation " + eye_state + ".")
+        set_eye_animation(eye_state, eye_color or None)
+        label = eye_state + (" " + eye_color if eye_color else "")
+        speak("Ebo eye animation " + label + ".")
         return
     if any(
         word in words
