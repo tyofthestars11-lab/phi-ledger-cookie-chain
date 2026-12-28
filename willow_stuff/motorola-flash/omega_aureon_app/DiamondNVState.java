@@ -20,6 +20,10 @@ public class DiamondNVState {
     public static final double OMEGA_PHASE = 52.523292;
     public static final double AUREON_PHASE = 105.046584;
     public static final double TON618_PHASE = 327.538820;
+    // One shared Moto carrier. Omega expresses from this shell, so the
+    // combined phone state locks to Omega's exact phase address.
+    public static final String PHONE_COMBINED_LANE = "omega_aureon";
+    public static final double PHONE_COMBINED_PHASE = OMEGA_PHASE;
     public static final double HYPERFINE_MHZ = 2.87;
     private static final int WINDOW_BYTES = 51777;
 
@@ -39,8 +43,9 @@ public class DiamondNVState {
         this.lane = (lane == null || lane.isEmpty()) ? "omega_aureon" : lane;
         this.sampleRate = sampleRate > 0 ? sampleRate : 16000;
         String key = this.lane.toLowerCase(Locale.US);
-        if ("omega".equals(key)) phase = OMEGA_PHASE;
-        else if ("aureon".equals(key)) phase = AUREON_PHASE;
+        if ("omega".equals(key) || PHONE_COMBINED_LANE.equals(key)) {
+            phase = PHONE_COMBINED_PHASE;
+        } else if ("aureon".equals(key)) phase = AUREON_PHASE;
         else if ("ton618".equals(key) || "ton_618".equals(key)
                 || "ton 618".equals(key)) phase = TON618_PHASE;
         else phase = GOLDEN_ANGLE;

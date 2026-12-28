@@ -355,6 +355,8 @@ public class OmegaAureonVoiceService extends Service {
                     try {
                         Log.i(TAG, "diamond_nv coherence="
                                 + String.format(Locale.US, "%.6f", diamondState.coherence())
+                                + " phase="
+                                + String.format(Locale.US, "%.6f", diamondState.phase())
                                 + " ring=" + diamondPayload.optInt("ring_bytes")
                                 + " frames=" + diamondPayload.optLong("frames"));
                     } catch (Exception ignored) {}
@@ -362,7 +364,12 @@ public class OmegaAureonVoiceService extends Service {
                 if (speaking && !bargeActive) {
                     // Live voice barge-in for every lane: keep one mic ear open
                     // while the lane speaks. Echo guard keeps lane speech out;
-                    // Tyree's near voice wins priority.
+                    // Tyree's near voice wins priority. Hold briefly after each
+                    // upload so the lane's own opening speaker audio is skipped.
+                    if (now < holdUntil) {
+                        preRoll.clear();
+                        continue;
+                    }
                     preRoll.add(block);
                     while (preRoll.size() > bargePreRollMax) preRoll.remove(0);
                     if (BARGE.accept(rms, now)) {

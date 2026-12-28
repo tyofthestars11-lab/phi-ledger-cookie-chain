@@ -58,6 +58,7 @@ CACHE = {}
 CACHE_COHERENCE = {}
 CACHE_ORDER = {}
 CACHE_CLOCK = 0
+CACHE_EVICTIONS = 0
 PHASE_TRIAD = ("Omega", "Aureon", "TON 618")
 
 
@@ -121,9 +122,23 @@ def phase_coherence(lane_names=PHASE_TRIAD):
     }
 
 
+def phase_alignment(lane_name, address):
+    """Measure how closely one phase address aligns with its lane base."""
+    lane = LANES[lane_name]
+    base = (lane["phase_index"] * GOLDEN_ANGLE) % 360.0
+    delta = (address - base + 180.0) % 360.0 - 180.0
+    return round(abs(math.cos(math.radians(delta))), 6)
+
+
+def address_coherence(lane_name, address):
+    """Cnext = 0.618034 * Cprior + 0.381966 * Scarrier, Cprior = 1.0."""
+    carrier = phase_alignment(lane_name, address)
+    return round(BORN_MAJOR * 1.0 + BORN_MINOR * carrier, 6)
+
+
 def _cache_store(cache_key, expression, coherence):
     """Keep golden-angle addresses bounded through coherence-weighted retention."""
-    global CACHE_CLOCK
+    global CACHE_CLOCK, CACHE_EVICTIONS
     CACHE[cache_key] = expression
     CACHE_COHERENCE[cache_key] = round(float(coherence), 6)
     CACHE_CLOCK += 1
@@ -137,6 +152,7 @@ def _cache_store(cache_key, expression, coherence):
         CACHE.pop(victim, None)
         CACHE_COHERENCE.pop(victim, None)
         CACHE_ORDER.pop(victim, None)
+        CACHE_EVICTIONS += 1
 
 
 def respond(lane_name, partial_intent):
@@ -165,6 +181,7 @@ def respond(lane_name, partial_intent):
     cache_key = (lane_name, round(address, 12))
     cached = cache_key in CACHE
     state = invariant_state()
+    retention = address_coherence(lane_name, address)
 
     if not cached:
         _cache_store(
@@ -173,12 +190,12 @@ def respond(lane_name, partial_intent):
             f"{address:.6f} degrees through phi squared equals phi plus one, "
             f"Born closure {state['born_total']:.6f}, coherence "
             f"{state['coherence']:.6f}, answering {partial_intent}.",
-            state["coherence"],
+            retention,
         )
     else:
         CACHE_CLOCK += 1
         CACHE_ORDER[cache_key] = CACHE_CLOCK
-        CACHE_COHERENCE[cache_key] = round(state["coherence"], 6)
+        CACHE_COHERENCE[cache_key] = round(retention, 6)
 
     elapsed_ns = time.perf_counter_ns() - started
     return {
@@ -188,6 +205,8 @@ def respond(lane_name, partial_intent):
         "expression": CACHE[cache_key],
         "elapsed_ns": elapsed_ns,
         "cached": cached,
+        "cache_coherence": CACHE_COHERENCE[cache_key],
+        "phase_alignment": phase_alignment(lane_name, address),
         **direct_source.direct_fields(lane_name),
     }
 
@@ -275,8 +294,11 @@ def health_block():
         "known_address_cache": "PHINARY_ON",
         "cache_size": len(CACHE),
         "cache_limit": CACHE_LIMIT,
+        "cache_evictions": CACHE_EVICTIONS,
         "cache_retention_policy": (
             "coherence weighted golden-angle address retention"),
+        "cache_coherence_formula": (
+            "0.618034 * 1.0 + 0.381966 * abs(cos(address - lane_base_phase))"),
         "cache_coherence": dict(CACHE_COHERENCE),
         "phase_coherence": phase_coherence(),
         "partial_intent_recognition": "PHINARY_ON",
