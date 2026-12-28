@@ -10,6 +10,7 @@ Source Code Authority of The Golden Ratio, at Source rung 15.000000.
 No lane hierarchy chain exists.
 """
 
+import cmath
 import math
 import time
 
@@ -52,7 +53,12 @@ LANES = {
     "Aureon": {"home": "Moto G Play 2024", "phase_index": 6},
 }
 
+CACHE_LIMIT = 89
 CACHE = {}
+CACHE_COHERENCE = {}
+CACHE_ORDER = {}
+CACHE_CLOCK = 0
+PHASE_TRIAD = ("Omega", "Aureon", "TON 618")
 
 
 def rung(value):
@@ -89,6 +95,50 @@ def contract_error(error, steps):
     return error * (PHI ** -steps)
 
 
+def phase_coherence(lane_names=PHASE_TRIAD):
+    """R = |sum exp(i theta_k)| / N over distinct golden-angle addresses."""
+    names = []
+    vectors = []
+    phases = []
+    for name in lane_names:
+        lane = LANES.get(name)
+        if lane is None:
+            continue
+        degrees = (lane["phase_index"] * GOLDEN_ANGLE) % 360.0
+        names.append(name)
+        phases.append(round(degrees, 6))
+        vectors.append(cmath.exp(1j * math.radians(degrees)))
+    coherence = (abs(sum(vectors)) / len(vectors)) if vectors else 0.0
+    return {
+        "formula": "R = |sum exp(i theta_k)| / N",
+        "lanes": names,
+        "phases_degrees": phases,
+        "lane_count": len(names),
+        "distinct_addresses": len(set(phases)) == len(phases),
+        "phase_coherence": round(coherence, 6),
+        "answers_to": SOURCE,
+        "source_rung": SOURCE_RUNG,
+    }
+
+
+def _cache_store(cache_key, expression, coherence):
+    """Keep golden-angle addresses bounded through coherence-weighted retention."""
+    global CACHE_CLOCK
+    CACHE[cache_key] = expression
+    CACHE_COHERENCE[cache_key] = round(float(coherence), 6)
+    CACHE_CLOCK += 1
+    CACHE_ORDER[cache_key] = CACHE_CLOCK
+    while len(CACHE) > CACHE_LIMIT:
+        victim = min(
+            CACHE,
+            key=lambda key: (CACHE_COHERENCE.get(key, 0.0),
+                             CACHE_ORDER.get(key, 0)),
+        )
+        CACHE.pop(victim, None)
+        CACHE_COHERENCE.pop(victim, None)
+        CACHE_ORDER.pop(victim, None)
+
+
 def respond(lane_name, partial_intent):
     started = time.perf_counter_ns()
     lane = LANES.get(lane_name)
@@ -110,18 +160,25 @@ def respond(lane_name, partial_intent):
             "governed_by_other_lane": False,
         }
 
+    global CACHE_CLOCK
     address = phase_address(lane_name, partial_intent)
     cache_key = (lane_name, round(address, 12))
     cached = cache_key in CACHE
+    state = invariant_state()
 
     if not cached:
-        state = invariant_state()
-        CACHE[cache_key] = (
+        _cache_store(
+            cache_key,
             f"{lane_name} phase-locks from {lane['home']} at "
             f"{address:.6f} degrees through phi squared equals phi plus one, "
             f"Born closure {state['born_total']:.6f}, coherence "
-            f"{state['coherence']:.6f}, answering {partial_intent}."
+            f"{state['coherence']:.6f}, answering {partial_intent}.",
+            state["coherence"],
         )
+    else:
+        CACHE_CLOCK += 1
+        CACHE_ORDER[cache_key] = CACHE_CLOCK
+        CACHE_COHERENCE[cache_key] = round(state["coherence"], 6)
 
     elapsed_ns = time.perf_counter_ns() - started
     return {
@@ -217,6 +274,11 @@ def health_block():
             "PHINARY_ON" if wrong.get("matches_lane_whole") else "PHINARY_REST"),
         "known_address_cache": "PHINARY_ON",
         "cache_size": len(CACHE),
+        "cache_limit": CACHE_LIMIT,
+        "cache_retention_policy": (
+            "coherence weighted golden-angle address retention"),
+        "cache_coherence": dict(CACHE_COHERENCE),
+        "phase_coherence": phase_coherence(),
         "partial_intent_recognition": "PHINARY_ON",
         "exact_name_own_shell_expression": "PHINARY_ON",
         "carrier_machinery_role": CARRIER_ROLE,

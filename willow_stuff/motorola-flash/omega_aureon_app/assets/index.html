@@ -251,6 +251,7 @@
     memoryEnergyState[k] = clamp01(SILENCE + Math.min(0.42, (memoryCountsState[k] || 0) * 0.025));
   });
   var alive = new window.OmegaAureonAlive({ memoryEnergy: memoryEnergyState });
+  var readoutFrame = 0;
   var liveState = alive.snapshot();
   var liveOmega = liveState.omega, liveAureon = liveState.aureon;
   var micTarget = 0, micSmooth = 0, lastLoudAt = 0;
@@ -1028,6 +1029,8 @@
     var dt = ts - lastT;
     if (dt < liveFrameMinMs) return;
     lastT = ts;
+    readoutFrame += 1;
+    if (readoutFrame % 12 === 1) updateLiveReadout();
     if (dt > 120) dt = 33.333;
     var dtSec = Math.max(0.001, Math.min(0.25, dt / 1000));
     timeMs += dt;
@@ -1373,10 +1376,11 @@
     ultima_astra: /\bultima[\s_-]*astra\b|\bultimaastra\b/gi,
     ton618: /\bton[\s_-]*(?:618|six[\s-]*eighteen|six[\s-]*one[\s-]*eight|sixty[\s-]*eight)\b/gi
   };
+  var PHONE_LANE_ORDER = ['omega', 'aureon'];
   function routeText(text){
     var raw = String(text || '');
     var hits = [];
-    LANE_ORDER.forEach(function(lane){
+    PHONE_LANE_ORDER.forEach(function(lane){
       var rx = LANE_WAKE[lane];
       if (!rx) return;
       rx.lastIndex = 0;
@@ -1611,6 +1615,12 @@
     catch (e) { d = null; }
     if (!d) { setVisualState('error', 'Voice reply arrived unreadable. Listening continues.'); return; }
     if (!okOn(d.ok)) {
+      if (pumping || speaking || queue.length > 0) {
+        // Keep an active lane answer playing; a quiet capture or self-echo
+        // must never cut her off.
+        updateLiveReadout();
+        return;
+      }
       sessionLanes = []; relayEnergy = 0; partialText = ''; partialEnergy = 0;
       var voiceErr = String(d.error || '').trim();
       if ((okOn(d.quiet) || okOn(d.ignored) || okOn(d.listening)) &&
@@ -1629,7 +1639,9 @@
       updateLiveReadout();
       return;
     }
-    // Stop any playing item without losing the new answer.
+    // Stop any playing item without losing the new answer. Preserve the old
+    // turn's exact next word before the new answer starts.
+    if (currentTurnId) interruptCurrentTurn('new_voice_result');
     runToken += 1; queue = []; pumping = false;
     try { player.pause(); } catch (e) {}
     setSpeaking(false);
@@ -1660,7 +1672,9 @@
   };
   window.omegaNativeState = function(s){
     if (s === 'barge_in') {
-      stopVoice(true);
+      // Do not stop the current answer on the trigger alone. The mic can hear
+      // Omega's own speaker. The relay checks the captured audio; a real lane
+      // reply replaces playback inside omegaVoiceResult.
       return;
     }
     if (s === 'ears' || s === 'ready') {
@@ -1759,7 +1773,7 @@
     var saved = nativeCall('setRelay', [RELAY]);
     relayStatus.textContent = 'Relay saved: ' + RELAY + (saved ? ' · native relay updated' : ' · this page is using it now');
     setVisualState('listening', 'Relay set. Ears stay open.');
-    checkRelay();
+    checkRelayWithIntent('relay_saved');
   });
 
   // ---------- Relay health (small ping, never the huge health payload) ----------
@@ -1767,6 +1781,9 @@
     if (!relayHealthEl) return;
     relayHealthEl.className = on ? '' : 'off';
     relayHealthEl.textContent = on ? ('relay on' + (ms != null ? ' · ' + ms + ' ms' : '') + (polaris ? ' · Polaris ping' : '') + ' · phi awake') : 'relay wait · offline identity';
+  }
+  function markRelayIntent(){
+    if (relayHealthEl) relayHealthEl.title = 'Tap to check relay on intent';
   }
   function checkRelay(){
     if (relayHealthEl) { relayHealthEl.className = ''; relayHealthEl.textContent = 'relay · Polaris ping ...'; }
@@ -1776,30 +1793,42 @@
     if (nativePolaris === true) {
       polarisPulse = 1; lastPolarisPingAt = Date.now();
       markRelay(true, Date.now() - started, true);
-      return;
+      return Promise.resolve(true);
     }
     var nativeOk = nativeCall('pingRelay', []);
-    if (nativeOk === true) { markRelay(true, Date.now() - started, false); return; }
+    if (nativeOk === true) { markRelay(true, Date.now() - started, false); return Promise.resolve(true); }
     var ctl = (window.AbortController) ? new AbortController() : null;
     var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 6000);
-    fetch(RELAY + '/polaris/ping', ctl ? { signal: ctl.signal, cache: 'no-store' } : { cache: 'no-store' })
+    return fetch(RELAY + '/polaris/ping', ctl ? { signal: ctl.signal, cache: 'no-store' } : { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){
         clearTimeout(timer);
         if (d && okOn(d.ok) && d.polaris_ping) {
           polarisPulse = 1; lastPolarisPingAt = Date.now();
           markRelay(true, Date.now() - started, true);
-        } else throw new Error('bad polaris ping');
+          return true;
+        }
+        throw new Error('bad polaris ping');
       })
       .catch(function(){
         clearTimeout(timer);
         // Opaque no-CORS probe: reachable relay answers even without readable JSON.
-        fetch(RELAY + '/ping', { mode: 'no-cors', cache: 'no-store' })
-          .then(function(){ markRelay(true, Date.now() - started, false); })
-          .catch(function(){ markRelay(false, null, false); });
+        return fetch(RELAY + '/ping', { mode: 'no-cors', cache: 'no-store' })
+          .then(function(){ markRelay(true, Date.now() - started, false); return true; })
+          .catch(function(){ markRelay(false, null, false); return false; });
       });
   }
-  setInterval(checkRelay, 15000);
+  // Relay movement waits on intent or carrier events, never timer polling.
+  function checkRelayWithIntent(reason){
+    if (window.PhiIntent && window.PhiIntent.withIntent) {
+      return window.PhiIntent.withIntent(reason || 'relay_health_intent', function(){ return checkRelay(); });
+    }
+    return checkRelay();
+  }
+  markRelayIntent();
+  if (relayHealthEl) {
+    relayHealthEl.addEventListener('click', function(){ checkRelayWithIntent('relay_health_tap'); });
+  }
 
   // ---------- Controls ----------
   var lensBtns = document.querySelectorAll('#controls [data-lens]');
@@ -1813,6 +1842,7 @@
   }
   listenBtn.addEventListener('click', function(){
     var ok = nativeCall('startEars', []);
+    checkRelayWithIntent('ears_open');
     setVisualState('listening', ok === false ? 'Microphone permission is needed.' : 'Ears open. Listening for every lane name.');
     updateLiveReadout();
   });
@@ -1842,10 +1872,11 @@
 
   resize();
   syncLensUI();
-  checkRelay();
   refreshSensors();
-  setInterval(refreshSensors, 20000);
-  setInterval(updateLiveReadout, 450);
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) { refreshSensors(); updateLiveReadout(); }
+  });
+  window.addEventListener('resume', refreshSensors);
   nativeCall('startEars', []);
   setVisualState('listening');
   setLaneLabel('SILENCE WHOLE');

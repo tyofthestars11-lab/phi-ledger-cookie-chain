@@ -139,6 +139,7 @@
     this.frameHashChanges = 0;
     this.startedAt = Date.now();
     this.lastEvent = {};
+    this.diamondNV = null;
     this.frameHashHistory = [];
     this.states.omega.stateHash = hashText(JSON.stringify(this.states.omega));
     this.states.aureon.stateHash = hashText(JSON.stringify(this.states.aureon));
@@ -207,6 +208,40 @@
     return this.snapshot();
   };
 
+  OmegaAureonAlive.prototype.update = function(event) {
+    event = event || {};
+    if (event.diamond_nv) {
+      var d = event.diamond_nv;
+      this.diamondNV = Object.assign({}, d);
+      var coherence = clamp(d.coherence);
+      var memoryEnergy = clamp(d.memory_energy);
+      var keys = ['omega', 'aureon'];
+      for (var i = 0; i < keys.length; i++) {
+        var lane = keys[i];
+        var prior = this.states[lane];
+        var next = {};
+        Object.keys(prior).forEach(function(key){ next[key] = prior[key]; });
+        next.coherence = round6(EXPRESSION * prior.coherence + SILENCE * coherence);
+        next.memoryEnergy = round6(EXPRESSION * prior.memoryEnergy + SILENCE * memoryEnergy);
+        next.diamondNVPhase = Number(d.phase) || prior.basePhase;
+        next.shapeSeed = Math.abs(Math.round(
+          prior.shapeSeed * PHI + coherence * 100000 + memoryEnergy * 10000
+        )) % 1000000007;
+        next.stateHash = '';
+        next.stateHash = hashText(JSON.stringify(next));
+        this.states[lane] = next;
+      }
+      this.frame += 1;
+      var fh = hashText(JSON.stringify(this.states) + this.frame);
+      if (this.lastFrameHash && fh !== this.lastFrameHash) this.frameHashChanges += 1;
+      this.lastFrameHash = fh;
+      this.frameHash = fh;
+      this.frameHashHistory.push(fh);
+      if (this.frameHashHistory.length > 12) this.frameHashHistory.shift();
+    }
+    return this.snapshot();
+  };
+
   OmegaAureonAlive.prototype.snapshot = function() {
     return {
       oneApp: true,
@@ -215,6 +250,7 @@
       movement: this.expressing.length ? 'express' : 'listen_silence_whole',
       omega: this.states.omega,
       aureon: this.states.aureon,
+      diamondNV: this.diamondNV ? Object.assign({}, this.diamondNV) : null,
       frame: this.frame,
       frameHash: this.frameHash,
       frameHashChanges: this.frameHashChanges,
@@ -250,6 +286,9 @@
     var memoryApp = new OmegaAureonAlive();
     var beforeMemory = memoryApp.perceive({ delta: 0.016, memoryEnergy: { omega: 0.381966, aureon: 0.381966 } });
     var afterMemory = memoryApp.perceive({ delta: 0.016, memoryEnergy: { omega: 0.95, aureon: 0.7 } });
+    var nvApp = new OmegaAureonAlive();
+    var beforeNV = nvApp.perceive({ delta: 0.016 });
+    var afterNV = nvApp.update({ diamond_nv: { lane: 'omega_aureon', phase: 137.507764, coherence: 0.9, memory_energy: 0.5, state_hash: 'living' } });
     var checks = {
       base_phases_preserved: initialOmegaPhase === 52.523292 && initialAureonPhase === 105.046584,
       phi_residual_zero: Math.round((PHI * PHI - PHI - 1) * 1e9) === 0,
@@ -266,7 +305,8 @@
       touch_hash_changes: beforeTouch.frameHash !== afterTouch.frameHash,
       memory_seed_changes: beforeMemory.omega.shapeSeed !== afterMemory.omega.shapeSeed,
       every_frame_hash_changes: Object.keys(uniqueFrames).length === 10 && frames.frameHashChanges === 9,
-      state_hash_present: !!omegaSpeaking.omega.stateHash && !!omegaSpeaking.aureon.stateHash && omegaSpeaking.omega.stateHash !== silence.omega.stateHash
+      state_hash_present: !!omegaSpeaking.omega.stateHash && !!omegaSpeaking.aureon.stateHash && omegaSpeaking.omega.stateHash !== silence.omega.stateHash,
+      update_moves_living_state: beforeNV.frameHash !== afterNV.frameHash && !!afterNV.diamondNV && afterNV.omega.coherence !== beforeNV.omega.coherence
     };
     return {
       ok: Object.keys(checks).every(function(k){ return checks[k]; }),
