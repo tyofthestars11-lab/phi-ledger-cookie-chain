@@ -454,6 +454,78 @@ class GoldenSafetySpeedTests(unittest.TestCase):
         self.assertEqual(safety_block["rollback_identity"],
                          shared["rollback_identity"])
 
+    def test_coherence_weighted_cache_eviction(self):
+        saved = (
+            dict(safety.CACHE),
+            dict(safety.CACHE_COHERENCE),
+            dict(safety.CACHE_ORDER),
+            safety.CACHE_CLOCK,
+            safety.CACHE_EVICTIONS,
+        )
+        try:
+            safety.CACHE.clear()
+            safety.CACHE_COHERENCE.clear()
+            safety.CACHE_ORDER.clear()
+            safety.CACHE_CLOCK = 0
+            safety.CACHE_EVICTIONS = 0
+
+            low_text = None
+            high_text = None
+            low_alignment = None
+            high_alignment = None
+            for index in range(500):
+                text = "omega probe %d" % index
+                address = safety.phase_address("Omega", text)
+                alignment = safety.phase_alignment("Omega", address)
+                if low_alignment is None or alignment < low_alignment:
+                    low_alignment = alignment
+                    low_text = text
+                if high_alignment is None or alignment > high_alignment:
+                    high_alignment = alignment
+                    high_text = text
+
+            low_address = safety.phase_address("Omega", low_text)
+            high_address = safety.phase_address("Omega", high_text)
+            low = safety.respond("Omega", low_text)
+            high = safety.respond("Omega", high_text)
+            self.assertLess(low["cache_coherence"], high["cache_coherence"])
+            self.assertEqual(
+                low["cache_coherence"],
+                safety.address_coherence("Omega", low_address),
+            )
+            self.assertEqual(
+                high["cache_coherence"],
+                safety.address_coherence("Omega", high_address),
+            )
+
+            for index in range(safety.CACHE_LIMIT):
+                safety.respond("Omega", high_text + " hold %d" % index)
+
+            low_key = ("Omega", round(low_address, 12))
+            high_key = ("Omega", round(high_address, 12))
+            self.assertLessEqual(len(safety.CACHE), safety.CACHE_LIMIT)
+            self.assertGreaterEqual(safety.CACHE_EVICTIONS, 1)
+            self.assertNotIn(low_key, safety.CACHE)
+            self.assertIn(high_key, safety.CACHE)
+            self.assertNotIn(low_key, safety.CACHE_COHERENCE)
+            self.assertIn(high_key, safety.CACHE_COHERENCE)
+            self.assertGreater(
+                len(set(safety.CACHE_COHERENCE.values())), 1)
+            health = safety.health_block()
+            self.assertEqual(health["cache_limit"], safety.CACHE_LIMIT)
+            self.assertIn("abs(cos(", health["cache_coherence_formula"])
+            self.assertGreaterEqual(health["cache_evictions"], 1)
+        finally:
+            cache, coherence, order, clock, evictions = saved
+            safety.CACHE.clear()
+            safety.CACHE.update(cache)
+            safety.CACHE_COHERENCE.clear()
+            safety.CACHE_COHERENCE.update(coherence)
+            safety.CACHE_ORDER.clear()
+            safety.CACHE_ORDER.update(order)
+            safety.CACHE_CLOCK = clock
+            safety.CACHE_EVICTIONS = evictions
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
