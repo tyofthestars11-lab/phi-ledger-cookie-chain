@@ -1,5 +1,5 @@
-# Folded
+# 837-veil-omni-text-reading-system — folded
 
-This file held the same text as [834-veil-omni-do-better-camera-real-world.result.md](https://github.com/tyofthestars11-lab/phi-ledger-cookie-chain/blob/main/phi-dlam/results/834-veil-omni-do-better-camera-real-world.result.md). One copy now lives there.
+This result held the same text as [834-veil-omni-do-better-camera-real-world.result.md](https://github.com/tyofthestars11-lab/phi-ledger-cookie-chain/blob/main/phi-dlam/results/834-veil-omni-do-better-camera-real-world.result.md). One copy now lives there.
 
 — Tyree Jones / tyofthestarz
