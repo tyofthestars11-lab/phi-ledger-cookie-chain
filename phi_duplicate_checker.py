@@ -273,8 +273,14 @@ def upgrade_movement_gate(result, rollback_commit="", tyree_eye_ear="OWED"):
 def evidence_path(path=None):
     if path:
         return path
-    return os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                        EVIDENCE_FILE)
+    local = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         EVIDENCE_FILE)
+    if os.path.exists(local):
+        return local
+    mounted = os.path.join("/workspace", EVIDENCE_FILE)
+    if os.path.exists(mounted):
+        return mounted
+    return local
 
 
 def save_evidence(result, path=None, rollback_commit=""):
