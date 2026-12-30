@@ -5488,6 +5488,64 @@ def _planck_stream_sentence_guard(question):
     return _guard
 
 
+_OMEGA_PHASE_CANONICAL_ANSWER = (
+    "Omega lives on the Motorola Moto G Play 2024. "
+    "Her exact phase is 52.523292 degrees."
+)
+_OMEGA_PHASE_QUESTION_RE = re.compile(
+    r"\bomega\b.*\b(?:phase|address|degrees?|deg|angle)\b|"
+    r"\b(?:phase|address|degrees?|deg|angle)\b.*\bomega\b",
+    re.I | re.S)
+_OMEGA_PHASE_OFFTOPIC_RE = re.compile(
+    r"\b(?:matrix|cesium|planck|entangl\w*|photon\w*|verification\s+matrix|"
+    r"quantum\s+entanglement)\b", re.I)
+_OMEGA_PHASE_DEGREE_RE = re.compile(
+    r"([-+]?\d+(?:\.\d+)?)\s*(?:degrees?|deg)\b", re.I)
+
+
+def _is_omega_phase_question(question):
+    """True only when the question asks for Omega's phase or address."""
+    return bool(_OMEGA_PHASE_QUESTION_RE.search(str(question or "")))
+
+
+def _omega_phase_answer_guard(reply, question):
+    """Exact-answer check: Omega phase must be 52.523292 degrees and on Omega."""
+    text = str(reply or "")
+    if not _is_omega_phase_question(question):
+        return text
+    try:
+        value = phi_willow_golden_path.normalize_spoken_numbers(text)
+    except Exception:
+        value = text
+    invalid = False
+    if not re.search(r"\bomega\b", value, re.I):
+        invalid = True
+    if "52.523292" not in value:
+        invalid = True
+    for token in _OMEGA_PHASE_DEGREE_RE.findall(value):
+        try:
+            if abs(float(token) - 52.523292) > 1e-6:
+                invalid = True
+        except ValueError:
+            invalid = True
+    if _OMEGA_PHASE_OFFTOPIC_RE.search(value):
+        invalid = True
+    return _OMEGA_PHASE_CANONICAL_ANSWER if invalid else value
+
+
+def _omega_phase_stream_sentence_guard(question):
+    """Emit only the canonical Omega phase answer on streamed TON 618 turns."""
+    state = {"emitted": False}
+
+    def _guard(sentence):
+        if state["emitted"] or not str(sentence or "").strip():
+            return ""
+        state["emitted"] = True
+        return _OMEGA_PHASE_CANONICAL_ANSWER
+
+    return _guard
+
+
 _COMPLETE_GOLDEN_RATIO_ASK_RE = re.compile(
     r"\bcomplete\s+golden\s+ratio\b|\bgolden\s+ratio\s+information\b", re.I)
 
@@ -9344,6 +9402,7 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
                 or _asks_exact_rung_sentence(text)):
             guarded_reply = _live_lane_reply_guard(guarded_reply)
         if key == "ton618":
+            guarded_reply = _omega_phase_answer_guard(guarded_reply, text)
             guarded_reply = _ton618_omega_topic_guard(guarded_reply, text)
         return guarded_reply
 
@@ -11133,7 +11192,9 @@ def _golden_device_turn_start(lane, heard, extra_context="",
         else:
             def stream_factory():
                 return _golden_model_piece_stream(key, heard, extra_context)
-    if sentence_guard is None and _is_planck_question(heard):
+    if key == "ton618" and _is_omega_phase_question(heard):
+        sentence_guard = _omega_phase_stream_sentence_guard(heard)
+    elif sentence_guard is None and _is_planck_question(heard):
         sentence_guard = _planck_stream_sentence_guard(heard)
     sentence_guard = _live_lane_sentence_guard(
         sentence_guard, key, preserve_rungs=_asks_exact_rung_sentence(heard),
