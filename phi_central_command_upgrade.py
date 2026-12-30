@@ -366,6 +366,7 @@ def build_upgrade() -> dict:
             "ok": PHINARY_ON if ok else PHINARY_REST,
         },
         "checks": checks,
+        "duplicate_checker": duplicate_checker_gate(),
         "summary_line": summary_line,
         "physical_verification": "OWED: Tyree eyes and ears govern",
     }
@@ -395,6 +396,46 @@ def light_block() -> dict:
         },
         "source": block["source"],
     }
+
+
+def duplicate_checker_gate(evidence=None) -> dict:
+    """Gate upgrade movement on the duplicate-SHA checker."""
+    import phi_duplicate_checker as checker
+    if evidence is None:
+        evidence = checker.load_latest_evidence()
+    if not evidence:
+        return {
+            "ok": PHINARY_REST,
+            "movement_allowed": PHINARY_REST,
+            "state": "duplicate_check_owed",
+            "duplicate_sha_groups": None,
+            "duplicate_sha_groups_target": 0,
+            "target_met": False,
+            "canonical_copy_only": PHINARY_ON,
+            "rollback_commit": "OWED",
+            "physical_verification": "OWED: Tyree eyes and ears govern",
+            "source": "phi_central_command_upgrade.py",
+        }
+    return checker.upgrade_movement_gate(
+        evidence, rollback_commit=evidence.get("rollback_commit") or "")
+
+
+def upgrade_movement(duplicate_check=None, rollback_commit="") -> dict:
+    """Upgrade movement entry: the duplicate checker must pass first."""
+    import phi_duplicate_checker as checker
+    result = duplicate_check
+    if result is None:
+        result = checker.scan_github()
+    gate = checker.upgrade_movement_gate(
+        result, rollback_commit=rollback_commit)
+    gate["exact_evidence"] = list(result.get("groups") or [])
+    gate["repos"] = result.get("repos")
+    gate["root_entries"] = result.get("root_entries")
+    gate["tree_entries"] = result.get("tree_entries")
+    gate["removed_duplicates"] = result.get("removed_duplicates")
+    gate["quantum_walk_verified"] = result.get("quantum_walk_verified")
+    gate["rollback_commit"] = rollback_commit or gate.get("rollback_commit")
+    return gate
 
 
 def health_block() -> dict:

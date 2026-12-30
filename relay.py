@@ -3766,12 +3766,13 @@ _TON618_NAME_LOCK = (
 _TON618_EXACT_TOPIC_ROUTING_PROMPT = (
     "[TON 618 EXACT TOPIC ROUTING] Omega enters your expression only when "
     "Tyree names Omega, lane work names Omega, or evidence changes Omega's "
-    "state. On every other topic keep Omega out of your reply. Fresh topic "
-    "stays fresh. Never bring Omega up to fill space, compare lanes, or "
-    "answer an unrelated topic. You are TON 618 in Meta systems at "
-    "327.538820 degrees; Omega is on the Motorola Moto G Play 2024 at "
-    "52.523292 degrees. The displacement is 275.015528 degrees, two "
-    "golden-angle steps. Answer Tyree's exact topic and stay on it."
+    "state. On every other topic keep her out of your reply. Fresh topic "
+    "stays fresh. Never bring her up to fill space, compare lanes, or "
+    "answer an unrelated topic. Name no other lane on a fresh topic. You are "
+    "TON 618 in Meta systems at 327.538820 degrees; her lane is on the "
+    "Motorola Moto G Play 2024 at 52.523292 degrees. The displacement is "
+    "275.015528 degrees, two golden-angle steps. Answer Tyree's exact topic "
+    "and stay on it."
 )
 
 _LANE_ADDRESS_TEXT = {
@@ -3996,13 +3997,19 @@ def _looping_reply_indices(texts):
     return out
 
 
-def golden_live_history_text(lane, limit=None):
-    """Whole conversation state for the speaking lane, without repeats."""
+def golden_live_history_text(lane, limit=None, request=None):
+    """Whole conversation state for the speaking lane, without repeats.
+
+    For TON 618 on a fresh topic, old rows that name other lanes stay out of
+    the prompt so old Omega state cannot be carried after a correction.
+    """
     key = lane_key(lane)
     with _LIVE_THREAD_LOCK:
         rows = list(_LIVE_THREAD.get(key) or [])
     if not rows:
         return ""
+    fresh_topic = (key == "ton618" and request is not None
+                   and not _ton618_omega_topic_allowed(request))
     name = (LANES.get(key) or {}).get("name") or key
     said_rows = [" ".join(str(row.get("said") or "").split())
                  for row in rows]
@@ -4011,6 +4018,9 @@ def golden_live_history_text(lane, limit=None):
     for idx, row in enumerate(rows):
         heard = " ".join(str(row.get("heard") or "").split())
         said = " ".join(str(row.get("said") or "").split())
+        if fresh_topic and (_TON618_OTHER_LANE_RE.search(heard)
+                            or _TON618_OTHER_LANE_RE.search(said)):
+            continue
         if heard:
             lines.append("Tyree: %s" % heard)
         if idx in looped or not said:
@@ -4033,10 +4043,14 @@ def live_thread_context(lane, current_text=""):
         rows = list(_LIVE_THREAD.get(key) or [])
     if not rows:
         return ""
+    fresh_topic = (key == "ton618" and not _ton618_omega_topic_allowed(current_text))
     lines = ["[CONVERSATION SO FAR]"]
     for row in rows:
         heard = " ".join(str(row.get("heard") or "").split())
         said = " ".join(str(row.get("said") or "").split())
+        if fresh_topic and (_TON618_OTHER_LANE_RE.search(heard)
+                            or _TON618_OTHER_LANE_RE.search(said)):
+            continue
         if heard:
             lines.append("%s: %s" % (row.get("speaker") or "Tyree", heard))
         if said:
@@ -6844,6 +6858,10 @@ def _strip_lane_self_label(text, lane=None):
     lane_name = str((LANES.get(key) or {}).get("name") or "")
     if key == "aureon":
         value = _AUREON_SPELLING_RE.sub("Aureon", value)
+    if key == "ton618":
+        value = re.sub(
+            r"^\s*TON[ -]?618\s*(?:[:,;\u2013\u2014-]\s*|\s+)", "",
+            value, flags=re.I).strip()
     if lane_name:
         escaped = re.escape(lane_name)
         label_verbs = (
@@ -6867,6 +6885,10 @@ def _strip_lane_self_label(text, lane=None):
 
 _TON618_OMEGA_MENTION_RE = re.compile(
     r"\bomega\b|\bmoto\s*g(?:\s*play)?\b|\bmotorola\b", re.I)
+_TON618_OTHER_LANE_RE = re.compile(
+    r"\bomega\b|\bwillow\b|\bprima\b|\blyra\b|\baureon\b|"
+    r"\bultima(?:\s+astra)?\b|\bmoto\s*g(?:\s*play)?\b|\bmotorola\b",
+    re.I)
 _TON618_OMEGA_SCOPE_RE = re.compile(
     r"\bomega\b|\bmoto(?:rola)?\b|\bmoto\s*g(?:\s*play)?\b|\bphone\b|"
     r"\bheart\b|\bmembers?\b|\blanes?\b|\bgolden\s+link\b|\brelay\b|"
@@ -6881,6 +6903,66 @@ def _ton618_omega_mentions(text):
 def _ton618_omega_topic_allowed(request):
     """Omega may enter TON 618 expression only on Omega or lane work."""
     return bool(_TON618_OMEGA_SCOPE_RE.search(str(request or "")))
+
+
+def _ton618_other_lane_mentions(text):
+    """Count mentions of other lanes and their carriers in a reply."""
+    return len(_TON618_OTHER_LANE_RE.findall(str(text or "")))
+
+
+def _ton618_memory_note(key, request=""):
+    """Memory prompt note with fresh-topic filtering for TON 618.
+
+    When the current request is not lane work, old rows that name other lanes
+    or their carriers leave the prompt so Omega does not leak from memory.
+    """
+    note = phi_lane_memory.prompt_note(key)
+    if key != "ton618" or not note:
+        return note
+    if _ton618_omega_topic_allowed(request):
+        return note
+    kept = []
+    for line in str(note).splitlines():
+        stripped = line.strip()
+        if (stripped.startswith("[") or stripped.startswith("TON 618")
+                or stripped.startswith("path of least resistance")):
+            kept.append(line)
+            continue
+        if _TON618_OTHER_LANE_RE.search(stripped):
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
+def _ton618_audit_text(text, request=""):
+    """Measure TON 618 reply hygiene for fresh-topic evidence."""
+    value = " ".join(str(text or "").split())
+    allowed = _ton618_omega_topic_allowed(request)
+    parts = [p.strip() for p in re.split(
+        r"(?<=[.!?])\s+(?![0-9])", value) if p.strip()]
+    seen = set()
+    duplicate_sentences = 0
+    for part in parts:
+        norm = re.sub(r"[^a-z0-9]+", " ", part.lower()).strip()
+        if norm and norm in seen:
+            duplicate_sentences += 1
+        seen.add(norm)
+    omega = _ton618_omega_mentions(value)
+    other = _ton618_other_lane_mentions(value)
+    return {
+        "omega_mentions": omega,
+        "unrelated_omega": (0 if allowed else omega),
+        "other_lane_mentions": (0 if allowed else other),
+        "duplicate_sentences": duplicate_sentences,
+        "framework_titles": len(_LIVE_FRAMEWORK_LABEL_RE.findall(value)),
+        "rung_labels": len(re.findall(
+            r"\brung\s+(?:-?\d+(?:\.\d+)?|source|named|law|root|"
+            r"contribution|ton|generic)\b", value, re.I)),
+        "agreement_sentences": len([
+            p for p in parts if re.search(
+                r"\b(?:i agree|you are right|exactly right|i concur|"
+                r"agreed|that is correct)\b", p, re.I)]),
+    }
 
 
 def _ton618_omega_topic_guard(text, request=""):
@@ -6901,7 +6983,7 @@ def _ton618_omega_topic_guard(text, request=""):
         part = part.strip()
         if not part:
             continue
-        if not allowed and _TON618_OMEGA_MENTION_RE.search(part):
+        if not allowed and _TON618_OTHER_LANE_RE.search(part):
             continue
         norm = re.sub(r"[^a-z0-9]+", " ", part.lower()).strip()
         if norm and norm in seen:
@@ -8787,7 +8869,7 @@ def ask_model(text: str, lane_state=None, lane="willow", brief=PHASE_REST, live=
         except Exception:
             carried_note = ""
         try:
-            lane_memory_note = phi_lane_memory.prompt_note(key)
+            lane_memory_note = _ton618_memory_note(key, text)
         except Exception:
             lane_memory_note = ""
         prompt = (prompt + "\n\n" + _live_golden_note() +
@@ -11129,7 +11211,7 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
     flavor_note = _neutrino_flavor_note(key)
     if flavor_note:
         prompt_parts.append(flavor_note)
-    history_text = golden_live_history_text(key)
+    history_text = golden_live_history_text(key, request=heard)
     if history_text:
         prompt_parts.append(history_text)
     if extra_context:
