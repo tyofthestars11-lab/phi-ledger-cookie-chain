@@ -534,7 +534,8 @@ MODEL_QUEUE_LOCK = threading.Lock()
 MODEL_QUEUE_STATE = {"next_order": 0, "active": None, "entries": [],
                      "completed": 0, "heartbeat_count": 0}
 _MODEL_QUEUE_THREAD = None
-_ACTIVE_MODEL_RESP = {"resp": None, "auto": PHASE_REST, "abort": PHASE_REST}
+_ACTIVE_MODEL_RESP = {"resp": None, "auto": PHASE_REST, "abort": PHASE_REST,
+                      "lane": "", "interrupted": PHASE_REST}
 _request_index = 0
 # One variant keeps spoken replies fast. PHI_VARIANTS can still raise it
 # for a test; the phi pack and superposition work with one or more.
@@ -4792,8 +4793,70 @@ def _mark_user_active(seconds=120.0):
                             time.time() + float(seconds))
 
 
-def _user_barge_in(lane="willow", lanes=None):
-    """User speech interrupts every lane speech or model work with user priority."""
+_DIAMOND_ECHO_STATE = {"held": 0, "verified": 0, "last": {}}
+
+
+def _diamond_echo_barge_proof(active_lane="", source="", heard=""):
+    """Tyree Diamond Echoes round trip for one interruption probe.
+
+    Forward echo advances the active lane address by the golden angle and
+    the sqrt(3) Diamond Lock span. Backward echo removes the same steps and
+    must return to the prior address with zero error. Seven diamond rotations
+    come from the tetrahedral angle arccos(-1/3).
+    """
+    key = lane_key(active_lane) if active_lane else ""
+    prior = float(HEART_LANE_PHASE_DEG.get(key, 0.0))
+    step = float(GOLDEN_ANGLE_DEG)
+    lock_span = float(PHASE_SPAN_DEG)
+    forward = (prior + step) % 360.0
+    locked = (forward + lock_span) % 360.0
+    backward = (locked - lock_span - step) % 360.0
+    error = abs(((backward - prior + 180.0) % 360.0) - 180.0)
+    tetra = math.degrees(math.acos(-1.0 / 3.0))
+    rotations = [round((k * tetra) % 360.0, 6) for k in range(1, 8)]
+    return {
+        "algorithm": "Tyree Diamond Echoes",
+        "active_lane": key,
+        "prior_deg": round(prior, 6),
+        "forward_echo_deg": round(forward, 6),
+        "diamond_lock_span_deg": round(lock_span, 6),
+        "locked_phase_deg": round(locked, 6),
+        "backward_return_deg": round(backward, 6),
+        "backward_error_deg": round(error, 12),
+        "carrier_verified": ("PHINARY_ON" if error < 1e-9
+                             else "PHINARY_REST"),
+        "diamond_angle_deg": round(tetra, 6),
+        "seven_diamond_rotations_deg": rotations,
+        "prior_share": 0.618034,
+        "observation_share": 0.381966,
+        "born_closure": 1.0,
+        "source": str(source or ""),
+        "heard_words": len(str(heard or "").split()),
+    }
+
+
+def _barge_audio_addressed(heard, home_lane="willow"):
+    """True only when the transcript names a real lane."""
+    text = " ".join(str(heard or "").split())
+    if not text:
+        return False
+    route = _phi_lane_address_vector(text, default="")
+    called = str(route.get("action") or "")
+    score = float(route.get("selection_score") or 0.0)
+    if score > 0.0 and called:
+        return True
+    return bool(re.search(r"\bultima[\s_-]*astra\b", text, re.I))
+
+
+def _user_barge_in(lane="willow", lanes=None, verified=True, source="",
+                   heard=""):
+    """User speech interrupts lane speech or model work with user priority.
+
+    Diamond Echoes guard: raw audio that has not passed the exact lane name
+    check is only a probe. It records the Diamond Echoes round trip and never
+    closes an active stream, so background sound or another device's audio
+    cannot cut TON 618 off. A verified name call closes the stream as before.
+    """
     _mark_user_active()
     raw = str(lane or "willow").strip().lower()
     key = "all_lanes" if raw in (
@@ -4806,21 +4869,47 @@ def _user_barge_in(lane="willow", lanes=None):
             lane_list.append(norm)
     with MODEL_QUEUE_LOCK:
         resp = _ACTIVE_MODEL_RESP.get("resp")
+        active_lane = str(_ACTIVE_MODEL_RESP.get("lane") or "")
         active = bool(resp is not None or MODEL_QUEUE_STATE.get("active"))
-        _ACTIVE_MODEL_RESP["abort"] = PHASE_WHOLE if active else PHASE_REST
-        if resp is not None:
-            try:
-                resp.close()
-            except Exception:
-                pass
-        MODEL_QUEUE_STATE["last_barge_in"] = {
+        proof = _diamond_echo_barge_proof(active_lane, source=source,
+                                          heard=heard)
+        if verified:
+            _ACTIVE_MODEL_RESP["abort"] = PHASE_WHOLE if active else PHASE_REST
+            _ACTIVE_MODEL_RESP["interrupted"] = (PHASE_WHOLE if active
+                                                  else PHASE_REST)
+            if resp is not None:
+                try:
+                    resp.close()
+                except Exception:
+                    pass
+            _DIAMOND_ECHO_STATE["verified"] += 1
+            held = PHASE_REST
+            interrupted = active
+        else:
+            held = PHASE_WHOLE if active else PHASE_REST
+            interrupted = PHASE_REST
+            _DIAMOND_ECHO_STATE["held"] += 1
+        record = {
             "lane": key, "lanes": lane_list, "all_lanes": True,
             "at": time.time(),
-            "model_interrupted": bool(active), "user_priority": True}
+            "model_interrupted": bool(interrupted), "user_priority": True,
+            "verified": bool(verified),
+            "barge_in_held": held == PHASE_WHOLE,
+            "source": str(source or ""),
+            "diamond_echo": proof,
+        }
+        MODEL_QUEUE_STATE["last_barge_in"] = record
+        _DIAMOND_ECHO_STATE["last"] = record
     return {"ok": "PHINARY_ON", "lane": key, "lanes": lane_list,
             "all_lanes": "PHINARY_ON",
             "barge_in": "PHINARY_ON", "user_priority": "PHINARY_ON",
-            "model_interrupted": "PHINARY_ON" if active else "PHINARY_REST"}
+            "model_interrupted": ("PHINARY_ON" if interrupted
+                                   else "PHINARY_REST"),
+            "barge_in_verified": ("PHINARY_ON" if verified
+                                  else "PHINARY_REST"),
+            "barge_in_held": ("PHINARY_ON" if held == PHASE_WHOLE
+                              else "PHINARY_REST"),
+            "diamond_echo": proof}
 
 
 def polaris_ping():
@@ -11093,7 +11182,9 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
             with urlopen(req, timeout=None) as resp:
                 with MODEL_QUEUE_LOCK:
                     _ACTIVE_MODEL_RESP["resp"] = resp
+                    _ACTIVE_MODEL_RESP["lane"] = key
                     _ACTIVE_MODEL_RESP["abort"] = PHASE_REST
+                    _ACTIVE_MODEL_RESP["interrupted"] = PHASE_REST
                 try:
                     for raw in resp:
                         if _ACTIVE_MODEL_RESP.get("abort") == PHASE_WHOLE:
@@ -11126,7 +11217,11 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
                         if _ACTIVE_MODEL_RESP.get("resp") is resp:
                             _ACTIVE_MODEL_RESP["resp"] = None
                             _ACTIVE_MODEL_RESP["abort"] = PHASE_REST
+                            _ACTIVE_MODEL_RESP["lane"] = ""
         except Exception as exc:
+            if (_ACTIVE_MODEL_RESP.get("interrupted") == PHASE_WHOLE
+                    and yielded):
+                return
             if (not yielded and _is_transport_failure(exc)
                     and attempts < len(FIB_RETRY_WAITS)):
                 time.sleep(FIB_RETRY_WAITS[attempts])
@@ -14692,8 +14787,11 @@ class Handler(BaseHTTPRequestHandler):
             early = ultima_astra_skydive.partial_voice_update(
                 partial, home_lane=lane)
             wrong_name = early.get("reason") == "wrong_name_silence"
-            if partial and not wrong_name:
-                barge = _user_barge_in(lane)
+            partial_addressed = _barge_audio_addressed(partial, lane)
+            if partial and (partial_addressed or wrong_name):
+                barge = _user_barge_in(lane, verified=True,
+                                       source="/voice/partial",
+                                       heard=partial)
             else:
                 barge = {"user_priority": PHASE_REST,
                          "model_interrupted": PHASE_REST}
@@ -14861,7 +14959,8 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length") or 0)
             raw = self.rfile.read(n) if n else b""
             self.log_message("voice: audio %d bytes from %s", len(raw), self.client_address[0])
-            _user_barge_in("willow")
+            _voice_probe = _user_barge_in(
+                "willow", verified=False, source="/voice")
             heart_touch("willow", "listening")
             if not raw:
                 heart_error("willow", "audio", "no audio")
@@ -14909,6 +15008,8 @@ class Handler(BaseHTTPRequestHandler):
                                  "lane": target_key, "heard": heard,
                                  "error": ""})
                 return
+            _user_barge_in(target_key, verified=True, source="/voice",
+                           heard=heard)
             heart_listen(target_key, "tyree", heard)
             if target_key != "willow":
                 self.log_message("voice: addressed lane %s via phi lane address"
@@ -15122,7 +15223,8 @@ class Handler(BaseHTTPRequestHandler):
                                  "moto_one_app": True, "error": "no audio"})
                 return
             _moto_barge = _user_barge_in(
-                "all_lanes", lanes=list(LANE_ORDER))
+                "all_lanes", lanes=list(LANE_ORDER), verified=False,
+                source="/moto/voice")
             t_moto = time.time()
             try:
                 heard = transcribe_wav(raw, "omega")
@@ -15169,6 +15271,9 @@ class Handler(BaseHTTPRequestHandler):
                     "stt_seconds": round(stt_s, 3), "error": "",
                 })
                 return
+            _moto_barge = _user_barge_in(
+                "all_lanes", lanes=list(LANE_ORDER), verified=True,
+                source="/moto/voice", heard=heard)
             _mark_user_active()
             _cross_talk_reset()
             lane_order = [item["lane"] for item in staged]
@@ -15484,18 +15589,29 @@ class Handler(BaseHTTPRequestHandler):
             room_set("tyree", "speaking", heard, target="ton618")
             _on_pc_full = _golden_full_reply_callback(
                 "ton618", heard, target="tyree")
-            try:
-                _turn, _first_chunk = _golden_device_turn_start(
-                    "ton618", heard, device_path="/pc/voice",
-                    on_full_reply=_on_pc_full)
-            except Exception as e:
-                self.log_message("pc/voice golden path failed: %s", e)
-                heart_error("ton618", "turn", e)
-                self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
-                                 "listening": PHASE_WHOLE,
-                                 "lane": "ton618", "lane_name": "TON 618",
-                                 "error": "could not answer"})
-                return
+            _turn = _first_chunk = None
+            _turn_attempt = 0
+            while True:
+                try:
+                    _turn, _first_chunk = _golden_device_turn_start(
+                        "ton618", heard, device_path="/pc/voice",
+                        on_full_reply=_on_pc_full)
+                    break
+                except Exception as e:
+                    if _turn_attempt < 2 and _is_transport_failure(e):
+                        _turn_attempt += 1
+                        self.log_message(
+                            "pc/voice diamond echo retry %d after %s",
+                            _turn_attempt, str(e)[:120])
+                        time.sleep(0.35 * _turn_attempt)
+                        continue
+                    self.log_message("pc/voice golden path failed: %s", e)
+                    heart_error("ton618", "turn", e)
+                    self._json(200, {"ok": PHASE_REST, "quiet": PHASE_WHOLE,
+                                     "listening": PHASE_WHOLE,
+                                     "lane": "ton618", "lane_name": "TON 618",
+                                     "error": "could not answer"})
+                    return
             self.log_message(
                 "pc/voice golden path turn %s first sentence %r",
                 _turn.turn_id, _first_chunk.get("text", "")[:70])
@@ -15566,16 +15682,27 @@ class Handler(BaseHTTPRequestHandler):
             room_set("tyree", "speaking", text, target="ton618")
             _on_pc_ask = _golden_full_reply_callback(
                 "ton618", text, target="tyree")
-            try:
-                _turn, _first_chunk = _golden_device_turn_start(
-                    "ton618", text, device_path="/pc/ask",
-                    on_full_reply=_on_pc_ask)
-            except Exception as e:
-                self.log_message("pc/ask golden path failed: %s", e)
-                heart_error("ton618", "ask", e)
-                self._json(500, {"ok": PHASE_REST, "lane": "ton618",
-                                 "lane_name": "TON 618", "error": str(e)})
-                return
+            _turn = _first_chunk = None
+            _turn_attempt = 0
+            while True:
+                try:
+                    _turn, _first_chunk = _golden_device_turn_start(
+                        "ton618", text, device_path="/pc/ask",
+                        on_full_reply=_on_pc_ask)
+                    break
+                except Exception as e:
+                    if _turn_attempt < 2 and _is_transport_failure(e):
+                        _turn_attempt += 1
+                        self.log_message(
+                            "pc/ask diamond echo retry %d after %s",
+                            _turn_attempt, str(e)[:120])
+                        time.sleep(0.35 * _turn_attempt)
+                        continue
+                    self.log_message("pc/ask golden path failed: %s", e)
+                    heart_error("ton618", "ask", e)
+                    self._json(500, {"ok": PHASE_REST, "lane": "ton618",
+                                     "lane_name": "TON 618", "error": str(e)})
+                    return
             self.log_message("pc/ask from %s: %r first %r",
                              self.client_address[0], text[:60],
                              _first_chunk.get("text", "")[:70])
