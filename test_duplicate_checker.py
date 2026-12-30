@@ -1,9 +1,11 @@
 """Tests for the ALL_PATHS duplicate-SHA checker and upgrade movement gate."""
 
 import unittest
+from unittest import mock
 
 import phi_central_command_upgrade as upgrade
 import phi_duplicate_checker as checker
+import relay
 
 
 class DuplicateCheckerTests(unittest.TestCase):
@@ -156,6 +158,30 @@ class DuplicateCheckerTests(unittest.TestCase):
         gate = upgrade.duplicate_checker_gate({})
         self.assertEqual(gate["movement_allowed"], "PHINARY_REST")
         self.assertEqual(gate["state"], "duplicate_check_owed")
+
+    def test_build_upgrade_and_health_fail_while_groups_remain(self):
+        blocked = {"ok": "PHINARY_REST", "movement_allowed": "PHINARY_REST",
+                   "duplicate_sha_groups": 256, "target_met": False}
+        with mock.patch.object(upgrade, "duplicate_checker_gate",
+                               return_value=blocked):
+            block = upgrade.build_upgrade()
+            self.assertEqual(
+                block["checks"]["duplicate_checker_target_zero"],
+                "PHINARY_REST")
+            self.assertEqual(block["ok"], "PHINARY_REST")
+            self.assertEqual(block["central_command"]["ok"],
+                             "PHINARY_REST")
+            self.assertEqual(upgrade.light_block()["ok"], "PHINARY_REST")
+            self.assertEqual(upgrade.health_block()["ok"], "PHINARY_REST")
+        self.assertEqual(relay._central_command_health_ok(block), relay.PHASE_REST)
+        allowed = dict(blocked, ok="PHINARY_ON", movement_allowed="PHINARY_ON",
+                       duplicate_sha_groups=0, target_met=True)
+        with mock.patch.object(upgrade, "duplicate_checker_gate",
+                               return_value=allowed):
+            passed = upgrade.build_upgrade()
+            self.assertEqual(passed["ok"], "PHINARY_ON")
+        self.assertEqual(relay._central_command_health_ok(passed),
+                         relay.PHASE_WHOLE)
 
 
 if __name__ == "__main__":

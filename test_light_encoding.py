@@ -45,6 +45,14 @@ class LightEncodingTests(unittest.TestCase):
             line["probability"]["probability_closure"], 1.0, places=12)
         self.assertLess(line["probability"]["closure_residual"], 1e-12)
         self.assertGreater(line["probability"]["entropy"], 0.0)
+        c = light.EXPRESSION * light.EXPRESSION + light.SILENCE * 1.0
+        probs = line["probability"]["probabilities"]
+        self.assertAlmostEqual(probs[0], light.EXPRESSION * c, places=9)
+        self.assertAlmostEqual(probs[1], light.SILENCE * c, places=9)
+        self.assertAlmostEqual(probs[2], 1.0 - c, places=9)
+        amplitudes = line["probability"]["amplitudes"]
+        for prob, amplitude in zip(probs, amplitudes):
+            self.assertAlmostEqual(amplitude * amplitude, prob, places=9)
         self.assertGreater(line["expression_amplitude"], 0.0)
         echo = line["quantum_echoes_return"]
         self.assertTrue(echo["carrier_verified"])

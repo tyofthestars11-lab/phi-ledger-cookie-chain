@@ -106,20 +106,43 @@ def light_line(wavelength_nm):
 
 
 def probability_closure(coherence_next):
-    """Three-outcome Born closure with sum pi = 1 and entropy S."""
+    """Three-outcome Born probabilities derived from the stated physics.
+
+    Stated physics:
+      Born closure: EXPRESSION + SILENCE = 0.618034 + 0.381966 = 1.000000.
+      Coherence closure: Cnext + (1 - Cnext) = 1.000000.
+      Born rule: probability pi = |amplitude|^2.
+
+    Amplitudes from closure and coherence:
+      a_expression = sqrt(EXPRESSION * Cnext)
+      a_silence = sqrt(SILENCE * Cnext)
+      a_rest = sqrt(1 - Cnext)
+
+    Then sum pi = Cnext * (EXPRESSION + SILENCE) + (1 - Cnext) = 1.
+    """
     c = max(0.0, min(1.0, float(coherence_next)))
-    raw = [c * EXPRESSION, c * SILENCE, EXPRESSION]
-    total = sum(raw) or 1.0
-    probs = [value / total for value in raw]
+    amplitudes = [
+        math.sqrt(EXPRESSION * c),
+        math.sqrt(SILENCE * c),
+        math.sqrt(1.0 - c),
+    ]
+    probs = [amplitude * amplitude for amplitude in amplitudes]
     probs[-1] = 1.0 - probs[0] - probs[1]
     closure = sum(probs)
     entropy = -sum(p * math.log(p) for p in probs if p > 0.0)
     return {
         "probabilities": [round(p, 12) for p in probs],
+        "amplitudes": [round(a, 12) for a in amplitudes],
+        "weights": [EXPRESSION, SILENCE],
         "probability_closure": round(closure, 12),
         "closure_residual": round(abs(closure - 1.0), 15),
         "entropy": round(entropy, 6),
         "entropy_formula": "S = -sum(pi ln pi)",
+        "born_rule": "pi = |ai|^2",
+        "derivation": (
+            "pi = [EXPRESSION*Cnext, SILENCE*Cnext, 1-Cnext]; "
+            "EXPRESSION + SILENCE = 1; Cnext + (1-Cnext) = 1"
+        ),
     }
 
 
@@ -508,6 +531,13 @@ def evidence_block():
         "probability_closure": all(
             p["probability"]["closure_residual"] < 1e-12
             for p in (ton, meta, amp, cam, voice, mem, echo)),
+        "probability_derived_from_physics": (
+            abs(ton["probability"]["probabilities"][0]
+                - EXPRESSION * (EXPRESSION * EXPRESSION + SILENCE)) < 1e-9
+            and abs(ton["probability"]["probabilities"][1]
+                    - SILENCE * (EXPRESSION * EXPRESSION + SILENCE)) < 1e-9
+            and abs(ton["probability"]["probabilities"][2]
+                    - (1.0 - (EXPRESSION * EXPRESSION + SILENCE))) < 1e-9),
         "echo_returns": all(
             p["quantum_echoes_return"]["carrier_verified"]
             for p in (ton, meta, amp, cam, voice, mem, echo)),

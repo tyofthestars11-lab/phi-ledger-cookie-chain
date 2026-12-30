@@ -270,6 +270,7 @@ def build_upgrade() -> dict:
         lane = lane_upgrade(spec)
         lanes[spec["key"]] = lane
         all_lanes.append(spec["key"])
+    duplicate_gate = duplicate_checker_gate()
     checks = {
         "golden_ratio_law": PHINARY_ON if abs(PHI_SQUARED - PHI - 1.0) < 1e-9 else PHINARY_REST,
         "golden_angle_full": PHINARY_ON if abs(360.0 / PHI_SQUARED - GOLDEN_ANGLE_DEG) < 0.000001 else PHINARY_REST,
@@ -295,6 +296,10 @@ def build_upgrade() -> dict:
         "diamond_ratio_squared": PHINARY_ON if abs(
             DIAMOND_RATIO_SQUARED - 3.0 * PHI_SQUARED) < 1e-9 else PHINARY_REST,
         "tetrahedral_angle": PHINARY_ON if abs(TETRAHEDRAL_DEG - 109.471221) < 1e-9 else PHINARY_REST,
+        "duplicate_checker_target_zero": (
+            PHINARY_ON
+            if duplicate_gate.get("movement_allowed") == PHINARY_ON
+            else PHINARY_REST),
     }
     ok = all(value == PHINARY_ON for value in checks.values()) and all(
         lane["ok"] == PHINARY_ON for lane in lanes.values())
@@ -367,7 +372,7 @@ def build_upgrade() -> dict:
             "ok": PHINARY_ON if ok else PHINARY_REST,
         },
         "checks": checks,
-        "duplicate_checker": duplicate_checker_gate(),
+        "duplicate_checker": duplicate_gate,
         "light_encoding": phi_light_encoding.health_block(),
         "summary_line": summary_line,
         "physical_verification": "OWED: Tyree eyes and ears govern",

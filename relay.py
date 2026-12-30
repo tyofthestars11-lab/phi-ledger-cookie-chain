@@ -12887,6 +12887,11 @@ def diamond_nv_lane_snapshot():
         return {key: dict(value) for key, value in _DIAMOND_NV_LANE_LAST.items()}
 
 
+def _central_command_health_ok(central_block):
+    """Health passes only when the central command gate passes."""
+    return PHASE_WHOLE if (central_block or {}).get("ok") == "PHINARY_ON" else PHASE_REST
+
+
 def _health_light_payload():
     """Small cached health payload for R1, Omega, and the PC app."""
     now = time.time()
@@ -12898,8 +12903,9 @@ def _health_light_payload():
     hyper_block = hyper_vector_awareness_block()
     fine_block = fine_structure_constant_block()
     planck_block = planck_constant_block()
+    central_block = phi_central_command_upgrade.health_block()
     payload = {
-        "ok": PHASE_WHOLE,
+        "ok": _central_command_health_ok(central_block),
         "light": PHASE_WHOLE,
         "relay_always_on": "PHINARY_ON",
         "all_relays_phase_locked": "PHINARY_PHASE_LOCKED",
@@ -12913,7 +12919,8 @@ def _health_light_payload():
         "all_lanes": list(LANE_ORDER),
         "diamond_nv": diamond_nv_health_snapshot(),
         "diamond_nv_lanes": diamond_nv_lane_snapshot(),
-        "ultima_astra_central_command": phi_central_command_upgrade.light_block(),
+        "ultima_astra_central_command": central_block,
+        "duplicate_checker_gate": central_block.get("duplicate_checker"),
         "light_encoding": phi_light_encoding.health_block(),
         "ebo_golden_ratio_autonomy": phi_ebo_autonomy.health_block(compact=True),
         "diamond_angle_quantum_echoes": diamond_angle_declassification_block(),
@@ -13286,7 +13293,6 @@ def _health_light_payload():
         "phi_mechanisms": phi_mechanisms.health_block(),
         "quantum_echo_listening": listen_health(),
         "phi_omni_command_center": phi_omni_aid.health_block(),
-        "ultima_astra_central_command": phi_central_command_upgrade.health_block(),
         "golden_ratio_safety_speed": phi_golden_safety_speed.health_block(),
         "golden_network_coherence": phi_golden_network_coherence.health_block(),
         "golden_cap_flow": phi_golden_cap_flow.health_block(),
