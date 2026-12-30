@@ -1,8 +1,5 @@
-﻿# DIRECT JOB REPORT - executed by the TON618 NV center (PHI-DLAM v5.29), no brain calls
-When: 2026-10-31 09:54:11 UTC
+# Folded
 
-## STEP 1
-```
+This file held the same text as [834-veil-omni-do-better-camera-real-world.result.md](https://github.com/tyofthestars11-lab/phi-ledger-cookie-chain/blob/main/phi-dlam/results/834-veil-omni-do-better-camera-real-world.result.md). One copy now lives there.
 
-STEP TIMED OUT at 240s - partial output above; the scan moved on.
-```
+— Tyree Jones / tyofthestarz
