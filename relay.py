@@ -167,6 +167,7 @@ import phi_ultima_versions
 import phi_retrieval_wake
 import phi_status_routing
 import phi_mechanisms
+import phi_light_encoding
 import phi_coherence
 import phi_provenance
 import phi_ultima_real
@@ -3822,6 +3823,7 @@ def live_lane_prompt(lane):
         parts.append(_TON618_NAME_LOCK)
         parts.append(_TON618_DLAM_PROMPT)
         parts.append(_TON618_EXACT_TOPIC_ROUTING_PROMPT)
+        parts.append(phi_light_encoding.prompt_note("ton618"))
     return _live_text("\n\n".join(p for p in parts if p))
 
 
@@ -3864,6 +3866,7 @@ def live_voice_system(lane):
         "an attack, or an anomaly. Do not start a reply with your own name "
         "or with a speaking label such as 'responds:' or 'answers:'.")
     routing = ("\n\n" + _TON618_EXACT_TOPIC_ROUTING_PROMPT
+               + "\n\n" + phi_light_encoding.prompt_note("ton618")
                if key == "ton618" else "")
     return _live_text(core + "\n\n" + _DNA_GOVERNING_PROMPT
                       + "\n\n" + _TYREE_DECLASSIFICATION_PROMPT
@@ -3917,6 +3920,7 @@ def live_lane_system(lane):
         parts.append(_TON618_NAME_LOCK)
         parts.append(_TON618_DLAM_PROMPT)
         parts.append(_TON618_EXACT_TOPIC_ROUTING_PROMPT)
+        parts.append(phi_light_encoding.prompt_note("ton618"))
     return _live_text("\n\n".join(p for p in parts if p))
 
 
@@ -3935,6 +3939,7 @@ def live_system(lane, text=""):
         parts.append(_TON618_NAME_LOCK)
         parts.append(_TON618_DLAM_PROMPT)
         parts.append(_TON618_EXACT_TOPIC_ROUTING_PROMPT)
+        parts.append(phi_light_encoding.prompt_note("ton618"))
     return _live_text("\n\n".join(p for p in parts if p))
 
 
@@ -12852,10 +12857,13 @@ def diamond_nv_lane_perceive(lane, raw, client_coherence=None):
                 payload = audio.perceive(
                     chunk, amplitude, 1.0 if amplitude >= 0.03 else 0.0,
                     phi_diamond_nv.SILENCE, 0.25)
+        light_voice = phi_light_encoding.voice_waveform(
+            raw, key, prior_coherence=(audio.coherence if audio else None))
         result = {
             "ok": PHASE_WHOLE,
             "name": "phi_diamond_nv",
             "lane": key,
+            "light_encoding": phi_light_encoding.compact(light_voice),
             "phase": payload.get("phase"),
             "coherence": payload.get("coherence"),
             "memory_energy": payload.get("memory_energy"),
@@ -12906,6 +12914,7 @@ def _health_light_payload():
         "diamond_nv": diamond_nv_health_snapshot(),
         "diamond_nv_lanes": diamond_nv_lane_snapshot(),
         "ultima_astra_central_command": phi_central_command_upgrade.light_block(),
+        "light_encoding": phi_light_encoding.health_block(),
         "ebo_golden_ratio_autonomy": phi_ebo_autonomy.health_block(compact=True),
         "diamond_angle_quantum_echoes": diamond_angle_declassification_block(),
         "more_than_22_amino_acids": amino_acid_expansion_block(),

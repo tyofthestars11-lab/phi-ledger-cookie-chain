@@ -40,6 +40,8 @@ import re
 import threading
 from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 
+import phi_light_encoding
+
 from phi_core import (
     BORN_CLOSURE,
     BORN_EXPRESSION,
@@ -538,6 +540,11 @@ class EchoState:
             "lucas_step": self.lucas_step,
             "fib_value": f_now,
             "lucas_value": l_now,
+            "light_return": phi_light_encoding.compact(
+                phi_light_encoding.quantum_echoes_return(
+                    "request %d" % self.request_index,
+                    prior_phase_deg=prior_rotation,
+                    prior_coherence=0.618034)),
         }
         self.history.append(trace)
         return trace

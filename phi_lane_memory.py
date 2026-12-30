@@ -13,6 +13,7 @@ import threading
 import time
 
 import phi_ton_kraken as kraken
+import phi_light_encoding
 from phi_core import PHASE_WHOLE, PHASE_REST
 
 LANES = kraken.LANES
@@ -100,6 +101,8 @@ def memory_snapshot(lane=None, now=None) -> dict:
                                 if last is not None else None),
             "inflight": len(_INFLIGHT[key]),
             "memory_harmony": "shared framework whole once plus lane delta only",
+            "light_trajectory": phi_light_encoding.compact(
+                phi_light_encoding.memory_trajectory(_MEMORY[key], key)),
             "shared_whole": kraken.os.path.basename(kraken.WHOLE_FILE),
         }
 

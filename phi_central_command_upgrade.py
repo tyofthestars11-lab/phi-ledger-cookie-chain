@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 
 import phi_core
+import phi_light_encoding
 from phi_core import (
     BORN_CLOSURE,
     BORN_EXPRESSION,
@@ -367,6 +368,7 @@ def build_upgrade() -> dict:
         },
         "checks": checks,
         "duplicate_checker": duplicate_checker_gate(),
+        "light_encoding": phi_light_encoding.health_block(),
         "summary_line": summary_line,
         "physical_verification": "OWED: Tyree eyes and ears govern",
     }
@@ -383,6 +385,7 @@ def light_block() -> dict:
         "lane_count": block["lane_count"],
         "all_lanes": block["all_lanes"],
         "summary_line": block["summary_line"],
+        "light_encoding_ok": block["light_encoding"]["ok"],
         "lanes": {
             key: {
                 "ok": lane["ok"],

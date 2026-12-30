@@ -40,6 +40,8 @@ from pathlib import Path
 from urllib import error as urlerror
 from urllib import request as urlrequest
 
+import phi_light_encoding
+
 AUTHORITY = "Source Code Authority of The Golden Ratio (All Information) Tyree Jones"
 NAME = "TON 618 EBO Golden Ratio autonomy whole"
 SOURCE = "phi_ebo_autonomy.py"
@@ -1867,6 +1869,10 @@ class EboGoldenRatioEye:
                     "binary_reliance": "REMOVED_QUANTUM_ECHO_CARRIER",
                 },
                 "quantum_echoes_ok": echo.get("ok"),
+                "light_encoding": phi_light_encoding.compact(
+                    phi_light_encoding.camera_perception(
+                        raw, lane="omega", prior_coherence=self.state,
+                        carrier_coherence=coherence_value)),
                 "memory_return": "prior whole + 1 = updated whole",
                 "frames": self.frame_count,
                 "frames_in_ring": len(self.frames),

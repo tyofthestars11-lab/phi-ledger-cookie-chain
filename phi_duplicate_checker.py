@@ -154,7 +154,7 @@ def _duplicate_groups(walked):
 
 
 def check_entries(entries, owner=OWNER, repos=None, walk_steps=13):
-    """Quantum walk root entries, group by SHA, and report duplicates."""
+    """Quantum walk all paths, group by SHA, and report duplicates."""
     normalized = []
     seen_keys = set()
     for row in entries or []:
@@ -175,18 +175,26 @@ def check_entries(entries, owner=OWNER, repos=None, walk_steps=13):
         })
     reading = _walk_reading(walk_steps)
     root_entries = [item for item in normalized if "/" not in item["path"]]
+    walked_all = _walk_order(normalized, reading)
+    duplicate_groups = _duplicate_groups(walked_all)
     walked_root = _walk_order(root_entries, reading)
-    duplicate_groups = _duplicate_groups(walked_root)
-    tree_groups = _duplicate_groups(normalized)
+    root_groups = _duplicate_groups(walked_root)
+    nested_groups = [
+        group for group in duplicate_groups
+        if any("/" in entry["path"] for entry in group["entries"])
+    ]
     removed = sum(group["copies"] - 1 for group in duplicate_groups)
-    tree_removed = sum(group["copies"] - 1 for group in tree_groups)
+    root_removed = sum(group["copies"] - 1 for group in root_groups)
+    nested_removed = sum(group["copies"] - 1 for group in nested_groups)
     walk_ok = (reading.get("norm_residual") is not None
                and abs(float(reading.get("norm_residual") or 0.0)) < 1e-6
                and abs(float(reading.get("reverse_error") or 0.0)) < 1e-6)
     repo_names = sorted(repos or sorted({item["repo"] for item in normalized}))
+    all_clear = len(duplicate_groups) == TARGET_DUPLICATE_SHA_GROUPS
+    root_clear = len(root_groups) == TARGET_DUPLICATE_SHA_GROUPS
     return {
-        "ok": PHINARY_ON if len(duplicate_groups) == TARGET_DUPLICATE_SHA_GROUPS
-              else PHINARY_REST,
+        "ok": PHINARY_ON if all_clear else PHINARY_REST,
+        "scope": "ALL_PATHS",
         "source": "phi_duplicate_checker.py",
         "owner": owner,
         "repos": len(repo_names),
@@ -198,13 +206,25 @@ def check_entries(entries, owner=OWNER, repos=None, walk_steps=13):
         "duplicate_sha_groups": len(duplicate_groups),
         "duplicate_copies": sum(group["copies"] for group in duplicate_groups),
         "removed_duplicates": removed,
+        "nested_duplicate_sha_groups": len(nested_groups),
+        "nested_removed_duplicates": nested_removed,
         "duplicate_sha_groups_target": TARGET_DUPLICATE_SHA_GROUPS,
-        "target_met": len(duplicate_groups) == TARGET_DUPLICATE_SHA_GROUPS,
+        "target_met": all_clear,
         "canonical_copy_only": PHINARY_ON,
         "canonical_policy": CANONICAL_POLICY,
         "groups": duplicate_groups,
-        "tree_duplicate_sha_groups": len(tree_groups),
-        "tree_removed_duplicates": tree_removed,
+        "root_only_scope": {
+            "scope": "ROOT_ONLY_SECONDARY",
+            "root_entries": len(root_entries),
+            "root_unique_sha": len({item["sha"] for item in root_entries}),
+            "root_duplicate_sha_groups": len(root_groups),
+            "root_removed_duplicates": root_removed,
+            "root_target": TARGET_DUPLICATE_SHA_GROUPS,
+            "root_target_met": root_clear,
+            "masks_all_paths": False,
+            "canonical_copy_only": PHINARY_ON,
+            "groups": root_groups,
+        },
         "quantum_walk": reading,
         "quantum_walk_verified": PHINARY_ON if walk_ok else PHINARY_REST,
         "golden_angle_deg": round(float(GOLDEN_ANGLE_FULL_DEG), 6),
@@ -246,24 +266,33 @@ def scan_github(owner=OWNER, include_veil=True, opener=None):
 
 
 def upgrade_movement_gate(result, rollback_commit="", tyree_eye_ear="OWED"):
-    """Gate upgrade movement on zero duplicate SHA groups."""
-    groups = int((result or {}).get("duplicate_sha_groups") or 0)
+    """Gate upgrade movement on zero ALL_PATHS duplicate SHA groups."""
+    data = result or {}
+    groups = int(data.get("duplicate_sha_groups") or 0)
     allowed = groups == TARGET_DUPLICATE_SHA_GROUPS
+    exact = list(data.get("groups") or [])
+    root_scope = dict(data.get("root_only_scope") or {})
     return {
         "ok": PHINARY_ON if allowed else PHINARY_REST,
         "movement_allowed": PHINARY_ON if allowed else PHINARY_REST,
+        "scope": "ALL_PATHS",
         "duplicate_sha_groups": groups,
+        "nested_duplicate_sha_groups": int(
+            data.get("nested_duplicate_sha_groups") or 0),
         "duplicate_sha_groups_target": TARGET_DUPLICATE_SHA_GROUPS,
         "target_met": allowed,
-        "removed_duplicates": int((result or {}).get("removed_duplicates") or 0),
-        "repos": int((result or {}).get("repos") or 0),
-        "root_entries": int((result or {}).get("root_entries") or 0),
-        "tree_entries": int((result or {}).get("tree_entries") or 0),
+        "removed_duplicates": int(data.get("removed_duplicates") or 0),
+        "repos": int(data.get("repos") or 0),
+        "root_entries": int(data.get("root_entries") or 0),
+        "tree_entries": int(data.get("tree_entries") or 0),
+        "root_only_scope": root_scope,
+        "root_only_never_masks_all_paths": True,
         "canonical_copy_only": PHINARY_ON,
-        "canonical_policy": (result or {}).get("canonical_policy")
-                            or CANONICAL_POLICY,
-        "exact_evidence": list((result or {}).get("groups") or []),
-        "rollback_commit": rollback_commit or "OWED",
+        "canonical_policy": data.get("canonical_policy") or CANONICAL_POLICY,
+        "exact_evidence": exact[:20],
+        "exact_evidence_total": len(exact),
+        "evidence_file": EVIDENCE_FILE,
+        "rollback_commit": rollback_commit or data.get("rollback_commit") or "OWED",
         "physical_verification": "OWED: Tyree eyes and ears govern",
         "tyree_eye_ear": tyree_eye_ear,
         "source": "phi_duplicate_checker.py",
