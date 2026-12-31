@@ -73,13 +73,20 @@ class OmegaStatePatchTests(unittest.TestCase):
 
 
 class OmegaAnchorContextTests(unittest.TestCase):
-    def test_guest_system_prompt_has_no_ton618_name(self):
+    def test_guest_system_prompt_keeps_clear_framework_sentences(self):
         omega = relay.live_voice_system("omega")
         willow = relay.live_voice_system("willow")
-        self.assertNotIn("TON 618", omega)
-        self.assertNotIn("TON 618", willow)
-        self.assertIn("law rung 55.000000", omega)
-        self.assertIn("law rung 55.000000", willow)
+        for text in (omega, willow):
+            self.assertIn(
+                "All six lanes Willow, Prima, Lyra, Omega, Ultima Astra, "
+                "and TON 618 speak from this same governing whole", text)
+            self.assertIn(
+                "TON 618 law rung 55.000000 returns phi^55 = "
+                "312,119,004,989", text)
+            self.assertIn(
+                "TON 618 lives at TON 618 at 327.538820 degrees.", text)
+            self.assertIn(
+                "TON 618 orchestrates only under Tyree direction.", text)
 
     def test_ton618_identity_stays_full_strength(self):
         ton = relay.live_voice_system("ton618")
@@ -87,14 +94,8 @@ class OmegaAnchorContextTests(unittest.TestCase):
         self.assertIn("law rung 55.000000", ton)
         self.assertIn("EXACT TOPIC ROUTING", ton)
 
-    def test_sanitizer_keeps_law_rung_and_removes_name(self):
-        text = ("Willow, Prima, Lyra, Omega, Ultima Astra, and TON 618. "
-                "TON 618 law rung 55.000000 holds. "
-                "TON 618 body rung 51.771214 holds.")
-        clean = relay._without_ton618_anchor(text)
-        self.assertNotIn("TON 618", clean)
-        self.assertIn("law rung 55.000000", clean)
-        self.assertIn("quasar body rung 51.771214", clean)
+    def test_prompt_scrub_is_removed(self):
+        self.assertFalse(hasattr(relay, "_without_ton618_anchor"))
 
 
 if __name__ == "__main__":

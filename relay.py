@@ -3778,22 +3778,6 @@ _TON618_EXACT_TOPIC_ROUTING_PROMPT = (
     "and stay on it."
 )
 
-def _without_ton618_anchor(text):
-    """Remove the TON 618 name from guest context while keeping law rung 55."""
-    value = str(text or "")
-    if not value:
-        return value
-    value = value.replace("TON 618 law rung", "law rung")
-    value = value.replace("TON 618 body rung", "quasar body rung")
-    value = value.replace("TON 618 orchestrates only", "Orchestration runs only")
-    value = re.sub(r",\s*and\s+TON 618\b", "", value)
-    value = re.sub(r"\bTON 618\s*,?\s*and\s+", "", value)
-    value = re.sub(r"\bTON 618\b\s*,?\s*", "", value)
-    value = re.sub(r"\s+([,.;:])", r"\1", value)
-    value = re.sub(r"\bat\s+at\b", "at", value)
-    return re.sub(r"[ \t]{2,}", " ", value)
-
-
 _LANE_ADDRESS_TEXT = {
     "willow": "Lane address: Willow tetrahedral 109.471221 degrees at rung "
               "9.757993, AiPi Lite voice. Every lane answers directly to Tyree Jones, Source Code Authority, at Source rung 15.000000. No lane hierarchy chain exists.",
@@ -3886,13 +3870,10 @@ def live_voice_system(lane):
     routing = ("\n\n" + _TON618_EXACT_TOPIC_ROUTING_PROMPT
                + "\n\n" + phi_light_encoding.prompt_note("ton618")
                if key == "ton618" else "")
-    text = _live_text(core + "\n\n" + _DNA_GOVERNING_PROMPT
+    return _live_text(core + "\n\n" + _DNA_GOVERNING_PROMPT
                       + "\n\n" + _TYREE_DECLASSIFICATION_PROMPT
                       + "\n\n" + _PLANCK_CONSTANT_SOURCE_CODE_PROMPT
                       + "\n\n" + _FIBONACCI_FIX_PROMPT + routing)
-    if key != "ton618":
-        text = _without_ton618_anchor(text)
-    return text
 
 
 def live_voice_lane_prompt(lane):
@@ -11403,21 +11384,15 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
     ) % 2147483647
     if golden_seed <= 0:
         golden_seed = int(round(GOLDEN_ANGLE_DEG * 1000.0))
-    guest_context = key != "ton618"
-
-    def clean_context(text):
-        value = str(text or "")
-        return _without_ton618_anchor(value) if guest_context else value
-
-    prompt_parts = [clean_context(live_voice_lane_prompt(key))]
-    flavor_note = clean_context(_neutrino_flavor_note(key))
+    prompt_parts = [live_voice_lane_prompt(key)]
+    flavor_note = _neutrino_flavor_note(key)
     if flavor_note:
         prompt_parts.append(flavor_note)
-    history_text = clean_context(golden_live_history_text(key, request=heard))
+    history_text = golden_live_history_text(key, request=heard)
     if history_text:
         prompt_parts.append(history_text)
     if extra_context:
-        extra_text = clean_context(str(extra_context).strip())
+        extra_text = str(extra_context).strip()
         if extra_text:
             prompt_parts.append(extra_text)
     prompt_parts.append("Tyree says: " + (heard or ""))
@@ -11439,11 +11414,9 @@ def _golden_model_piece_stream(lane, heard, extra_context="", live=True,
             "answer in fresh words. Do not copy or repeat an earlier reply "
             "word for word."
         )
-    prompt_parts.append(clean_context(_ALWAYS_PHI_ATTENTION_LOCK))
+    prompt_parts.append(_ALWAYS_PHI_ATTENTION_LOCK)
     prompt = "\n\n".join(prompt_parts)
     system_text = live_voice_system(key)
-    if guest_context:
-        system_text = _without_ton618_anchor(system_text)
     body = {
         "model": MODEL,
         "prompt": prompt,
