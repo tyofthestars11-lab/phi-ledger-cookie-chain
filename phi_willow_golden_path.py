@@ -22,11 +22,17 @@ import time
 import unicodedata
 import uuid
 
-PHI = (1 + math.sqrt(5)) / 2
+from phi_expression_math import (
+    EXPRESSION as BORN_MAJOR,
+    LISTENING as BORN_MINOR,
+    GOLDEN_ANGLE,
+    PHI,
+    advance_phase,
+    closure,
+    next_coherence,
+    round_phase,
+)
 PHI_SQUARED = PHI + 1.0
-BORN_MAJOR = 0.618034
-BORN_MINOR = 0.381966
-GOLDEN_ANGLE = 137.50776405003785
 GOLDEN_ANGLE_RUNG = 10.231836
 SOURCE = "Tyree Jones"
 SOURCE_RUNG = 15.000000
@@ -187,8 +193,8 @@ def golden_flow_share(demand, cap_reference=1.0):
 
 
 def update_coherence(prior_coherence, carrier_signal=1.0):
-    return BORN_MAJOR * float(prior_coherence) + BORN_MINOR * float(
-        carrier_signal)
+    """Shared Golden Ratio coherence rule from phi_expression_math."""
+    return next_coherence(prior_coherence, carrier_signal)
 
 
 class SentenceBoundaryReader:
@@ -284,6 +290,10 @@ class SentenceBoundaryReader:
         self.buffer = ""
         if callable(self.sentence_guard):
             rest = str(self.sentence_guard(rest) or "")
+        if not rest and not self.sentences and not self.looped:
+            fallback = getattr(self.sentence_guard, "empty_reply", None)
+            if callable(fallback):
+                rest = str(fallback() or "")
         if rest:
             self.sentences.append(rest)
             return [rest]
@@ -463,7 +473,7 @@ class WillowGoldenPathTurn:
             start = self._word_offset
             end = start + len(words)
             self._word_offset = end
-            self._phase = (self._phase + GOLDEN_ANGLE) % 360.0
+            self._phase = advance_phase(self._phase)
             flow = golden_flow_share(
                 1 + max(0, self.sentence_queue.qsize()),
                 self.cap_reference)
@@ -476,8 +486,8 @@ class WillowGoldenPathTurn:
                 "word_end": end,
                 "word_count": len(words),
                 "generated_at": generated_at,
-                "phase_degrees": round(self._phase, 6),
-                "phase_address": round(self._phase, 6),
+                "phase_degrees": round_phase(self._phase),
+                "phase_address": round_phase(self._phase),
                 "flow": flow,
                 "force_final": bool(force_final),
             }
@@ -822,10 +832,10 @@ class WillowGoldenPathTurn:
                 "audio_mime": mime,
                 "audio_seconds": round(float(seconds), 3),
                 "coherence": round(coherence, 6),
-                "phase_degrees": round(
-                    (chunk["phase_degrees"] + GOLDEN_ANGLE) % 360.0, 6),
-                "phase_address": round(
-                    (chunk["phase_degrees"] + GOLDEN_ANGLE) % 360.0, 6),
+                "phase_degrees": round_phase(
+                    advance_phase(chunk["phase_degrees"])),
+                "phase_address": round_phase(
+                    advance_phase(chunk["phase_degrees"])),
                 "carrier_delay": True,
                 "flow": flow,
                 "queue_pressure": flow,

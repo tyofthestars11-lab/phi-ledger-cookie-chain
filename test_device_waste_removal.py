@@ -277,8 +277,7 @@ class WasteRemovalTests(unittest.TestCase):
                 self.assertEqual(turn.status()["man_made_guard"], False)
                 self.assertEqual(drop["coherence"],
                                  round(0.618034 * prior_coherence, 6))
-                self.assertEqual(resumed["coherence"],
-                                 round(0.618034 * drop["coherence"] + 0.381966, 6))
+                self.assertEqual(resumed["coherence"], 1.0)
                 self.assertTrue(0.0 < turn.drops[0]["coherence"] <= 1.0)
 
 if __name__ == "__main__":
