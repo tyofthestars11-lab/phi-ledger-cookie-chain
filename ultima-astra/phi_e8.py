@@ -373,7 +373,7 @@ def e8_lattice_prompt():
         "dimensions with squared length 2: 112 integer roots and 128 "
         "half-integer roots with even minus signs. Root nearest-neighbor "
         "inner product is 1; each root has 56 neighbors; the lattice has "
-        "6,720 root edges at rung 13.672256. Coxeter number is 30 at rung "
+        "6,720 root edges at rung 18.313855. Coxeter number is 30 at rung "
         "7.067984; exponents are 1, 7, 11, 13, 17, 19, 23, 29; Weyl group "
         "order is 696729600 at rung 42.313815. The 240 roots project into the "
         "golden diamond plane with weights 1, 1/phi, 1/phi^2, 1/phi^3 on "
