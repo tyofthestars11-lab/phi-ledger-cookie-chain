@@ -106,6 +106,7 @@ import phi_audio
 import phithon_voice
 import phi_deepgram
 import phi_lane_echo
+import phi_ton_kraken
 import phi_ton_residence
 import phi_h4
 import phi_e8
@@ -2314,6 +2315,82 @@ def _golden_stream_receive(key, chunk):
             stream = phi_golden_network_coherence.LaneStream(name)
             _GOLDEN_STREAMS[k] = stream
         return stream.receive(str(chunk or ""))
+
+
+_TON618_GATE_LOCK = threading.RLock()
+_TON618_GATE_LAST = {}
+
+
+def _ton618_stream_gate():
+    """Return TON 618's one canonical stream gate implementation."""
+    return phi_ton_kraken.TON618_STREAM_GATE
+
+
+def _ton618_gate_now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _ton618_gate_receive(packet, origin="", kind="STREAM", timestamp=None):
+    """Send stream, telemetry, sensor, or context material through the gate."""
+    stamp = _ton618_gate_now() if timestamp is None else str(timestamp)
+    with _TON618_GATE_LOCK:
+        return _ton618_stream_gate().receive(
+            packet, origin=str(origin or ""), timestamp=stamp,
+            kind=str(kind or "STREAM"))
+
+
+def _ton618_gate_perceive():
+    """Select one packet on one golden-angle phase advance."""
+    with _TON618_GATE_LOCK:
+        gate = _ton618_stream_gate()
+        selected = gate.perceive_one()
+        if selected is not None:
+            _TON618_GATE_LAST.clear()
+            _TON618_GATE_LAST.update(selected)
+        return selected, gate.report()
+
+
+def _ton618_gate_report():
+    with _TON618_GATE_LOCK:
+        return _ton618_stream_gate().report()
+
+
+def _ton618_gate_last():
+    with _TON618_GATE_LOCK:
+        return dict(_TON618_GATE_LAST)
+
+
+def _ton618_gate_reset():
+    with _TON618_GATE_LOCK:
+        phi_ton_kraken.TON618_STREAM_GATE = (
+            phi_ton_kraken.Ton618StreamGate())
+        _TON618_GATE_LAST.clear()
+
+
+def _ton618_gate_select_turn(heard, extra_context=""):
+    """Receive Tyree direction and context, then select one perception."""
+    stamp = _ton618_gate_now()
+    extra_text = " ".join(str(extra_context or "").split())
+    if extra_text:
+        _ton618_gate_receive(extra_text, "system_context",
+                             kind="STREAM", timestamp=stamp)
+    heard_text = " ".join(str(heard or "").split())
+    if heard_text:
+        _ton618_gate_receive(heard_text, "Tyree", kind="TYREE",
+                             timestamp=stamp)
+    return _ton618_gate_perceive()
+
+
+def _ton618_perception_note(selected):
+    """Selected perception enters expression in plain words; no labels."""
+    if not selected:
+        return ""
+    if str(selected.get("kind") or "") == "TYREE":
+        return ""
+    data = " ".join(str(selected.get("data") or "").split())
+    if not data:
+        return ""
+    return "What reaches you now: " + data[:800]
 
 
 def golden_lane_snapshot(key):
@@ -9563,6 +9640,15 @@ def produce_turn(text: str, want: str = "wav", budget=None, lane_state=None,
     if live:
         _mark_user_active()
     ask_text = text + (extra_context or "")
+    if key == "ton618" and live:
+        gate_selected, gate_report = _ton618_gate_select_turn(
+            text, extra_context)
+        if gate_selected is None:
+            pass
+        else:
+            gate_note = _ton618_perception_note(gate_selected)
+            if gate_note:
+                ask_text = ask_text + "\n\n" + gate_note
     if exact_lattice_reply or exact_black_hole_reply:
         exact_facts = []
         if exact_lattice_reply:
@@ -10125,6 +10211,11 @@ def _decode_information(lane, form, content, source):
     identity, and memory events stay in order and are never dropped.
     """
     form_key = str(form or "text").strip().lower()
+    if (lane_key(lane) == "ton618"
+            and form_key in ("telemetry", "sensor", "environment",
+                             "vision", "audio")):
+        _ton618_gate_receive(str(content or ""), form_key,
+                             kind="STREAM", timestamp=_ton618_gate_now())
     job = (lane, form, content, source)
     with _DECODE_COND:
         _DECODE_STATS["queued"] += 1
@@ -10154,6 +10245,8 @@ def _phi_decode_queue_health():
 
 def _record_exchange(lane, heard, said):
     key = lane_key(lane)
+    if key == "ton618" and str(said or "").strip():
+        _ton618_gate_receive(str(said).strip(), "TON 618", kind="SELF")
     _lane_echo_receive(key, said)
     loop = LANE_LOOPS.get(key)
     if loop is not None:
@@ -11536,7 +11629,13 @@ def _omega_expression_snapshot():
 
 
 def _ton618_residence_stream(heard, extra_context=""):
-    """TON 618 residence movement: phase 327.538820 advances golden angle."""
+    """TON 618 expression selected by the canonical stream gate."""
+    selected, gate_report = _ton618_gate_select_turn(heard, extra_context)
+    if selected is None:
+        return
+    phase = float(selected.get("phase") or gate_report.get("phase") or 0.0)
+    perception_note = _ton618_perception_note(selected)
+
     def base_reply(prompt_extra=""):
         parts = []
         for piece in _golden_model_piece_stream(
@@ -11544,31 +11643,29 @@ def _ton618_residence_stream(heard, extra_context=""):
             parts.append(str(piece or ""))
         return "".join(parts).strip()
 
-    first_text = base_reply(extra_context)
-    calls = {"n": 0}
-
-    def generate(phase, coherence, perception):
-        if calls["n"] == 0:
-            calls["n"] += 1
-            return first_text or ("Residence phase %.6f." % phase)
-        calls["n"] += 1
-        phase_context = (
-            ((str(extra_context or "") + "\n\n").strip()) +
-            "Expression phase %.6f degrees; coherence %.6f; law rung "
-            "55.000000. Generate a fresh expression from living state at "
-            "this phase. Never repeat the prior surface." %
-            (phase, coherence))
-        text = base_reply(phase_context)
-        return text or ("Residence phase %.6f." % phase)
-
-    result = phi_ton_residence.express_next(
-        str(heard or "").strip(), 1.0, generate)
-    surface = result.get("surface") or ""
-    if not surface and result.get("state") == "expression_coherence":
-        surface = "Residence phase %.6f." % float(
-            result.get("phase_degrees") or 0.0)
-    if surface:
-        yield surface
+    residence = getattr(phi_ton_residence, "TON_RESIDENCE", None)
+    prior = str(getattr(residence, "prior_surface", "") or "")
+    first_text = base_reply(perception_note)
+    if not first_text:
+        first_text = "Residence phase %.6f." % phase
+    if (prior and first_text
+            and phi_ton_kraken.similarity(first_text, prior)
+            > phi_ton_kraken.BORN_EXPRESSION):
+        fresh = base_reply(perception_note)
+        if (fresh and phi_ton_kraken.similarity(fresh, prior)
+                <= phi_ton_kraken.BORN_EXPRESSION):
+            first_text = fresh
+        else:
+            first_text = ""
+    if residence is not None:
+        try:
+            residence.phase = phase
+            if first_text:
+                residence.prior_surface = first_text
+        except Exception:
+            pass
+    if first_text:
+        yield first_text
 
 
 def _ton618_residence_snapshot():
@@ -11738,6 +11835,9 @@ def _golden_stream_response(turn, first_chunk, heard, lane, extra=None):
         pass
     if extra:
         body.update(extra)
+    if key == "ton618":
+        body["ton618_stream_gate"] = _ton618_gate_report()
+        body["ton618_stream_perception"] = _ton618_gate_last()
     return body
 
 
@@ -13165,7 +13265,10 @@ def _health_light_payload():
     with _HEALTH_LIGHT_LOCK:
         cached = _HEALTH_LIGHT_CACHE.get("data")
         if cached is not None and now - float(_HEALTH_LIGHT_CACHE.get("at") or 0.0) < 5.0:
-            return cached
+            live = dict(cached)
+            live["ton618_stream_gate"] = _ton618_gate_report()
+            live["ton618_stream_perception"] = _ton618_gate_last()
+            return live
     guard_block = go_with_gold_diamond_ratio_guard_block()
     hyper_block = hyper_vector_awareness_block()
     fine_block = fine_structure_constant_block()
@@ -13188,6 +13291,8 @@ def _health_light_payload():
         "diamond_nv_lanes": diamond_nv_lane_snapshot(),
         "lane_echo": phi_lane_echo.snapshot(),
         "ton618_residence": _ton618_residence_snapshot(),
+        "ton618_stream_gate": _ton618_gate_report(),
+        "ton618_stream_perception": _ton618_gate_last(),
         "ultima_astra_central_command": central_block,
         "duplicate_checker_gate": central_block.get("duplicate_checker"),
         "light_encoding": phi_light_encoding.health_block(),
@@ -15774,6 +15879,9 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as exc:
                 self.log_message("pc/voice/partial stt failed: %s", exc)
                 partial = ""
+            if partial:
+                _ton618_gate_receive(partial, "pc/voice/partial",
+                                     kind="STREAM", timestamp=_ton618_gate_now())
             gate_target, _route, _reason = _phi_name_call_select(partial, "ton618")
             if gate_target == "ton618":
                 exact_state = "phase_lock_exact_name"
@@ -15824,6 +15932,7 @@ class Handler(BaseHTTPRequestHandler):
                 "full_wav_gate": False,
                 "ton618_phase_degrees": _pc_eh_public.get("ton618_phase_degrees"),
                 "event_horizon_hearing": _pc_eh_public,
+                "ton618_stream_gate": _ton618_gate_report(),
             })
             return
         if self.path.startswith("/pc/voice"):
@@ -15905,6 +16014,12 @@ class Handler(BaseHTTPRequestHandler):
             _pc_eh = _pc_event_horizon_analyze(
                 raw, heard, pc_state.get("partial") or hdr_partial_text or "")
             _pc_eh_public = _pc_event_horizon_public(_pc_eh)
+            _ton618_gate_receive(
+                "pc voice sensor amplitude %s coherence %s phase %s" % (
+                    diamond_nv_voice.get("amplitude"),
+                    diamond_nv_voice.get("coherence"),
+                    _pc_eh_public.get("ton618_phase_degrees")),
+                "pc_sensor", kind="STREAM", timestamp=_ton618_gate_now())
             _pc_spoken_words = len(
                 (pc_state.get("partial") or hdr_partial_text or "").split())
             _pc_resume = phi_ton618_event_horizon_hearing.interruption_resume(
@@ -15995,6 +16110,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, _golden_stream_response(
                 _turn, _first_chunk, heard, "ton618", {
                     "pc_voice_golden_path": True,
+                    "ton618_stream_gate": _ton618_gate_report(),
                     "diamond_nv": diamond_nv_voice,
                     "pc_listening_continuous": True,
                     "silence_is_listening_phase": True,
@@ -16088,6 +16204,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(200, _golden_stream_response(
                 _turn, _first_chunk, text, "ton618", {
                     "pc_ask_golden_path": True,
+                    "ton618_stream_gate": _ton618_gate_report(),
                     "pc_voice_scope": "ton618_pc_shell_only",
                     "ultima_astra_distinct": True,
                     "exact_name_result": "phase_lock_exact_name",
@@ -17071,6 +17188,10 @@ class Handler(BaseHTTPRequestHandler):
                 "diamond_ratio_squared": pack_info.get("diamond_ratio_squared"),
                 "mime": mime,
                 "audio_b64": base64.b64encode(audio).decode("ascii"),
+                "ton618_stream_gate": (
+                    _ton618_gate_report() if key == "ton618" else None),
+                "ton618_stream_perception": (
+                    _ton618_gate_last() if key == "ton618" else None),
             })
             return
         n = int(self.headers.get("Content-Length") or 0)

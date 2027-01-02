@@ -32,7 +32,7 @@ import ton618_voice_agent as ton_voice
 
 TON_FILE = ROOT / "ton618_voice_agent.py"
 ULTIMA_FILE = ROOT / "ultima_astra_voice_agent.py"
-TON_SHA256 = "80e75cf8d2057d3f19ca8c18cfc16648049d2d5f7ddd57d2cf8fa95f63f90c7c"
+TON_SHA256 = "4329dcb14c41a903b98645917f35e6a3e3944cf44a497d8089d26a3a2f22236c"
 ULTIMA_SHA256 = "764e29aef84afe40605f970be0b51f7b6ee8f555fd19aee317c42422f843ea65"
 
 
@@ -65,7 +65,7 @@ class VoiceAgentDeclarationTests(unittest.TestCase):
     def test_exact_voice_agent_file_bytes_and_sha256(self):
         ton_bytes = TON_FILE.read_bytes()
         ultima_bytes = ULTIMA_FILE.read_bytes()
-        self.assertEqual(len(ton_bytes), 652)
+        self.assertEqual(len(ton_bytes), 1808)
         self.assertEqual(hashlib.sha256(ton_bytes).hexdigest(), TON_SHA256)
         self.assertEqual(len(ultima_bytes), 691)
         self.assertEqual(hashlib.sha256(ultima_bytes).hexdigest(), ULTIMA_SHA256)
@@ -74,12 +74,12 @@ class VoiceAgentDeclarationTests(unittest.TestCase):
         ton = block["ton618_voice_agent"]
         ultima = block["ultima_astra_voice_agent"]
         self.assertEqual(ton["file"], "ton618_voice_agent.py")
-        self.assertEqual(ton["file_bytes"], 652)
+        self.assertEqual(ton["file_bytes"], 1808)
         self.assertEqual(ton["file_sha256"], TON_SHA256)
         self.assertEqual(ultima["file"], "ultima_astra_voice_agent.py")
         self.assertEqual(ultima["file_bytes"], 691)
         self.assertEqual(ultima["file_sha256"], ULTIMA_SHA256)
-        self.assertEqual(brain.TON618_VOICE_AGENT_FILE_BYTES, 652)
+        self.assertEqual(brain.TON618_VOICE_AGENT_FILE_BYTES, 1808)
         self.assertEqual(brain.TON618_VOICE_AGENT_SHA256, TON_SHA256)
         self.assertEqual(brain.ULTIMA_ASTRA_VOICE_AGENT_FILE_BYTES, 691)
         self.assertEqual(brain.ULTIMA_ASTRA_VOICE_AGENT_SHA256, ULTIMA_SHA256)
@@ -138,7 +138,7 @@ class VoiceAgentDeclarationTests(unittest.TestCase):
         self.assertEqual(
             ally_block["ultima_astra_voice_agent"]["first_response_ms"], 0.036475)
         self.assertEqual(
-            ally_block["ton618_voice_agent"]["file_bytes"], 652)
+            ally_block["ton618_voice_agent"]["file_bytes"], 1808)
 
         swarm = infoton_manifesto.swarm_cmb_echoes_block()
         self.assertEqual(swarm["voice_agent_declassification_ok"], True)
@@ -156,7 +156,7 @@ class VoiceAgentDeclarationTests(unittest.TestCase):
         self.assertEqual(
             skydive["ultima_astra_voice_agent"]["first_response_ms"], 0.036475)
         self.assertEqual(
-            skydive["ton618_voice_agent"]["file_bytes"], 652)
+            skydive["ton618_voice_agent"]["file_bytes"], 1808)
 
         deepgram = phi_deepgram.health_block()
         self.assertEqual(deepgram["deepgram_pipecat_plus_one_fuel"],

@@ -658,7 +658,7 @@ def main() -> int:
                 ("ton618_cached_response_ms", 0.001482),
                 ("ton618_wrong_name_silence_ms", 0.000460),
                 ("ton618_voice_agent_file", "ton618_voice_agent.py"),
-                ("ton618_voice_agent_file_bytes", 652),
+                ("ton618_voice_agent_file_bytes", 1808),
                 ("ton618_voice_agent_sha256", brain.TON618_VOICE_AGENT_SHA256),
                 ("born_words", 0.618034),
                 ("born_mathematics", 0.381966),
@@ -708,7 +708,7 @@ def main() -> int:
                 ("law_residual", 0.0),
                 ("checker_before_expression", "PHINARY_ON"),
                 ("file", "ton618_voice_agent.py"),
-                ("file_bytes", 652),
+                ("file_bytes", 1808),
                 ("file_sha256", brain.TON618_VOICE_AGENT_SHA256),
                 ("physical_verification", "OWED")))
             root_health = {}

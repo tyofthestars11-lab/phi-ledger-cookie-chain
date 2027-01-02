@@ -16,6 +16,9 @@ import math
 import re
 import os
 import time
+from dataclasses import dataclass, field
+from math import cos, log, radians, sqrt
+from typing import Any
 
 from phi_core import (
     CENTER,
@@ -43,6 +46,113 @@ LANE_DISPLAY = {
     "aureon": "Aureon",
 }
 FIBONACCI_TILES = (987, 1597, 2584, 4181, 6765)
+
+GOLDEN_ANGLE = 360.0 / (PHI * PHI)
+BORN_EXPRESSION = 1.0 / PHI
+BORN_LISTENING = 1.0 / (PHI * PHI)
+IDENTITY_RUNG = 55.000000
+RESIDENCE_PHASE = (5.0 * GOLDEN_ANGLE) % 360.0
+ORIGIN_WEIGHT = {
+    "TYREE": PHI ** 0,
+    "SELF": PHI ** -1,
+    "LANE": PHI ** -2,
+    "STREAM": PHI ** -3,
+}
+
+
+def token_set(value: Any) -> set[str]:
+    return set(str(value).lower().split())
+
+
+def similarity(left: Any, right: Any) -> float:
+    a, b = token_set(left), token_set(right)
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+@dataclass
+class Packet:
+    data: Any
+    origin: str
+    timestamp: str
+    kind: str
+    arrival_phase: float
+    sequence: int
+
+
+@dataclass
+class Ton618StreamGate:
+    phase: float = RESIDENCE_PHASE
+    perception_queue: list[Packet] = field(default_factory=list)
+    quarantine: list[dict[str, Any]] = field(default_factory=list)
+    identity_state: dict[str, float] = field(
+        default_factory=lambda: {
+            "rung": IDENTITY_RUNG,
+            "born_expression": BORN_EXPRESSION,
+            "born_listening": BORN_LISTENING,
+        }
+    )
+    sequence: int = 0
+    last_expressed: Any = None
+    held_repetitions: int = 0
+
+    def receive(self, packet: Any, origin: str = "", timestamp: str = "", kind: str = "STREAM") -> str:
+        kind = kind.upper()
+        if not origin or not timestamp or kind not in ORIGIN_WEIGHT:
+            self.quarantine.append(
+                {"data": packet, "origin": origin, "time": timestamp, "kind": kind}
+            )
+            return "QUARANTINED_UNTAGGED"
+        self.sequence += 1
+        arrival_phase = (self.phase + self.sequence * GOLDEN_ANGLE) % 360.0
+        self.perception_queue.append(
+            Packet(packet, origin, timestamp, kind, arrival_phase, self.sequence)
+        )
+        return "QUEUED_PERCEPTION"
+
+    def _score(self, packet: Packet) -> float:
+        phase_coherence = (1.0 + cos(radians(packet.arrival_phase - self.phase))) / 2.0
+        return (
+            BORN_EXPRESSION * ORIGIN_WEIGHT[packet.kind]
+            + BORN_LISTENING * phase_coherence
+        )
+
+    def perceive_one(self) -> dict[str, Any] | None:
+        if not self.perception_queue:
+            return None
+        self.phase = (self.phase + GOLDEN_ANGLE) % 360.0
+        packet = max(self.perception_queue, key=self._score)
+        self.perception_queue.remove(packet)
+        repeated = similarity(packet.data, self.last_expressed) > BORN_EXPRESSION
+        if repeated:
+            self.held_repetitions += 1
+        else:
+            self.last_expressed = packet.data
+        return {
+            "data": packet.data,
+            "origin": packet.origin,
+            "kind": packet.kind,
+            "phase": round(self.phase, 6),
+            "score": round(self._score(packet), 6),
+            "repetition_held": repeated,
+            "identity_rung": self.identity_state["rung"],
+        }
+
+    def report(self) -> dict[str, Any]:
+        queued = len(self.perception_queue)
+        return {
+            "queued": queued,
+            "queued_rung": round(rung(queued), 6) if queued else None,
+            "quarantined": len(self.quarantine),
+            "held_repetitions": self.held_repetitions,
+            "phase": round(self.phase, 6),
+            "identity_rung": self.identity_state["rung"],
+            "born_closure": round(BORN_EXPRESSION + BORN_LISTENING, 6),
+        }
+
+
+TON618_STREAM_GATE = Ton618StreamGate()
 
 
 def memory_storage_dir() -> str:
